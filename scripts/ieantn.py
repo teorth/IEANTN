@@ -1640,21 +1640,20 @@ def solution_holes(node: str) -> tuple[bool, list[str], dict[str, bool]] | None:
     if not names:
         return (True, holes, {})
 
-    # Use an exclusive temporary file: a contributor may already have a scratch file named
-    # `_ieantn_axioms.lean`, and a progress report must never overwrite or delete it.
-    with tempfile.NamedTemporaryFile(mode="w", prefix="_ieantn_axioms_", suffix=".lean",
-                                     dir=directory, encoding="utf-8", delete=False) as handle:
-        probe = pathlib.Path(handle.name)
-    try:
-        module = settings.get("solution_module") or "Solution"
+    # The probe lives OUTSIDE the solution: `lake env lean` resolves the import through
+    # LEAN_PATH, not the file's location. A file created and deleted inside the solution changes
+    # its directory times, which `progress` stamps to catch exactly that kind of transient source,
+    # so a probe written there would make every run discard itself. It also cannot collide with a
+    # contributor's own scratch file.
+    module = settings.get("solution_module") or "Solution"
+    with tempfile.TemporaryDirectory(prefix="ieantn-axioms-") as scratch:
+        probe = pathlib.Path(scratch).resolve() / "_ieantn_axioms_probe.lean"
         probe.write_text(f"import {module}\n"
                          + "".join(f"#print axioms {name}\n" for name in names),
                          encoding="utf-8", newline="\n")
-        checked = subprocess.run(["lake", "env", "lean", probe.name], cwd=directory,
+        checked = subprocess.run(["lake", "env", "lean", str(probe)], cwd=directory,
                                  capture_output=True, text=True, encoding="utf-8",
                                  errors="replace")
-    finally:
-        probe.unlink(missing_ok=True)
     seen = (checked.stdout or "") + (checked.stderr or "")
     if checked.returncode != 0:
         print("  the axiom probe failed; progress cannot be recorded until it succeeds")

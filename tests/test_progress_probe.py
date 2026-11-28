@@ -63,7 +63,7 @@ class TestProgressProbe(FixtureRepo):
             if args[:3] == ["lake", "env", "lean"]:
                 source = args[3]
                 checked_sources.append(source)
-                if source.startswith("_ieantn_axioms_"):
+                if ieantn.pathlib.Path(source).name.startswith("_ieantn_axioms_"):
                     output = "'A.v1.challenge_main' does not depend on any axioms\n"
                 elif source in ("First/Lemmas.lean", "Second/Lemmas.lean"):
                     output = f"{source}:1:0: warning: declaration uses 'sorry'\n"

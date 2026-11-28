@@ -1154,7 +1154,7 @@ class TestSolutionHoles(FixtureRepo):
                     args, 1, "lakefile.lean:1:0: error: Lake command unavailable\n", "")
             if args[-1] == "Aux.lean":
                 output = "Aux.lean:3:0: warning: declaration uses 'sorry'\n"
-            elif args[-1].startswith("_ieantn_axioms"):
+            elif ieantn.pathlib.Path(args[-1]).name.startswith("_ieantn_axioms"):
                 output = f"'{name}' depends on axioms: [propext, sorryAx]\n"
             else:
                 self.assertEqual(args[-1], "Solution.lean")

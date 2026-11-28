@@ -512,6 +512,33 @@ edit()
         with mock.patch.object(ieantn, "solution_holes", side_effect=probe):
             self.assertTrue(ieantn.progress("A.v1", True))
 
+    def test_axiom_probe_file_is_not_written_into_the_solution(self):
+        # The probe of `progress` must not create and delete a file inside the
+        # solution: the directory stamp would see that and discard every run.
+        solution = self.root / "Solutions/A.v1"
+        solution.mkdir(parents=True)
+        (solution / "lakefile.toml").write_text("", encoding="utf-8")
+        (solution / "comparator.json").write_text(
+            json.dumps({"theorem_names": ["A.v1.challenge_main"]}), encoding="utf-8")
+        before = sorted(p.name for p in solution.iterdir())
+        stamp = solution.stat()
+        probes = []
+        def run(command, cwd=None, **_kwargs):
+            if pathlib.Path(command[-1]).name.startswith("_ieantn_axioms_"):
+                probes.append(pathlib.Path(command[-1]))
+                self.assertEqual(sorted(p.name for p in solution.iterdir()), before)
+                return subprocess.CompletedProcess(
+                    command, 0, "'A.v1.challenge_main' depends on axioms: [propext]\n", "")
+            return subprocess.CompletedProcess(command, 0, "", "")
+        with mock.patch.object(ieantn.subprocess, "run", side_effect=run):
+            result = ieantn.solution_holes("A.v1")
+        self.assertEqual(result, (True, [], {"A.v1.challenge_main": True}))
+        self.assertEqual(len(probes), 1)
+        self.assertTrue(probes[0].is_absolute())
+        self.assertNotIn(solution.resolve(), probes[0].resolve().parents)
+        self.assertFalse(probes[0].exists())
+        self.assertEqual(solution.stat().st_mtime_ns, stamp.st_mtime_ns)
+
     def test_missing_second_receipt_fingerprint_rolls_back_first(self):
         self.write_node("A.v1", LITERATURE + LITERATURE.replace("main", "second"))
         self.write_comparator_config("A.v1")

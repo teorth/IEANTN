@@ -58,7 +58,10 @@ documentation is a derived view, not part of this write-ahead log.
   a reset system clock, ABA on Windows with mtime restored, and edits racing
   the final comparison remain outside the guarantee. A build which updates
   or merely rewrites a covered file or directory, or a `touch`, requires a
-  retry. Do not delete the runtime directory during a probe.
+  retry. Nothing may create scratch files in a covered directory during a
+  probe, so the axiom probe of `progress` is written to a temporary directory
+  outside the solution; an editor's swap or backup file there forces a retry.
+  Do not delete the runtime directory during a probe.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
   Equal byte states cannot identify who wrote them. File ownership, ACLs,
@@ -74,6 +77,21 @@ documentation is a derived view, not part of this write-ahead log.
 - The journal is recovery metadata, not an evidence receipt. It cannot certify
   Lean statements or grant a designation that the existing verification and
   review policy would not permit.
+
+## Untested scenarios
+
+The following are not validated. They are known limits of this change, not
+gaps hidden by the evidence below.
+
+- **Windows.** No part of the protocol has run on Windows: not the `msvcrt`
+  lock path, not `os.replace` over an open file, not recovery. Windows has
+  no directory fsync through this implementation, and `st_ctime` there is
+  creation time, so ABA with mtime restored is not caught on Windows.
+- **Physical power loss.** Durability rests on fsync ordering and has been
+  checked only by process kills and by a model that replays traced syscalls
+  into the crash states POSIX or ordered-metadata filesystems allow. No
+  machine or VM has been powered off mid-transaction, and device write caches
+  or filesystems that do not honour fsync are not covered.
 
 ## Validation gates
 
@@ -219,3 +237,23 @@ after the transient create/delete. The probe still rejects publication because
 the directory ctime changes and cannot be reset with `utime`. This control is
 skipped on Windows, where `st_ctime` is creation time rather than inode
 change time.
+
+### Progress probe self-invalidation (baseline 874c6a6)
+
+With directory times stamped, a real `progress --write` on
+`ZetaZeroLocations.v11` (warm cache) was refused on every run: the axiom
+probe created and deleted `_ieantn_axioms_*.lean` inside the solution, which
+is precisely a directory-entry ABA. The mocked progress tests replace
+`solution_holes`, so they could not see it. The probe file now lives in a
+temporary directory outside the solution; `lake env lean` resolves the import
+through LEAN_PATH. A new test fails before this change and passes after it,
+checking that the solution's listing and mtime are unchanged while the probe
+runs. Two fakes that matched the probe by its bare file name now match its
+basename, with their assertions unchanged.
+
+After the change: 621 tests OK, `pyright@1.1.413` 0 errors, `lake build`
+ok; a clean `fingerprint` rewrites 0 of 94 files; two consecutive warm
+`progress --write` runs publish `remaining_holes: 0` on both conclusions; a
+`lake` shim that creates and deletes `Auxiliary.lean` during the hash step
+(node directory) or the solution build is refused, with nothing written. No
+hosted CI was used.
