@@ -210,7 +210,7 @@ creation followed by a stable warm-cache retry. The first cold-cache probe is
 conservatively discarded because creating `.lake` changes the solution
 directory; the next run is stable. The baseline miss and repaired detection
 were also exercised in an isolated harness. The 10-case focused harness passed
-25 consecutive runs (250 test executions) on Linux overlayfs. The full
+25 consecutive runs (250 test executions) on Linux overlayfs; the 10 tests also pass on Linux tmpfs. The full
 repository suite, Pyright, Lean and Windows have not been rerun in this
 environment after this final change; no hosted CI was used.
 
