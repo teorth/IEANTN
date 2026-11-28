@@ -203,14 +203,16 @@ Same Linux container; no hosted CI.
 A further local reproduction showed that the file-level stamp missed a
 transient Lean source create/delete in a covered directory: the final child
 list and surviving file contents were identical. The probe now includes
-directory mtime and, off Windows, ctime. Four focused Linux tests pass:
-core-tree create/delete, solution-tree create/delete, excluded warm-cache
-mutations, and first-time `.lake` creation followed by a stable warm-cache
-retry. The first cold-cache probe is conservatively discarded because
-creating `.lake` changes the solution directory; the next run is stable.
-The baseline miss and repaired detection were also exercised in an isolated
-harness. The full repository suite, Pyright, Lean and Windows have not been
-rerun in this environment after this final change; no hosted CI was used.
+directory mtime and, off Windows, ctime. Five focused Linux tests pass:
+core-tree create/delete, solution-tree create/delete, restored directory mtime
+caught by ctime, excluded warm-cache mutations, and first-time `.lake`
+creation followed by a stable warm-cache retry. The first cold-cache probe is
+conservatively discarded because creating `.lake` changes the solution
+directory; the next run is stable. The baseline miss and repaired detection
+were also exercised in an isolated harness. The 10-case focused harness passed
+25 consecutive runs (250 test executions) on Linux overlayfs. The full
+repository suite, Pyright, Lean and Windows have not been rerun in this
+environment after this final change; no hosted CI was used.
 
 A further POSIX regression explicitly restores the directory's original mtime
 after the transient create/delete. The probe still rejects publication because
