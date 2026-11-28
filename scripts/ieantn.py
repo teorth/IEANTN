@@ -821,7 +821,11 @@ def checked_node_edit(operation):
                                                      [original, recovery])
                         raise
                     if result is False or edit.failed:
-                        edit.rollback()
+                        try:
+                            edit.rollback()
+                        except BaseException as recovery:
+                            raise BaseExceptionGroup("node edit reported failure and rollback failed",
+                                                     [RuntimeError("operation returned False"), recovery])
                         return False
                     edit.commit()
                     return result
@@ -888,14 +892,23 @@ def recover_node_edit() -> bool:
                 _sync_dir(ROOT)
                 return True
             document = json.loads(journal.read_text(encoding="utf-8"))
-            if (document.get("schema") != 1
+            if (not isinstance(document, dict) or document.get("schema") != 1
                     or document.get("state") not in {"PREPARED", "APPLYING", "COMMITTED"}
                     or not isinstance(document.get("entries"), list)):
                 raise ValueError("invalid node edit journal")
             for entry in document["entries"]:
-                _edit_path(ROOT / entry["path"])
+                if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+                    raise ValueError("invalid journal entry")
+                relative = pathlib.PurePosixPath(entry["path"])
+                if relative.is_absolute() or relative.as_posix() != entry["path"]:
+                    raise ValueError("invalid relative journal path")
+                path = _edit_path(ROOT / entry["path"])
+                if path.relative_to(ROOT).as_posix() != entry["path"]:
+                    raise ValueError("journal path is not canonical")
                 for state in (entry["before"], entry["after"]):
                     if state is not None:
+                        if not isinstance(state, dict):
+                            raise ValueError("invalid journal path state")
                         if state.get("kind") == "file":
                             _state_data(state)
                             if not isinstance(state.get("mode"), int) or not 0 <= state["mode"] <= 0o7777:
@@ -912,7 +925,7 @@ def recover_node_edit() -> bool:
                 edit.rollback()
             print("node edit recovery complete")
             return True
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError, AttributeError) as exc:
         print(f"error: {exc}; inspect pending recovery before retrying", file=sys.stderr)
         return False
 

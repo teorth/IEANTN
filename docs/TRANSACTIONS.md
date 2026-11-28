@@ -34,7 +34,8 @@ documentation is a derived view, not part of this write-ahead log.
   implemented. Long builds can therefore block another command.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
-  Equal byte states cannot identify who wrote them. No adversarial filesystem
+  Equal byte states cannot identify who wrote them. File ownership, ACLs,
+  extended attributes and timestamps are not journaled. No adversarial filesystem
   or concurrent symlink replacement guarantee is claimed.
 - The journal is durable only to the extent supported by the filesystem and OS.
   Windows directory fsync is unavailable through this implementation; Windows
@@ -51,8 +52,19 @@ documentation is a derived view, not part of this write-ahead log.
 
 Run the existing Python suite and the lifecycle tests. For fault injection,
  compare exact pre-edit bytes, presence and file modes; include failure before
- and after each journal transition, subprocess termination, concurrent guard
- acquisition, reverse replay retries, a conflicting external edit, and
- independent edits in both orders. A lost unrelated edit, silent partial
+and after each journal transition, subprocess termination, concurrent guard
+acquisition, reverse replay retries, a conflicting external edit, and
+independent edits in both orders. A lost unrelated edit, silent partial
  success, or evidence designation without its receipt is a release blocker.
 A passing Python suite is not a Lean/Comparator run.
+
+## Reproduction status
+
+A Linux container exercised a manually extracted copy of the exact initial WAL
+block (matched by length and FNV-1a checksum) in 11 standalone unittest cases,
+including six subprocess-exit locations, interrupted reverse replay, real
+cross-process lock exclusion, nested aborts, conflicts, mode preservation,
+symlink rejection and corrupted contents. All 11 passed. This is a bounded
+local smoke/fault-injection result, not an execution of the full repository
+suite, an independent implementation, a Windows check, or a power-loss test.
+The subsequent integration tests in this repository still require execution.

@@ -58,6 +58,9 @@ class LifecycleRollbackTests(FixtureRepo):
         source_root = pathlib.Path(ieantn.__file__).resolve().parent.parent
         shutil.copyfile(source_root / ".gitignore", self.root / ".gitignore")
         (self.root / ".ieantn-edit.lock").write_text("abandoned lock", encoding="utf-8")
+        runtime = self.root / ".ieantn-transactions"
+        runtime.mkdir()
+        (runtime / "journal.json").write_text("abandoned journal", encoding="utf-8")
         empty = self.root / "empty-excludes"
         empty.write_text("", encoding="utf-8")
         git = ["git", "-c", f"core.excludesFile={empty}", "-C", str(self.root)]
@@ -68,6 +71,7 @@ class LifecycleRollbackTests(FixtureRepo):
                                  capture_output=True, text=True).stdout.splitlines()
         self.assertIn(".gitignore", tracked)
         self.assertNotIn(".ieantn-edit.lock", tracked)
+        self.assertNotIn(".ieantn-transactions/journal.json", tracked)
 
     def test_none_returning_edit_keeps_its_output(self):
         self.write_node("A.v1", LITERATURE)
