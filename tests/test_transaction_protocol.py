@@ -435,6 +435,26 @@ edit()
             self.assertFalse(ieantn.fingerprint(False))
         self.assertFalse((self.node / "fingerprints.json").exists())
 
+    @unittest.skipIf(sys.platform == "win32", "Windows has no inode change time")
+    def test_directory_entry_aba_with_restored_mtime_is_detected_by_ctime(self):
+        directory = self.node
+        def probe():
+            before = directory.stat()
+            transient = directory / "Auxiliary.lean"
+            transient.write_text("temporary source", encoding="utf-8")
+            after_create = self.wait_for_directory_change(directory, before)
+            transient.unlink()
+            after_delete = self.wait_for_directory_change(directory, after_create)
+            os.utime(directory, ns=(before.st_atime_ns, before.st_mtime_ns))
+            # utime restores mtime but itself advances ctime. Wait for that
+            # metadata operation before the publication comparison.
+            self.wait_for_directory_change(directory, after_delete)
+            self.assertEqual(directory.stat().st_mtime_ns, before.st_mtime_ns)
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=probe):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertFalse((self.node / "fingerprints.json").exists())
+
     def test_directory_entry_create_delete_during_progress_discards_result(self):
         solution = self.root / "Solutions/A.v1"
         solution.mkdir(parents=True)

@@ -211,3 +211,9 @@ creating `.lake` changes the solution directory; the next run is stable.
 The baseline miss and repaired detection were also exercised in an isolated
 harness. The full repository suite, Pyright, Lean and Windows have not been
 rerun in this environment after this final change; no hosted CI was used.
+
+A further POSIX regression explicitly restores the directory's original mtime
+after the transient create/delete. The probe still rejects publication because
+the directory ctime changes and cannot be reset with `utime`. This control is
+skipped on Windows, where `st_ctime` is creation time rather than inode
+change time.
