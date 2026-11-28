@@ -10,15 +10,20 @@ documentation is a derived view, not part of this write-ahead log.
 1. Obtain the worktree-local OS guard. It is not a distributed lock and its
    inode must not be deleted. A separate versioned marker records an unfinished
    lifecycle command.
-2. Persist PREPARED and then APPLYING before applying file intents. Each
-   intent contains a path and exact before/after states (content, hash, mode,
-   directory or absence). Store the intent before changing the target.
+2. Persist PREPARED, publish the marker by atomic replacement, then persist
+   APPLYING before applying file intents. Each intent contains a path and
+   exact before/after states (content, hash, mode, directory or absence).
+   Store the intent before changing the target. The last durable after-state
+   must still match before another write to that path or final commit.
 3. Replace regular files atomically, on the same filesystem, and synchronize
    the file and directories where supported. Nested canonical writers share
    the outer journal. False or exceptions abort the outer operation.
-4. Persist COMMITTED after successful application. Only then remove the
-   journal and marker. An ordinary failure or an interrupted APPLYING edit
-   uses reverse replay; checkpoint each inverse before proceeding.
+4. Persist COMMITTED after successful application and postimage validation.
+   Remove the marker and synchronize its parent before deleting the journal.
+   An ordinary failure or an interrupted APPLYING edit uses reverse replay;
+   checkpoint each inverse before proceeding. A journal without a marker can
+   be replayed or cleaned up; a marker without a journal is ambiguous and
+   requires operator inspection. Never report that case as recovered.
 5. On recovery, a path already equal to its before state is a no-op. A path
    matching neither state is a conflict: stop and retain the log. Resolve
    conflicts explicitly and retry. A nonempty newly created directory is not
@@ -75,3 +80,16 @@ symlink rejection and corrupted contents. All 11 passed. This is a bounded
 local smoke/fault-injection result, not an execution of the full repository
 suite, an independent implementation, a Windows check, or a power-loss test.
 The subsequent integration tests in this repository still require execution.
+
+### Follow-up audit (baseline cb9bed7)
+
+A manually reconstructed Linux WAL block matched the baseline source by
+length (16156 characters) and FNV-1a checksum (5834d93c). The matched baseline
+failed six of nine focused checks: torn marker publication, missing journal,
+two cleanup interruption outcomes, and two intervening external writes.
+The repaired block (17195 characters, d9c18f9a) passed all 21 standalone
+core checks, including the previous 12 and the nine focused checks. No full
+repository suite, Lean, Pyright, Comparator, or Windows execution is implied.
+The checksum here detects transcription differences; it is not an attestation.
+The tests and implementation share authorship. Process exit is not a power
+loss. Postimage comparisons are not atomic compare-and-swap against editors.

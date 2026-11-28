@@ -601,6 +601,7 @@ def _node_guard():
     if directory.is_symlink():
         raise ValueError("transaction directory is a symlink")
     directory.mkdir(exist_ok=True)
+    _sync_dir(ROOT)
     guard = directory / "guard"
     if guard.is_symlink():
         raise ValueError("transaction guard is a symlink")
@@ -766,31 +767,51 @@ class NodeEdit:
         # The marker is distinct from the advisory guard. A legacy marker is
         # never silently cleared by recovery because it may cover unknown edits.
         _advance_edit_epoch()
-        with _edit_marker().open("x", encoding="utf-8", newline="\n") as handle:
-            handle.write(_EDIT_MARKER)
-            handle.flush()
-            os.fsync(handle.fileno())
-        _sync_dir(ROOT)
+        # Persist an empty PREPARED journal first, then publish the marker
+        # atomically. No target can be touched before both exist.
         self.save()
+        if _edit_marker().exists() or _edit_marker().is_symlink():
+            raise RuntimeError("unexpected node edit marker")
+        _atomic_bytes(_edit_marker(), _EDIT_MARKER.encode("utf-8"), 0o600)
         self.document["state"] = "APPLYING"
         self.save()
 
     def change(self, path: pathlib.Path, after: dict | None) -> None:
         before = _path_state(path)
+        name = path.relative_to(ROOT).as_posix()
+        for entry in reversed(self.document["entries"]):
+            if entry["path"] == name:
+                if entry["after"] != before:
+                    raise RuntimeError(f"node edit conflict between writes: {path}")
+                break
         if before == after:
             return
         self.document["entries"].append(
-            {"path": path.relative_to(ROOT).as_posix(), "before": before, "after": after})
+            {"path": name, "before": before, "after": after})
         self.save()  # Intent must reach the journal before the target is touched.
         if _path_state(path) != before:
             raise RuntimeError(f"node edit conflict before write: {path}")
         _apply_state(path, after)
 
     def finish(self) -> None:
-        _journal_path().unlink(missing_ok=True)
-        _sync_dir(_edit_dir())
+        # Keep the durable outcome until the marker has been removed. A
+        # journal-only crash window is recoverable; a marker-only state is
+        # ambiguous and must never be treated as evidence of completion.
         _edit_marker().unlink(missing_ok=True)
         _sync_dir(ROOT)
+        _journal_path().unlink(missing_ok=True)
+        _sync_dir(_edit_dir())
+
+    def validate(self) -> None:
+        # Only the last intent for each path describes the final postimage.
+        seen: set[str] = set()
+        for entry in reversed(self.document["entries"]):
+            name = entry["path"]
+            if name in seen:
+                continue
+            seen.add(name)
+            if _path_state(ROOT / name) != entry["after"]:
+                raise RuntimeError(f"node edit conflict before commit: {name}")
 
     def commit(self) -> None:
         self.document["state"] = "COMMITTED"
@@ -857,6 +878,8 @@ def checked_node_edit(operation, *, expected_epoch: int | None = None):
                 try:
                     try:
                         result = operation(*args, **kwargs)
+                        if result is not False and not edit.failed:
+                            edit.validate()
                     except BaseException as original:
                         try:
                             edit.rollback()
@@ -930,11 +953,7 @@ def recover_node_edit() -> bool:
             if marker.exists() and marker.read_text(encoding="utf-8") != _EDIT_MARKER:
                 raise ValueError("legacy or damaged lock; inspect the worktree manually")
             if not journal.exists():
-                # No intent could have been applied, or cleanup already removed
-                # the completed journal. The versioned marker identifies our protocol.
-                marker.unlink(missing_ok=True)
-                _sync_dir(ROOT)
-                return True
+                raise ValueError("node edit marker without journal; recovery cannot establish the outcome")
             document = json.loads(journal.read_text(encoding="utf-8"))
             if (not isinstance(document, dict) or document.get("schema") != 1
                     or document.get("state") not in {"PREPARED", "APPLYING", "COMMITTED"}

@@ -264,3 +264,84 @@ sys.exit(m.main())
             return True
         self.assertFalse(ieantn.checked_node_edit(stale, expected_epoch=epoch)())
         self.assertEqual(self.path.read_bytes(), b"first")
+
+
+    def test_marker_publication_crash_is_recoverable(self):
+        child = self.child("""
+original_open = pathlib.Path.open
+original_replace = os.replace
+def open_path(path, *args, **kwargs):
+    handle = original_open(path, *args, **kwargs)
+    if path == m._edit_marker() and args and args[0] == "x":
+        os._exit(79)
+    return handle
+def replace(src, dst, *args, **kwargs):
+    original_replace(src, dst, *args, **kwargs)
+    if dst == m._edit_marker():
+        os._exit(79)
+pathlib.Path.open = open_path
+os.replace = replace
+@m.checked_node_edit
+def edit():
+    m._node_write(p, "new")
+    return True
+edit()
+""")
+        self.assertEqual(child.returncode, 79, child.stderr)
+        self.assertTrue(ieantn.recover_node_edit())
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_missing_journal_must_not_be_reported_as_recovered(self):
+        self.assertEqual(self.crash("applied").returncode, 73)
+        ieantn._journal_path().unlink()
+        self.assertFalse(ieantn.recover_node_edit())
+        self.assertTrue(ieantn._edit_marker().exists())
+        self.assertEqual(self.path.read_bytes(), b"new")
+
+    def test_cleanup_interruption_preserves_durable_outcome(self):
+        for result in ("True", "False"):
+            with self.subTest(result=result):
+                self.path.write_bytes(self.original)
+                child = self.child("""
+original_unlink = pathlib.Path.unlink
+def unlink(path, *args, **kwargs):
+    original_unlink(path, *args, **kwargs)
+    if path == m._edit_marker():
+        os._exit(80)
+pathlib.Path.unlink = unlink
+@m.checked_node_edit
+def edit():
+    m._node_write(p, "new")
+    return point == "True"
+edit()
+""", result)
+                self.assertEqual(child.returncode, 80, child.stderr)
+                self.assertFalse(ieantn._edit_marker().exists())
+                self.assertTrue(ieantn._journal_path().exists())
+                self.assertTrue(ieantn.recover_node_edit())
+                self.assertTrue(ieantn.recover_node_edit())
+                self.assertEqual(self.path.read_bytes(),
+                                 b"new" if result == "True" else self.original)
+
+    def test_external_change_before_commit_is_not_success(self):
+        @ieantn.checked_node_edit
+        def edit():
+            ieantn._node_write(self.path, "new")
+            self.path.write_text("external", encoding="utf-8")
+            return True
+        with self.assertRaises(BaseExceptionGroup):
+            edit()
+        self.assertEqual(self.path.read_bytes(), b"external")
+        self.assertTrue(ieantn._pending_edit())
+
+    def test_second_write_cannot_overwrite_external_change(self):
+        @ieantn.checked_node_edit
+        def edit():
+            ieantn._node_write(self.path, "new")
+            self.path.write_text("external", encoding="utf-8")
+            ieantn._node_write(self.path, "second")
+            return True
+        with self.assertRaises(BaseExceptionGroup):
+            edit()
+        self.assertEqual(self.path.read_bytes(), b"external")
+        self.assertTrue(ieantn._pending_edit())
