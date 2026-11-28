@@ -29,9 +29,16 @@ documentation is a derived view, not part of this write-ahead log.
 - Serialization is cooperative, local to the same worktree, and currently
   exclusive for readers and writers. The standalone verify command does not
   hold a guard while monitoring a remote workflow.
-- Fingerprinting and progress writes are conservatively serialized across their
-  computations; optimistic validation of the full Lean input closure is not
-  implemented. Long builds can therefore block another command.
+- Fingerprinting and progress writes use an optimistic, worktree-wide epoch.
+  Capture a clean epoch under the guard, release it during the expensive
+  computation, and reacquire it before publishing. Any participating writer
+  advances the epoch before touching sources, including an edit that later
+  aborts. A busy or changed epoch discards the result; there is no automatic
+  retry. Read-only CLI checks still hold the guard. This is intentionally
+  conservative: even unrelated participating edits invalidate the probe.
+  The epoch is not a fingerprint of all Lean inputs, and manual edits,
+  arbitrary build programs and build-cache concurrency remain outside this
+  contract. Do not delete the runtime directory during a probe.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
   Equal byte states cannot identify who wrote them. File ownership, ACLs,

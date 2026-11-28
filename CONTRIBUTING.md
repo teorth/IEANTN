@@ -99,8 +99,10 @@ the conclusion, so `python scripts/ieantn.py housekeeping` shows what is claimed
 Canonical node edits, receipt designation, challenge generation, fingerprint
 writes and progress recording use a shared worktree-local transaction guard.
 The CLI's reporting and check commands acquire the same guard and refuse a
-pending edit. Writers serialize; in particular, fingerprint and progress
-computations may hold the guard for the duration of a build. A busy command
+pending edit. Writers serialize; fingerprint and progress writes release
+the guard during their expensive probes and reacquire it for publication,
+rejecting a result if any participating writer has advanced the worktree
+epoch in the meantime, even if that writer rolled back. A busy command
 fails rather than waiting indefinitely.
 
 The write-ahead log records before/after states of individual touched paths.

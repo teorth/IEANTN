@@ -698,6 +698,38 @@ def _atomic_bytes(path: pathlib.Path, data: bytes, mode: int) -> None:
         temporary.unlink(missing_ok=True)
 
 
+def _read_edit_epoch() -> int:
+    path = _edit_dir() / "epoch"
+    if path.is_symlink():
+        raise ValueError("transaction epoch is a symlink")
+    if not path.exists():
+        return 0
+    text = path.read_text(encoding="ascii").strip()
+    if not re.fullmatch(r"[0-9]+", text):
+        raise ValueError("invalid transaction epoch")
+    return int(text)
+
+
+def _advance_edit_epoch() -> None:
+    # Never roll this back. Even an aborted edit can expose transient inputs
+    # to an optimistic probe, so all attempted cooperating writes invalidate it.
+    _atomic_bytes(_edit_dir() / "epoch",
+                  f"{_read_edit_epoch() + 1}\n".encode("ascii"), 0o600)
+
+
+def _capture_edit_epoch() -> int | None:
+    """Capture a clean revision under the guard, then release it for a probe."""
+    try:
+        with _node_guard():
+            if _pending_edit():
+                print("error: pending node edit; run recover-node-edit", file=sys.stderr)
+                return None
+            return _read_edit_epoch()
+    except NodeEditBusy as exc:
+        print(f"error: {exc}; retry", file=sys.stderr)
+        return None
+
+
 def _apply_state(path: pathlib.Path, state: dict | None) -> None:
     path = _edit_path(path)
     current = _path_state(path)
@@ -733,6 +765,7 @@ class NodeEdit:
     def begin(self) -> None:
         # The marker is distinct from the advisory guard. A legacy marker is
         # never silently cleared by recovery because it may cover unknown edits.
+        _advance_edit_epoch()
         with _edit_marker().open("x", encoding="utf-8", newline="\n") as handle:
             handle.write(_EDIT_MARKER)
             handle.flush()
@@ -786,7 +819,7 @@ _EDIT_ACTIVE: contextvars.ContextVar[NodeEdit | None] = contextvars.ContextVar(
     "ieantn_edit_active", default=None)
 
 
-def checked_node_edit(operation):
+def checked_node_edit(operation, *, expected_epoch: int | None = None):
     """Serialize a canonical writer; nested writers share its journal.
 
     All protected writes must use the helpers below. Readers using the CLI
@@ -797,7 +830,14 @@ def checked_node_edit(operation):
     def run(*args, **kwargs):
         active = _EDIT_ACTIVE.get()
         if active is not None:
-            result = operation(*args, **kwargs)
+            if expected_epoch is not None:
+                active.failed = True
+                raise RuntimeError("optimistic commit cannot join an existing edit")
+            try:
+                result = operation(*args, **kwargs)
+            except BaseException:
+                active.failed = True
+                raise
             if result is False:
                 active.failed = True
             return result
@@ -805,6 +845,10 @@ def checked_node_edit(operation):
             with _node_guard():
                 if _pending_edit():
                     print("error: pending node edit; inspect and run recover-node-edit",
+                          file=sys.stderr)
+                    return False
+                if expected_epoch is not None and _read_edit_epoch() != expected_epoch:
+                    print("error: node inputs may have changed during probe; result discarded; retry",
                           file=sys.stderr)
                     return False
                 edit = NodeEdit()
@@ -1550,12 +1594,15 @@ def axiom_records(output: str, names: list[str]) -> dict[str, str]:
 
 
 def progress(node: str, write: bool) -> bool:
-    if write:
-        return checked_node_edit(_progress)(node, write)
-    return _progress(node, write)
+    if not write or _EDIT_ACTIVE.get() is not None:
+        return _progress(node, write)
+    epoch = _capture_edit_epoch()
+    if epoch is None:
+        return False
+    return _progress(node, write, expected_epoch=epoch)
 
 
-def _progress(node: str, write: bool) -> bool:
+def _progress(node: str, write: bool, *, expected_epoch: int | None = None) -> bool:
     """Report how far a solution has got, and optionally record it.
 
     `CONTRIBUTING.md` asks for a `progress` block carrying `remaining_holes`. Hand-maintaining that
@@ -1606,7 +1653,10 @@ def _progress(node: str, write: bool) -> bool:
 
     if not write:
         return True
+    return checked_node_edit(_record_progress, expected_epoch=expected_epoch)(node, len(holes))
 
+
+def _record_progress(node: str, remaining_holes: int) -> bool:
     path = NODES_DIR / node.replace(".", "/") / "formalization.yaml"
     writer, data = edit_yaml(path)
     touched = 0
@@ -1616,11 +1666,11 @@ def _progress(node: str, write: bool) -> bool:
             conclusion["progress"] = {
                 "solution": f"Solutions/{node}/",
                 "state": "in-progress",
-                "remaining_holes": len(holes),
+                "remaining_holes": remaining_holes,
             }
             touched += 1
     _node_yaml(path, writer, data)
-    print(f"  recorded remaining_holes: {len(holes)} on {touched} conclusion(s)")
+    print(f"  recorded remaining_holes: {remaining_holes} on {touched} conclusion(s)")
     return True
 
 
@@ -2579,12 +2629,18 @@ def fingerprints_by_node(current: dict[str, str]) -> dict[pathlib.Path, dict[str
 
 
 def fingerprint(check_only: bool) -> bool:
-    if not check_only:
-        return checked_node_edit(_fingerprint)(check_only)
-    return _fingerprint(check_only)
+    if check_only:
+        return _fingerprint(True)
+    if _EDIT_ACTIVE.get() is not None:
+        return checked_node_edit(_fingerprint)(False)
+    epoch = _capture_edit_epoch()
+    if epoch is None:
+        return False
+    current = compute_fingerprints()
+    return checked_node_edit(_fingerprint, expected_epoch=epoch)(False, current)
 
 
-def _fingerprint(check_only: bool) -> bool:
+def _fingerprint(check_only: bool, current: dict[str, str] | None = None) -> bool:
     """Maintain each node's `fingerprints.json`.
 
     Committing the fingerprints has a purpose beyond bookkeeping: it makes **every change of
@@ -2596,7 +2652,8 @@ def _fingerprint(check_only: bool) -> bool:
     every pair, since the file was sorted by name and both sides wrote into it. Sharded, two
     branches collide only when they touch the same node, which is a collision worth having.
     """
-    current = compute_fingerprints()
+    if current is None:
+        current = compute_fingerprints()
     recorded = recorded_fingerprints()
 
     if not check_only:
@@ -6974,6 +7031,10 @@ def main() -> int:
             if _pending_edit():
                 print("error: pending node edit; run recover-node-edit", file=sys.stderr)
                 return 1
+            # These commands write solution/output sources outside the canonical
+            # journal, but must still invalidate an in-flight optimistic probe.
+            if args.command in {"new-solution", "spinoff"}:
+                _advance_edit_epoch()
             return dispatch(args)
     except NodeEditBusy as exc:
         print(f"error: {exc}; retry", file=sys.stderr)

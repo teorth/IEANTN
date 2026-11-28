@@ -196,3 +196,71 @@ sys.exit(m.main())
         ieantn._edit_marker().write_text("legacy", encoding="utf-8")
         self.assertFalse(ieantn.recover_node_edit())
         self.assertTrue(ieantn._edit_marker().exists())
+
+
+    def test_nested_exception_caught_by_outer_still_aborts(self):
+        @ieantn.checked_node_edit
+        def inner():
+            ieantn._node_write(self.path, "new")
+            raise OSError("nested failure")
+        @ieantn.checked_node_edit
+        def outer():
+            try:
+                inner()
+            except OSError:
+                pass
+            return True
+        self.assertFalse(outer())
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_optimistic_fingerprint_rejects_even_a_rolled_back_edit(self):
+        @ieantn.checked_node_edit
+        def intervening():
+            ieantn._node_write(self.path, "transient")
+            return False
+        def compute():
+            self.assertFalse(intervening())
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=compute):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertEqual(self.path.read_bytes(), self.original)
+        self.assertFalse((self.node / "fingerprints.json").exists())
+        self.assertFalse(ieantn._pending_edit())
+
+    def test_optimistic_fingerprint_publishes_without_intervening_writer(self):
+        with mock.patch.object(ieantn, "compute_fingerprints",
+                               return_value={"A.v1.main": "aa"}):
+            self.assertTrue(ieantn.fingerprint(False))
+        self.assertEqual(json.loads((self.node / "fingerprints.json").read_text(
+            encoding="utf-8")), {"A.v1.main": "aa"})
+
+    def test_optimistic_progress_rejects_an_intervening_edit(self):
+        self.write_node("A.v2", LITERATURE)
+        def probe(_node):
+            self.assertTrue(ieantn.deprecate("A.v1", "A.v2"))
+            return True, ["Solution.lean:5"], {"A.v1.challenge_main": False}
+        with mock.patch.object(ieantn, "solution_holes", side_effect=probe):
+            self.assertFalse(ieantn.progress("A.v1", True))
+        data = ieantn.load_nodes()["A.v1"]
+        self.assertEqual(data["node"]["status"], "deprecated")
+        self.assertNotIn("progress", ieantn.conclusions_of(data)[0])
+
+    def test_optimistic_progress_publishes_on_unchanged_epoch(self):
+        with mock.patch.object(ieantn, "solution_holes",
+                               return_value=(True, ["Solution.lean:5"], {"A.v1.challenge_main": False})):
+            self.assertTrue(ieantn.progress("A.v1", True))
+        conclusion = ieantn.conclusions_of(ieantn.load_nodes()["A.v1"])[0]
+        self.assertEqual(conclusion["progress"]["remaining_holes"], 1)
+
+    def test_epoch_rejects_second_commit_after_first(self):
+        epoch = ieantn._capture_edit_epoch()
+        self.assertIsNotNone(epoch)
+        def write():
+            ieantn._node_write(self.path, "first")
+            return True
+        self.assertTrue(ieantn.checked_node_edit(write, expected_epoch=epoch)())
+        def stale():
+            ieantn._node_write(self.path, "stale")
+            return True
+        self.assertFalse(ieantn.checked_node_edit(stale, expected_epoch=epoch)())
+        self.assertEqual(self.path.read_bytes(), b"first")
