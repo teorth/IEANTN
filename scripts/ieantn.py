@@ -731,6 +731,63 @@ def _capture_edit_epoch() -> int | None:
         return None
 
 
+def _probe_digest(node: str | None) -> str:
+    """Content stamp for local core inputs and, for progress, one solution.
+
+    This is not the transitive Lean dependency closure. Installed packages,
+    build products and dependencies outside these roots are not captured.
+    """
+    roots = [ROOT / name for name in (
+        "IEANTN", "IEANTN.lean", "Tools", "lean-toolchain", "lakefile.toml",
+        "lakefile.lean", "lake-manifest.json")]
+    if node is not None:
+        if SOLUTIONS.is_symlink():
+            raise ValueError("symlink in solution root")
+        roots.append(SOLUTIONS / node)
+    digest = hashlib.sha256()
+
+    def visit(path: pathlib.Path) -> None:
+        relative = path.relative_to(ROOT).as_posix().encode("utf-8")
+        digest.update(len(relative).to_bytes(8, "big"))
+        digest.update(relative)
+        if path.is_symlink():
+            raise ValueError(f"symlink in probe inputs: {path}")
+        try:
+            mode = path.stat().st_mode
+        except FileNotFoundError:
+            digest.update(b"M")
+            return
+        if stat.S_ISDIR(mode):
+            digest.update(b"D")
+            for child in sorted(path.iterdir()):
+                if child.name not in {".lake", ".git", "__pycache__"}:
+                    visit(child)
+        elif stat.S_ISREG(mode):
+            digest.update(b"F")
+            digest.update(hashlib.sha256(path.read_bytes()).digest())
+        else:
+            raise ValueError(f"unsupported probe input: {path}")
+
+    for path in roots:
+        visit(path)
+    return digest.hexdigest()
+
+
+def _capture_probe(node: str | None) -> tuple[int, str] | None:
+    try:
+        with _node_guard():
+            if _pending_edit():
+                print("error: pending node edit; run recover-node-edit", file=sys.stderr)
+                return None
+            if node is not None and node not in load_nodes():
+                print(f"no such node: {node}")
+                return None
+            return _read_edit_epoch(), _probe_digest(node)
+    except (OSError, ValueError, NodeEditBusy) as exc:
+        print(f"error: cannot capture probe inputs: {exc}; retry", file=sys.stderr)
+        return None
+
+
 def _apply_state(path: pathlib.Path, state: dict | None) -> None:
     path = _edit_path(path)
     current = _path_state(path)
@@ -840,7 +897,8 @@ _EDIT_ACTIVE: contextvars.ContextVar[NodeEdit | None] = contextvars.ContextVar(
     "ieantn_edit_active", default=None)
 
 
-def checked_node_edit(operation, *, expected_epoch: int | None = None):
+def checked_node_edit(operation, *, expected_epoch: int | None = None,
+                      expected_inputs: tuple[str | None, str] | None = None):
     """Serialize a canonical writer; nested writers share its journal.
 
     All protected writes must use the helpers below. Readers using the CLI
@@ -851,7 +909,7 @@ def checked_node_edit(operation, *, expected_epoch: int | None = None):
     def run(*args, **kwargs):
         active = _EDIT_ACTIVE.get()
         if active is not None:
-            if expected_epoch is not None:
+            if expected_epoch is not None or expected_inputs is not None:
                 active.failed = True
                 raise RuntimeError("optimistic commit cannot join an existing edit")
             try:
@@ -872,6 +930,17 @@ def checked_node_edit(operation, *, expected_epoch: int | None = None):
                     print("error: node inputs may have changed during probe; result discarded; retry",
                           file=sys.stderr)
                     return False
+                if expected_inputs is not None:
+                    node, digest = expected_inputs
+                    try:
+                        unchanged = _probe_digest(node) == digest
+                    except (OSError, ValueError) as exc:
+                        print(f"error: cannot validate probe inputs: {exc}; retry", file=sys.stderr)
+                        return False
+                    if not unchanged:
+                        print("error: local probe inputs changed; result discarded; retry",
+                              file=sys.stderr)
+                        return False
                 edit = NodeEdit()
                 edit.begin()
                 token = _EDIT_ACTIVE.set(edit)
@@ -1615,13 +1684,15 @@ def axiom_records(output: str, names: list[str]) -> dict[str, str]:
 def progress(node: str, write: bool) -> bool:
     if not write or _EDIT_ACTIVE.get() is not None:
         return _progress(node, write)
-    epoch = _capture_edit_epoch()
-    if epoch is None:
+    stamp = _capture_probe(node)
+    if stamp is None:
         return False
-    return _progress(node, write, expected_epoch=epoch)
+    epoch, digest = stamp
+    return _progress(node, write, expected_epoch=epoch, expected_inputs=(node, digest))
 
 
-def _progress(node: str, write: bool, *, expected_epoch: int | None = None) -> bool:
+def _progress(node: str, write: bool, *, expected_epoch: int | None = None,
+              expected_inputs: tuple[str | None, str] | None = None) -> bool:
     """Report how far a solution has got, and optionally record it.
 
     `CONTRIBUTING.md` asks for a `progress` block carrying `remaining_holes`. Hand-maintaining that
@@ -1672,7 +1743,8 @@ def _progress(node: str, write: bool, *, expected_epoch: int | None = None) -> b
 
     if not write:
         return True
-    return checked_node_edit(_record_progress, expected_epoch=expected_epoch)(node, len(holes))
+    return checked_node_edit(_record_progress, expected_epoch=expected_epoch,
+                             expected_inputs=expected_inputs)(node, len(holes))
 
 
 def _record_progress(node: str, remaining_holes: int) -> bool:
@@ -2652,11 +2724,13 @@ def fingerprint(check_only: bool) -> bool:
         return _fingerprint(True)
     if _EDIT_ACTIVE.get() is not None:
         return checked_node_edit(_fingerprint)(False)
-    epoch = _capture_edit_epoch()
-    if epoch is None:
+    stamp = _capture_probe(None)
+    if stamp is None:
         return False
+    epoch, digest = stamp
     current = compute_fingerprints()
-    return checked_node_edit(_fingerprint, expected_epoch=epoch)(False, current)
+    return checked_node_edit(_fingerprint, expected_epoch=epoch,
+                             expected_inputs=(None, digest))(False, current)
 
 
 def _fingerprint(check_only: bool, current: dict[str, str] | None = None) -> bool:

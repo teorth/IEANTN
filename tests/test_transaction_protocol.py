@@ -345,3 +345,111 @@ edit()
             edit()
         self.assertEqual(self.path.read_bytes(), b"external")
         self.assertTrue(ieantn._pending_edit())
+
+
+    def test_persistent_core_edit_during_fingerprint_discards_result(self):
+        def probe():
+            self.path.write_text("external Lean edit", encoding="utf-8")
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=probe):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertEqual(self.path.read_bytes(), b"external Lean edit")
+        self.assertFalse((self.node / "fingerprints.json").exists())
+
+    def test_persistent_toolchain_edit_during_fingerprint_discards_result(self):
+        def probe():
+            (self.root / "lean-toolchain").write_text("different pin", encoding="utf-8")
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=probe):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertFalse((self.node / "fingerprints.json").exists())
+
+    def test_persistent_solution_edit_during_progress_discards_result(self):
+        solution = self.root / "Solutions/A.v1/Solution.lean"
+        solution.parent.mkdir(parents=True)
+        solution.write_text("before", encoding="utf-8")
+        def probe(_node):
+            solution.write_text("after", encoding="utf-8")
+            return True, ["Solution.lean:5"], {"A.v1.challenge_main": False}
+        with mock.patch.object(ieantn, "solution_holes", side_effect=probe):
+            self.assertFalse(ieantn.progress("A.v1", True))
+        conclusion = ieantn.conclusions_of(ieantn.load_nodes()["A.v1"])[0]
+        self.assertNotIn("progress", conclusion)
+
+    def test_progress_cache_is_not_a_source_input(self):
+        def probe(_node):
+            cache = self.root / "Solutions/A.v1/.lake/cache"
+            cache.parent.mkdir(parents=True)
+            cache.write_text("build cache", encoding="utf-8")
+            return True, ["Solution.lean:5"], {"A.v1.challenge_main": False}
+        # A solution root may not appear during a real probe: it is already
+        # present when the probe starts. Only the excluded cache is new.
+        (self.root / "Solutions/A.v1").mkdir(parents=True)
+        with mock.patch.object(ieantn, "solution_holes", side_effect=probe):
+            self.assertTrue(ieantn.progress("A.v1", True))
+
+    def test_missing_second_receipt_fingerprint_rolls_back_first(self):
+        self.write_node("A.v1", LITERATURE + LITERATURE.replace("main", "second"))
+        self.write_comparator_config("A.v1")
+        before = (self.node / "formalization.yaml").read_bytes()
+        with mock.patch.object(ieantn, "compute_fingerprints",
+                               return_value={"A.v1.main": "aa"}):
+            self.assertFalse(ieantn.record_receipt("A.v1", "Solutions/A.v1", "http://run", "now"))
+        self.assertFalse((self.root / "receipts").exists())
+        self.assertEqual((self.node / "formalization.yaml").read_bytes(), before)
+
+    def test_failure_after_designation_restores_previous_receipts(self):
+        self.write_comparator_config("A.v1")
+        with mock.patch.object(ieantn, "compute_fingerprints",
+                               return_value={"A.v1.main": "aa"}):
+            self.assertTrue(ieantn.record_receipt("A.v1", "Solutions/A.v1", "http://old", "then"))
+        metadata = self.node / "formalization.yaml"
+        receipt = self.root / "receipts/A.v1.main.json"
+        before = metadata.read_bytes(), receipt.read_bytes()
+        designate = ieantn.designate_verification
+        def fail(*args):
+            designate(*args)
+            raise OSError("after designation")
+        with mock.patch.object(ieantn, "compute_fingerprints",
+                               return_value={"A.v1.main": "bb"}), \
+             mock.patch.object(ieantn, "designate_verification", side_effect=fail):
+            with self.assertRaisesRegex(OSError, "after designation"):
+                ieantn.record_receipt("A.v1", "Solutions/A.v1", "http://new", "now")
+        self.assertEqual((metadata.read_bytes(), receipt.read_bytes()), before)
+
+    def test_receipt_recovery_at_each_persisted_checkpoint(self):
+        self.write_node("A.v1", LITERATURE + LITERATURE.replace("main", "second"))
+        self.write_comparator_config("A.v1")
+        metadata = self.node / "formalization.yaml"
+        before = metadata.read_bytes()
+        for point in range(1, 8):
+            with self.subTest(point=point):
+                child = self.child("""
+m.compute_fingerprints = lambda: {"A.v1.main": "aa", "A.v1.second": "bb"}
+m.current_environment = lambda: {"fixture": True}
+m.repository_commit = lambda: "fixture"
+m.verification_tools = lambda: {"fixture": True}
+m.solution_dependencies = lambda node: []
+original_save = m.NodeEdit.save
+count = 0
+def save(self):
+    global count
+    original_save(self)
+    count += 1
+    if count == int(point):
+        os._exit(73)
+m.NodeEdit.save = save
+m.record_receipt("A.v1", "Solutions/A.v1", "fixture-run", "fixture-time")
+""", str(point))
+                self.assertEqual(child.returncode, 73, child.stderr)
+                self.assertTrue(ieantn.recover_node_edit())
+                self.assertTrue(ieantn.recover_node_edit())
+                if point < 7:
+                    self.assertEqual(metadata.read_bytes(), before)
+                    self.assertFalse((self.root / "receipts").exists())
+                else:
+                    node = ieantn.load_nodes()["A.v1"]
+                    self.assertEqual([ieantn.designated_kind(c)
+                                      for c in ieantn.conclusions_of(node)],
+                                     ["lean-comparator", "lean-comparator"])
+                    self.assertEqual(len(list((self.root / "receipts").glob("*.json"))), 2)

@@ -41,9 +41,17 @@ documentation is a derived view, not part of this write-ahead log.
   aborts. A busy or changed epoch discards the result; there is no automatic
   retry. Read-only CLI checks still hold the guard. This is intentionally
   conservative: even unrelated participating edits invalidate the probe.
-  The epoch is not a fingerprint of all Lean inputs, and manual edits,
-  arbitrary build programs and build-cache concurrency remain outside this
-  contract. Do not delete the runtime directory during a probe.
+  A separate SHA-256 content stamp captures the local IEANTN tree, IEANTN.lean,
+  Tools, root Lean toolchain and Lake configuration/manifest, and for progress
+  the selected solution tree. The check rejects a persistent content or
+  path change in these roots before publication. Symlinks and special files
+  in this scope are refused. .lake, .git and __pycache__ are excluded.
+  This is not the transitive Lean dependency closure: installed packages,
+  other local path dependencies, cache concurrency, external changes between
+  comparisons (including change-and-revert/ABA), and edits racing the final
+  comparison remain outside the guarantee. A build which legitimately updates
+  a covered manifest can require a retry. Do not delete the runtime directory
+  during a probe.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
   Equal byte states cannot identify who wrote them. File ownership, ACLs,
@@ -93,3 +101,25 @@ repository suite, Lean, Pyright, Comparator, or Windows execution is implied.
 The checksum here detects transcription differences; it is not an attestation.
 The tests and implementation share authorship. Process exit is not a power
 loss. Postimage comparisons are not atomic compare-and-swap against editors.
+
+### Offline integration slice and source-stamp follow-up
+
+At f08e017 the extracted WAL passed 21/21 core checks again. A normalized
+31-function integration slice of the repository, checked against the connector
+source by length and FNV-1a, passed 12/12 fixture tests. It used real YAML
+round-trips and file operations, and mocked Lean fingerprints, proof probes,
+provenance inputs and the Problems accumulator. Seven actual process exits
+exercised the two-receipt publication from PREPARED to COMMITTED. No real
+verification was performed. The negative control confirmed that an epoch
+alone did not catch a manual source change.
+
+Five matched source-stamp checks then ran on the same fixtures: the old
+implementation failed three persistent-edit rejection tests (core source,
+solution source, toolchain pin). Both controls passed on the old version:
+excluded cache changes and an explicit manual change-and-revert schedule.
+The repaired normalized integration slice passed all 16 tests, including the
+remaining ABA counterexample to any stronger guarantee. The modified WAL
+block and normalized publication slice match the local execution by length
+and FNV-1a (20078/4fb63f6a and 11159/f5736b2c, respectively). These are
+transcription checks, not independent evidence. The full repository test
+suite and static typing are still unexecuted; no Actions run was dispatched.

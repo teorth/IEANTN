@@ -102,7 +102,9 @@ The CLI's reporting and check commands acquire the same guard and refuse a
 pending edit. Writers serialize; fingerprint and progress writes release
 the guard during their expensive probes and reacquire it for publication,
 rejecting a result if any participating writer has advanced the worktree
-epoch in the meantime, even if that writer rolled back. A busy command
+epoch in the meantime, even if that writer rolled back. Publication also
+rejects persistent changes to the covered local source inputs, including the
+Lean toolchain pin and the selected solution for progress. A busy command
 fails rather than waiting indefinitely.
 
 The write-ahead log records before/after states of individual touched paths.
