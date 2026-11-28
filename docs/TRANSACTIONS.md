@@ -105,7 +105,7 @@ loss. Postimage comparisons are not atomic compare-and-swap against editors.
 ### Offline integration slice and source-stamp follow-up
 
 At f08e017 the extracted WAL passed 21/21 core checks again. A normalized
-31-function integration slice of the repository, checked against the connector
+33-function integration slice of the repository, checked against the connector
 source by length and FNV-1a, passed 12/12 fixture tests. It used real YAML
 round-trips and file operations, and mocked Lean fingerprints, proof probes,
 provenance inputs and the Problems accumulator. Seven actual process exits
@@ -123,3 +123,9 @@ block and normalized publication slice match the local execution by length
 and FNV-1a (20078/4fb63f6a and 11159/f5736b2c, respectively). These are
 transcription checks, not independent evidence. The full repository test
 suite and static typing are still unexecuted; no Actions run was dispatched.
+
+The combined final local run of 21 core and 16 integration cases passed 37/37
+(Python 3.13.5, PyYAML 6.0.3, ruamel.yaml 0.18.17, Linux). The independent
+witness remains outstanding. The audit manifest passed structural validation
+with zero errors and two warnings about correlated evidence/no independent
+witness. These are not full-checkout test results.
