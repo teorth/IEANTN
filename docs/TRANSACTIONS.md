@@ -43,20 +43,22 @@ documentation is a derived view, not part of this write-ahead log.
   conservative: even unrelated participating edits invalidate the probe.
   A separate SHA-256 content stamp captures the local IEANTN tree, IEANTN.lean,
   Tools, root Lean toolchain and Lake configuration/manifest, and for progress
-  the selected solution tree. Each file also contributes its modification
-  time and, off Windows, its inode change time: equal bytes do not show an
-  unchanged history, and a change reverted during the probe (ABA) would
-  otherwise publish a result computed from the transient text. The change
-  time cannot be reset with `utime`, so restoring both bytes and mtime is
-  still caught. The check rejects any such change in these roots before
-  publication. Symlinks and special files in this scope are refused. .lake,
-  .git and __pycache__ are excluded. This is not the transitive Lean
-  dependency closure: installed packages, other local path dependencies,
+  the selected solution tree. Each traversed file and directory contributes
+  its modification time and, off Windows, its inode change time. Directory
+  timestamps detect a transient child create/delete even when the final child
+  list and all surviving file contents are identical. On POSIX, restoring
+  bytes and mtime with `utime` does not reset inode ctime. Symlinks and
+  special files in this scope are refused. The `.lake` subtree, `.git` and
+  `__pycache__` remain excluded. Creating the `.lake` directory itself
+  changes its parent solution-directory timestamps and conservatively rejects
+  that first cold-cache probe; once `.lake` exists, changes below it are
+  excluded and do not invalidate subsequent probes. This is not the transitive
+  Lean dependency closure: installed packages, other local path dependencies,
   cache concurrency, a change and revert within one coarse timestamp tick,
   a reset system clock, ABA on Windows with mtime restored, and edits racing
   the final comparison remain outside the guarantee. A build which updates
-  or merely rewrites a covered file, or a `touch`, requires a retry. Do not
-  delete the runtime directory during a probe.
+  or merely rewrites a covered file or directory, or a `touch`, requires a
+  retry. Do not delete the runtime directory during a probe.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
   Equal byte states cannot identify who wrote them. File ownership, ACLs,
@@ -194,3 +196,18 @@ Same Linux container; no hosted CI.
   the failure it is looking for. Physical power loss, device write caches,
   and filesystems that do not honour fsync are not covered.
 - **Windows.** Not tested: no Windows machine was available.
+
+
+### Directory-entry ABA follow-up (baseline 789d3b1)
+
+A further local reproduction showed that the file-level stamp missed a
+transient Lean source create/delete in a covered directory: the final child
+list and surviving file contents were identical. The probe now includes
+directory mtime and, off Windows, ctime. Four focused Linux tests pass:
+core-tree create/delete, solution-tree create/delete, excluded warm-cache
+mutations, and first-time `.lake` creation followed by a stable warm-cache
+retry. The first cold-cache probe is conservatively discarded because
+creating `.lake` changes the solution directory; the next run is stable.
+The baseline miss and repaired detection were also exercised in an isolated
+harness. The full repository suite, Pyright, Lean and Windows have not been
+rerun in this environment after this final change; no hosted CI was used.

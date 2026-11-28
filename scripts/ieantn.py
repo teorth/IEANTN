@@ -760,6 +760,14 @@ def _probe_digest(node: str | None) -> str:
         mode = status.st_mode
         if stat.S_ISDIR(mode):
             digest.update(b"D")
+            # Directory-entry ABA: creating and deleting an input can restore
+            # the final child list and all file contents. Directory times carry
+            # evidence of that intervening namespace mutation.
+            times = [status.st_mtime_ns]
+            if sys.platform != "win32":
+                times.append(status.st_ctime_ns)
+            for value in times:
+                digest.update(value.to_bytes(16, "big", signed=True))
             for child in sorted(path.iterdir()):
                 if child.name not in {".lake", ".git", "__pycache__"}:
                     visit(child)
