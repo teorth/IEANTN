@@ -10,6 +10,8 @@ import pathlib
 import stat
 import subprocess
 import sys
+import time
+import unittest
 from unittest import mock
 
 from test_ieantn import FixtureRepo, LITERATURE, ieantn
@@ -375,6 +377,36 @@ edit()
             self.assertFalse(ieantn.progress("A.v1", True))
         conclusion = ieantn.conclusions_of(ieantn.load_nodes()["A.v1"])[0]
         self.assertNotIn("progress", conclusion)
+
+    def test_change_and_revert_during_fingerprint_discards_result(self):
+        # ABA: the probe hashes a changed statement, then the bytes are restored.
+        # Equal content cannot show this; the inode change time can.
+        original = self.path.read_bytes()
+        def probe():
+            self.path.write_text("meaning changed", encoding="utf-8")
+            # Coarse kernel timestamps tick at most every 10 ms; a real Lean
+            # probe takes seconds, so this only keeps the test from racing it.
+            time.sleep(0.05)
+            self.path.write_bytes(original)
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=probe):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertEqual(self.path.read_bytes(), original)
+        self.assertFalse((self.node / "fingerprints.json").exists())
+
+    @unittest.skipIf(sys.platform == "win32", "Windows has no inode change time")
+    def test_change_and_revert_with_restored_mtime_discards_result(self):
+        original = self.path.read_bytes()
+        before = self.path.stat()
+        def probe():
+            self.path.write_text("meaning changed", encoding="utf-8")
+            time.sleep(0.05)
+            self.path.write_bytes(original)
+            os.utime(self.path, ns=(before.st_atime_ns, before.st_mtime_ns))
+            return {"A.v1.main": "aa"}
+        with mock.patch.object(ieantn, "compute_fingerprints", side_effect=probe):
+            self.assertFalse(ieantn.fingerprint(False))
+        self.assertFalse((self.node / "fingerprints.json").exists())
 
     def test_progress_cache_is_not_a_source_input(self):
         def probe(_node):

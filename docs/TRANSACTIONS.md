@@ -43,15 +43,20 @@ documentation is a derived view, not part of this write-ahead log.
   conservative: even unrelated participating edits invalidate the probe.
   A separate SHA-256 content stamp captures the local IEANTN tree, IEANTN.lean,
   Tools, root Lean toolchain and Lake configuration/manifest, and for progress
-  the selected solution tree. The check rejects a persistent content or
-  path change in these roots before publication. Symlinks and special files
-  in this scope are refused. .lake, .git and __pycache__ are excluded.
-  This is not the transitive Lean dependency closure: installed packages,
-  other local path dependencies, cache concurrency, external changes between
-  comparisons (including change-and-revert/ABA), and edits racing the final
-  comparison remain outside the guarantee. A build which legitimately updates
-  a covered manifest can require a retry. Do not delete the runtime directory
-  during a probe.
+  the selected solution tree. Each file also contributes its modification
+  time and, off Windows, its inode change time: equal bytes do not show an
+  unchanged history, and a change reverted during the probe (ABA) would
+  otherwise publish a result computed from the transient text. The change
+  time cannot be reset with `utime`, so restoring both bytes and mtime is
+  still caught. The check rejects any such change in these roots before
+  publication. Symlinks and special files in this scope are refused. .lake,
+  .git and __pycache__ are excluded. This is not the transitive Lean
+  dependency closure: installed packages, other local path dependencies,
+  cache concurrency, a change and revert within one coarse timestamp tick,
+  a reset system clock, ABA on Windows with mtime restored, and edits racing
+  the final comparison remain outside the guarantee. A build which updates
+  or merely rewrites a covered file, or a `touch`, requires a retry. Do not
+  delete the runtime directory during a probe.
 - External editors and Git are not locked. The before/after comparison is not
   an OS compare-and-swap; concurrent nonparticipants can race the check.
   Equal byte states cannot identify who wrote them. File ownership, ACLs,
@@ -155,3 +160,37 @@ hosted CI nor Comparator was used.
 
 The shim edit is persistent, so it is the case the content stamp covers; ABA,
 Windows, power loss and `progress` against a real solution remain untested here.
+
+### Adversarial and crash-state follow-up (baseline 93ea664)
+
+Same Linux container; no hosted CI.
+
+- **ABA, real Lean.** A `lake` shim changed `599 < x` to `598 < x` in the
+  leaf `Buthe2016.v1` conclusion, let the real `ieantn_hash` run, then
+  restored the bytes. Before this change the run exited 0 and published a
+  fingerprint for the transient statement; only a later `fingerprint --check`
+  caught it. With file times in the stamp the same run is refused, a clean
+  run still rewrites 0 of 94 files, and two new unit tests (bytes restored;
+  bytes and mtime restored) fail before the change and pass after it.
+- **`progress` on a real solution.** `ZetaZeroLocations.v11` (no receipt)
+  built, typechecked and recorded `remaining_holes: 0` on both conclusions.
+  A persistent edit and a change-and-revert of its `Solution.lean` during the
+  solution build were both refused, with `formalization.yaml` left untouched.
+  The YAML writer reflows list indentation in this file; a plain round-trip
+  with the unchanged `edit_yaml` settings does the same on `main`.
+- **Comparator, locally** (`scripts/verify-comparator.sh`, Landlock ABI 7, the
+  pinned tooling). `RosserSchoenfeld1962.v5` was accepted by the nanoda and
+  Lean kernels; the same solution with `sorry` and with a custom axiom was
+  rejected (`Illegal axiom detected`). No receipt was written or recorded.
+- **Crash states (a model, not a power cut).** One `deprecate` and one
+  `new_version` transaction were traced with `strace` and replayed into crash
+  images under two models: POSIX worst case (any operation not forced by an
+  fsync of the file, or of the parent directory for directory entries, may
+  independently survive) and ext4-like ordered metadata. Recovery ran on
+  each: 214 POSIX and 145 ordered images, every one recovered to exactly the
+  before or after tree, none refused, none other. A negative control with the
+  fsyncs removed from `_atomic_bytes` produced 105 images that recovery
+  reported complete while the tree was neither state, so the harness can see
+  the failure it is looking for. Physical power loss, device write caches,
+  and filesystems that do not honour fsync are not covered.
+- **Windows.** Not tested: no Windows machine was available.

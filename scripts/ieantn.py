@@ -753,10 +753,11 @@ def _probe_digest(node: str | None) -> str:
         if path.is_symlink():
             raise ValueError(f"symlink in probe inputs: {path}")
         try:
-            mode = path.stat().st_mode
+            status = path.stat()
         except FileNotFoundError:
             digest.update(b"M")
             return
+        mode = status.st_mode
         if stat.S_ISDIR(mode):
             digest.update(b"D")
             for child in sorted(path.iterdir()):
@@ -765,6 +766,15 @@ def _probe_digest(node: str | None) -> str:
         elif stat.S_ISREG(mode):
             digest.update(b"F")
             digest.update(hashlib.sha256(path.read_bytes()).digest())
+            # Equal bytes do not mean an unchanged history: a change reverted
+            # during the probe (ABA) leaves the content stamp intact. Writing
+            # moves the change time, which, unlike mtime, utime cannot reset.
+            # Windows reports creation time there, so fall back to mtime.
+            times = [status.st_mtime_ns]
+            if sys.platform != "win32":
+                times.append(status.st_ctime_ns)
+            for value in times:
+                digest.update(value.to_bytes(16, "big", signed=True))
         else:
             raise ValueError(f"unsupported probe input: {path}")
 
