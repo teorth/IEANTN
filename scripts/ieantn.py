@@ -33,6 +33,7 @@ None of this runs Comparator.
 from __future__ import annotations
 
 import argparse
+import base64
 import contextlib
 import contextvars
 import datetime
@@ -43,6 +44,7 @@ import json
 import os
 import pathlib
 import re
+import stat
 import subprocess
 import tempfile
 import textwrap
@@ -561,80 +563,358 @@ def edit_yaml(path: pathlib.Path):
     return writer, writer.load(path.read_text(encoding="utf-8"))
 
 
-_EDIT_ACTIVE = contextvars.ContextVar("ieantn_edit_active", default=False)
+# A small, worktree-local write-ahead log. Only the canonical node writers below
+# participate; editors, git checkout and arbitrary Lean programs are not participants.
+_EDIT_MARKER = "ieantn-wal-v1\n"
+
+
+class NodeEditBusy(RuntimeError):
+    """Another cooperating command holds the worktree guard."""
+
+
+def _edit_dir() -> pathlib.Path:
+    return ROOT / ".ieantn-transactions"
+
+
+def _edit_marker() -> pathlib.Path:
+    return ROOT / ".ieantn-edit.lock"
+
+
+def _journal_path() -> pathlib.Path:
+    return _edit_dir() / "journal.json"
+
+
+def _sync_dir(path: pathlib.Path) -> None:
+    # Windows does not expose a portable directory-fsync operation through Python.
+    if sys.platform != "win32":
+        fd = os.open(path, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+
+@contextlib.contextmanager
+def _node_guard():
+    """OS-owned exclusive lock; never unlink its inode while another process may use it."""
+    directory = _edit_dir()
+    if directory.is_symlink():
+        raise ValueError("transaction directory is a symlink")
+    directory.mkdir(exist_ok=True)
+    guard = directory / "guard"
+    if guard.is_symlink():
+        raise ValueError("transaction guard is a symlink")
+    fd = os.open(guard, os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        # Windows locks a byte range. Initializing the byte is harmless if two
+        # processes open this previously nonexistent guard simultaneously.
+        if os.fstat(fd).st_size == 0:
+            os.write(fd, b"\0")
+        os.lseek(fd, 0, os.SEEK_SET)
+        try:
+            if sys.platform == "win32":
+                import msvcrt
+                msvcrt.locking(fd, msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise NodeEditBusy("another command holds the node edit guard") from exc
+        yield
+    finally:
+        os.close(fd)
+
+
+def _pending_edit() -> bool:
+    return any(p.exists() or p.is_symlink() for p in (_edit_marker(), _journal_path()))
+
+
+def _edit_path(path: pathlib.Path) -> pathlib.Path:
+    """Reject paths outside the canonical write surface and symlink components."""
+    relative = path.relative_to(ROOT)
+    if ".." in relative.parts or not relative.parts:
+        raise ValueError(f"invalid node edit path: {relative}")
+    name = relative.as_posix()
+    if not (name in {"IEANTN/Nodes.lean", "IEANTN/Bridges.lean", "fingerprints.json"}
+            or name in {"IEANTN/Nodes", "receipts"}
+            or name.startswith(("IEANTN/Nodes/", "receipts/"))):
+        raise ValueError(f"outside node edit surface: {name}")
+    current = ROOT
+    for part in relative.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"symlink in node edit surface: {current}")
+    return path
+
+
+def _path_state(path: pathlib.Path) -> dict | None:
+    path = _edit_path(path)
+    try:
+        mode = path.stat().st_mode
+    except FileNotFoundError:
+        return None
+    if stat.S_ISDIR(mode):
+        return {"kind": "directory"}
+    if not stat.S_ISREG(mode):
+        raise ValueError(f"not a regular node edit path: {path}")
+    data = path.read_bytes()
+    return {"kind": "file", "mode": stat.S_IMODE(mode),
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "data": base64.b64encode(data).decode("ascii")}
+
+
+def _file_state(data: bytes, mode: int) -> dict:
+    return {"kind": "file", "mode": mode, "sha256": hashlib.sha256(data).hexdigest(),
+            "data": base64.b64encode(data).decode("ascii")}
+
+
+def _state_data(state: dict) -> bytes:
+    data = base64.b64decode(state["data"], validate=True)
+    if hashlib.sha256(data).hexdigest() != state["sha256"]:
+        raise ValueError("journal content hash mismatch")
+    return data
+
+
+def _atomic_bytes(path: pathlib.Path, data: bytes, mode: int) -> None:
+    # Temporary files stay in the ignored runtime directory, even after a kill.
+    # A cross-device replace fails rather than falling back to an unsafe copy.
+    with tempfile.NamedTemporaryFile(dir=_edit_dir(), prefix="pending-", delete=False) as handle:
+        temporary = pathlib.Path(handle.name)
+        try:
+            handle.write(data)
+            handle.flush()
+            temporary.chmod(mode)
+            os.fsync(handle.fileno())
+        except BaseException:
+            handle.close()
+            temporary.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temporary, path)
+        _sync_dir(path.parent)
+        if path.parent != _edit_dir():
+            _sync_dir(_edit_dir())
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _apply_state(path: pathlib.Path, state: dict | None) -> None:
+    path = _edit_path(path)
+    current = _path_state(path)
+    if current == state:
+        return
+    if state is None:
+        if current is not None and current["kind"] == "directory":
+            path.rmdir()  # Never recursively delete an unrelated file.
+        else:
+            path.unlink()
+        _sync_dir(path.parent)
+    elif state["kind"] == "directory":
+        path.mkdir()
+        _sync_dir(path.parent)
+    else:
+        _atomic_bytes(path, _state_data(state), state["mode"])
+
+
+class NodeEdit:
+    """Durable per-path intents, reverse replay, and explicit conflict detection."""
+
+    def __init__(self) -> None:
+        self.document: dict = {"schema": 1, "state": "PREPARED", "entries": []}
+        self.failed = False
+
+    def save(self) -> None:
+        if _journal_path().is_symlink():
+            raise ValueError("transaction journal is a symlink")
+        _atomic_bytes(_journal_path(),
+                      (json.dumps(self.document, sort_keys=True) + "\n").encode("utf-8"),
+                      0o600)
+
+    def begin(self) -> None:
+        # The marker is distinct from the advisory guard. A legacy marker is
+        # never silently cleared by recovery because it may cover unknown edits.
+        with _edit_marker().open("x", encoding="utf-8", newline="\n") as handle:
+            handle.write(_EDIT_MARKER)
+            handle.flush()
+            os.fsync(handle.fileno())
+        _sync_dir(ROOT)
+        self.save()
+        self.document["state"] = "APPLYING"
+        self.save()
+
+    def change(self, path: pathlib.Path, after: dict | None) -> None:
+        before = _path_state(path)
+        if before == after:
+            return
+        self.document["entries"].append(
+            {"path": path.relative_to(ROOT).as_posix(), "before": before, "after": after})
+        self.save()  # Intent must reach the journal before the target is touched.
+        if _path_state(path) != before:
+            raise RuntimeError(f"node edit conflict before write: {path}")
+        _apply_state(path, after)
+
+    def finish(self) -> None:
+        _journal_path().unlink(missing_ok=True)
+        _sync_dir(_edit_dir())
+        _edit_marker().unlink(missing_ok=True)
+        _sync_dir(ROOT)
+
+    def commit(self) -> None:
+        self.document["state"] = "COMMITTED"
+        self.save()
+        self.finish()
+
+    def rollback(self) -> None:
+        # Persist progress after each inverse. A kill between the inverse
+        # and its checkpoint is harmless: the next replay sees "before".
+        entries = self.document["entries"]
+        while entries:
+            entry = entries[-1]
+            path = _edit_path(ROOT / entry["path"])
+            before, after = entry["before"], entry["after"]
+            current = _path_state(path)
+            if current != before:
+                if current != after:
+                    raise RuntimeError(f"node edit recovery conflict: {path}; journal retained")
+                _apply_state(path, before)
+            entries.pop()
+            self.save()
+        self.finish()
+
+
+_EDIT_ACTIVE: contextvars.ContextVar[NodeEdit | None] = contextvars.ContextVar(
+    "ieantn_edit_active", default=None)
 
 
 def checked_node_edit(operation):
-    """Roll back a failed lifecycle operation, including its generated core files.
+    """Serialize a canonical writer; nested writers share its journal.
 
-    This is failure recovery, not a crash-safe multi-file filesystem transaction. A lock
-    excludes cooperating writers, and a nested receipt/designation edit shares its caller's
-    journal. Rollback removes new files under the snapshot roots, including any editor backups
-    created there during the operation. Read-only commands never acquire the lock.
+    All protected writes must use the helpers below. Readers using the CLI
+    guard cannot observe intermediate states. Nonparticipating editors can,
+    and their conflicting edits are not silently rolled back.
     """
     @functools.wraps(operation)
     def run(*args, **kwargs):
-        if _EDIT_ACTIVE.get():
-            return operation(*args, **kwargs)
-        lock = ROOT / ".ieantn-edit.lock"
-        try:
-            descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-        except FileExistsError:
-            print("error: another node edit holds .ieantn-edit.lock; no files changed")
-            return False
-        os.close(descriptor)
-        token = _EDIT_ACTIVE.set(True)
-        roots = (NODES_DIR, RECEIPTS)
-        umbrellas = (ROOT / "IEANTN" / "Nodes.lean", ROOT / "IEANTN" / "Bridges.lean")
-
-        def paths():
-            return set(umbrellas) | {p for root in roots for p in root.rglob("*")}
-
-        original = {}
-        directories = set()
-        completed = False
-        snapshot_ready = False
-        try:
-            for path in paths():
-                if path.is_symlink():
-                    raise ValueError(f"refusing a symlink in the node edit surface: {rel(path)}")
-                if path.is_file():
-                    original[path] = (path.read_bytes(), path.stat().st_mode & 0o777)
-                elif path.is_dir():
-                    directories.add(path)
-            directories.update(root for root in roots if root.is_dir())
-            snapshot_ready = True
+        active = _EDIT_ACTIVE.get()
+        if active is not None:
             result = operation(*args, **kwargs)
-            # None-returning edits signal failure by raising, not through their return value.
-            completed = result is not False
+            if result is False:
+                active.failed = True
             return result
-        finally:
-            try:
-                if snapshot_ready and not completed:
-                    current = paths()
-                    for path in current:
-                        if (path.is_file() or path.is_symlink()) and path not in original:
-                            path.unlink()
-                    for path, (content, mode) in original.items():
-                        if path.is_file() and path.read_bytes() == content:
-                            continue
-                        path.parent.mkdir(parents=True, exist_ok=True)
-                        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
-                            temporary = pathlib.Path(handle.name)
-                            handle.write(content)
+        try:
+            with _node_guard():
+                if _pending_edit():
+                    print("error: pending node edit; inspect and run recover-node-edit",
+                          file=sys.stderr)
+                    return False
+                edit = NodeEdit()
+                edit.begin()
+                token = _EDIT_ACTIVE.set(edit)
+                try:
+                    try:
+                        result = operation(*args, **kwargs)
+                    except BaseException as original:
                         try:
-                            temporary.chmod(mode)
-                            os.replace(temporary, path)
-                        finally:
-                            temporary.unlink(missing_ok=True)
-                    for path in sorted(current | set(roots), key=lambda p: len(p.parts), reverse=True):
-                        if path.is_dir() and path not in directories:
-                            path.rmdir()
-                    print(f"rolled back failed {operation.__name__} edit", file=sys.stderr)
-            finally:
-                _EDIT_ACTIVE.reset(token)
-                lock.unlink(missing_ok=True)
+                            edit.rollback()
+                        except BaseException as recovery:
+                            raise BaseExceptionGroup("node edit and rollback failed",
+                                                     [original, recovery])
+                        raise
+                    if result is False or edit.failed:
+                        edit.rollback()
+                        return False
+                    edit.commit()
+                    return result
+                finally:
+                    _EDIT_ACTIVE.reset(token)
+        except NodeEditBusy as exc:
+            print(f"error: {exc}; no files changed", file=sys.stderr)
+            return False
     return run
+
+
+def _active_edit() -> NodeEdit:
+    edit = _EDIT_ACTIVE.get()
+    if edit is None:
+        raise RuntimeError("canonical write outside node edit transaction")
+    return edit
+
+
+def _node_mkdir(path: pathlib.Path) -> None:
+    state = _path_state(path)
+    if state is not None:
+        if state["kind"] != "directory":
+            raise ValueError(f"not a directory: {path}")
+        return
+    if not path.parent.is_dir():
+        _node_mkdir(path.parent)
+    _active_edit().change(path, {"kind": "directory"})
+
+
+def _node_write(path: pathlib.Path, text: str) -> None:
+    before = _path_state(path)
+    if before is not None and before["kind"] != "file":
+        raise ValueError(f"not a regular file: {path}")
+    mode = before["mode"] if before is not None else (0o666 if sys.platform == "win32" else 0o644)
+    _active_edit().change(path, _file_state(text.encode("utf-8"), mode))
+
+
+def _node_yaml(path: pathlib.Path, writer, data) -> None:
+    buffer = io.StringIO()
+    writer.dump(data, buffer)
+    _node_write(path, buffer.getvalue())
+
+
+def _node_unlink(path: pathlib.Path) -> None:
+    _active_edit().change(path, None)
+
+
+def recover_node_edit() -> bool:
+    """Recover an interrupted journal only while no cooperating command is live."""
+    try:
+        with _node_guard():
+            marker, journal = _edit_marker(), _journal_path()
+            if marker.is_symlink() or journal.is_symlink():
+                raise ValueError("symlink in recovery metadata")
+            if not _pending_edit():
+                print("no pending node edit")
+                return True
+            if marker.exists() and marker.read_text(encoding="utf-8") != _EDIT_MARKER:
+                raise ValueError("legacy or damaged lock; inspect the worktree manually")
+            if not journal.exists():
+                # No intent could have been applied, or cleanup already removed
+                # the completed journal. The versioned marker identifies our protocol.
+                marker.unlink(missing_ok=True)
+                _sync_dir(ROOT)
+                return True
+            document = json.loads(journal.read_text(encoding="utf-8"))
+            if (document.get("schema") != 1
+                    or document.get("state") not in {"PREPARED", "APPLYING", "COMMITTED"}
+                    or not isinstance(document.get("entries"), list)):
+                raise ValueError("invalid node edit journal")
+            for entry in document["entries"]:
+                _edit_path(ROOT / entry["path"])
+                for state in (entry["before"], entry["after"]):
+                    if state is not None:
+                        if state.get("kind") == "file":
+                            _state_data(state)
+                            if not isinstance(state.get("mode"), int) or not 0 <= state["mode"] <= 0o7777:
+                                raise ValueError("invalid journal mode")
+                        elif state != {"kind": "directory"}:
+                            raise ValueError("invalid journal path state")
+            if document["state"] == "PREPARED" and document["entries"]:
+                raise ValueError("PREPARED journal contains applied intents")
+            edit = NodeEdit()
+            edit.document = document
+            if document["state"] == "COMMITTED":
+                edit.finish()
+            else:
+                edit.rollback()
+            print("node edit recovery complete")
+            return True
+    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+        print(f"error: {exc}; inspect pending recovery before retrying", file=sys.stderr)
+        return False
 
 
 def versions_of(family: str) -> list[tuple[int, pathlib.Path]]:
@@ -1257,6 +1537,12 @@ def axiom_records(output: str, names: list[str]) -> dict[str, str]:
 
 
 def progress(node: str, write: bool) -> bool:
+    if write:
+        return checked_node_edit(_progress)(node, write)
+    return _progress(node, write)
+
+
+def _progress(node: str, write: bool) -> bool:
     """Report how far a solution has got, and optionally record it.
 
     `CONTRIBUTING.md` asks for a `progress` block carrying `remaining_holes`. Hand-maintaining that
@@ -1320,8 +1606,7 @@ def progress(node: str, write: bool) -> bool:
                 "remaining_holes": len(holes),
             }
             touched += 1
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        writer.dump(data, handle)
+    _node_yaml(path, writer, data)
     print(f"  recorded remaining_holes: {len(holes)} on {touched} conclusion(s)")
     return True
 
@@ -2190,6 +2475,12 @@ versioned: a node lives at `IEANTN/Nodes/<Family>/<version>/` and its id is `<Fa
 
 
 def gen_challenges(check_only: bool) -> bool:
+    if not check_only:
+        return checked_node_edit(_gen_challenges)(check_only)
+    return _gen_challenges(check_only)
+
+
+def _gen_challenges(check_only: bool) -> bool:
     problems = Problems()
     nodes = load_nodes()
     outputs = [(node["_dir"] / "Challenge.lean", render_challenge(node_id, node))
@@ -2202,7 +2493,7 @@ def gen_challenges(check_only: bool) -> bool:
             if (path.read_text(encoding="utf-8") if path.is_file() else "") != rendered:
                 problems.add(rel(path), "out of date; run `python scripts/ieantn.py gen-challenges`")
         else:
-            path.write_text(rendered, encoding="utf-8", newline="\n")
+            _node_write(path, rendered)
             print(f"wrote {rel(path)}")
     return problems.report("generated challenges") if check_only else True
 
@@ -2275,6 +2566,12 @@ def fingerprints_by_node(current: dict[str, str]) -> dict[pathlib.Path, dict[str
 
 
 def fingerprint(check_only: bool) -> bool:
+    if not check_only:
+        return checked_node_edit(_fingerprint)(check_only)
+    return _fingerprint(check_only)
+
+
+def _fingerprint(check_only: bool) -> bool:
     """Maintain each node's `fingerprints.json`.
 
     Committing the fingerprints has a purpose beyond bookkeeping: it makes **every change of
@@ -2296,10 +2593,10 @@ def fingerprint(check_only: bool) -> bool:
             path = fingerprints_path(directory)
             text = json.dumps(digests, indent=2, sort_keys=True) + "\n"
             if (path.read_text(encoding="utf-8") if path.is_file() else None) != text:
-                path.write_text(text, encoding="utf-8", newline="\n")
+                _node_write(path, text)
                 written += 1
         if FINGERPRINTS.is_file():
-            FINGERPRINTS.unlink()
+            _node_unlink(FINGERPRINTS)
             print(f"removed {rel(FINGERPRINTS)}: fingerprints are per node now")
         for name, digest in sorted(current.items()):
             marker = " " if recorded.get(name) == digest else "*"
@@ -3178,7 +3475,7 @@ def record_receipt(node_id: str, solution: str, run_url: str, stamp: str) -> boo
         return False
 
     fingerprints = compute_fingerprints()
-    RECEIPTS.mkdir(exist_ok=True)
+    _node_mkdir(RECEIPTS)
     for conclusion in conclusions_of(nodes[node_id]):
         key = f"{node_id}.{conclusion.get('id')}"
         wanted = [key] + [
@@ -3204,9 +3501,7 @@ def record_receipt(node_id: str, solution: str, run_url: str, stamp: str) -> boo
             "run": {"workflow_run": run_url, "recorded_at": stamp},
         }
         path = receipt_path(key)
-        path.write_text(
-            json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
-        )
+        _node_write(path, json.dumps(receipt, indent=2, sort_keys=True) + "\n")
         print(f"wrote {rel(path)}")
 
     designate_verification(node_id, run_url)
@@ -3259,8 +3554,7 @@ def designate_verification(node_id: str, run_url: str) -> None:
     meta = data.setdefault("node", {})
     if meta.get("status") != "deprecated":
         meta["status"] = "active"
-    with metadata.open("w", encoding="utf-8", newline="\n") as handle:
-        writer.dump(data, handle)
+    _node_yaml(metadata, writer, data)
     print(f"designated the verification in {rel(metadata)}")
 
 
@@ -6307,13 +6601,9 @@ def new_node(family: str, kind: str) -> bool:
         print(f"error: {rel(target)} already exists (use `new-version {family}` instead)")
         return False
 
-    target.mkdir(parents=True)
-    (target / "Conclusions.lean").write_text(
-        CONCLUSIONS_TEMPLATE.format(family=family), encoding="utf-8", newline="\n"
-    )
-    (target / "formalization.yaml").write_text(
-        YAML_TEMPLATE.format(family=family, kind=kind), encoding="utf-8", newline="\n"
-    )
+    _node_mkdir(target)
+    _node_write(target / "Conclusions.lean", CONCLUSIONS_TEMPLATE.format(family=family))
+    _node_write(target / "formalization.yaml", YAML_TEMPLATE.format(family=family, kind=kind))
     # Regenerate everything rather than writing this node's challenge alone: the umbrella is
     # generated too, and a scaffold that leaves it stale produces a node that quietly is not built.
     if not gen_challenges(check_only=False):
@@ -6343,7 +6633,7 @@ def new_version(family: str) -> bool:
         return False
 
     old_id, new_id = f"{family}.v{latest_n}", f"{family}.v{new_n}"
-    target.mkdir(parents=True)
+    _node_mkdir(target)
     # Every Lean file in the node, not just `Conclusions.lean`. A node may carry `Tables.lean`
     # and `Examples.lean` too, and copying only the conclusions left the new version silently
     # missing them -- which compiled, because the old version's copies were still there to satisfy
@@ -6359,7 +6649,7 @@ def new_version(family: str) -> bool:
         )
         if name in {"formalization.yaml", "Conclusions.lean"} and replacements == 0:
             raise ValueError(f"cannot branch {name}: no reference to {old_id} was rewritten")
-        (target / name).write_text(text, encoding="utf-8", newline="\n")
+        _node_write(target / name, text)
 
     metadata = target / "formalization.yaml"
     writer, data = edit_yaml(metadata)
@@ -6378,8 +6668,7 @@ def new_version(family: str) -> bool:
         conclusion["designated"] = "unjustified"
         # Solutions are not copied: the old hole count and path do not describe this version.
         conclusion.pop("progress", None)
-    with metadata.open("w", encoding="utf-8", newline="\n") as handle:
-        writer.dump(data, handle)
+    _node_yaml(metadata, writer, data)
 
 
     if not gen_challenges(check_only=False):
@@ -6415,8 +6704,7 @@ def deprecate(node_id: str, replacement: str) -> bool:
     writer, data = edit_yaml(path)
     data["node"]["status"] = "deprecated"
     data["node"]["superseded_by"] = replacement
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        writer.dump(data, handle)
+    _node_yaml(path, writer, data)
     print(f"marked {node_id} deprecated in favour of {replacement}")
     print("this changes nothing mechanically; it queues the migration and eventual deletion.")
     print("see: python scripts/ieantn.py housekeeping")
@@ -6515,8 +6803,7 @@ def deactivate(node_ids: list[str], reason: str) -> bool:
         meta["status"] = INACTIVE
         if trailing is not None:
             meta.ca.items["deactivated"] = trailing
-        with path.open("w", encoding="utf-8", newline="\n") as handle:
-            writer.dump(data, handle)
+        _node_yaml(path, writer, data)
         print(f"deactivated {node_id}")
     if not gen_challenges(check_only=False):
         return False
@@ -6563,8 +6850,7 @@ def reactivate(node_id: str) -> bool:
         meta.pop(key, None)
     if trailing is not None:
         meta.ca.items["status"] = trailing
-    with path.open("w", encoding="utf-8", newline="\n") as handle:
-        writer.dump(data, handle)
+    _node_yaml(path, writer, data)
     print(f"reactivated {node_id} as `{data['node']['status']}`")
     if not gen_challenges(check_only=False):
         return False
@@ -6658,7 +6944,30 @@ def main() -> int:
     unshelve = sub.add_parser("reactivate", help="undo deactivate")
     unshelve.add_argument("node", help="e.g. CH2.v4")
 
+    sub.add_parser("recover-node-edit", help="recover an interrupted node edit")
     args = parser.parse_args()
+    if args.command == "recover-node-edit":
+        return 0 if recover_node_edit() else 1
+    # Canonical writers acquire their own guard. Other CLI readers and derived
+    # view generators hold the same guard for a consistent worktree view.
+    writers = {"new-node", "new-version", "deprecate", "deactivate", "reactivate", "record-receipt"}
+    if (args.command in writers
+            or (args.command in {"gen-challenges", "fingerprint"} and not args.check)
+            or (args.command == "progress" and args.write)
+            or args.command == "verify"):
+        return dispatch(args)
+    try:
+        with _node_guard():
+            if _pending_edit():
+                print("error: pending node edit; run recover-node-edit", file=sys.stderr)
+                return 1
+            return dispatch(args)
+    except NodeEditBusy as exc:
+        print(f"error: {exc}; retry", file=sys.stderr)
+        return 1
+
+
+def dispatch(args: argparse.Namespace) -> int:
     if args.command == "check-closure":
         return 0 if check_closure() else 1
     if args.command == "check-graph":

@@ -96,13 +96,26 @@ the conclusion, so `python scripts/ieantn.py housekeeping` shows what is claimed
 
 ## Generated files
 
-Node lifecycle edits and receipt designation now keep a rollback journal for
-node metadata, node source files, receipts and generated core umbrellas. A
-reported failure or exception restores the pre-edit files; generation failure
-cannot be reported as success. Cooperating writers are excluded by
-`.ieantn-edit.lock`. This is failure recovery, not a crash-safe transaction
-across the filesystem. If a process was killed, inspect its changes before
-removing a stale lock. Read-only commands do not acquire it.
+Canonical node edits, receipt designation, challenge generation, fingerprint
+writes and progress recording use a shared worktree-local transaction guard.
+The CLI's reporting and check commands acquire the same guard and refuse a
+pending edit. Writers serialize; in particular, fingerprint and progress
+computations may hold the guard for the duration of a build. A busy command
+fails rather than waiting indefinitely.
+
+The write-ahead log records before/after states of individual touched paths.
+After an interruption, inspect the changes and run
+`python scripts/ieantn.py recover-node-edit`. Recovery takes the OS guard,
+rolls back unfinished intents in reverse order, or cleans up a committed
+journal. It refuses to overwrite a conflicting path or recursively remove
+an externally populated directory. Legacy locks require manual inspection.
+Do not delete the guard or journal to bypass a recovery conflict.
+
+This is not a general ACID filesystem transaction: external editors, Git
+operations, direct library readers, solution scaffolding and arbitrary Lean
+code do not participate. Publication is still a reviewed Git commit; the
+journal does not publish to GitHub. See [the transaction contract](docs/TRANSACTIONS.md)
+for limits and verification targets.
 
 Two kinds, and they are committed for different reasons.
 
