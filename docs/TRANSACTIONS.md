@@ -129,3 +129,29 @@ The combined final local run of 21 core and 16 integration cases passed 37/37
 witness remains outstanding. The audit manifest passed structural validation
 with zero errors and two warnings about correlated evidence/no independent
 witness. These are not full-checkout test results.
+
+### Full-checkout local run (baseline 59e9387)
+
+A full checkout of 59e9387 and of `main` (e25e4f8) ran side by side on Linux
+(Python 3.13.18, PyYAML 6.0.3, ruamel.yaml 0.19.1, Lean v4.34.0-rc2). Neither
+hosted CI nor Comparator was used.
+
+- `python3 -m unittest discover -s tests`: 614 tests OK on the branch, 580 OK
+  on `main`. Without `requirements-dev.txt` installed, both fail the same
+  ruamel-dependent tests, and the branch adds failures of its own; no failure is
+  unique to the branch once dependencies are present. The two new modules
+  passed five consecutive reruns.
+- `pyright@1.1.413` (CI's pin): 0 errors, 0 warnings on both.
+- `ieantn.py check`: ok. `lake build`: 3952 jobs, success.
+- Real `ieantn.py fingerprint` (actual `lake exe ieantn_hash`, no mocks):
+  rewrote 0 of 94 node fingerprint files, so the branch introduces no
+  fingerprint drift.
+- Adversarial probe: one node fingerprint was overwritten with a stale value,
+  then a `lake` shim appended a comment to that node's `Conclusions.lean`
+  during `ieantn_hash`. The run exited 1 with "local probe inputs changed;
+  result discarded" and left the stale file byte-identical. After the source was
+  restored, a clean run rewrote exactly that file (1 of 94) and the tree matched
+  HEAD. `recover-node-edit` then reported no pending edit.
+
+The shim edit is persistent, so it is the case the content stamp covers; ABA,
+Windows, power loss and `progress` against a real solution remain untested here.
