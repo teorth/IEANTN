@@ -66,19 +66,27 @@ automation:
     models: ["Claude Opus 5.5 (Anthropic)"]
     framework: "Claude Code"
     role: >-
-      Drafted the node and the reroute, and recomputed the constant independently at 30 digits.
+      Drafted the node and the reroute, recomputed the constant independently at 30 digits, and
+      wrote the Lean proof in Solutions/ButheNumerics.v3.
 
 review:
   status: self-assessed
   reviewers: ["XBTDMT"]
   notes: >-
     The statement is the one stated in #260 as what the corrected argument needs, character for
-    character. Numerical until someone proves it in Lean.
+    character. Numerical until the verification workflow accepts the Lean proof in
+    Solutions/ButheNumerics.v3, which builds with `lake build` and passes `ieantn.py progress`
+    (no `sorryAx`; axioms propext, Classical.choice, Quot.sound).
 
 limitations:
 - >-
-  Numerical, not yet proved. A Lean proof needs li(10) to within 0.045: li(x) = log(x - 1) plus
-  the integral over (0, x] of 1/log t - 1/(t - 1), as in Solutions/ButheNumerics.v2, but with
-  that integral bounded to better than one percent rather than between 0 and 1.
+  Numerical until a receipt exists. The Lean proof in Solutions/ButheNumerics.v3 writes
+  li(10) = (integral over (0, 2] of g) + Li(10), with g t = 1/log t - 1/(t - 1). On (0, 2],
+  away from t = 1, g is at least the quartic 1/2 - u/12 + u^2/24 - 19u^3/720 + u^4/100 in
+  u = t - 1, from the [3/2] Pade bound log(1 + u) <= u(30 + 21u + u^2)/(30 + 36u + 9u^2) for
+  u > -1, so the integral is at least 1 + 1/36 + 1/250 (true 1.04516). The midpoint rule on
+  [2, 5/2, 3, 4, 5, 6, 8, 10] gives Li(10) > 5.09797 (true 5.12044). With pi(10) = 4,
+  theta(10) = log 210 and logs bounded through powers of 2 and 3, the left side is at least
+  0.10878.
 - >-
   No novelty is claimed. The constant and the choice a = 10 are Buthe's; the sign correction is #260's.
