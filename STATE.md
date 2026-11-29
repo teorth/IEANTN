@@ -35,7 +35,7 @@ adds the environment detail.
 | `BKLNWNumerics.v1` | stub | `theta_error_le_one` | numerical | 1 | - |
 | `Brown1967.v1` | stub | *(none yet)* | - | - | - |
 | `Buthe.v1` | active | `theorem_2_psi` | literature | 1 | - |
-| `Buthe.v1` | active | `theorem_2_theta` | literature | 1 | - |
+| `Buthe.v1` | active | `theorem_2_theta` | refuted | 1 | - |
 | `Buthe.v1` | active | `theorem_2_theta_lower` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_li_minus_riemann_pi` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_li_minus_pi` | literature | 5 | - |
@@ -46,7 +46,7 @@ adds the environment detail.
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
-| `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | literature | 0 | - |
+| `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | refuted | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_pi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table1` | numerical | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table2` | numerical | 0 | - |
