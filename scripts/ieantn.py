@@ -34,7 +34,9 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import contextvars
 import datetime
+import functools
 import hashlib
 import io
 import json
@@ -557,6 +559,82 @@ def edit_yaml(path: pathlib.Path):
     writer.preserve_quotes = True
     writer.width = 100
     return writer, writer.load(path.read_text(encoding="utf-8"))
+
+
+_EDIT_ACTIVE = contextvars.ContextVar("ieantn_edit_active", default=False)
+
+
+def checked_node_edit(operation):
+    """Roll back a failed lifecycle operation, including its generated core files.
+
+    This is failure recovery, not a crash-safe multi-file filesystem transaction. A lock
+    excludes cooperating writers, and a nested receipt/designation edit shares its caller's
+    journal. Rollback removes new files under the snapshot roots, including any editor backups
+    created there during the operation. Read-only commands never acquire the lock.
+    """
+    @functools.wraps(operation)
+    def run(*args, **kwargs):
+        if _EDIT_ACTIVE.get():
+            return operation(*args, **kwargs)
+        lock = ROOT / ".ieantn-edit.lock"
+        try:
+            descriptor = os.open(lock, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        except FileExistsError:
+            print("error: another node edit holds .ieantn-edit.lock; no files changed")
+            return False
+        os.close(descriptor)
+        token = _EDIT_ACTIVE.set(True)
+        roots = (NODES_DIR, RECEIPTS)
+        umbrellas = (ROOT / "IEANTN" / "Nodes.lean", ROOT / "IEANTN" / "Bridges.lean")
+
+        def paths():
+            return set(umbrellas) | {p for root in roots for p in root.rglob("*")}
+
+        original = {}
+        directories = set()
+        completed = False
+        snapshot_ready = False
+        try:
+            for path in paths():
+                if path.is_symlink():
+                    raise ValueError(f"refusing a symlink in the node edit surface: {rel(path)}")
+                if path.is_file():
+                    original[path] = (path.read_bytes(), path.stat().st_mode & 0o777)
+                elif path.is_dir():
+                    directories.add(path)
+            directories.update(root for root in roots if root.is_dir())
+            snapshot_ready = True
+            result = operation(*args, **kwargs)
+            # None-returning edits signal failure by raising, not through their return value.
+            completed = result is not False
+            return result
+        finally:
+            try:
+                if snapshot_ready and not completed:
+                    current = paths()
+                    for path in current:
+                        if (path.is_file() or path.is_symlink()) and path not in original:
+                            path.unlink()
+                    for path, (content, mode) in original.items():
+                        if path.is_file() and path.read_bytes() == content:
+                            continue
+                        path.parent.mkdir(parents=True, exist_ok=True)
+                        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+                            temporary = pathlib.Path(handle.name)
+                            handle.write(content)
+                        try:
+                            temporary.chmod(mode)
+                            os.replace(temporary, path)
+                        finally:
+                            temporary.unlink(missing_ok=True)
+                    for path in sorted(current | set(roots), key=lambda p: len(p.parts), reverse=True):
+                        if path.is_dir() and path not in directories:
+                            path.rmdir()
+                    print(f"rolled back failed {operation.__name__} edit", file=sys.stderr)
+            finally:
+                _EDIT_ACTIVE.reset(token)
+                lock.unlink(missing_ok=True)
+    return run
 
 
 def versions_of(family: str) -> list[tuple[int, pathlib.Path]]:
@@ -2738,11 +2816,110 @@ def display_kind(conclusion_key: str, conclusion: dict) -> str:
     return _RECEIPT_DISPLAY.get(state[0], "lean-comparator-drifted")
 
 
+#: Status lights strongest first. Used to pick the *weakest* conclusion a bridge rests on, which
+#: is what the bridged conclusion can claim. `-` is last because a source nobody has verified
+#: leaves a bridge nothing to inherit; `BROKEN` and `refuted` rank above it only in being known
+#: bad rather than merely unchecked. All three stop a bridge short of verified.
+LIGHT_STRENGTH = {
+    "green": 0, "yellow": 1, "orange": 2, "churn": 3, "BROKEN": 4, "refuted": 5, "-": 6,
+}
+
+
+def net_light(conclusion_key: str, index: dict[str, dict], fingerprints: dict[str, str],
+              cache: dict[str, tuple[str, str]] | None = None,
+              stack: tuple[str, ...] = (), *,
+              consult_history: bool = True) -> tuple[str, str]:
+    """One conclusion's status, following a `bridged` designation through to what it rests on.
+
+    A conclusion with its own receipt is graded by `assess`. A `bridged` one has no receipt of its
+    own, and used to be reported as `-` -- the same marker as a bare citation. That understated it
+    badly: a bridge is an ordinary Lean theorem living in `IEANTN/Bridges/`, inside the core build,
+    so it is `sorry`-free and re-checked on every push. What it proves is exactly as good as what
+    it consumes, so its light is the weakest light among its bridge sources.
+
+    **Bridge sources, not the conclusion's declared imports**, and the difference is load-bearing.
+    Imports are the hypotheses of a conditional theorem, and `assess` deliberately does not
+    downgrade a receipt because a hypothesis is unproved -- a challenge states an implication, and
+    the implication is what Comparator verified. Propagating import status here would contradict
+    that and would grade most of the network as unverified, including every conclusion whose
+    receipt is green precisely because it is conditional.
+
+    Memoised, and the `stack` guard means a malformed cycle degrades to `-` rather than recursing
+    forever. `check` already refuses cycles in the designated-transport graph, so this only has to
+    avoid making a broken network unreportable.
+
+    `consult_history` is forwarded to `assess` and carries its meaning: telling `churn` from
+    `BROKEN` means asking git whether a file changed since the receipt's commit, which is not
+    reproducible where the commit is unreachable. `status` runs in a real clone and asks; a caller
+    that needs a verdict independent of git history passes `False`.
+    """
+    if cache is None:
+        cache = {}
+    if conclusion_key in cache:
+        return cache[conclusion_key]
+    if conclusion_key in stack:
+        return "-", f"bridge cycle through `{conclusion_key}`; `check` refuses this"
+    conclusion = index.get(conclusion_key)
+    if conclusion is None:
+        return "-", f"`{conclusion_key}` is not a conclusion in this network"
+
+    if conclusion.get("refuted"):
+        issue = conclusion["refuted"].get("issue")
+        verdict = ("refuted", "false as stated" + (f"; see #{issue}" if issue else ""))
+    else:
+        kind = designated_kind(conclusion)
+        if kind == "lean-comparator":
+            receipt = load_receipt(conclusion_key)
+            verdict = (
+                ("BROKEN", "designated `lean-comparator` but no receipt file")
+                if receipt is None
+                else assess(conclusion_key, receipt, fingerprints,
+                            consult_history=consult_history,
+                            imports=imported_conclusion_keys(conclusion))
+            )
+        elif kind == "bridged":
+            sources = bridge_sources(designated_of(conclusion) or {})
+            if not sources:
+                verdict = ("-", "designated `bridged` but the bridge names no source")
+            else:
+                graded = [
+                    (net_light(source, index, fingerprints, cache,
+                               stack + (conclusion_key,),
+                               consult_history=consult_history), source)
+                    for source in sources
+                ]
+                (light, detail), worst = max(
+                    graded, key=lambda pair: LIGHT_STRENGTH[pair[0][0]]
+                )
+                if light == "green":
+                    others = f" and {len(sources) - 1} other(s)" if len(sources) > 1 else ""
+                    verdict = (light, f"proved in the core build by a bridge from "
+                                      f"`{worst}`{others}, verified")
+                else:
+                    verdict = (light, f"bridge rests on `{worst}`, which is {light}: {detail}")
+        elif kind == NONCOMPLIANT_KIND:
+            verdict = ("-", "a Lean proof this network has not certified; see its `note`")
+        else:
+            verdict = ("-", f"not Lean-verified here; designated `{kind}`")
+    cache[conclusion_key] = verdict
+    return verdict
+
+
 def status() -> bool:
     """The traffic light for every conclusion."""
     nodes = load_nodes()
     fingerprints = compute_fingerprints()
-    lights = {"green": 0, "yellow": 0, "orange": 0, "churn": 0, "BROKEN": 0, "-": 0}
+    lights = {"green": 0, "yellow": 0, "orange": 0, "churn": 0,
+              "BROKEN": 0, "refuted": 0, "-": 0}
+    # A bridged conclusion's light comes from what its bridge rests on, which may be in another
+    # node, so the whole network has to be in hand before any of it can be graded. One cache for
+    # the run: a chain of bridges onto the same source would otherwise re-grade it per hop.
+    index = {
+        f"{node_id}.{conclusion.get('id')}": conclusion
+        for node_id, node in nodes.items()
+        for conclusion in conclusions_of(node)
+    }
+    cache: dict[str, tuple[str, str]] = {}
 
     print("Conclusion status")
     print("=" * 78)
@@ -2750,6 +2927,32 @@ def status() -> bool:
         for conclusion in conclusions_of(node):
             key = f"{node_id}.{conclusion.get('id')}"
             kind = designated_kind(conclusion)
+            if conclusion.get("refuted"):
+                # A refuted conclusion is not merely unverified, and this is the command a reader
+                # runs to find out what the network rests on. Falling through to the branch below
+                # would print its DESIGNATED kind -- "not Lean-verified here; designated
+                # `numerical`" -- which reads as "cited, nobody checked it" when the truth is
+                # "somebody checked it and it is false". `display_kind` already knows; `status`
+                # was the one view that did not ask.
+                refuted = conclusion["refuted"]
+                lights["refuted"] += 1
+                print(f"  refuted {key}")
+                issue = refuted.get("issue")
+                detail = "false as stated" + (f"; see #{issue}" if issue else "")
+                corrected = refuted.get("corrected")
+                detail += f". Corrected by `{corrected}`" if corrected else \
+                    ". No corrected version yet"
+                print(f"          {detail}")
+                continue
+            if kind == "bridged":
+                # A bridge is a Lean theorem in the core build, so it is checked on every push and
+                # what it proves is as good as what it consumes. Reporting `-` here put a bridge
+                # from a verified node under the same marker as an unchecked citation.
+                light, detail = net_light(key, index, fingerprints, cache)
+                lights[light] += 1
+                print(f"  {light:<7} {key}")
+                print(f"          {detail}")
+                continue
             if kind == NONCOMPLIANT_KIND:
                 # Saying "not Lean-verified" of this one would be false: the kernel accepted it.
                 # What it has not got, and will not get while the obstruction stands, is a receipt
@@ -2787,6 +2990,12 @@ def status() -> bool:
     if lights["BROKEN"]:
         print("\nA BROKEN receipt is not staleness: the verified implication no longer connects")
         print("to what the node now claims. Re-verify, or make a new version.")
+    if lights["refuted"]:
+        print("\n`refuted` is not a weak justification, it is a counterexample: the statement is")
+        print("false as stated, so it supports nothing downstream whatever its designated kind")
+        print("says. Such a conclusion stays in the network on purpose -- the literature made the")
+        print("claim, and consumers may still import it -- so the work is to restate it in a new")
+        print("version and reroute them. `housekeeping` queues both.")
     if lights["churn"]:
         print("\n`churn` is a fingerprint that moved while the Lean source did not -- the mark of")
         print("an environment bump rather than an edited theorem, since the digest is taken of the")
@@ -2949,6 +3158,7 @@ def _comparator_covers_every_conclusion(node_id: str, node: dict) -> bool:
     return True
 
 
+@checked_node_edit
 def record_receipt(node_id: str, solution: str, run_url: str, stamp: str) -> bool:
     """Write a receipt. **Run by the verification workflow, never by an author.**
 
@@ -3003,6 +3213,7 @@ def record_receipt(node_id: str, solution: str, run_url: str, stamp: str) -> boo
     return True
 
 
+@checked_node_edit
 def designate_verification(node_id: str, run_url: str) -> None:
     """Record the verification as the node's designated justification.
 
@@ -5380,6 +5591,31 @@ def _until_assign(code: str, index: int) -> tuple[str, int]:
     return code[start:], len(code)
 
 
+def _resolve_binder_type(written: str, namespace: list[str], known: set[str]) -> str | None:
+    """A unique network candidate for a simple binder name, not Lean name elaboration.
+
+    `known` contains the entire graph, not the imported Lean environment. Multiple namespace
+    candidates therefore return None: even Lean's namespace-first order cannot tell us which
+    declarations are visible. This deliberately refuses some valid bridges rather than choosing
+    the wrong hypothesis. A unique short name such as `main` inside `B.v1` still works. Unknown
+    names and non-name expressions stay unchanged for the caller to reject; `open` is not guessed.
+    """
+    collapsed = " ".join(written.split())
+    if not re.fullmatch(
+        r"[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*", collapsed
+    ):
+        return collapsed
+    candidates = []
+    for length in range(len(namespace), -1, -1):
+        prefix = ".".join(namespace[:length])
+        candidate = f"{prefix}.{collapsed}" if prefix else collapsed
+        if candidate in known:
+            candidates.append(candidate)
+    if len(candidates) > 1:
+        return None
+    return candidates[0] if candidates else collapsed
+
+
 def bridge_theorems(text: str, target: str, known: set[str]) -> list[tuple[str, list[str]]]:
     """Theorems whose conclusion is exactly `target` and whose hypotheses are known declarations.
 
@@ -5387,14 +5623,17 @@ def bridge_theorems(text: str, target: str, known: set[str]) -> list[tuple[str, 
     namespaces open around it. A dotted name inside a namespace is skipped: which full name Lean
     would assign is not something to guess. A `section` is not a namespace: closing it must not
     drop the namespace that contains it. Only a single explicit `(name : type)` binder is
-    accepted, and only when `type` is one of `known`. An implicit binder or a side condition
-    disqualifies that theorem.
+    accepted, and only when `type` has a unique namespace candidate in `known`. An implicit
+    binder or a side condition disqualifies that theorem. An active `variable` command also
+    disqualifies it: section parameters may shadow names or add generalized arguments. We do not
+    reconstruct that telescope, even when a variable might turn out to be unused.
     """
     code = strip_lean_comments(text)
     # ("namespace", component) or ("section", name-or-None). Sections sit in the same
     # stack so `end` closes the innermost scope, but only namespace components are
     # prefixed onto theorem names.
     scopes: list[tuple[str, str | None]] = []
+    variable_scopes: set[int] = set()
     found: list[tuple[str, list[str]]] = []
     index, length = 0, len(code)
 
@@ -5442,7 +5681,12 @@ def bridge_theorems(text: str, target: str, known: set[str]) -> list[tuple[str, 
         if _ident_boundary(code, index, "end"):
             name, next_index = header_name(index + len("end"))
             close_scope([part for part in name.split(".") if part] if name else [])
+            variable_scopes.intersection_update(range(len(scopes) + 1))
             index = next_index if next_index > index else index + len("end")
+            continue
+        if _ident_boundary(code, index, "variable"):
+            variable_scopes.add(len(scopes))
+            index += len("variable")
             continue
         if not _ident_boundary(code, index, "theorem"):
             index += 1
@@ -5457,7 +5701,7 @@ def bridge_theorems(text: str, target: str, known: set[str]) -> list[tuple[str, 
             full_name = ".".join([*stack, declared])
         index = _skip_ws(code, index)
         binders: list[str] = []
-        usable = bool(declared) and not ambiguous
+        usable = bool(declared) and not ambiguous and not variable_scopes
         while index < length and code[index] in "({[":
             if code[index] != "(":
                 usable = False
@@ -5471,7 +5715,11 @@ def bridge_theorems(text: str, target: str, known: set[str]) -> list[tuple[str, 
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*", binder_name.strip()):
                 usable = False
                 break
-            binders.append(" ".join(binder_type.split()))
+            resolved = _resolve_binder_type(binder_type, stack, known)
+            if resolved is None:
+                usable = False
+                break
+            binders.append(resolved)
             index = _skip_ws(code, index)
         if index < length and code[index] == ":":
             conclusion, index = _until_assign(code, index + 1)
@@ -6048,6 +6296,7 @@ limitations:
 """
 
 
+@checked_node_edit
 def new_node(family: str, kind: str) -> bool:
     """Scaffold a brand-new node at v1."""
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", family):
@@ -6067,7 +6316,8 @@ def new_node(family: str, kind: str) -> bool:
     )
     # Regenerate everything rather than writing this node's challenge alone: the umbrella is
     # generated too, and a scaffold that leaves it stale produces a node that quietly is not built.
-    gen_challenges(check_only=False)
+    if not gen_challenges(check_only=False):
+        return False
 
     print(f"created {rel(target)}")
     print("\nnext:")
@@ -6079,6 +6329,7 @@ def new_node(family: str, kind: str) -> bool:
     return True
 
 
+@checked_node_edit
 def new_version(family: str) -> bool:
     existing = versions_of(family)
     if not existing:
@@ -6103,9 +6354,11 @@ def new_version(family: str) -> bool:
         # Only this family's own version references may be bumped. A blanket `v1` -> `v2`
         # would also rewrite the *imported* nodes' versions, silently repointing the new node
         # at versions of its dependencies that may not exist.
-        text = re.sub(
+        text, replacements = re.subn(
             rf"(?<![\w']){re.escape(old_id)}(?![\w'])", new_id, text
         )
+        if name in {"formalization.yaml", "Conclusions.lean"} and replacements == 0:
+            raise ValueError(f"cannot branch {name}: no reference to {old_id} was rewritten")
         (target / name).write_text(text, encoding="utf-8", newline="\n")
 
     metadata = target / "formalization.yaml"
@@ -6129,7 +6382,8 @@ def new_version(family: str) -> bool:
         writer.dump(data, handle)
 
 
-    gen_challenges(check_only=False)
+    if not gen_challenges(check_only=False):
+        return False
 
     print(f"created {rel(target)} from {rel(latest)}")
     print("\nnext:")
@@ -6141,6 +6395,7 @@ def new_version(family: str) -> bool:
     return True
 
 
+@checked_node_edit
 def deprecate(node_id: str, replacement: str) -> bool:
     nodes = load_nodes()
     if node_id not in nodes:
@@ -6195,6 +6450,7 @@ def _lean_import_blockers(paths: list[pathlib.Path], node_ids: set[str]) -> list
     )
 
 
+@checked_node_edit
 def deactivate(node_ids: list[str], reason: str) -> bool:
     """Take nodes out of the network without deleting them.
 
@@ -6262,13 +6518,15 @@ def deactivate(node_ids: list[str], reason: str) -> bool:
         with path.open("w", encoding="utf-8", newline="\n") as handle:
             writer.dump(data, handle)
         print(f"deactivated {node_id}")
-    gen_challenges(check_only=False)
+    if not gen_challenges(check_only=False):
+        return False
     print("\nits files are kept; it is out of the umbrella, so the core build no longer compiles it.")
     print("next: python scripts/ieantn.py fingerprint && python scripts/ieantn.py check")
     print("      (STATE, GRAPH and the node pages are rewritten on `main` by derived.yml)")
     return True
 
 
+@checked_node_edit
 def reactivate(node_id: str) -> bool:
     """Undo `deactivate`: restore the status the node had, and put it back in the network."""
     everything = load_nodes(include_inactive=True)
@@ -6308,7 +6566,8 @@ def reactivate(node_id: str) -> bool:
     with path.open("w", encoding="utf-8", newline="\n") as handle:
         writer.dump(data, handle)
     print(f"reactivated {node_id} as `{data['node']['status']}`")
-    gen_challenges(check_only=False)
+    if not gen_challenges(check_only=False):
+        return False
     print("next: python scripts/ieantn.py fingerprint && python scripts/ieantn.py check")
     return True
 

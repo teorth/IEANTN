@@ -14,11 +14,13 @@ import IEANTN.Nodes.Buthe.v2.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
+import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.CH2.v1.Challenge
 import IEANTN.Nodes.CH2.v2.Challenge
 import IEANTN.Nodes.CH2.v3.Challenge
 import IEANTN.Nodes.Chebyshev.v1.Challenge
 import IEANTN.Nodes.ChebyshevNumerics.v1.Challenge
+import IEANTN.Nodes.ChebyshevNumerics.v2.Challenge
 import IEANTN.Nodes.ChengGraham2004.v1.Challenge
 import IEANTN.Nodes.CotangentSeries.v1.Challenge
 import IEANTN.Nodes.DudekPlatt.v1.Challenge
@@ -37,6 +39,8 @@ import IEANTN.Nodes.FKS.v2.Challenge
 import IEANTN.Nodes.FKS.v3.Challenge
 import IEANTN.Nodes.FKS2.v1.Challenge
 import IEANTN.Nodes.FKS2.v2.Challenge
+import IEANTN.Nodes.FKS2NuAsymp.v1.Challenge
+import IEANTN.Nodes.FKS2NuAsymp.v1.Examples
 import IEANTN.Nodes.FKS2Numerics.v1.Challenge
 import IEANTN.Nodes.FKS2PiFloor.v1.Challenge
 import IEANTN.Nodes.FKS2ThetaFloor.v1.Challenge
@@ -85,6 +89,7 @@ import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Challenge
 import IEANTN.Nodes.Trudgian2011.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
 import IEANTN.Nodes.ZeroCount.v1.Challenge
+import IEANTN.Nodes.ZeroCountOpen.v1.Challenge
 import IEANTN.Nodes.ZeroFreeHeight.v1.Challenge
 import IEANTN.Nodes.ZetaHadamard.v1.Challenge
 import IEANTN.Nodes.ZetaLogDeriv.v1.Challenge
