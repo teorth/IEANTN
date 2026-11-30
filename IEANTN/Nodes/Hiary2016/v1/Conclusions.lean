@@ -8,7 +8,7 @@ import IEANTN.Vocabulary.Zeta
 /-!
 # Node `Hiary2016.v1`
 
-Hiary, *An explicit van der Corput estimate for `ζ(1/2 + it)`*, Int. J. Number Theory (2016);
+Hiary, *An explicit van der Corput estimate for `ζ(1/2 + it)`*, Indag. Math. (N.S.) 27 (2016), 524–533;
 [arXiv:1507.01261](https://arxiv.org/abs/1507.01261).
 
 The subconvexity bound on the critical line that `KLN` uses. `KLN`'s source says so exactly:

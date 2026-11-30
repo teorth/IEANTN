@@ -1,0 +1,29 @@
+{
+  "challenge": "FKSRescaling.v1.challenge_rescaled_A_exceeds_printed",
+  "conclusion": "FKSRescaling.v1.rescaled_A_exceeds_printed",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "821a0ffc4835447607c9fb148eabebefb7a010d1"
+  },
+  "run": {
+    "recorded_at": "2026-11-30T00:18:58Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46326758001"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/FKSRescaling.v1"
+  },
+  "statement": {
+    "FKSRescaling.v1.rescaled_A_exceeds_printed": "cca8506d3e40ba3a39e3bd091f98354b0ce96b25d35bdf50392bcb7324ed6601"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

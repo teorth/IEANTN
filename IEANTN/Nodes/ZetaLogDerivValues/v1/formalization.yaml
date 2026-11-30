@@ -99,7 +99,7 @@ conclusions:
       - id: computed
         kind: numerical
         source: CH2
-        locator: statement of Lemma 8.3 (`lem:arles`), through the stated c
+        locator: statement of Lemma 8.4 (`lem:arles`), through the stated c
         note: >-
           (zeta'/zeta)'(-1) = -0.9379851994605893330396714295..., computed here with mpmath at 30
           decimal places. CH2 DO NOT STATE THIS VALUE DIRECTLY EITHER; they state
@@ -122,7 +122,7 @@ conclusions:
       - id: ch2-kalmynin
         kind: numerical
         source: CH2
-        locator: Lemma B.6 (`lem:kalmynin`)
+        locator: Lemma A.7 (`lem:kalmynin`)
         note: >-
           Asserted on the authority of an interval-arithmetic computation, not of an argument alone.
           The proof runs the maximum modulus principle on G(s) = -zeta'/zeta(s) - 1/(s-1) + 1/(s+2),
