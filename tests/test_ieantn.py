@@ -2957,6 +2957,49 @@ class TestHashPayloadCoverage(FixtureRepo):
         self.assertEqual(len(result["A.v1.main"]), 64)
 
 
+class TestFingerprintSourceChanges(FixtureRepo):
+    def test_changed_inputs_do_not_publish(self) -> None:
+        directory = self.write_node("A.v1", LITERATURE)
+        output = directory / "fingerprints.json"
+        output.write_text('{"A.v1.main": "old"}\n', encoding="utf-8")
+        legacy = self.root / "fingerprints.json"
+        legacy.write_text("{}", encoding="utf-8")
+        source = directory / "Conclusions.lean"
+        metadata = directory / "formalization.yaml"
+        vocabulary = self.root / "IEANTN" / "Vocabulary" / "Extra.lean"
+
+        def run_change(change):
+            def compute():
+                change()
+                return {"A.v1.main": "new"}
+            with unittest.mock.patch.object(ieantn, "compute_fingerprints", side_effect=compute):
+                with contextlib.redirect_stdout(io.StringIO()) as log:
+                    self.assertFalse(ieantn.fingerprint(False))
+            self.assertIn("the tree changed while fingerprinting; rerun", log.getvalue())
+            self.assertEqual(output.read_text(encoding="utf-8"), '{"A.v1.main": "old"}\n')
+            self.assertTrue(legacy.is_file())
+
+        run_change(lambda: source.write_text("-- changed\n", encoding="utf-8"))
+        run_change(lambda: metadata.write_text(
+            metadata.read_text(encoding="utf-8") + "# changed\n", encoding="utf-8"))
+        run_change(lambda: vocabulary.write_text("-- added\n", encoding="utf-8"))
+        run_change(vocabulary.unlink)
+
+    def test_unrelated_changes_do_not_prevent_publication(self) -> None:
+        directory = self.write_node("A.v1", LITERATURE)
+
+        def compute():
+            (self.root / ".lake").mkdir()
+            (self.root / ".lake" / "cache").write_text("cache", encoding="utf-8")
+            (self.root / "README.md").write_text("edited", encoding="utf-8")
+            return {"A.v1.main": "new"}
+
+        with unittest.mock.patch.object(ieantn, "compute_fingerprints", side_effect=compute):
+            self.assertTrue(ieantn.fingerprint(False))
+        self.assertEqual(json.loads((directory / "fingerprints.json").read_text(
+            encoding="utf-8")), {"A.v1.main": "new"})
+
+
 class TestFingerprintSharding(FixtureRepo):
     """Fingerprints live one file per node, beside the yaml they describe.
 
