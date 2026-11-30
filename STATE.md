@@ -15,9 +15,9 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 72 |
+| `lean-comparator` | 74 |
 | `literature` | 62 |
-| `none-yet` | 35 |
+| `none-yet` | 33 |
 | `numerical` | 32 |
 
 ## Nodes
@@ -202,8 +202,8 @@ adds the environment detail.
 | `ZetaZeroLocations.v10` | awaiting-solution | `located_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `unique_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `count_9000_10000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v11` | awaiting-verification | `on_line_and_simple_0_10000` | none-yet | 10 | #214 |
-| `ZetaZeroLocations.v11` | awaiting-verification | `count_0_10000` | none-yet | 10 | #214 |
+| `ZetaZeroLocations.v11` | active | `on_line_and_simple_0_10000` | lean-comparator | 10 | #214 |
+| `ZetaZeroLocations.v11` | active | `count_0_10000` | lean-comparator | 10 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `located_1000_2000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `unique_1000_2000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `count_1000_2000` | none-yet | 0 | #214 |
