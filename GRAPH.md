@@ -133,6 +133,7 @@ graph LR
   NSchoenfeld1976_2e_v1["<b>Schoenfeld1976.v1</b><br/>8 claims<br/><i>weakest: cited</i>"]
   NSchoenfeld1976Numerics_2e_v1["<b>Schoenfeld1976Numerics.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NTrudgian2011_2e_v1["<b>Trudgian2011.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
+  NTruncatedPerron_2e_v1["<b>TruncatedPerron.v1</b><br/>3 claims<br/><i>weakest: cited</i>"]
   NWedeniwski_2e_v1["<b>Wedeniwski.v1</b><br/>1 claim<br/><i>weakest: asserted</i>"]
   NZeroCount_2e_v1["<b>ZeroCount.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NZeroCountOpen_2e_v1["<b>ZeroCountOpen.v1</b><br/>3 claims<br/><i>weakest: verified</i>"]
@@ -279,7 +280,7 @@ graph LR
   class NBrown1967_2e_v1,NChengGraham2004_2e_v1,NContourIntegration_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
   class NFKS2_2e_v1 lean_2d_comparator_2d_drifted;
   class NWedeniwski_2e_v1 asserted;
-  class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
+  class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTruncatedPerron_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
   class NBKLNWNumerics_2e_v1,NButheNumerics_2e_v3,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
   class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
@@ -360,6 +361,7 @@ graph LR
   click NSchoenfeld1976_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976-v1.md" _blank
   click NSchoenfeld1976Numerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976Numerics-v1.md" _blank
   click NTrudgian2011_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Trudgian2011-v1.md" _blank
+  click NTruncatedPerron_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/TruncatedPerron-v1.md" _blank
   click NWedeniwski_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Wedeniwski-v1.md" _blank
   click NZeroCount_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroCount-v1.md" _blank
   click NZeroCountOpen_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroCountOpen-v1.md" _blank
@@ -880,6 +882,12 @@ A line is one claim, indented under whatever assumes it.
   - [`ZetaZeroLocations.v1.unique_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#unique_0_1000) — unjustified
   - [`ZetaZeroLocations.v1.count_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#count_0_1000) — unjustified
 
+- [`TruncatedPerron.v1.perron_general`](docs/nodes/TruncatedPerron-v1.md#perron_general) — cited
+
+- [`TruncatedPerron.v1.perron_psi`](docs/nodes/TruncatedPerron-v1.md#perron_psi) — cited
+
+- [`TruncatedPerron.v1.perron_single_term`](docs/nodes/TruncatedPerron-v1.md#perron_single_term) — cited
+
 - [`ZeroCountOpen.v1.hasRvMBound`](docs/nodes/ZeroCountOpen-v1.md#hasRvMBound) — verified
   - [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) — cited
   - [`ZetaZeroes.v1.finite_zeroes_on_compact`](docs/nodes/ZetaZeroes-v1.md#finite_zeroes_on_compact) — verified
@@ -1079,6 +1087,9 @@ rather than maintained.
 | [`Schoenfeld1976.v1.theta_log_5_6`](docs/nodes/Schoenfeld1976-v1.md#theta_log_5_6) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.theta_log_upper_5_6a`](docs/nodes/Schoenfeld1976-v1.md#theta_log_upper_5_6a) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.theta_theorem_11`](docs/nodes/Schoenfeld1976-v1.md#theta_theorem_11) | cited | 0 | known, not all drawable |
+| [`TruncatedPerron.v1.perron_general`](docs/nodes/TruncatedPerron-v1.md#perron_general) | cited | 0 | none |
+| [`TruncatedPerron.v1.perron_psi`](docs/nodes/TruncatedPerron-v1.md#perron_psi) | cited | 0 | none |
+| [`TruncatedPerron.v1.perron_single_term`](docs/nodes/TruncatedPerron-v1.md#perron_single_term) | cited | 0 | none |
 | [`ZetaLogDerivValues.v1.deriv_logDeriv_neg_one`](docs/nodes/ZetaLogDerivValues-v1.md#deriv_logDeriv_neg_one) | computation | 0 | none |
 | [`ZetaZeroLocations.v10.unique_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#unique_9000_10000) | unjustified | 0 | none |
 | [`ZetaZeroLocations.v2.unique_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#unique_1000_2000) | unjustified | 0 | none |

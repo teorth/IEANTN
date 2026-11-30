@@ -84,6 +84,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
 | [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
+| [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | cited |
 | [`Wedeniwski.v1`](Wedeniwski-v1.md) | computation | 1 | asserted |
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
