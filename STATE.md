@@ -97,10 +97,10 @@ adds the environment detail.
 | `FKS.v2` | awaiting-solution | `psi_classical_bound` | bridged | 3 | - |
 | `FKS.v3` | active | `psi_bound_all_x` | lean-comparator | 3 | #52 |
 | `FKS.v3` | active | `psi_classical_bound` | lean-comparator | 3 | #52 |
-| `FKS2.v1` | active | `corollary_14` | lean-comparator-drifted | 6 | - |
-| `FKS2.v1` | active | `corollary_22` | lean-comparator-drifted | 8 | - |
-| `FKS2.v1` | active | `corollary_23` | lean-comparator-drifted | 10 | - |
-| `FKS2.v1` | active | `corollary_26` | lean-comparator-drifted | 10 | - |
+| `FKS2.v1` | active | `corollary_14` | lean-comparator | 6 | - |
+| `FKS2.v1` | active | `corollary_22` | lean-comparator | 8 | - |
+| `FKS2.v1` | active | `corollary_23` | lean-comparator | 10 | - |
+| `FKS2.v1` | active | `corollary_26` | lean-comparator | 10 | - |
 | `FKS2.v2` | active | `proposition_13` | lean-comparator-stale | 0 | - |
 | `FKS2.v2` | active | `theorem_3` | lean-comparator-stale | 0 | - |
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_le` | lean-comparator | 0 | #273 |
@@ -254,10 +254,6 @@ node now claims, and only a fresh verification restores it.
 | `CH2.v2.proposition_2_4_upper` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `DudekPlatt.v2.ramanujan_inequality_3915` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `DudekPlatt.v3.criterion` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
-| `FKS2.v1.corollary_14` | drifted | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
-| `FKS2.v1.corollary_22` | drifted | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
-| `FKS2.v1.corollary_23` | drifted | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
-| `FKS2.v1.corollary_26` | drifted | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
 | `FKS2.v2.proposition_13` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `FKS2.v2.theorem_3` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `Lcm.v1.lcmUpto_not_highlyAbundant` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
