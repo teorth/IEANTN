@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | standard |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -62,14 +62,19 @@ def residue_theorem_rectangle : Prop :=
 | Challenge | `ContourIntegration.v1.challenge_residue_theorem_rectangle` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ContourIntegration/v1/Conclusions.lean#L76) |
 | Solution | [`Solutions/ContourIntegration.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/ContourIntegration.v1) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`ContourIntegration.v1.residue_theorem_rectangle.json`](https://github.com/teorth/IEANTN/blob/main/receipts/ContourIntegration.v1.residue_theorem_rectangle.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Imports `none`, and that is a real none: z, w, P, r and f are universally quantified with every condition a hypothesis. WHAT MATHLIB HAS, AND WHAT IT DOES NOT. It has Cauchy on a rectangle (integral_boundary_rect_eq_zero_of_differentiableOn), which is this statement's left-hand side set equal to zero, and it has invariance of a circle integral under a change of radius across an annulus (circleIntegral_eq_of_differentiable_on_annulus_off_countable, which holds for `f` itself and not merely for (z - c)^-1 . f). It has no `residue`, no Cauchy theorem for cycles, and no homotopy invariance of contour integrals -- checked against the pin this node was written on, by searching Analysis/Complex/ and MeasureTheory/Integral/CircleIntegral.lean. EXPECTED ROUTE, and it is real work rather than assembly. Induct on P. With P empty it is Mathlib's theorem. To remove one point, cut the rectangle by the horizontal lines through `rho.im - r` and `rho.im + r` and the vertical lines through `rho.re -+ r`: eight of the nine pieces are pole-free rectangles, and the ninth is a small square around rho whose boundary integral equals the circle integral by the annulus argument. PrimeNumberTheoremAnd's ResidueCalcOnRectangles carries a version of the last step for a SIMPLE pole (ResidueTheoremOnRectangleWithSimplePole'), already ported sorry-free to Solutions/CH2.v3/ResiduePort.lean, and is worth reading before starting -- but it is not general enough to be the whole proof, since this conclusion admits any isolated singularity.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351519852
 
 ## Limitations
 
