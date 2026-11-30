@@ -3,7 +3,9 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
+import IEANTN.Nodes.Kadiri2005.v1.Conclusions
 import IEANTN.Nodes.KadiriLumley.v1.Conclusions
+import IEANTN.Nodes.Platt2017.v1.Conclusions
 
 /-!
 # Challenge: `KadiriLumley.v1`
@@ -16,11 +18,20 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_59 : KadiriLumley.v1.prime_in_interval_above_exp_59 := by
+theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_59
+    (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    KadiriLumley.v1.prime_in_interval_above_exp_59 := by
   sorry
 
-theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_60 : KadiriLumley.v1.prime_in_interval_above_exp_60 := by
+theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_60
+    (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    KadiriLumley.v1.prime_in_interval_above_exp_60 := by
   sorry
 
-theorem KadiriLumley.v1.challenge_table_2 : KadiriLumley.v1.table_2 := by
+theorem KadiriLumley.v1.challenge_table_2
+    (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    KadiriLumley.v1.table_2 := by
   sorry
