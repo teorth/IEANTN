@@ -3,23 +3,25 @@
   "conclusion": "DudekPlatt.v2.ramanujan_inequality_3915",
   "environment": {
     "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
-    "mathlib_rev": "5b1c3618759375e0ef0033d39000b1338e99f133"
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
   },
   "repository": {
-    "commit": "6eef21e70021b9b321ffea813e9054e040c33a59"
+    "commit": "3b2c6637ba6bad8ab5ba78675adc757ffc35efa7"
   },
   "run": {
-    "recorded_at": "2026-08-30T00:20:46Z",
-    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/33282062445"
+    "recorded_at": "2026-11-30T05:41:45Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46359731920"
   },
   "schema": 2,
   "solution": {
+    "dependencies": [],
     "project": "Solutions/DudekPlatt.v2"
   },
   "statement": {
     "DudekPlatt.v2.ramanujan_inequality_3915": "b5bf7a49e92a1c345e08566656c09a9c783d6a27b7d091ff6751aa29263713fd",
     "DudekPlatt.v3.criterion": "c97db9a5c2d3dc385af1f67b804e8d1fa26d309b5831e45679c3b5243fdd6aaa",
-    "DudekPlattNumerics.v2.pi_two_sided_pnt": "838ee18c962ed14d9d4cf225ab71234a6529395bb4dff2a2bb90b5bc980778b9"
+    "DudekPlattNumerics.v2.pi_lower_pnt": "f0b117d7a1e37460a584a3a49e2ca8904c6c749cf51f50fbe14e4f0162721ea7",
+    "DudekPlattNumerics.v2.pi_upper_pnt": "9dd653a2517454eecab7c08ee729cb59dfa8893f74230adabe637cfb27f763b5"
   },
   "tools": {
     "comparator": "10dd2b33dc43751af3257f4d684535375306f162",

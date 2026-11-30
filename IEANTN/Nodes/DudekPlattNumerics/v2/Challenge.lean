@@ -16,5 +16,8 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem DudekPlattNumerics.v2.challenge_pi_two_sided_pnt : DudekPlattNumerics.v2.pi_two_sided_pnt := by
+theorem DudekPlattNumerics.v2.challenge_pi_lower_pnt : DudekPlattNumerics.v2.pi_lower_pnt := by
+  sorry
+
+theorem DudekPlattNumerics.v2.challenge_pi_upper_pnt : DudekPlattNumerics.v2.pi_upper_pnt := by
   sorry

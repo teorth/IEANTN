@@ -1,0 +1,36 @@
+# `DudekPlattNumerics.v2.pi_two_sided_pnt` stated both halves of PrimeNumberTheoremAnd's two-sided
+# estimate for `pi` from `exp 3914`. PNT+ proves the lower half from `x_a = exp 3914` and the upper
+# half only from `ex_a = exp 1 * x_a = exp 3915` -- it proves `ex_a_eq` itself -- so on
+# `(exp 3914, exp 3915]` the upper half rested on nothing. The node's own note asserted that the
+# single range "is what PNT+ supports".
+#
+# Where it came from, since the reasoning is recorded in 6eef21e: the safety argument there is that
+# 1426 and -1194 are literal bounds on PNT+'s `M_a ex_a` and `m_a x_a` and that both weaken the
+# claim. That is correct about the CONSTANTS and silent about the THRESHOLD, and the
+# both-halves-from-one-point shape was carried over from `DudekPlattNumerics.v1` and `.v4`, where it
+# is sound because their constants come from one formula evaluated at that point rather than from
+# two lemmas with two thresholds. The distinction is in the lemma names: `m_a_x_a_ge_neg1194`
+# against `M_a_ex_a_le_1426`.
+#
+# EDITED IN PLACE RATHER THAN VERSIONED, on the maintainer's decision and against the usual rule.
+# The rule exists so the network records what the literature claimed; here the literature claimed
+# nothing of the kind -- the error is this repository's transcription, not PNT+'s mathematics -- so
+# a `v5` would leave behind a `v2` whose only distinguishing feature is a mistake we made. That is
+# the situation `KLN.v1` was corrected out of, and the same reasoning applies.
+#
+# Split into two conclusions rather than restated as a conjunction with two ranges, because a
+# conjunction whose halves start at different points is exactly the shape that lost the
+# distinction. `DudekPlatt.v3.criterion` already takes the two thresholds as separate arguments, so
+# nothing downstream wanted them joined.
+acknowledge:
+  - conclusion: DudekPlatt.v2.ramanujan_inequality_3915
+    effect: receipt-voided
+    reason: >-
+      Its single import `DudekPlattNumerics.v2.pi_two_sided_pnt` becomes two,
+      `pi_lower_pnt` and `pi_upper_pnt`, so the challenge's hypotheses change and the recorded
+      receipt no longer covers it. The conclusion itself is untouched and its fingerprint does not
+      move. Nothing is lost mathematically: the consumer only ever used the upper half above
+      `exp 3915` -- its solution had to weaken `exp 3915 < y` back to `exp 3914 < y` with a
+      `lt_trans` to fit the over-broad hypothesis, and that step is now gone. The rewired solution
+      typechecks against the core and audits to exactly propext, Classical.choice and Quot.sound,
+      so a re-verification is bookkeeping rather than new work. Dispatched separately.
