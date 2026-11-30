@@ -45,7 +45,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`FKS2PiFloor.v1`](FKS2PiFloor-v1.md) | computation | 1 | verified |
 | [`FKS2ThetaFloor.v1`](FKS2ThetaFloor-v1.md) | standard | 1 | verified |
 | [`FKSNumerics.v1`](FKSNumerics-v1.md) | computation | 2 | cited |
-| [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | unjustified |
+| [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | verified |
 | [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | unjustified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
