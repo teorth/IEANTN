@@ -15,9 +15,9 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 71 |
+| `lean-comparator` | 72 |
 | `literature` | 62 |
-| `none-yet` | 36 |
+| `none-yet` | 35 |
 | `numerical` | 32 |
 
 ## Nodes
@@ -116,7 +116,7 @@ adds the environment detail.
 | `FKSNumerics.v1` | stub | `psi_classical_above_e200000` | literature | 3 | - |
 | `FKSRescaling.v1` | active | `rescaled_A_exceeds_printed` | lean-comparator | 0 | - |
 | `FKSRescaling.v1` | active | `rescaled_C_is_short_of_two` | lean-comparator | 0 | - |
-| `GammaAsymptotics.v1` | awaiting-verification | `digamma_sub_log_isBigO` | none-yet | 0 | - |
+| `GammaAsymptotics.v1` | active | `digamma_sub_log_isBigO` | lean-comparator | 0 | - |
 | `GammaAsymptotics.v2` | active | `digamma_sub_log_isBigO_strip` | lean-comparator | 0 | #64 |
 | `Goldbach.v1` | active | `even_implies_odd` | lean-comparator | 0 | - |
 | `Goldbach.v1` | active | `even_and_gaps_imply_odd` | lean-comparator | 0 | - |
