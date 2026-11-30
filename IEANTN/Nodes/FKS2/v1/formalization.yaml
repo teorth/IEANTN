@@ -42,7 +42,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -85,7 +85,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -135,7 +135,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -208,7 +208,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30

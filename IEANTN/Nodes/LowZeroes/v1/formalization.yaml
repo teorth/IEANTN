@@ -42,7 +42,7 @@ conclusions:
   - id: ch2-platt-computation
     kind: numerical
     source: CH2
-    locator: proof of Proposition 7.6 (`prop:vihuela`), the low-zero computation
+    locator: proof of Proposition 7.7 (`prop:vihuela`), the low-zero computation
     note: >-
       Asserted on the authority of a computation, not of an argument. CH2 write "by a brief
       computation using the location of all rho with gamma = Im rho <= t_0 (furnished by
