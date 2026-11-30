@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | computation |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,14 +37,19 @@ def rescaled_A_exceeds_printed : Prop :=
 | Challenge | `FKSRescaling.v1.challenge_rescaled_A_exceeds_printed` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSRescaling/v1/Conclusions.lean#L27) |
 | Solution | [`Solutions/FKSRescaling.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKSRescaling.v1) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`FKSRescaling.v1.rescaled_A_exceeds_printed.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKSRescaling.v1.rescaled_A_exceeds_printed.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Proved in Solutions/FKSRescaling.v1. Stays none-yet until the verification workflow writes a receipt. The proof: R^(3/2) = R * sqrt(R), and sqrt(R) >= 2.3593707 because 2.3593707^2 <= R, so 9.22022 * R^(3/2) >= 121.0960174 > 121.096. The true value is 121.09602174..., a margin of 2.2e-5.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326758001
 
 ### `rescaled_C_is_short_of_two`
 
@@ -63,14 +68,19 @@ def rescaled_C_is_short_of_two : Prop :=
 | Challenge | `FKSRescaling.v1.challenge_rescaled_C_is_short_of_two` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSRescaling/v1/Conclusions.lean#L33) |
 | Solution | [`Solutions/FKSRescaling.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKSRescaling.v1) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`FKSRescaling.v1.rescaled_C_is_short_of_two.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKSRescaling.v1.rescaled_C_is_short_of_two.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Proved in Solutions/FKSRescaling.v1. Stays none-yet until the verification workflow writes a receipt. The proof: sqrt(R) <= 2.3593708 because R <= 2.3593708^2, so 0.8476836 * sqrt(R) <= 1.99999994 < 2. The true value is 1.99999992..., a margin of 8e-8.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326758001
 
 ## Limitations
 

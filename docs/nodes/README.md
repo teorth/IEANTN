@@ -22,6 +22,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ChebyshevNumerics.v1`](ChebyshevNumerics-v1.md) | computation | 1 | bridged |
 | [`ChebyshevNumerics.v2`](ChebyshevNumerics-v2.md) | standard | 1 | bridged |
 | [`ChengGraham2004.v1`](ChengGraham2004-v1.md) | paper | 0 | — |
+| [`ContourIntegration.v1`](ContourIntegration-v1.md) | standard | 1 | unjustified |
 | [`CotangentSeries.v1`](CotangentSeries-v1.md) | standard | 1 | verified |
 | [`DudekPlatt.v1`](DudekPlatt-v1.md) | paper | 2 | cited |
 | [`DudekPlatt.v2`](DudekPlatt-v2.md) | paper | 1 | verified, stale |
@@ -44,7 +45,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`FKS2PiFloor.v1`](FKS2PiFloor-v1.md) | computation | 1 | verified |
 | [`FKS2ThetaFloor.v1`](FKS2ThetaFloor-v1.md) | standard | 1 | verified |
 | [`FKSNumerics.v1`](FKSNumerics-v1.md) | computation | 2 | cited |
-| [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | unjustified |
+| [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | verified |
 | [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | unjustified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
@@ -109,5 +110,4 @@ Retired without a successor: out of the build and the graph, kept on disk. `pyth
 | Node | Why |
 |---|---|
 | `CH2.v4` | Not currently needed in the network. Built to supply CH2.v1's contour shift, but CH2.v1's solution uses PNT+'s own section 5 ladder machinery instead: it needs the lam < 0 branch and infinitely many trivial-zero poles, which this L-shaped, finitely-many-poles statement cannot express. Nothing imports it. Its verified receipt and solution are kept, in case a future consumer wants the statement. |
-| `ContourIntegration.v1` | Not currently needed in the network. A residue theorem for rectangles, stated once so several nodes could import it; its only consumer was CH2.v4, which is now inactive. Mathlib still lacks the statement, so this is the first thing to reactivate if a future node needs contour integration. |
 
