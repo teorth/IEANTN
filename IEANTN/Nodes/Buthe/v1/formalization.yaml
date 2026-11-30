@@ -244,16 +244,18 @@ conclusions:
       consumes the tabulated zeros themselves, and a table is not a proposition. `traced` is the value
       for exactly that, so the understatement is now visible in the graph rather than only in this note.
 
-      On p. 17 of arXiv:1511.02032v2, Büthe cites (1.7) and [14, Theorem 19] for (1.10).
-      Reference [14] is Rosser and Schoenfeld, Approximate formulas for some functions of prime
-      numbers (1962). On p. 72 their Theorem 19, eq. (4.6), gives the lower bound
-      x - 2 sqrt(x) < theta(x) on two finite ranges. Their Theorem 16, eq. (4.2), gives
-      pi(x) < li(x) for 2 <= x <= 10^8. Büthe does not explain how he uses Theorem 19.
+      The proof of Corollary 5.3 in Büthe's dissertation (p. 81) cites (5.6) on p. 78.
+      Corollary 5.1 gives theta(x) < x from 10^8 through 10^19. Equation (5.6) supplies
+      the range 0 < x <= 10^8, completing the hypothesis of the positivity implication in
+      Lemma 5.3. Büthe labels (5.6) [RS62, Theorem 19]. Its constant 2.05282, range and
+      upper bound theta(x) < x match Rosser and Schoenfeld (1962), p. 72, Theorem 18,
+      eq. (4.5). Theorem 19 gives a lower bound on theta(x) over two intervals.
+      See Büthe's dissertation at https://hdl.handle.net/20.500.11811/6448.
 
-      The recorded implication uses (1.7) and the positivity clause of Büthe's Lemma 3
-      (Buthe.v2.lemma_3_positivity) at T = 10^19. For the argument from (6.17) at a = 10,
-      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 records the corrected sign of the
-      constant (#260).
+      In arXiv:1511.02032v2, (1.7) gives x - theta(x) > 0.05 sqrt(x) on [1, 10^19],
+      including the range below 10^7 checked directly on p. 15. Applying the positivity
+      clause of Lemma 3 at T = 10^19 gives (1.10) on [2, 10^19]. Thus the citation to
+      [14, Theorem 19] on p. 17 is redundant in this deduction.
   designated: buthe-paper
 - id: table_1_interval_bounds
   declaration: Buthe.v1.table_1_interval_bounds

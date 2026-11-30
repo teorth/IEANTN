@@ -93,10 +93,10 @@ conclusions:
       Büthe applies (6.17) at a = 10 in the proof of this clause. For 10 <= x <= T,
       x - theta(x) > 0 makes the endpoint term positive and the integral nonnegative.
       The constant enters as -A(10), whose corrected sign is recorded in
-      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 (#260). The range 2 <= x <= 10
-      is covered, for example, by Rosser and Schoenfeld (1962), p. 72, Theorem 16, eq. (4.2).
-      Büthe cites Theorem 19 in the final sentence about (1.10).
-      Theorem 19 bounds theta(x) from below on two finite ranges.
+      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 (#260). On p. 81 of his dissertation
+      Büthe treats [2, 10] separately in the proof of Lemma 5.3. The Rosser-Schoenfeld
+      citation appears in the ensuing application, Corollary 5.3, to establish the
+      small-x theta hypothesis. See the note on Buthe.v1.theorem_2_li_gt_pi.
   designated: unjustified
 
 sources:

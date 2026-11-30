@@ -102,17 +102,16 @@ noncomputable def lemma_3_bounds : Prop :=
 /-- **Lemma 3, the positivity clause.** For every `T`, if `t − θ(t) > 0` throughout `[2, T]` then
 `li(t) − π(t) > 0` throughout `[2, T]`.
 
-Taking `T = 10¹⁹`, (1.7) supplies the hypothesis and (1.10) is the conclusion on `[2, 10¹⁹]`.
-Büthe cites [14, Theorem 19] for (1.10) on p. 17 of arXiv:1511.02032v2. In Rosser and
-Schoenfeld (1962), p. 72, Theorem 19 is (4.6), the bound `x − 2√x < θ(x)` for
-`0 < x ≤ 1420.9` and `1423 ≤ x ≤ 10⁸`. Büthe gives no intermediate step for that citation.
+In Büthe's dissertation, Corollary 5.3 (p. 81) cites (5.6) to establish `θ(x) < x` up to `10⁸`
+before applying this implication. In arXiv:1511.02032v2, (1.7) supplies the hypothesis on the
+whole interval. Taking `T = 10¹⁹` gives (1.10).
 
 For the positivity clause itself, Büthe takes `a = 10` in (6.17). For `10 ≤ x ≤ T`,
 `li(x) − π(x)` is the sum of `(x − θ(x))/log x`, the integral of
 `(t − θ(t))/(t log²t)` from 10 to `x`, and `−A(10)`. The first term is positive by
 hypothesis, the integral is nonnegative, and `−A(10) > 0.1` is the corrected bound recorded in
-`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`. For `2 ≤ x ≤ 10` one can use
-Rosser and Schoenfeld's Theorem 16, eq. (4.2), which gives `π(x) < li(x)` through `10⁸`. -/
+`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`. Büthe treats `[2, 10]` separately in the
+dissertation's proof of Lemma 5.3. -/
 def lemma_3_positivity : Prop :=
   ∀ T : ℝ, (∀ t : ℝ, 2 ≤ t → t ≤ T → 0 < t - Chebyshev.theta t) →
     ∀ t : ℝ, 2 ≤ t → t ≤ T → 0 < li t - primeCounting t
