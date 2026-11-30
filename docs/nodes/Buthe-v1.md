@@ -59,7 +59,7 @@ def theorem_2_theta : Prop :=
 | Lean name | `Buthe.v1.theorem_2_theta` |
 | Challenge | `Buthe.v1.challenge_theorem_2_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L39) |
-| Evidence | cited (`literature`) |
+| Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to) |
 | Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi) |
@@ -172,20 +172,27 @@ def theorem_2_li_gt_pi : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L74) |
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
-| Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`Buthe.v2.lemma_3_positivity`](Buthe-v2.md#lemma_3_positivity), [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](ButheNumerics-v1.md#lemma_3_constant_gt_at_10) |
+| Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`Buthe.v2.lemma_3_positivity`](Buthe-v2.md#lemma_3_positivity), [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) |
 | Assumed by | nothing yet |
 
 **Justification `buthe-paper`** — **designated** — literature, Theorem 2, equation (1.10)
 
-> Asserted on the authority of the paper, transcribed from arXiv:1511.02032v2. Note the estimate is against li, the un-offset logarithmic integral, not Li; the two differ by li(2) = 1.045..., which is far from negligible at this precision. Imports: Buthe states that the algorithm 'has been implemented and used to calculate analytic bounds for x <= 10^19, using the zeros with imaginary part up to 10^11, whose calculation has been reported in [5]' -- Franke, Kleinjung, Buthe and Jost, recorded as FKBJ.v1. That is the only external input Theorem 2 has; the analytic method is the paper's own. The edge understates the dependency, because the algorithm consumes the tabulated zeros themselves and the network can only state their consequence; see FKBJ.v1's limitations. Audited against arXiv:1511.02032v2 on 2026-08-26 and confirmed exact: all six equations of Theorem 2 match in constant, threshold and strictness, and the vocabulary matches the paper's own (1.4) -- li is the principal-value integral from 0, pi* is the Riemann prime-counting function. Reclassified from `identified` to `traced`: the edge to FKBJ.v1 is real, but as the note above says it understates the dependency -- the algorithm consumes the tabulated zeros themselves, and a table is not a proposition. `traced` is the value for exactly that, so the understatement is now visible in the graph rather than only in this note. DERIVATION, read from the paper's own proof: "The bound (1.10) follows from (1.7) and [14, Theorem 19]." Not computed either. (1.7) is recorded as an import. Reference [14] is Rosser and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1 is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node. But it turns out not to be needed as an edge: Lemma 3's own "Furthermore" clause, Buthe.v2.lemma_3_positivity, has exactly the shape (1.7) => (1.10) requires, and Buthe proves it by taking a = 10 in (6.17) using ButheNumerics.v1.lemma_3_constant_gt_at_10. So the inputs are all nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or a step inside that clause has not been determined here, and is worth settling.
+> Asserted on the authority of the paper, transcribed from arXiv:1511.02032v2. Note the estimate is against li, the un-offset logarithmic integral, not Li; the two differ by li(2) = 1.045..., which is far from negligible at this precision. Imports: Buthe states that the algorithm 'has been implemented and used to calculate analytic bounds for x <= 10^19, using the zeros with imaginary part up to 10^11, whose calculation has been reported in [5]' -- Franke, Kleinjung, Buthe and Jost, recorded as FKBJ.v1. That is the only external input Theorem 2 has; the analytic method is the paper's own. The edge understates the dependency, because the algorithm consumes the tabulated zeros themselves and the network can only state their consequence; see FKBJ.v1's limitations. Audited against arXiv:1511.02032v2 on 2026-08-26 and confirmed exact: all six equations of Theorem 2 match in constant, threshold and strictness, and the vocabulary matches the paper's own (1.4) -- li is the principal-value integral from 0, pi* is the Riemann prime-counting function. Reclassified from `identified` to `traced`: the edge to FKBJ.v1 is real, but as the note above says it understates the dependency -- the algorithm consumes the tabulated zeros themselves, and a table is not a proposition. `traced` is the value for exactly that, so the understatement is now visible in the graph rather than only in this note. DERIVATION, read from the paper's own proof: "The bound (1.10) follows from (1.7) and [14, Theorem 19]." Not computed either. (1.7) is recorded as an import. Reference [14] is Rosser and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1 is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node. But it turns out not to be needed as an edge: Lemma 3's own "Furthermore" clause, Buthe.v2.lemma_3_positivity, has exactly the shape (1.7) => (1.10) requires, and Buthe proves it by taking a = 10 in (6.17). The inequality that step needs is ButheNumerics.v3.neg_lemma_3_constant_gt_at_10, 0.1 < li(10) - pi(10) - (10 - theta(10))/log 10; the version the paper prints, ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). So the inputs are all nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or a step inside that clause has not been determined here, and is worth settling.
 
 ### `table_1_interval_bounds`
 
-**Table 1 / Equation (6.2).** If `(x, M⁻, M⁺)` is a row of Table 1, then
+**Table 1.** If `(x, M⁻, M⁺)` is a row of Table 1, then
 `M⁻ ≤ (t − ψ(t)) / √t ≤ M⁺` for every `t ∈ [x, 2x]`.
 
 This is the claim *about* `Tables.lean`, the same shape as PNT+'s `eq_6_2`. The last row's
 `2x` exceeds `10¹⁹`; the table still records it because that is what the paper prints.
+
+What the rows claim is fixed by the table's **caption** — "Upper and lower bounds `M_ψ^±(x)` for
+`(t − ψ(t))/√t` in `[x, 2x]`" — which carries no equation number. This docstring previously called
+the conclusion "Table 1 / Equation (6.2)". That was wrong: (6.2) is the paper's
+Eratosthenes-sieve bound `−0.8 ≤ R_ψ(t) ≤ 0.81` on `100 ≤ t ≤ 5·10¹⁰`, which is
+`ButheNumerics.v1.eq_6_2`, a different claim stated in the text beside the table. See issue
+#271.
 
 ```lean
 def table_1_interval_bounds : Prop :=
@@ -199,15 +206,15 @@ def table_1_interval_bounds : Prop :=
 |---|---|
 | Lean name | `Buthe.v1.table_1_interval_bounds` |
 | Challenge | `Buthe.v1.challenge_table_1_interval_bounds` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L82) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L89) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `buthe-paper`** — **designated** — literature, Table 1, Equation (6.2)
+**Justification `buthe-paper`** — **designated** — literature, Table 1 and its caption, "Upper and lower bounds M_psi^pm(x) for (t - psi(t))/sqrt(t) in [x, 2x]"
 
-> Asserted on the authority of the paper. The entries are in Tables.lean, copied from the PNT+ transcription of Table 1 (31 rows) and checked at the first and last printed blocks. Equation (6.2) is the paper's own reading of the table: each row (x, M-, M+) bounds (t - psi(t))/sqrt(t) on [x, 2x]. No external node is an input; the table is Buthe's computation.
+> Asserted on the authority of the paper. The entries are in Tables.lean, copied from the PNT+ transcription of Table 1 (31 rows) and checked at the first and last printed blocks. What each row (x, M-, M+) claims -- a bound on (t - psi(t))/sqrt(t) on [x, 2x] -- is fixed by the table's CAPTION, which carries no equation number. No external node is an input; the table is Buthe's computation. This locator previously read "Table 1, Equation (6.2)", which misnamed the source: in arXiv:1511.02032v2 (6.2) is a different claim, the Eratosthenes-sieve bound -0.8 <= R_psi(t) <= 0.81 for 100 <= t <= 5e10, and it is stated in the text alongside the table rather than being a reading of it. ButheNumerics.v1.eq_6_2 uses (6.2) in the paper's sense, so the two nodes previously disagreed about what (6.2) was. Checked first hand against the arXiv LaTeX source, where the label e:psi-bounds-eratosthenes sits on the sieve bound. See issue #271.
 
 ### `table_2_interval_bounds`
 
@@ -230,7 +237,7 @@ def table_2_interval_bounds : Prop :=
 |---|---|
 | Lean name | `Buthe.v1.table_2_interval_bounds` |
 | Challenge | `Buthe.v1.challenge_table_2_interval_bounds` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L94) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L101) |
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |

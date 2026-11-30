@@ -41,11 +41,11 @@ Mossinghoff–Trudgian's title, and BKLNW's own proof contradicts its displayed 
 | `Platt2015.v1` | Platt, *Computing π(x) Analytically* | [arXiv:1203.5712](https://arxiv.org/abs/1203.5712); Math. Comp. **84** (2015) 1521–1535 | LaTeX source only, under `source/` |
 | `Trudgian2011.v1` | Trudgian, *Improvements to Turing's method* | Math. Comp. **80** (2011) no. 276, 2259–2279 | `Trudgian2011-improvements-turing.pdf` |
 | `Brown1967.v1` | Brown, *On the error in reconstructing a non-bandlimited function…* | J. Math. Anal. Appl. **18** (1967) 75–84 | `Brown1967-bandpass-sampling-error.pdf` |
-| — | Patel, *An Explicit Upper Bound for \|ζ(1+it)\|* | [arXiv:2009.00769](https://arxiv.org/abs/2009.00769); Indag. Math. (N.S.) **33** (2022) 1012–1032 | LaTeX source; Footnote 3 verifies `Hiary2016.v1`'s correction |
+| `Patel2020.v1` | Patel, *An Explicit Upper Bound for \|ζ(1+it)\|* | [arXiv:2009.00769](https://arxiv.org/abs/2009.00769); Indag. Math. (N.S.) **33** (2022) 1012–1032 | LaTeX source; Footnote 3 verifies `Hiary2016.v1`'s correction |
 | — | Platt–Trudgian, *An improved explicit bound on \|ζ(1/2+it)\|* | J. Number Theory **147** (2015) 842–851 | `PlattTrudgian2015-improved-zeta-half.pdf` |
 | — | Rosser, *Explicit bounds for some functions of prime numbers* | Amer. J. Math. **63** (1941) 211–232 | `Rosser1941-explicit-bounds.pdf` — FKBJ's Theorem 2.1 |
 | `RosserSchoenfeld.v1` | Rosser–Schoenfeld, *Sharper bounds for θ(x) and ψ(x)* | Math. Comp. **29** (1975) 243–269 | `RosserSchoenfeld1975-sharper-bounds.pdf` |
-| — | Dudek–Platt, *On solving a curious inequality of Ramanujan* | [doi:10.1080/10586458.2014.990118](https://doi.org/10.1080/10586458.2014.990118), *Exp. Math.* **24** (2015) no. 3, 289–294 | `DudekPlatt2015-ramanujan-inequality.pdf`. Held ahead of the node in [#54](https://github.com/teorth/IEANTN/issues/54). **Theorem 1.2 gives `x ≥ exp(9658)` unconditionally**, where `PrimeNumberTheoremAnd` proves `exp(3915)` — the paper is the authority for a `literature` conclusion, so a node citing it must state `exp(9658)` |
+| `DudekPlatt.v1`, `DudekPlatt.v2`, `DudekPlatt.v3`, `DudekPlatt.v4` | Dudek–Platt, *On solving a curious inequality of Ramanujan* | [doi:10.1080/10586458.2014.990118](https://doi.org/10.1080/10586458.2014.990118), *Exp. Math.* **24** (2015) no. 3, 289–294 | `DudekPlatt2015-ramanujan-inequality.pdf`. Held ahead of the node in [#54](https://github.com/teorth/IEANTN/issues/54). **Theorem 1.2 gives `x ≥ exp(9658)` unconditionally**, where `PrimeNumberTheoremAnd` proves `exp(3915)` — the paper is the authority for a `literature` conclusion, so a node citing it must state `exp(9658)` |
 | `Dusart2018.v1` | Dusart, *Explicit estimates of some functions over primes* | [doi:10.1007/s11139-016-9839-4](https://doi.org/10.1007/s11139-016-9839-4) | `Dusart2018-explicit-estimates-published.pdf` |
 | `ChengGraham2004.v1` | Cheng–Graham, *Explicit estimates for the Riemann zeta function* | Rocky Mt. J. Math. **34** (2004) 1261–1280 | `ChengGraham2004-explicit-zeta.pdf` |
 
@@ -104,7 +104,7 @@ Not on arXiv, or not found there. Each blocks a specific piece of work.
 |---|---|---|
 | Kadiri–Lumley–Ng, *Bounding ψ(x) with zero-density*, preprint | Cited by FKS as [19]. Appears not to be publicly available, and not listed on the authors' pages. **Not** an input — the lemma attributed to it is proved in FKS itself — so this is for completeness rather than to unblock anything. | nothing |
 | Kadiri–Lumley, *Short effective intervals containing primes*, Integers **14** (2014), Paper No. A61 | `KadiriLumley.v1.table_2` states every row of Table 2, read from arXiv:1407.7902 and checked row by row against the published version, which is open access at the Integers site. All twenty Δ agree. The constants 1946282821 and 1966196911 are confirmed as the rows at log x₀ = 59 and 60. One discrepancy found and recorded in the node's limitations: the proof of Corollary 1.2 cites Table 2 for Δ = 1 966 090 061 at x = e⁶⁰, where the table and the corollary's own statement both give 1 966 196 911. | — |
-| Ramaré–Saouter, *Short effective intervals containing primes*, J. Number Theory **98** (2003) 10–33 | `RamareSaouter2003.v1` cites its Corollary 1 from PNT+'s transcription. What the result assumes — which zero-free region, which height — is unrecorded, which is why that node's `imports_status` is `undetermined`. | tracing `RamareSaouter2003.v1`'s inputs |
+| Ramaré–Saouter, *Short effective intervals containing primes*, J. Number Theory **98** (2003) 10–33 | `RamareSaouter2003.v1` states its **Theorem 3** (p. 13) — not its Corollary 1, which is the odd-Goldbach range `Goldbach.v1` cites. Read first hand from the published article, free at [the first author's page](https://ramare-olivier.github.io/Maths/gap.pdf). Inputs traced from it: RH up to `T₀ = 3.3·10⁹` in the numerical applications (Wedeniwski), *no* zero-free region ("for so small `x`'s, the infinite zero-free region is of course of no use", p. 12), and an algorithmic prime-gap search. `imports_status` is now `traced`. | — |
 | Richstein, *Verifying the Goldbach conjecture up to 4·10¹⁴*, Math. Comp. **70** (2001) 1745–1749 | `Richstein2001.v1` records the verification on citation. Wanted only to read the statement at the source; the computation itself cannot be rechecked here either way. | nothing |
 | Oliveira e Silva–Herzog–Pardi, *Empirical verification of the even Goldbach conjecture…*, Math. Comp. **83** (2014) 2033–2060 | `OliveiraESilva2014.v1` records the verification on citation, and the paper's prime-gap computation is a natural second conclusion nobody can state without it. | a prime-gap conclusion on `OliveiraESilva2014.v1` |
 
@@ -126,7 +126,7 @@ and hoping the author name is unique.
 Two caveats. Source is the **arXiv** version, which is not always the published one: `Kadiri2005`
 gives `5.70176` on arXiv and `5.69693` in Acta Arith., and `FKS`'s tables differ between preprint
 and JMAA. Where a node cites the published version, the PDF is still the authority. And the papers
-with no arXiv entry — Rosser–Schoenfeld, Dusart 2018, Cheng–Graham, FKBJ, Platt 2015, Kadiri's
+with no arXiv entry — Rosser–Schoenfeld, Dusart 2018, Cheng–Graham, FKBJ, Kadiri's
 published version — have no source to read.
 
 ## Adding to the library

@@ -1,0 +1,32 @@
+{
+  "challenge": "Schoenfeld1976Numerics.v1.challenge_psi_error_b23",
+  "conclusion": "Schoenfeld1976Numerics.v1.psi_error_b23",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "821a0ffc4835447607c9fb148eabebefb7a010d1"
+  },
+  "run": {
+    "recorded_at": "2026-11-30T01:49:34Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46326771688"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Schoenfeld1976Numerics.v1"
+  },
+  "statement": {
+    "Schoenfeld1976Numerics.v1.psi_error_b23": "f5b5b91426cd753d4d0681903e1a215cfe095c47c9f438f6196ac220a219cbe5",
+    "ZetaZeroLocations.v1.count_0_1000": "83278ac6943e86e23d288128f1ec0f04626b277bf32d9f7d5a3e17cae8216fa6",
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375",
+    "ZetaZeroLocations.v1.unique_0_1000": "93445e345535b1379fa136b7446c7346306021c31947f9f5a3654651cc98b73d"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

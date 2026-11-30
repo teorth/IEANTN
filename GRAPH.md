@@ -59,17 +59,21 @@ graph LR
   NBKLNW_2e_v2["<b>BKLNW.v2</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NBKLNWNumerics_2e_v1["<b>BKLNWNumerics.v1</b><br/>2 claims<br/><i>weakest: computation</i>"]
   NBrown1967_2e_v1["<b>Brown1967.v1</b><br/><i>nothing stated yet</i>"]
-  NButhe_2e_v1["<b>Buthe.v1</b><br/>8 claims<br/><i>weakest: cited</i>"]
-  NButhe_2e_v2["<b>Buthe.v2</b><br/>2 claims<br/><i>weakest: unjustified</i>"]
-  NButhe2016_2e_v1["<b>Buthe2016.v1</b><br/>6 claims<br/><i>weakest: cited</i>"]
-  NButheNumerics_2e_v1["<b>ButheNumerics.v1</b><br/>5 claims<br/><i>weakest: computation</i>"]
+  NButhe_2e_v1["<b>Buthe.v1</b><br/>8 claims<br/><i>weakest: refuted</i>"]
+  NButhe_2e_v2["<b>Buthe.v2</b><br/>2 claims<br/><i>weakest: refuted</i>"]
+  NButhe2016_2e_v1["<b>Buthe2016.v1</b><br/>6 claims<br/><i>weakest: refuted</i>"]
+  NButheNumerics_2e_v1["<b>ButheNumerics.v1</b><br/>5 claims<br/><i>weakest: refuted</i>"]
+  NButheNumerics_2e_v2["<b>ButheNumerics.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NButheNumerics_2e_v3["<b>ButheNumerics.v3</b><br/>1 claim<br/><i>weakest: computation</i>"]
   NCH2_2e_v1["<b>CH2.v1</b><br/>4 claims<br/><i>weakest: verified</i>"]
   NCH2_2e_v2["<b>CH2.v2</b><br/>2 claims<br/><i>weakest: verified, stale</i>"]
   NCH2_2e_v3["<b>CH2.v3</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NChebyshev_2e_v1["<b>Chebyshev.v1</b><br/>5 claims<br/><i>weakest: verified</i>"]
-  NChebyshevNumerics_2e_v1["<b>ChebyshevNumerics.v1</b><br/>1 claim<br/><i>weakest: computation</i>"]
+  NChebyshevNumerics_2e_v1["<b>ChebyshevNumerics.v1</b><br/>1 claim<br/><i>weakest: bridged</i>"]
+  NChebyshevNumerics_2e_v2["<b>ChebyshevNumerics.v2</b><br/>1 claim<br/><i>weakest: bridged</i>"]
   NChengGraham2004_2e_v1["<b>ChengGraham2004.v1</b><br/><i>nothing stated yet</i>"]
-  NCotangentSeries_2e_v1["<b>CotangentSeries.v1</b><br/>1 claim<br/><i>weakest: unjustified</i>"]
+  NContourIntegration_2e_v1["<b>ContourIntegration.v1</b><br/>1 claim<br/><i>weakest: unjustified</i>"]
+  NCotangentSeries_2e_v1["<b>CotangentSeries.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NDudekPlatt_2e_v1["<b>DudekPlatt.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NDudekPlatt_2e_v2["<b>DudekPlatt.v2</b><br/>1 claim<br/><i>weakest: verified, stale</i>"]
   NDudekPlatt_2e_v3["<b>DudekPlatt.v3</b><br/>1 claim<br/><i>weakest: verified, stale</i>"]
@@ -84,11 +88,15 @@ graph LR
   NFKS_2e_v1["<b>FKS.v1</b><br/>4 claims<br/><i>weakest: cited</i>"]
   NFKS_2e_v2["<b>FKS.v2</b><br/>2 claims<br/><i>weakest: bridged</i>"]
   NFKS_2e_v3["<b>FKS.v3</b><br/>2 claims<br/><i>weakest: verified</i>"]
-  NFKS2_2e_v1["<b>FKS2.v1</b><br/>4 claims<br/><i>weakest: verified, stale</i>"]
+  NFKS2_2e_v1["<b>FKS2.v1</b><br/>4 claims<br/><i>weakest: verified, drifted</i>"]
   NFKS2_2e_v2["<b>FKS2.v2</b><br/>2 claims<br/><i>weakest: verified, stale</i>"]
-  NFKS2Numerics_2e_v1["<b>FKS2Numerics.v1</b><br/>5 claims<br/><i>weakest: computation</i>"]
+  NFKS2NuAsymp_2e_v1["<b>FKS2NuAsymp.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
+  NFKS2Numerics_2e_v1["<b>FKS2Numerics.v1</b><br/>5 claims<br/><i>weakest: refuted</i>"]
+  NFKS2PiFloor_2e_v1["<b>FKS2PiFloor.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NFKS2ThetaFloor_2e_v1["<b>FKS2ThetaFloor.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NFKSNumerics_2e_v1["<b>FKSNumerics.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
-  NGammaAsymptotics_2e_v1["<b>GammaAsymptotics.v1</b><br/>1 claim<br/><i>weakest: unjustified</i>"]
+  NFKSRescaling_2e_v1["<b>FKSRescaling.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
+  NGammaAsymptotics_2e_v1["<b>GammaAsymptotics.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NGammaAsymptotics_2e_v2["<b>GammaAsymptotics.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NGoldbach_2e_v1["<b>Goldbach.v1</b><br/>6 claims<br/><i>weakest: verified</i>"]
   NHiary2016_2e_v1["<b>Hiary2016.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
@@ -115,18 +123,26 @@ graph LR
   NRosserSchoenfeld_2e_v1["<b>RosserSchoenfeld.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NRosserSchoenfeld_2e_v2["<b>RosserSchoenfeld.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NRosserSchoenfeld1962_2e_v1["<b>RosserSchoenfeld1962.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v2["<b>RosserSchoenfeld1962.v2</b><br/>2 claims<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v3["<b>RosserSchoenfeld1962.v3</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v4["<b>RosserSchoenfeld1962.v4</b><br/>2 claims<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v5["<b>RosserSchoenfeld1962.v5</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v6["<b>RosserSchoenfeld1962.v6</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v7["<b>RosserSchoenfeld1962.v7</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NRosserSchoenfeld1962_2e_v8["<b>RosserSchoenfeld1962.v8</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NSchoenfeld1976_2e_v1["<b>Schoenfeld1976.v1</b><br/>8 claims<br/><i>weakest: cited</i>"]
-  NSchoenfeld1976Numerics_2e_v1["<b>Schoenfeld1976Numerics.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
+  NSchoenfeld1976Numerics_2e_v1["<b>Schoenfeld1976Numerics.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NTrudgian2011_2e_v1["<b>Trudgian2011.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NWedeniwski_2e_v1["<b>Wedeniwski.v1</b><br/>1 claim<br/><i>weakest: asserted</i>"]
   NZeroCount_2e_v1["<b>ZeroCount.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
+  NZeroCountOpen_2e_v1["<b>ZeroCountOpen.v1</b><br/>3 claims<br/><i>weakest: verified</i>"]
   NZeroFreeHeight_2e_v1["<b>ZeroFreeHeight.v1</b><br/>1 claim<br/><i>weakest: verified, stale</i>"]
   NZetaHadamard_2e_v1["<b>ZetaHadamard.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NZetaLogDeriv_2e_v1["<b>ZetaLogDeriv.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NZetaLogDerivValues_2e_v1["<b>ZetaLogDerivValues.v1</b><br/>5 claims<br/><i>weakest: computation</i>"]
   NZetaZeroLocations_2e_v1["<b>ZetaZeroLocations.v1</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
   NZetaZeroLocations_2e_v10["<b>ZetaZeroLocations.v10</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v11["<b>ZetaZeroLocations.v11</b><br/>2 claims<br/><i>weakest: unjustified</i>"]
+  NZetaZeroLocations_2e_v11["<b>ZetaZeroLocations.v11</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NZetaZeroLocations_2e_v2["<b>ZetaZeroLocations.v2</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
   NZetaZeroLocations_2e_v3["<b>ZetaZeroLocations.v3</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
   NZetaZeroLocations_2e_v4["<b>ZetaZeroLocations.v4</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
@@ -146,7 +162,8 @@ graph LR
   NButhe_2e_v2 -->|2| NButhe_2e_v1
   NButhe2016_2e_v1 -->|2| NBKLNW_2e_v1
   NButhe2016_2e_v1 --> NBKLNWNumerics_2e_v1
-  NButheNumerics_2e_v1 -->|3| NButhe_2e_v1
+  NButheNumerics_2e_v1 -->|2| NButhe_2e_v1
+  NButheNumerics_2e_v3 --> NButhe_2e_v1
   NCH2_2e_v2 -->|4| NCH2_2e_v1
   NChebyshevNumerics_2e_v1 --> NChebyshev_2e_v1
   NCotangentSeries_2e_v1 -->|2| NCH2_2e_v1
@@ -160,7 +177,8 @@ graph LR
   NFKBJ_2e_v1 -->|6| NButhe_2e_v1
   NFKS_2e_v1 -->|4| NFKS2_2e_v1
   NFKS2_2e_v2 -->|7| NFKS2_2e_v1
-  NFKS2Numerics_2e_v1 -->|15| NFKS2_2e_v1
+  NFKS2NuAsymp_2e_v1 -->|4| NFKS2_2e_v1
+  NFKS2Numerics_2e_v1 -->|11| NFKS2_2e_v1
   NFKSNumerics_2e_v1 -->|4| NFKS_2e_v3
   NGammaAsymptotics_2e_v2 -->|2| NCH2_2e_v1
   NHiary2016_2e_v1 --> NKLN_2e_v1
@@ -168,6 +186,7 @@ graph LR
   NKLN_2e_v1 -->|2| NFKS_2e_v2
   NKLN_2e_v1 --> NFKSNumerics_2e_v1
   NKLN_2e_v1 -->|2| NPlattTrudgian2021_2e_v1
+  NKadiri2005_2e_v1 -->|3| NKadiriLumley_2e_v1
   NKadiri2005_2e_v1 -->|2| NMT_2e_v1
   NKadiriLumley_2e_v1 -->|2| NGoldbach_2e_v1
   NMT_2e_v1 -->|2| NFKS_2e_v1
@@ -180,6 +199,7 @@ graph LR
   NOliveiraESilva2014_2e_v1 -->|2| NGoldbach_2e_v1
   NPlatt2015_2e_v1 --> NMT_2e_v1
   NPlatt2017_2e_v1 --> NKLN_2e_v1
+  NPlatt2017_2e_v1 -->|3| NKadiriLumley_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NCH2_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NFKS_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NFKS_2e_v2
@@ -192,9 +212,15 @@ graph LR
   NRamareSaouter2003_2e_v1 -->|3| NGoldbach_2e_v1
   NRichstein2001_2e_v1 --> NGoldbach_2e_v1
   NRosserSchoenfeld_2e_v1 --> NKadiri2005_2e_v1
+  NRosserSchoenfeld1962_2e_v1 -->|2| NRosserSchoenfeld1962_2e_v2
+  NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v3
+  NRosserSchoenfeld1962_2e_v1 -->|2| NRosserSchoenfeld1962_2e_v4
+  NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v5
+  NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v6
   NTrudgian2011_2e_v1 --> NPlatt2017_2e_v1
   NWedeniwski_2e_v1 --> NKadiri2005_2e_v1
   NZeroCount_2e_v1 -->|4| NCH2_2e_v1
+  NZeroCount_2e_v1 -->|2| NZeroCountOpen_2e_v1
   NZetaHadamard_2e_v1 -->|2| NCH2_2e_v1
   NZetaLogDeriv_2e_v1 -->|2| NCH2_2e_v1
   NZetaLogDerivValues_2e_v1 -->|8| NCH2_2e_v1
@@ -209,12 +235,19 @@ graph LR
   NZetaZeroLocations_2e_v7 -->|2| NZetaZeroLocations_2e_v11
   NZetaZeroLocations_2e_v8 -->|2| NZetaZeroLocations_2e_v11
   NZetaZeroLocations_2e_v9 -->|2| NZetaZeroLocations_2e_v11
+  NZetaZeroes_2e_v1 -->|6| NZeroCountOpen_2e_v1
+  NButheNumerics_2e_v2 ==>|bridge| NButheNumerics_2e_v1
   NDudekPlatt_2e_v4 ==>|bridge| NDudekPlatt_2e_v1
   NDudekPlattNumerics_2e_v4 ==>|bridge| NDudekPlattNumerics_2e_v3
   NFKS_2e_v1 ==>|bridge| NFKS_2e_v2
+  NFKS2PiFloor_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
+  NFKS2ThetaFloor_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
+  NFKSRescaling_2e_v1 ==>|bridge| NFKS_2e_v1
   NLcm_2e_v2 ==>|bridge| NLcm_2e_v1
   NPlatt2017_2e_v1 ==>|bridge| NPlatt2015_2e_v1
   NPlatt2017_2e_v1 ==>|bridge| NWedeniwski_2e_v1
+  NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v1
+  NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v2
   NZetaZeroLocations_2e_v1 ==>|bridge| NLowZeroes_2e_v1
   style NBKLNW_2e_v1 stroke-dasharray: 8 4;
   style NBKLNWNumerics_2e_v1 stroke-dasharray: 8 4;
@@ -230,25 +263,27 @@ graph LR
   style NFKS_2e_v2 stroke-dasharray: 8 4;
   style NFKSNumerics_2e_v1 stroke-dasharray: 8 4;
   style NHiary2016_2e_v1 stroke-dasharray: 8 4;
-  style NKadiriLumley_2e_v1 stroke-dasharray: 2 3;
+  style NKadiriLumley_2e_v1 stroke-dasharray: 8 4;
   style NMTY_2e_v1 stroke-dasharray: 8 4;
   style NPatel2020_2e_v1 stroke-dasharray: 8 4;
   style NPlatt2015_2e_v1 stroke-dasharray: 8 4;
   style NPlatt2017_2e_v1 stroke-dasharray: 8 4;
   style NPlattTrudgian_2e_v1 stroke-dasharray: 8 4;
   style NPrimesBetweenCubes_2e_v1 stroke-dasharray: 8 4;
-  style NRamareSaouter2003_2e_v1 stroke-dasharray: 2 3;
+  style NRamareSaouter2003_2e_v1 stroke-dasharray: 8 4;
   style NRosserSchoenfeld_2e_v1 stroke-dasharray: 2 3;
   style NSchoenfeld1976_2e_v1 stroke-dasharray: 8 4;
   style NTrudgian2011_2e_v1 stroke-dasharray: 2 3;
   style NWedeniwski_2e_v1 stroke-dasharray: 2 3;
-  class NBrown1967_2e_v1,NButhe_2e_v2,NChengGraham2004_2e_v1,NCotangentSeries_2e_v1,NGammaAsymptotics_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
+  class NButhe_2e_v1,NButhe_2e_v2,NButhe2016_2e_v1,NButheNumerics_2e_v1,NFKS2Numerics_2e_v1 refuted;
+  class NBrown1967_2e_v1,NChengGraham2004_2e_v1,NContourIntegration_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
+  class NFKS2_2e_v1 lean_2d_comparator_2d_drifted;
   class NWedeniwski_2e_v1 asserted;
-  class NBKLNW_2e_v1,NBKLNW_2e_v2,NButhe_2e_v1,NButhe2016_2e_v1,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NSchoenfeld1976Numerics_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
-  class NBKLNWNumerics_2e_v1,NButheNumerics_2e_v1,NChebyshevNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NFKS2Numerics_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
-  class NFKS_2e_v2 bridged;
-  class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v1,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
-  class NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroes_2e_v1 lean_2d_comparator;
+  class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
+  class NBKLNWNumerics_2e_v1,NButheNumerics_2e_v3,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
+  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
+  class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
+  class NButheNumerics_2e_v2,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSRescaling_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NSchoenfeld1976Numerics_2e_v1,NZeroCountOpen_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
   click NBKLNW_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v2.md" _blank
   click NBKLNWNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNWNumerics-v1.md" _blank
@@ -256,11 +291,15 @@ graph LR
   click NButhe_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe-v2.md" _blank
   click NButhe2016_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016-v1.md" _blank
   click NButheNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v1.md" _blank
+  click NButheNumerics_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v2.md" _blank
+  click NButheNumerics_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v3.md" _blank
   click NCH2_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v1.md" _blank
   click NCH2_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v2.md" _blank
   click NCH2_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v3.md" _blank
   click NChebyshev_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Chebyshev-v1.md" _blank
   click NChebyshevNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ChebyshevNumerics-v1.md" _blank
+  click NChebyshevNumerics_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ChebyshevNumerics-v2.md" _blank
+  click NContourIntegration_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ContourIntegration-v1.md" _blank
   click NCotangentSeries_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CotangentSeries-v1.md" _blank
   click NDudekPlatt_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/DudekPlatt-v1.md" _blank
   click NDudekPlatt_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/DudekPlatt-v2.md" _blank
@@ -278,8 +317,12 @@ graph LR
   click NFKS_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS-v3.md" _blank
   click NFKS2_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2-v1.md" _blank
   click NFKS2_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2-v2.md" _blank
+  click NFKS2NuAsymp_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2NuAsymp-v1.md" _blank
   click NFKS2Numerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2Numerics-v1.md" _blank
+  click NFKS2PiFloor_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2PiFloor-v1.md" _blank
+  click NFKS2ThetaFloor_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKS2ThetaFloor-v1.md" _blank
   click NFKSNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKSNumerics-v1.md" _blank
+  click NFKSRescaling_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/FKSRescaling-v1.md" _blank
   click NGammaAsymptotics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/GammaAsymptotics-v1.md" _blank
   click NGammaAsymptotics_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/GammaAsymptotics-v2.md" _blank
   click NGoldbach_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Goldbach-v1.md" _blank
@@ -307,11 +350,19 @@ graph LR
   click NRosserSchoenfeld_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld-v1.md" _blank
   click NRosserSchoenfeld_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld-v2.md" _blank
   click NRosserSchoenfeld1962_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v1.md" _blank
+  click NRosserSchoenfeld1962_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v2.md" _blank
+  click NRosserSchoenfeld1962_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v3.md" _blank
+  click NRosserSchoenfeld1962_2e_v4 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v4.md" _blank
+  click NRosserSchoenfeld1962_2e_v5 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v5.md" _blank
+  click NRosserSchoenfeld1962_2e_v6 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v6.md" _blank
+  click NRosserSchoenfeld1962_2e_v7 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v7.md" _blank
+  click NRosserSchoenfeld1962_2e_v8 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v8.md" _blank
   click NSchoenfeld1976_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976-v1.md" _blank
   click NSchoenfeld1976Numerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976Numerics-v1.md" _blank
   click NTrudgian2011_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Trudgian2011-v1.md" _blank
   click NWedeniwski_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Wedeniwski-v1.md" _blank
   click NZeroCount_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroCount-v1.md" _blank
+  click NZeroCountOpen_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroCountOpen-v1.md" _blank
   click NZeroFreeHeight_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroFreeHeight-v1.md" _blank
   click NZetaHadamard_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaHadamard-v1.md" _blank
   click NZetaLogDeriv_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaLogDeriv-v1.md" _blank
@@ -337,6 +388,7 @@ graph LR
   classDef asserted fill:#fff1e5,stroke:#bc4c00,color:#1f2328;
   classDef bridged fill:#fbefff,stroke:#8250df,color:#1f2328;
   classDef none_2d_yet fill:#ffebe9,stroke:#cf222e,color:#1f2328;
+  classDef refuted fill:#ffd7d5,stroke:#82071e,color:#1f2328;
 ```
 
 ## Every claim
@@ -409,15 +461,15 @@ A line is one claim, indented under whatever assumes it.
   - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited — *sources known, not all drawable*
     - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation *(above)* — *sources known, not all drawable*
   - [`Buthe.v2.lemma_3_positivity`](docs/nodes/Buthe-v2.md#lemma_3_positivity) — unjustified
-  - [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) — computation
+  - [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) — computation
 
 - [`Buthe.v1.theorem_2_li_minus_pi`](docs/nodes/Buthe-v1.md#theorem_2_li_minus_pi) — cited
   - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
-  - [`Buthe.v1.theorem_2_theta`](docs/nodes/Buthe-v1.md#theorem_2_theta) — cited — *sources known, not all drawable*
+  - [`Buthe.v1.theorem_2_theta`](docs/nodes/Buthe-v1.md#theorem_2_theta) — refuted — *sources known, not all drawable*
     - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation *(above)* — *sources known, not all drawable*
-  - [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) — computation
+  - [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) — bridged
   - [`ButheNumerics.v1.li_minus_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_pi_below_1e7) — computation
-  - [`Buthe.v2.lemma_3_bounds`](docs/nodes/Buthe-v2.md#lemma_3_bounds) — unjustified
+  - [`Buthe.v2.lemma_3_bounds`](docs/nodes/Buthe-v2.md#lemma_3_bounds) — refuted
 
 - [`Buthe.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe-v1.md#theorem_2_li_minus_riemann_pi) — cited — *sources known, not all drawable*
   - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
@@ -428,18 +480,22 @@ A line is one claim, indented under whatever assumes it.
 
 - [`Buthe2016.v1.theorem_2_li_minus_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_pi) — cited
 
-- [`Buthe2016.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_riemann_pi) — cited
+- [`Buthe2016.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_riemann_pi) — refuted
 
 - [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) — cited
 
 - [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) — computation
 
+- [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) — refuted
+
 - [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) — computation
+
+- [`ButheNumerics.v2.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v2.md#lemma_3_constant_nonpos) — verified
 
 - [`CH2.v1.corollary_1_3_lambda_sum`](docs/nodes/CH2-v1.md#corollary_1_3_lambda_sum) — verified
   - [`CH2.v1.corollary_1_2_lambda_sum`](docs/nodes/CH2-v1.md#corollary_1_2_lambda_sum) — verified
     - [`GammaAsymptotics.v2.digamma_sub_log_isBigO_strip`](docs/nodes/GammaAsymptotics-v2.md#digamma_sub_log_isBigO_strip) — verified
-    - [`CotangentSeries.v1.cot_series_zeta_values`](docs/nodes/CotangentSeries-v1.md#cot_series_zeta_values) — unjustified
+    - [`CotangentSeries.v1.cot_series_zeta_values`](docs/nodes/CotangentSeries-v1.md#cot_series_zeta_values) — verified
     - [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) — cited
     - [`ZeroCount.v1.rvm_error_small`](docs/nodes/ZeroCount-v1.md#rvm_error_small) — cited
     - [`ZetaLogDeriv.v1.logDeriv_functional_equation`](docs/nodes/ZetaLogDeriv-v1.md#logDeriv_functional_equation) — verified
@@ -458,7 +514,7 @@ A line is one claim, indented under whatever assumes it.
 - [`CH2.v1.corollary_1_3_psi`](docs/nodes/CH2-v1.md#corollary_1_3_psi) — verified
   - [`CH2.v1.corollary_1_2_psi`](docs/nodes/CH2-v1.md#corollary_1_2_psi) — verified
     - [`GammaAsymptotics.v2.digamma_sub_log_isBigO_strip`](docs/nodes/GammaAsymptotics-v2.md#digamma_sub_log_isBigO_strip) — verified
-    - [`CotangentSeries.v1.cot_series_zeta_values`](docs/nodes/CotangentSeries-v1.md#cot_series_zeta_values) — unjustified
+    - [`CotangentSeries.v1.cot_series_zeta_values`](docs/nodes/CotangentSeries-v1.md#cot_series_zeta_values) — verified
     - [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) — cited
     - [`ZeroCount.v1.rvm_error_small`](docs/nodes/ZeroCount-v1.md#rvm_error_small) — cited
     - [`ZetaLogDeriv.v1.logDeriv_functional_equation`](docs/nodes/ZetaLogDeriv-v1.md#logDeriv_functional_equation) — verified
@@ -487,7 +543,11 @@ A line is one claim, indented under whatever assumes it.
 - [`Chebyshev.v1.psi_upper`](docs/nodes/Chebyshev-v1.md#psi_upper) — verified
 
 - [`Chebyshev.v1.psi_upper_clean`](docs/nodes/Chebyshev-v1.md#psi_upper_clean) — verified
-  - [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) — computation
+  - [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) — bridged
+
+- [`ChebyshevNumerics.v2.psi_le_all`](docs/nodes/ChebyshevNumerics-v2.md#psi_le_all) — bridged
+
+- [`ContourIntegration.v1.residue_theorem_rectangle`](docs/nodes/ContourIntegration-v1.md#residue_theorem_rectangle) — unjustified
 
 - [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) — cited — *sources known, not all drawable*
 
@@ -595,7 +655,7 @@ A line is one claim, indented under whatever assumes it.
       - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
 
-- [`FKS2.v1.corollary_14`](docs/nodes/FKS2-v1.md#corollary_14) — verified, stale
+- [`FKS2.v1.corollary_14`](docs/nodes/FKS2-v1.md#corollary_14) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -610,11 +670,11 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — computation
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
 
-- [`FKS2.v1.corollary_22`](docs/nodes/FKS2-v1.md#corollary_22) — verified, stale
+- [`FKS2.v1.corollary_22`](docs/nodes/FKS2-v1.md#corollary_22) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -629,13 +689,13 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — computation
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
   - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
 
-- [`FKS2.v1.corollary_23`](docs/nodes/FKS2-v1.md#corollary_23) — verified, stale
+- [`FKS2.v1.corollary_23`](docs/nodes/FKS2-v1.md#corollary_23) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -650,30 +710,7 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — computation
-  - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
-  - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
-  - [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) — computation
-  - [`FKS2Numerics.v1.corollary_23_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_23_mid_range) — computation
-  - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
-  - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
-
-- [`FKS2.v1.corollary_26`](docs/nodes/FKS2-v1.md#corollary_26) — verified, stale
-  - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
-    - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
-      - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
-    - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
-      - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
-        - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
-        - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
-      - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
-    - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
-  - [`BKLNW.v1.corollary_5_1`](docs/nodes/BKLNW-v1.md#corollary_5_1) — cited
-    - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited — *sources known, not all drawable*
-      - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
-  - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
-    - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — computation
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
   - [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) — computation
@@ -681,7 +718,42 @@ A line is one claim, indented under whatever assumes it.
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
   - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
 
-- [`GammaAsymptotics.v1.digamma_sub_log_isBigO`](docs/nodes/GammaAsymptotics-v1.md#digamma_sub_log_isBigO) — unjustified
+- [`FKS2.v1.corollary_26`](docs/nodes/FKS2-v1.md#corollary_26) — verified, drifted
+  - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
+    - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
+      - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
+    - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
+      - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
+        - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
+        - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
+      - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
+    - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
+  - [`BKLNW.v1.corollary_5_1`](docs/nodes/BKLNW-v1.md#corollary_5_1) — cited
+    - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited — *sources known, not all drawable*
+      - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+  - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
+    - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
+  - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
+  - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
+  - [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) — computation
+  - [`FKS2Numerics.v1.corollary_23_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_23_mid_range) — computation
+  - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
+  - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
+
+- [`FKS2NuAsymp.v1.nu_asymp_e30_gt`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_gt) — verified
+
+- [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
+
+- [`FKS2PiFloor.v1.table6_row2_floor`](docs/nodes/FKS2PiFloor-v1.md#table6_row2_floor) — verified
+
+- [`FKS2ThetaFloor.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2ThetaFloor-v1.md#theta_asymp_ge_one_below_e30) — verified
+
+- [`FKSRescaling.v1.rescaled_A_exceeds_printed`](docs/nodes/FKSRescaling-v1.md#rescaled_A_exceeds_printed) — verified
+
+- [`FKSRescaling.v1.rescaled_C_is_short_of_two`](docs/nodes/FKSRescaling-v1.md#rescaled_C_is_short_of_two) — verified
+
+- [`GammaAsymptotics.v1.digamma_sub_log_isBigO`](docs/nodes/GammaAsymptotics-v1.md#digamma_sub_log_isBigO) — verified
 
 - [`Goldbach.v1.even_and_gaps_imply_odd`](docs/nodes/Goldbach-v1.md#even_and_gaps_imply_odd) — verified
 
@@ -691,19 +763,31 @@ A line is one claim, indented under whatever assumes it.
 
 - [`Goldbach.v1.odd_up_to_1_1325e26`](docs/nodes/Goldbach-v1.md#odd_up_to_1_1325e26) — verified
   - [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) — computation
-  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources not traced*
+  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources known, not all drawable*
 
 - [`Goldbach.v1.odd_up_to_kadiri_lumley`](docs/nodes/Goldbach-v1.md#odd_up_to_kadiri_lumley) — verified
   - [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) — computation
-  - [`KadiriLumley.v1.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_59) — cited — *sources not traced*
-  - [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) — cited — *sources not traced*
-  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources not traced*
+  - [`KadiriLumley.v1.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_59) — cited — *sources known, not all drawable*
+    - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
+      - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
+      - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
+    - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+      - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources not traced*
+  - [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) — cited — *sources known, not all drawable*
+    - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
+    - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation *(above)* — *sources known, not all drawable*
+  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources known, not all drawable*
 
 - [`Goldbach.v1.odd_up_to_ramare_saouter`](docs/nodes/Goldbach-v1.md#odd_up_to_ramare_saouter) — verified
   - [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) — computation
-  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources not traced*
+  - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources known, not all drawable*
 
 - [`KadiriLumley.v1.table_2`](docs/nodes/KadiriLumley-v1.md#table_2) — cited — *sources known, not all drawable*
+  - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
+    - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
+    - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
+  - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+    - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources not traced*
 
 - [`Lcm.v1.lcmUpto_not_highlyAbundant`](docs/nodes/Lcm-v1.md#lcmUpto_not_highlyAbundant) — verified, stale
   - [`Dusart2018.v1.proposition_5_4`](docs/nodes/Dusart2018-v1.md#proposition_5_4) — cited — *sources not traced*
@@ -750,7 +834,30 @@ A line is one claim, indented under whatever assumes it.
 
 - [`RosserSchoenfeld.v2.psi_error_b23`](docs/nodes/RosserSchoenfeld-v2.md#psi_error_b23) — verified
 
-- [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+- [`RosserSchoenfeld1962.v2.psi_ratio_maximum_at_113`](docs/nodes/RosserSchoenfeld1962-v2.md#psi_ratio_maximum_at_113) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v2.psi_ratio_unique_maximum_at_113`](docs/nodes/RosserSchoenfeld1962-v2.md#psi_ratio_unique_maximum_at_113) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v3.equation_3_8`](docs/nodes/RosserSchoenfeld1962-v3.md#equation_3_8) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v4.equation_3_36`](docs/nodes/RosserSchoenfeld1962-v4.md#equation_3_36) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v4.psi_sub_theta_ratio_maximum_at_361`](docs/nodes/RosserSchoenfeld1962-v4.md#psi_sub_theta_ratio_maximum_at_361) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v5.equation_5_4`](docs/nodes/RosserSchoenfeld1962-v5.md#equation_5_4) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v6.theorem_25`](docs/nodes/RosserSchoenfeld1962-v6.md#theorem_25) — verified
+  - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+
+- [`RosserSchoenfeld1962.v7.equation_3_9`](docs/nodes/RosserSchoenfeld1962-v7.md#equation_3_9) — verified
+
+- [`RosserSchoenfeld1962.v8.equation_3_19`](docs/nodes/RosserSchoenfeld1962-v8.md#equation_3_19) — verified
 
 - [`Schoenfeld1976.v1.psi_log_5_5a`](docs/nodes/Schoenfeld1976-v1.md#psi_log_5_5a) — cited — *sources known, not all drawable*
 
@@ -768,10 +875,24 @@ A line is one claim, indented under whatever assumes it.
 
 - [`Schoenfeld1976.v1.theta_theorem_11`](docs/nodes/Schoenfeld1976-v1.md#theta_theorem_11) — cited — *sources known, not all drawable*
 
-- [`Schoenfeld1976Numerics.v1.psi_error_b23`](docs/nodes/Schoenfeld1976Numerics-v1.md#psi_error_b23) — cited
+- [`Schoenfeld1976Numerics.v1.psi_error_b23`](docs/nodes/Schoenfeld1976Numerics-v1.md#psi_error_b23) — verified
   - [`ZetaZeroLocations.v1.located_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#located_0_1000) — unjustified
   - [`ZetaZeroLocations.v1.unique_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#unique_0_1000) — unjustified
   - [`ZetaZeroLocations.v1.count_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#count_0_1000) — unjustified
+
+- [`ZeroCountOpen.v1.hasRvMBound`](docs/nodes/ZeroCountOpen-v1.md#hasRvMBound) — verified
+  - [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) — cited
+  - [`ZetaZeroes.v1.finite_zeroes_on_compact`](docs/nodes/ZetaZeroes-v1.md#finite_zeroes_on_compact) — verified
+  - [`ZetaZeroes.v1.zeroes_off_axis_in_strip`](docs/nodes/ZetaZeroes-v1.md#zeroes_off_axis_in_strip) — verified
+
+- [`ZeroCountOpen.v1.ioc_bound_to_ioo`](docs/nodes/ZeroCountOpen-v1.md#ioc_bound_to_ioo) — verified
+  - [`ZetaZeroes.v1.finite_zeroes_on_compact`](docs/nodes/ZetaZeroes-v1.md#finite_zeroes_on_compact) — verified
+  - [`ZetaZeroes.v1.zeroes_off_axis_in_strip`](docs/nodes/ZetaZeroes-v1.md#zeroes_off_axis_in_strip) — verified
+
+- [`ZeroCountOpen.v1.rvm_error_bound_open`](docs/nodes/ZeroCountOpen-v1.md#rvm_error_bound_open) — verified
+  - [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) — cited
+  - [`ZetaZeroes.v1.finite_zeroes_on_compact`](docs/nodes/ZetaZeroes-v1.md#finite_zeroes_on_compact) — verified
+  - [`ZetaZeroes.v1.zeroes_off_axis_in_strip`](docs/nodes/ZetaZeroes-v1.md#zeroes_off_axis_in_strip) — verified
 
 - [`ZeroFreeHeight.v1.classical_region_descends`](docs/nodes/ZeroFreeHeight-v1.md#classical_region_descends) — verified, stale
 
@@ -779,7 +900,7 @@ A line is one claim, indented under whatever assumes it.
 
 - [`ZetaZeroLocations.v10.unique_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#unique_9000_10000) — unjustified
 
-- [`ZetaZeroLocations.v11.count_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#count_0_10000) — unjustified
+- [`ZetaZeroLocations.v11.count_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#count_0_10000) — verified
   - [`ZetaZeroLocations.v1.count_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#count_0_1000) — unjustified
   - [`ZetaZeroLocations.v2.count_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#count_1000_2000) — unjustified
   - [`ZetaZeroLocations.v3.count_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#count_2000_3000) — unjustified
@@ -791,7 +912,7 @@ A line is one claim, indented under whatever assumes it.
   - [`ZetaZeroLocations.v9.count_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#count_8000_9000) — unjustified
   - [`ZetaZeroLocations.v10.count_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#count_9000_10000) — unjustified
 
-- [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) — unjustified
+- [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) — verified
   - [`ZetaZeroLocations.v1.located_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#located_0_1000) — unjustified
   - [`ZetaZeroLocations.v2.located_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#located_1000_2000) — unjustified
   - [`ZetaZeroLocations.v3.located_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#located_2000_3000) — unjustified
@@ -821,11 +942,7 @@ A line is one claim, indented under whatever assumes it.
 
 - [`ZetaZeroes.v1.exists_ordinate_free_height`](docs/nodes/ZetaZeroes-v1.md#exists_ordinate_free_height) — verified
 
-- [`ZetaZeroes.v1.finite_zeroes_on_compact`](docs/nodes/ZetaZeroes-v1.md#finite_zeroes_on_compact) — verified
-
 - [`ZetaZeroes.v1.no_nontrivial_zeroes_left`](docs/nodes/ZetaZeroes-v1.md#no_nontrivial_zeroes_left) — verified
-
-- [`ZetaZeroes.v1.zeroes_off_axis_in_strip`](docs/nodes/ZetaZeroes-v1.md#zeroes_off_axis_in_strip) — verified
 
 - [`ZetaZeroes.v1.zeta_eq_zero_iff_zeta1`](docs/nodes/ZetaZeroes-v1.md#zeta_eq_zero_iff_zeta1) — verified
 
@@ -843,30 +960,29 @@ rather than maintained.
 | [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) | cited | 6 | known, not all drawable |
 | [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) | computation | 6 | known, not all drawable |
 | [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) | cited | 5 | traced |
+| [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) | cited | 5 | traced |
 | [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) | cited | 5 | traced |
 | [`BKLNW.v1.corollary_5_1`](docs/nodes/BKLNW-v1.md#corollary_5_1) | cited | 4 | traced |
 | [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) | cited | 4 | traced |
 | [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) | cited | 4 | known, not all drawable |
-| [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) | computation | 4 | none |
 | [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) | computation | 4 | none |
+| [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) | computation | 4 | known, not all drawable |
+| [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) | cited | 4 | none |
 | [`Buthe2016.v1.theorem_2_psi`](docs/nodes/Buthe2016-v1.md#theorem_2_psi) | cited | 3 | none |
 | [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) | computation | 3 | none |
 | [`MT.v1.zero_free_region`](docs/nodes/MT-v1.md#zero_free_region) | cited | 3 | traced |
 | [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) | cited | 3 | traced |
-| [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) | cited | 3 | **not yet traced** |
+| [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) | cited | 3 | known, not all drawable |
 | [`BKLNW.v1.table8_psi_bound_above`](docs/nodes/BKLNW-v1.md#table8_psi_bound_above) | cited | 2 | known, not all drawable |
 | [`Buthe.v1.theorem_2_psi`](docs/nodes/Buthe-v1.md#theorem_2_psi) | cited | 2 | known, not all drawable |
-| [`CotangentSeries.v1.cot_series_zeta_values`](docs/nodes/CotangentSeries-v1.md#cot_series_zeta_values) | unjustified | 2 | none |
 | [`FKS2Numerics.v1.corollary_23_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_23_mid_range) | computation | 2 | none |
 | [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) | computation | 2 | none |
 | [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) | cited | 2 | known, not all drawable |
 | [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) | computation | 2 | none |
 | [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) | cited | 2 | traced |
-| [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) | cited | 2 | traced |
 | [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) | computation | 2 | none |
 | [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) | cited | 2 | known, not all drawable |
 | [`PlattZeroSum.v1.inv_ordinate_sum_le`](docs/nodes/PlattZeroSum-v1.md#inv_ordinate_sum_le) | cited | 2 | none |
-| [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) | cited | 2 | none |
 | [`ZeroCount.v1.rvm_error_small`](docs/nodes/ZeroCount-v1.md#rvm_error_small) | cited | 2 | none |
 | [`ZetaHadamard.v1.logDeriv_partial_fractions`](docs/nodes/ZetaHadamard-v1.md#logDeriv_partial_fractions) | cited | 2 | none |
 | [`ZetaLogDerivValues.v1.logDeriv_laurent_alternating`](docs/nodes/ZetaLogDerivValues-v1.md#logDeriv_laurent_alternating) | computation | 2 | none |
@@ -876,24 +992,23 @@ rather than maintained.
 | [`ZetaZeroLocations.v1.count_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#count_0_1000) | unjustified | 2 | none |
 | [`ZetaZeroLocations.v1.located_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#located_0_1000) | unjustified | 2 | none |
 | [`BKLNWNumerics.v1.table8_psi_bound`](docs/nodes/BKLNWNumerics-v1.md#table8_psi_bound) | computation | 1 | known, not all drawable |
-| [`Buthe.v1.theorem_2_theta`](docs/nodes/Buthe-v1.md#theorem_2_theta) | cited | 1 | known, not all drawable |
-| [`Buthe.v2.lemma_3_bounds`](docs/nodes/Buthe-v2.md#lemma_3_bounds) | unjustified | 1 | none |
+| [`Buthe.v1.theorem_2_theta`](docs/nodes/Buthe-v1.md#theorem_2_theta) | refuted | 1 | known, not all drawable |
+| [`Buthe.v2.lemma_3_bounds`](docs/nodes/Buthe-v2.md#lemma_3_bounds) | refuted | 1 | none |
 | [`Buthe.v2.lemma_3_positivity`](docs/nodes/Buthe-v2.md#lemma_3_positivity) | unjustified | 1 | none |
-| [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) | computation | 1 | none |
-| [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) | computation | 1 | none |
+| [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) | bridged | 1 | none |
 | [`ButheNumerics.v1.li_minus_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_pi_below_1e7) | computation | 1 | none |
-| [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) | computation | 1 | none |
+| [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) | computation | 1 | none |
+| [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) | bridged | 1 | none |
 | [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | computation | 1 | known, not all drawable |
 | [`DudekPlattNumerics.v2.pi_two_sided_pnt`](docs/nodes/DudekPlattNumerics-v2.md#pi_two_sided_pnt) | computation | 1 | **not yet traced** |
 | [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) | computation | 1 | known, not all drawable |
 | [`Dusart2018.v1.proposition_5_4`](docs/nodes/Dusart2018-v1.md#proposition_5_4) | cited | 1 | **not yet traced** |
 | [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) | cited | 1 | known, not all drawable |
-| [`KadiriLumley.v1.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_59) | cited | 1 | **not yet traced** |
-| [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) | cited | 1 | **not yet traced** |
+| [`KadiriLumley.v1.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_59) | cited | 1 | known, not all drawable |
+| [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) | cited | 1 | known, not all drawable |
 | [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) | cited | 1 | traced |
 | [`MTY.v1.korobov_vinogradov_region`](docs/nodes/MTY-v1.md#korobov_vinogradov_region) | cited | 1 | known, not all drawable |
 | [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) | computation | 1 | known, not all drawable |
-| [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) | computation | 1 | known, not all drawable |
 | [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) | computation | 1 | none |
 | [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) | bridged | 1 | none |
 | [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) | cited | 1 | **not yet traced** |
@@ -930,10 +1045,13 @@ rather than maintained.
 | [`Buthe2016.v1.theorem_1_table1`](docs/nodes/Buthe2016-v1.md#theorem_1_table1) | computation | 0 | none |
 | [`Buthe2016.v1.theorem_1_table2`](docs/nodes/Buthe2016-v1.md#theorem_1_table2) | computation | 0 | known, not all drawable |
 | [`Buthe2016.v1.theorem_2_li_minus_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_pi) | cited | 0 | none |
-| [`Buthe2016.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_riemann_pi) | cited | 0 | none |
+| [`Buthe2016.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_riemann_pi) | refuted | 0 | none |
 | [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) | cited | 0 | none |
 | [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) | computation | 0 | none |
+| [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) | refuted | 0 | none |
 | [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) | computation | 0 | none |
+| [`ChebyshevNumerics.v2.psi_le_all`](docs/nodes/ChebyshevNumerics-v2.md#psi_le_all) | bridged | 0 | none |
+| [`ContourIntegration.v1.residue_theorem_rectangle`](docs/nodes/ContourIntegration-v1.md#residue_theorem_rectangle) | unjustified | 0 | none |
 | [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) | cited | 0 | known, not all drawable |
 | [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) | cited | 0 | traced |
 | [`FKS.v1.psi_bound_all_x`](docs/nodes/FKS-v1.md#psi_bound_all_x) | cited | 0 | known, not all drawable |
@@ -941,7 +1059,7 @@ rather than maintained.
 | [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) | computation | 0 | none |
 | [`FKS.v2.psi_bound_all_x`](docs/nodes/FKS-v2.md#psi_bound_all_x) | bridged | 0 | known, not all drawable |
 | [`FKS.v2.psi_classical_bound`](docs/nodes/FKS-v2.md#psi_classical_bound) | bridged | 0 | known, not all drawable |
-| [`GammaAsymptotics.v1.digamma_sub_log_isBigO`](docs/nodes/GammaAsymptotics-v1.md#digamma_sub_log_isBigO) | unjustified | 0 | none |
+| [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) | refuted | 0 | none |
 | [`KadiriLumley.v1.table_2`](docs/nodes/KadiriLumley-v1.md#table_2) | cited | 0 | known, not all drawable |
 | [`LowZeroes.v1.no_zeroes_below_first_ordinate`](docs/nodes/LowZeroes-v1.md#no_zeroes_below_first_ordinate) | computation | 0 | none |
 | [`LowZeroes.v1.sum_inv_ordinates_below_2e4`](docs/nodes/LowZeroes-v1.md#sum_inv_ordinates_below_2e4) | computation | 0 | none |
@@ -961,11 +1079,8 @@ rather than maintained.
 | [`Schoenfeld1976.v1.theta_log_5_6`](docs/nodes/Schoenfeld1976-v1.md#theta_log_5_6) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.theta_log_upper_5_6a`](docs/nodes/Schoenfeld1976-v1.md#theta_log_upper_5_6a) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.theta_theorem_11`](docs/nodes/Schoenfeld1976-v1.md#theta_theorem_11) | cited | 0 | known, not all drawable |
-| [`Schoenfeld1976Numerics.v1.psi_error_b23`](docs/nodes/Schoenfeld1976Numerics-v1.md#psi_error_b23) | cited | 0 | traced |
 | [`ZetaLogDerivValues.v1.deriv_logDeriv_neg_one`](docs/nodes/ZetaLogDerivValues-v1.md#deriv_logDeriv_neg_one) | computation | 0 | none |
 | [`ZetaZeroLocations.v10.unique_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#unique_9000_10000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v11.count_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#count_0_10000) | unjustified | 0 | traced |
-| [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) | unjustified | 0 | traced |
 | [`ZetaZeroLocations.v2.unique_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#unique_1000_2000) | unjustified | 0 | none |
 | [`ZetaZeroLocations.v3.unique_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#unique_2000_3000) | unjustified | 0 | none |
 | [`ZetaZeroLocations.v4.unique_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#unique_3000_4000) | unjustified | 0 | none |

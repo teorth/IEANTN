@@ -28,6 +28,7 @@ IEANTN/Nodes/<Family>/<version>/
   Conclusions.lean       hand-written — the human-readable face of the node
   Challenge.lean         generated — conditional theorems, sorried
   formalization.yaml     metadata: imports, justification, sources, receipts
+  dossier.yaml           optional — pinned edition, locator, domain, rounding; see docs/DOSSIERS.md
   README.md              optional prose
   Examples.lean          optional — consequences, to show what the node buys
   Tables.lean            optional — the paper's bulk data, and nothing else
@@ -132,9 +133,8 @@ node:
   family: Dusart2018
   version: v1
   kind: paper
-  status: stub          # template | stub | awaiting-solution | awaiting-verification |
-                        # active | deprecated | inactive.  `template` is a hard CI failure;
-                        # `inactive` also needs `inactive_reason:` -- see below.
+  status: stub          # see the table below. `template` is a hard CI failure;
+                        # `inactive` also needs `inactive_reason:`.
 
 project:
   name: "..."
@@ -173,6 +173,33 @@ sources:
     id: "..."
     relationship: formalizes
 ```
+
+### `node.status`
+
+The field says **how far this node has got**, which is not the same question as how well its
+conclusions are justified — that is each conclusion's `justifications`. A node can be `active` on a
+citation and never acquire a solution; another can designate `literature` and still be
+`awaiting-verification` because a solution is sitting there unverified.
+
+| value | means |
+|---|---|
+| `template` | scaffolding, never committed. **A hard CI failure.** |
+| `stub` | the node exists to carry a citation so an edge can be drawn; it may state nothing yet. A legitimate resting state, not a defect. |
+| `awaiting-solution` | the conclusions are stated and nobody has written a solution. |
+| `awaiting-verification` | **a solution is present and holds no receipt.** |
+| `active` | nothing is outstanding: either no solution is intended, or the solution is verified. |
+| `deprecated` | superseded by a later version; set by `deprecate`, which records the successor. |
+| `inactive` | taken out of the build by `deactivate`, which also writes `inactive_reason`, `deactivated` and `status_before_deactivation`. `reactivate` undoes it. |
+
+**The one that gets mistaken is `awaiting-verification`.** It turns on whether a receipt exists,
+*not* on whether the node is otherwise justified. A node whose conclusions designate `literature`
+or `numerical` is still `awaiting-verification` once a solution is committed, because the solution
+is outstanding work and `status` is what says so. `Schoenfeld1976Numerics.v1` is the standing
+example: designated `literature`, solution present, `awaiting-verification`.
+
+Four pull requests in one week set `active` or `awaiting-solution` on a node with a complete,
+unverified solution, which is what prompted this table. If you are unsure, the rule is:
+`Solutions/<node>/` exists and `receipts/<node>.*.json` does not ⇒ `awaiting-verification`.
 
 Notes:
 
@@ -227,6 +254,41 @@ Notes:
   tooling and the writing half disagree about what the file says -- and an edit that adds a key
   some later duplicate overrides does nothing at all, silently. `check` reports any such repeat,
   with the line of the second occurrence.
+- `refuted` marks a conclusion that is **false as stated**, and is the one field that overrides
+  everything else about a conclusion's evidence. It exists because a node's claim is *about the
+  literature*: a published result that is false as printed is a fact about the literature worth
+  recording, and deleting it would make the graph disagree with the papers it indexes. So such a
+  conclusion stays, and the views stop offering it as evidence.
+
+  ```yaml
+    designated: paper
+    refuted:
+      issue: 260            # required: where it was established, and where rerouting is tracked
+      counterexample: >-    # required: the arithmetic or instantiation, so anyone can check it
+        pi(10) = 4; li(10) = 6.165599505; theta(10) = 5.347107531; so the left side is
+        -0.1448739805 and the stated `0.1 < ...` is false.
+      note: >-              # optional: how the error arises, and what the source meant
+        Faithful to the paper and false in the paper. ...
+      corrected: ButheNumerics.v2.lemma_3_constant_gt_at_10   # optional forwarding address
+  ```
+
+  `check` requires `counterexample` and `issue` — a refutation nobody can check is worth no more
+  than the claim it withdraws — refuses a `refuted` block beside a designated `lean-comparator`
+  justification, since one of the two must be wrong and a person has to say which, and refuses a
+  `corrected` that does not exist or is itself refuted.
+
+  Nothing *forces* a refuted conclusion out of the network. `housekeeping` queues `restate` while
+  no corrected version exists and `reroute` for each consumer that still imports it, and evidence
+  grades as `refuted`, below `none-yet`: an unjustified conclusion might still be true, and this
+  one is known not to be. Because a node is summarised by its weakest conclusion, one refutation
+  shows on the whole node — which is correct for anyone importing all of it.
+
+  **Faithfulness is required of a source's conclusions, not of its internal lemmas.** A node
+  transcribing a paper's stated results must state them as printed. Its *justifications* and the
+  paper's *internal lemmas* may deviate — a Lean solution may take any correct route, and a node
+  may state a corrected form of an intermediate lemma — provided a significant deviation is
+  recorded in the metadata. That is why Büthe's Lemma 3 appears twice: `Buthe.v2.lemma_3_bounds`
+  as printed and refuted, and a corrected version alongside it as a noted deviation.
 - There is no `receipt` field. Receipts live in `receipts/`, one JSON file per verified
   conclusion, written by the verification workflow. See [../receipts/README.md](../receipts/README.md).
 - Palomar's required-field list is a **moving target**. CI re-fetches the validator; do not vendor

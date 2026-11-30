@@ -1,0 +1,39 @@
+{
+  "challenge": "ZetaZeroLocations.v11.challenge_on_line_and_simple_0_10000",
+  "conclusion": "ZetaZeroLocations.v11.on_line_and_simple_0_10000",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "d6475fedeee51d29f7053b39d199e206cc67e028"
+  },
+  "run": {
+    "recorded_at": "2026-11-30T01:57:46Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46336541360"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ZetaZeroLocations.v11"
+  },
+  "statement": {
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375",
+    "ZetaZeroLocations.v10.located_9000_10000": "f4821bf966f9b3a69d373f3cb11228720a3b61d66158e9db281ade80ce5e5546",
+    "ZetaZeroLocations.v11.on_line_and_simple_0_10000": "e6cadcb13f898462b3ea24e73c41bee3b6ccbb7c3c9911861ba29287d1e01d41",
+    "ZetaZeroLocations.v2.located_1000_2000": "6698ab8332fd6a8c3167f3ab3525e6238352ac8014b532d2cccdef60a5976979",
+    "ZetaZeroLocations.v3.located_2000_3000": "9ba694aff218fd46d4804a0da2feb154b946906e1088bdb1296c1eb089004aae",
+    "ZetaZeroLocations.v4.located_3000_4000": "4cc03064240b0b16c662c8bd0a5d261f1e64e6a2305d75b2a571c698f51dd0bb",
+    "ZetaZeroLocations.v5.located_4000_5000": "c5a413902ebd270ddf5e3009dbba24bbb5ebd55b4f58adf2323a146df514de8d",
+    "ZetaZeroLocations.v6.located_5000_6000": "dce7ce1fc1e5a171c0c91a5a24b2521211801943288a82dadfcdd2a8c5aefb3c",
+    "ZetaZeroLocations.v7.located_6000_7000": "f6a973fdd6719fd4cb2422cfbb0a98701c995a49783ae37c33a0dc1dd7a0314d",
+    "ZetaZeroLocations.v8.located_7000_8000": "bfb7f21f8376cfdad3a9b6984de19d0661a0f3f6aca0f177477cd203ce1ebbb1",
+    "ZetaZeroLocations.v9.located_8000_9000": "f29bf18330cf8962e03b3e14a7008fe0fd73bdc6c9cbec2c785bf3234f52e433"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

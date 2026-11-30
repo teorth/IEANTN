@@ -45,7 +45,7 @@ def rh_up_to : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | [`Trudgian2011.v1.integral_S_bound`](Trudgian2011-v1.md#integral_S_bound) |
-| Assumed by | [`KLN.v1.zero_density`](KLN-v1.md#zero_density) |
+| Assumed by | [`KLN.v1.zero_density`](KLN-v1.md#zero_density), [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2) |
 
 **Justification `platt2017-paper`** — **designated** — numerical, the abstract, and the computation the paper reports
 
