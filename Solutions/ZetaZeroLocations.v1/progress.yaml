@@ -118,3 +118,9 @@ results:
     docs/NODES.md step 4 on the three challenge theorems: the types are identical under pp.all,
     and each depends on propext, Classical.choice and Quot.sound only. ieantn.py progress:
     remaining_holes 0 on all three conclusions.
+  comparator: >-
+    30 November 2026, scripts/verify-comparator.sh ZetaZeroLocations.v1 on the same laptop, nothing
+    else heavy running, after the clean build above (so the solution build inside it was a no-op):
+    accepted. NanoDa (the script's pinned nanoda_lib 68d5ca9) and the Lean kernel both accept the
+    three theorems; "Your solution is okay!". Wall 26 min 27 s; largest process 7.0 GB; system
+    memory in use peaked at 14.5 GB against an 8.7 GB baseline. A local run, not a receipt.
