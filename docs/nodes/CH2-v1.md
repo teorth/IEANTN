@@ -105,7 +105,7 @@ def corollary_1_2_lambda_sum : Prop :=
 `|ψ(x) − x| ≤ (π/(3 · 10¹²)) x + 113.67 √x`.
 
 Corollary 1.2 at Platt–Trudgian's verified height, which the paper quotes as
-`3 · 10¹² + 1 + √3/3` and remarks is in fact `3 000 175 332 800`. The rounding to `3 · 10¹²` is the
+`3 · 10¹² + 1 + π/3` and remarks is in fact `3 000 175 332 800`. The rounding to `3 · 10¹²` is the
 paper's own and is the safe direction, `π/T` being decreasing in `T`.
 
 **No lower threshold**: this holds from `x = 1`, where Corollary 1.2 needs `x > max(T, 10⁹)`. The

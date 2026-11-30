@@ -9,7 +9,7 @@ node:
   family: GammaAsymptotics
   version: v1
   kind: standard
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Growth of the Gamma function and its logarithmic derivative"
@@ -53,12 +53,11 @@ conclusions:
       in the height by 4/||w||. The strip constant disappears in the limit.
       Comparator verification and its workflow-written receipt are still required; the designated
       justification deliberately remains none-yet.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336525476'
+  designated: comparator
 
-  progress:
-    solution: Solutions/GammaAsymptotics.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "The digamma asymptotic expansion"
   authors: ["folklore"]

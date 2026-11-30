@@ -14,7 +14,7 @@
 
 ## The source
 
-- **An explicit van der Corput estimate for zeta(1/2 + it)** — Ghaith A. Hiary. International Journal of Number Theory; arXiv:1507.01261  
+- **An explicit van der Corput estimate for zeta(1/2 + it)** — Ghaith A. Hiary. Indag. Math. (N.S.) 27 (2016), no. 2, 524-533; preprint arXiv:1507.01261  
   _arXiv LaTeX source held and read. The constant stated in this node is corrected relative to the paper; see the conclusion's note._
 
 ## Conclusions

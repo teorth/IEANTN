@@ -44,7 +44,7 @@ convergence and the value. Three things fall out of taking the difference:
 * **the constant `C` disappears**, which is what makes this statable at all without also fixing a
   normalisation the sources do not agree on;
 * **the sum is unconditional**, so there is no ordering convention to get wrong;
-* **it is the form the consumer wants.** Titchmarsh 9.6(A) — Proposition B.7 of Chirre–Helfgott,
+* **it is the form the consumer wants.** Titchmarsh 9.6(A) — Proposition B.8 of Chirre–Helfgott,
   their `prop:titch96A` — evaluates the identity at `s` and at `s₊ = σ₊ + i t` and subtracts, and
   never uses the unsubtracted version.
 

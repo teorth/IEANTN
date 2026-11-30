@@ -39,10 +39,10 @@ def corollary_14 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2/v1/Conclusions.lean#L57) |
 | Solution | [`Solutions/FKS2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKS2.v1) |
 | Receipt | [`FKS2.v1.corollary_14.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKS2.v1.corollary_14.json) |
-| Evidence | verified, stale (`lean-comparator`) |
-| Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
+| Evidence | verified, drifted (`lean-comparator`) |
+| Receipt state | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
 | Sources traced | identified |
-| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2Numerics.v1.nu_asymp_e30_le`](FKS2Numerics-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13) |
+| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13) |
 | Assumed by | nothing yet |
 
 **Justification `fks2-paper`** — literature, Corollary 14
@@ -81,10 +81,10 @@ def corollary_22 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2/v1/Conclusions.lean#L73) |
 | Solution | [`Solutions/FKS2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKS2.v1) |
 | Receipt | [`FKS2.v1.corollary_22.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKS2.v1.corollary_22.json) |
-| Evidence | verified, stale (`lean-comparator`) |
-| Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
+| Evidence | verified, drifted (`lean-comparator`) |
+| Receipt state | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
 | Sources traced | identified |
-| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2Numerics.v1.nu_asymp_e30_le`](FKS2Numerics-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
+| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
 | Assumed by | nothing yet |
 
 **Justification `fks2-paper-corollary-22`** — literature, Corollary 22 (epsilon_asymp_pi_explicit)
@@ -120,10 +120,10 @@ def corollary_23 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2/v1/Conclusions.lean#L86) |
 | Solution | [`Solutions/FKS2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKS2.v1) |
 | Receipt | [`FKS2.v1.corollary_23.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKS2.v1.corollary_23.json) |
-| Evidence | verified, stale (`lean-comparator`) |
-| Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
+| Evidence | verified, drifted (`lean-comparator`) |
+| Receipt state | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
 | Sources traced | identified |
-| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2Numerics.v1.nu_asymp_e30_le`](FKS2Numerics-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2Numerics.v1.table6_row2_floor`](FKS2Numerics-v1.md#table6_row2_floor), [`FKS2Numerics.v1.corollary_23_mid_range`](FKS2Numerics-v1.md#corollary_23_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
+| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2Numerics.v1.table6_row2_floor`](FKS2Numerics-v1.md#table6_row2_floor), [`FKS2Numerics.v1.corollary_23_mid_range`](FKS2Numerics-v1.md#corollary_23_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
 | Assumed by | nothing yet |
 
 **Justification `fks2-paper`** — literature, Corollary 23, Table 6, row [0.826, 0.25, 1.00, 1.000]
@@ -159,10 +159,10 @@ def corollary_26 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2/v1/Conclusions.lean#L99) |
 | Solution | [`Solutions/FKS2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKS2.v1) |
 | Receipt | [`FKS2.v1.corollary_26.json`](https://github.com/teorth/IEANTN/blob/main/receipts/FKS2.v1.corollary_26.json) |
-| Evidence | verified, stale (`lean-comparator`) |
-| Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
+| Evidence | verified, drifted (`lean-comparator`) |
+| Receipt state | hypotheses no longer match the receipt: does not record `FKS2NuAsymp.v1.nu_asymp_e30_le`; still records `FKS2Numerics.v1.nu_asymp_e30_le` |
 | Sources traced | identified |
-| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2Numerics.v1.nu_asymp_e30_le`](FKS2Numerics-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2Numerics.v1.table6_row2_floor`](FKS2Numerics-v1.md#table6_row2_floor), [`FKS2Numerics.v1.corollary_23_mid_range`](FKS2Numerics-v1.md#corollary_23_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
+| Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2Numerics.v1.table6_row2_floor`](FKS2Numerics-v1.md#table6_row2_floor), [`FKS2Numerics.v1.corollary_23_mid_range`](FKS2Numerics-v1.md#corollary_23_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
 | Assumed by | nothing yet |
 
 **Justification `fks2-paper`** — literature, Corollary 26
