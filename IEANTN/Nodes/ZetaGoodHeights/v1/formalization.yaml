@@ -1,6 +1,8 @@
 # Node metadata for `ZetaGoodHeights.v1`.  See docs/NODES.md.
 #
-# Drafted by Claude (26 November 2026); passes `ieantn.py check` (27 November). Family name is a suggestion.
+# Zeroes of zeta near a given height, and heights T_1 in [T, T + 1] whose horizontal segment keeps
+# away from them, so that a contour can cross there. Named for the class, like ZetaLogDeriv: other
+# bounds that hold at such heights (for 1/zeta, say) belong in later versions of this family.
 version: "v0.4"
 
 node:
@@ -8,7 +10,7 @@ node:
   family: ZetaGoodHeights
   version: v1
   kind: standard
-  status: active
+  status: awaiting-verification
 
 project:
   name: "Zeroes of zeta near a given height, and heights where zeta'/zeta is under control"

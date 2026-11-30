@@ -1,7 +1,5 @@
 # Node metadata for `WeilExplicitFormula.v1`.  See docs/NODES.md.
 #
-# Drafted by Claude (26 November 2026); passes `ieantn.py check` (27 November).
-#
 # Weil's explicit formula for zeta: Theorem 12.13 of Montgomery-Vaughan, case q = 1.
 version: "v0.4"
 
@@ -10,7 +8,7 @@ node:
   family: WeilExplicitFormula
   version: v1
   kind: standard
-  status: active
+  status: awaiting-verification
 
 project:
   name: "Weil's explicit formula for the Riemann zeta function"

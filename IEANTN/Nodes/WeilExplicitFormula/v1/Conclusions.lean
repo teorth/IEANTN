@@ -14,9 +14,6 @@ import IEANTN.Vocabulary.Zeta
 /-!
 # Node `WeilExplicitFormula.v1`
 
-DRAFT (Claude, 26 November 2026), not compiled: to be moved into `IEANTN/Nodes/` and checked with
-`lake build`, `ieantn.py gen-challenges`, `ieantn.py fingerprint` and `ieantn.py check`.
-
 Weil's explicit formula for `ζ`: Theorem 12.13 of Montgomery–Vaughan, *Multiplicative Number
 Theory I*, in the case `q = 1` (`χ = χ₀`, `E₀ = 1`, `κ = 0`, `log(q/π) = -log π`). For a test
 function `F` with `Φ(s) = ∫ F(x) e^{-(s-1/2)2πx} dx`,

@@ -9,8 +9,6 @@ import IEANTN.Vocabulary.Zeta
 /-!
 # Node `ZetaGoodHeights.v1`
 
-DRAFT (Claude, 26 November 2026), not compiled. The family name is a suggestion.
-
 Two textbook facts about the zeroes of `ζ` near a given height, from Montgomery–Vaughan,
 *Multiplicative Number Theory I*:
 
