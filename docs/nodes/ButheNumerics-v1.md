@@ -150,7 +150,7 @@ noncomputable def lemma_3_constant_gt_at_10 : Prop :=
 | Evidence | refuted (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Buthe.v1.theorem_2_li_gt_pi`](Buthe-v1.md#theorem_2_li_gt_pi) |
+| Assumed by | nothing yet |
 
 **Justification `buthe-computation`** — **designated** — numerical, Proof of Lemma 3, the positivity clause -- the choice a = 10
 

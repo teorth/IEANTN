@@ -15,6 +15,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
+| [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | computation |
 | [`CH2.v1`](CH2-v1.md) | paper | 4 | verified |
 | [`CH2.v2`](CH2-v2.md) | pipeline | 2 | verified, stale |
 | [`CH2.v3`](CH2-v3.md) | pipeline | 2 | verified |
@@ -46,7 +47,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`FKS2ThetaFloor.v1`](FKS2ThetaFloor-v1.md) | standard | 1 | verified |
 | [`FKSNumerics.v1`](FKSNumerics-v1.md) | computation | 2 | cited |
 | [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | verified |
-| [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | unjustified |
+| [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | verified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | cited |
@@ -81,8 +82,9 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RosserSchoenfeld1962.v7`](RosserSchoenfeld1962-v7.md) | paper | 1 | verified |
 | [`RosserSchoenfeld1962.v8`](RosserSchoenfeld1962-v8.md) | paper | 1 | verified |
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
-| [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | cited |
+| [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
+| [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | cited |
 | [`Wedeniwski.v1`](Wedeniwski-v1.md) | computation | 1 | asserted |
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
@@ -92,7 +94,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
 | [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | unjustified |
+| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v3`](ZetaZeroLocations-v3.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v4`](ZetaZeroLocations-v4.md) | computation | 3 | unjustified |

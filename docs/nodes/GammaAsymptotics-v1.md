@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | standard |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -43,14 +43,19 @@ def digamma_sub_log_isBigO : Prop :=
 | Challenge | `GammaAsymptotics.v1.challenge_digamma_sub_log_isBigO` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/GammaAsymptotics/v1/Conclusions.lean#L63) |
 | Solution | [`Solutions/GammaAsymptotics.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/GammaAsymptotics.v1) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`GammaAsymptotics.v1.digamma_sub_log_isBigO.json`](https://github.com/teorth/IEANTN/blob/main/receipts/GammaAsymptotics.v1.digamma_sub_log_isBigO.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Imports `none`, and that is a real none: w is universally quantified with its condition a hypothesis, so a Lean proof is the whole justification. A complete solution is now present in Solutions/GammaAsymptotics.v1, giving the explicit bound 4/\|\|w\|\| without changing the existential statement. It reuses the proved strip estimate and comparison series from Solutions/GammaAsymptotics.v2. For each fixed w the strip estimate gives psi(w+n)-log(w+n) -> 0. The digamma recurrence and a mean-value bound on logarithmic increments then express the error at w as a convergent telescoping series, bounded uniformly in the height by 4/\|\|w\|\|. The strip constant disappears in the limit. Comparator verification and its workflow-written receipt are still required; the designated justification deliberately remains none-yet.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336525476
 
 ## Limitations
 

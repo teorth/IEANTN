@@ -15,6 +15,7 @@ import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
+import IEANTN.Nodes.ButheNumerics.v3.Challenge
 import IEANTN.Nodes.CH2.v1.Challenge
 import IEANTN.Nodes.CH2.v2.Challenge
 import IEANTN.Nodes.CH2.v3.Challenge
@@ -87,9 +88,11 @@ import IEANTN.Nodes.RosserSchoenfeld1962.v5.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v6.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v7.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v8.Challenge
+import IEANTN.Nodes.RosserYoheSchoenfeld.v1.Challenge
 import IEANTN.Nodes.Schoenfeld1976.v1.Challenge
 import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Challenge
 import IEANTN.Nodes.Trudgian2011.v1.Challenge
+import IEANTN.Nodes.TruncatedPerron.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
 import IEANTN.Nodes.ZeroCount.v1.Challenge
 import IEANTN.Nodes.ZeroCountOpen.v1.Challenge
