@@ -23,7 +23,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ChebyshevNumerics.v1`](ChebyshevNumerics-v1.md) | computation | 1 | bridged |
 | [`ChebyshevNumerics.v2`](ChebyshevNumerics-v2.md) | standard | 1 | bridged |
 | [`ChengGraham2004.v1`](ChengGraham2004-v1.md) | paper | 0 | — |
-| [`ContourIntegration.v1`](ContourIntegration-v1.md) | standard | 1 | unjustified |
+| [`ContourIntegration.v1`](ContourIntegration-v1.md) | standard | 1 | verified |
 | [`CotangentSeries.v1`](CotangentSeries-v1.md) | standard | 1 | verified |
 | [`DudekPlatt.v1`](DudekPlatt-v1.md) | paper | 2 | cited |
 | [`DudekPlatt.v2`](DudekPlatt-v2.md) | paper | 1 | verified, stale |
@@ -39,7 +39,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`FKS.v1`](FKS-v1.md) | paper | 4 | cited |
 | [`FKS.v2`](FKS-v2.md) | paper | 2 | bridged |
 | [`FKS.v3`](FKS-v3.md) | paper | 2 | verified |
-| [`FKS2.v1`](FKS2-v1.md) | paper | 4 | verified, drifted |
+| [`FKS2.v1`](FKS2-v1.md) | paper | 4 | verified |
 | [`FKS2.v2`](FKS2-v2.md) | pipeline | 2 | verified, stale |
 | [`FKS2NuAsymp.v1`](FKS2NuAsymp-v1.md) | computation | 2 | verified |
 | [`FKS2Numerics.v1`](FKS2Numerics-v1.md) | computation | 5 | refuted |
@@ -87,7 +87,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
 | [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
-| [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | cited |
+| [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | verified |
 | [`Wedeniwski.v1`](Wedeniwski-v1.md) | computation | 1 | asserted |
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |

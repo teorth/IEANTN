@@ -9,7 +9,7 @@ node:
   family: TruncatedPerron
   version: v1
   kind: standard
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Truncated Perron formula"
@@ -57,11 +57,10 @@ conclusions:
       half and a circular arc for the 1 half. It is in Solutions/TruncatedPerron.v1
       (PerronDev.lean, bridged in Solution.lean), together with proofs of the other two
       conclusions, awaiting the verification workflow.
-  designated: titchmarsh
-  progress:
-    solution: Solutions/TruncatedPerron.v1/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227'
+  designated: comparator
 - id: perron_general
   issue: 254
   declaration: TruncatedPerron.v1.perron_general
@@ -84,11 +83,10 @@ conclusions:
       segment (the series is dominated by x^sigma_0 sum |a_n| n^-sigma_0 / sigma_0).
       A sorry-free Lean proof along this route is in Solutions/TruncatedPerron.v1
       (PerronGeneral.lean), awaiting the verification workflow.
-  designated: montgomery-vaughan
-  progress:
-    solution: Solutions/TruncatedPerron.v1/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227'
+  designated: comparator
 - id: perron_psi
   issue: 254
   declaration: TruncatedPerron.v1.perron_psi
@@ -112,11 +110,10 @@ conclusions:
       Davenport ch. 17 gives the same estimate.
       A sorry-free Lean proof, derived from perron_general, is in Solutions/TruncatedPerron.v1
       (PerronPsi.lean), awaiting the verification workflow.
-  designated: montgomery-vaughan-12-5
-  progress:
-    solution: Solutions/TruncatedPerron.v1/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227'
+  designated: comparator
 sources:
 - title: "The Theory of the Riemann Zeta-Function"
   authors: ["E. C. Titchmarsh"]

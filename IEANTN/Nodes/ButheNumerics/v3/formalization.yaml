@@ -46,7 +46,10 @@ conclusions:
       (10 - theta(10))/log 10 = 0.14487398048869892902, which exceeds 0.1 by 0.0449. Computed
       with mpmath at 30 digits; it agrees with the value in #260. A closed evaluation, so
       housekeeping queues it for a Lean proof. Imports none: three evaluations at one point.
-  designated: point-computation
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351516002'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
