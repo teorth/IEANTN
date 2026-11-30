@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-94 node version(s), 204 conclusion(s).  2 state nothing yet.
+96 node version(s), 207 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,9 +15,9 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 69 |
+| `lean-comparator` | 71 |
 | `literature` | 62 |
-| `none-yet` | 35 |
+| `none-yet` | 36 |
 | `numerical` | 31 |
 
 ## Nodes
@@ -35,7 +35,7 @@ adds the environment detail.
 | `BKLNWNumerics.v1` | stub | `theta_error_le_one` | numerical | 1 | - |
 | `Brown1967.v1` | stub | *(none yet)* | - | - | - |
 | `Buthe.v1` | active | `theorem_2_psi` | literature | 1 | - |
-| `Buthe.v1` | active | `theorem_2_theta` | literature | 1 | - |
+| `Buthe.v1` | active | `theorem_2_theta` | refuted | 1 | - |
 | `Buthe.v1` | active | `theorem_2_theta_lower` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_li_minus_riemann_pi` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_li_minus_pi` | literature | 5 | - |
@@ -46,7 +46,7 @@ adds the environment detail.
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
-| `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | literature | 0 | - |
+| `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | refuted | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_pi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table1` | numerical | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table2` | numerical | 0 | - |
@@ -72,6 +72,7 @@ adds the environment detail.
 | `ChebyshevNumerics.v1` | active | `psi_le_below_11723` | bridged | 0 | - |
 | `ChebyshevNumerics.v2` | active | `psi_le_all` | bridged | 0 | - |
 | `ChengGraham2004.v1` | stub | *(none yet)* | - | - | - |
+| `ContourIntegration.v1` | awaiting-verification | `residue_theorem_rectangle` | none-yet | 0 | #64 |
 | `CotangentSeries.v1` | active | `cot_series_zeta_values` | lean-comparator | 0 | #257 |
 | `DudekPlatt.v1` | stub | `ramanujan_inequality` | literature | 2 | - |
 | `DudekPlatt.v1` | stub | `largest_counterexample_on_rh` | literature | 0 | - |
@@ -112,6 +113,8 @@ adds the environment detail.
 | `FKS2ThetaFloor.v1` | active | `theta_asymp_ge_one_below_e30` | lean-comparator | 0 | #232 |
 | `FKSNumerics.v1` | stub | `psi_classical_mid_range` | numerical | 0 | - |
 | `FKSNumerics.v1` | stub | `psi_classical_above_e200000` | literature | 3 | - |
+| `FKSRescaling.v1` | active | `rescaled_A_exceeds_printed` | lean-comparator | 0 | - |
+| `FKSRescaling.v1` | active | `rescaled_C_is_short_of_two` | lean-comparator | 0 | - |
 | `GammaAsymptotics.v1` | awaiting-verification | `digamma_sub_log_isBigO` | none-yet | 0 | - |
 | `GammaAsymptotics.v2` | active | `digamma_sub_log_isBigO_strip` | lean-comparator | 0 | #64 |
 | `Goldbach.v1` | active | `even_implies_odd` | lean-comparator | 0 | - |
@@ -362,4 +365,3 @@ Retired without a successor: out of the build and the graph, kept on disk. `pyth
 | Node | Why |
 |---|---|
 | `CH2.v4` | Not currently needed in the network. Built to supply CH2.v1's contour shift, but CH2.v1's solution uses PNT+'s own section 5 ladder machinery instead: it needs the lam < 0 branch and infinitely many trivial-zero poles, which this L-shaped, finitely-many-poles statement cannot express. Nothing imports it. Its verified receipt and solution are kept, in case a future consumer wants the statement. |
-| `ContourIntegration.v1` | Not currently needed in the network. A residue theorem for rectangles, stated once so several nodes could import it; its only consumer was CH2.v4, which is now inactive. Mathlib still lacks the statement, so this is the first thing to reactivate if a future node needs contour integration. |
