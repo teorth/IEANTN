@@ -244,19 +244,16 @@ conclusions:
       consumes the tabulated zeros themselves, and a table is not a proposition. `traced` is the value
       for exactly that, so the understatement is now visible in the graph rather than only in this note.
 
-      DERIVATION, read from the paper's own proof: "The bound (1.10) follows from (1.7) and
-      [14, Theorem 19]." Not computed either. (1.7) is recorded as an import. Reference [14] is Rosser
-      and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6
-      (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1
-      is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the
-      same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node.
-      But it turns out not to be needed as an edge: Lemma 3's own "Furthermore" clause,
-      Buthe.v2.lemma_3_positivity, has exactly the shape (1.7) => (1.10) requires, and Buthe proves it
-      by taking a = 10 in (6.17). The inequality that step needs is ButheNumerics.v3.neg_lemma_3_constant_gt_at_10,
-      0.1 < li(10) - pi(10) - (10 - theta(10))/log 10; the version the paper prints,
-      ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). So the inputs are all
-      nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or
-      a step inside that clause has not been determined here, and is worth settling.
+      On p. 17 of arXiv:1511.02032v2, Büthe cites (1.7) and [14, Theorem 19] for (1.10).
+      Reference [14] is Rosser and Schoenfeld, Approximate formulas for some functions of prime
+      numbers (1962). On p. 72 their Theorem 19, eq. (4.6), gives the lower bound
+      x - 2 sqrt(x) < theta(x) on two finite ranges. Their Theorem 16, eq. (4.2), gives
+      pi(x) < li(x) for 2 <= x <= 10^8. Büthe does not explain how he uses Theorem 19.
+
+      The recorded implication uses (1.7) and the positivity clause of Büthe's Lemma 3
+      (Buthe.v2.lemma_3_positivity) at T = 10^19. For the argument from (6.17) at a = 10,
+      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 records the corrected sign of the
+      constant (#260).
   designated: buthe-paper
 - id: table_1_interval_bounds
   declaration: Buthe.v1.table_1_interval_bounds

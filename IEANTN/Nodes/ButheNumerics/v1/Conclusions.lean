@@ -32,7 +32,8 @@ computed, and the paper says so. Reading its proof:
 * (1.8) comes "similarly" from the bounds of the paper's Table 2, for `x ≥ 10⁷`;
 * **(1.9) follows from (1.6)** by the paper's Lemma 3 at `a = 1500`, for `10⁷ ≤ x ≤ 10¹⁹`, "and the
   remaining values have again been checked directly";
-* **(1.10) follows from (1.7)** and Rosser–Schoenfeld 1962, Theorem 19.
+* For (1.10) Büthe cites (1.7) and Rosser–Schoenfeld (1962), Theorem 19. For the cited
+  inequality and the argument via Lemma 3, see the docstring of `Buthe.v2.lemma_3_positivity`.
 
 So (1.9) and (1.10) are the two places where a Lean proof could replace an assertion, given the
 right inputs. The two conclusions below are exactly the inputs Lemma 3 needs that are *not*
