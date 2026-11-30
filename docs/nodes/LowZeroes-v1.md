@@ -52,7 +52,7 @@ noncomputable def sum_inv_ordinates_below_2e4 : Prop :=
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `ch2-platt-computation`** — **designated** — numerical, proof of Proposition 7.6 (`prop:vihuela`), the low-zero computation
+**Justification `ch2-platt-computation`** — **designated** — numerical, proof of Proposition 7.7 (`prop:vihuela`), the low-zero computation
 
 > Asserted on the authority of a computation, not of an argument. CH2 write "by a brief computation using the location of all rho with gamma = Im rho <= t_0 (furnished by D. Platt)", and give the value as 10.319317... The authority is therefore the computation together with Platt's zero data, which is what `numerical` records: re-establishing this means re-running something, not re-reading something. STATED AS A TWO-SIDED BRACKET rather than an equality. CH2 write "= 10.319317...", which asserts that the displayed digits are correct, so the value lies in [10.319317, 10.319318). An equality to the truncated decimal would be false, and a one-sided bound would discard half of what the source gives. A consumer needing one side takes it. Both bounds carry a `margin 0` site, so they say exactly what the paper says while marking the numbers as computationally provenanced -- see IEANTN.margin. Raising a margin later is then a change of one numeral rather than of shape. Imports `none`, and that is a real none: a fact about zeta with no network input.
 

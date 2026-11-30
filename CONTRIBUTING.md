@@ -96,6 +96,14 @@ the conclusion, so `python scripts/ieantn.py housekeeping` shows what is claimed
 
 ## Generated files
 
+Node lifecycle edits and receipt designation now keep a rollback journal for
+node metadata, node source files, receipts and generated core umbrellas. A
+reported failure or exception restores the pre-edit files; generation failure
+cannot be reported as success. Cooperating writers are excluded by
+`.ieantn-edit.lock`. This is failure recovery, not a crash-safe transaction
+across the filesystem. If a process was killed, inspect its changes before
+removing a stale lock. Read-only commands do not acquire it.
+
 Two kinds, and they are committed for different reasons.
 
 **Yours to regenerate and commit:** `Challenge.lean`, `IEANTN/Nodes.lean`, `IEANTN/Bridges.lean`,
@@ -460,6 +468,13 @@ make no claims of record, so they are not fingerprinted and never affect a recei
 
 A paper the network does not cover yet, a pipeline abstracted from several, a piece of folklore, or
 a large computation.
+
+**First, check it is in scope** — see [Scope](README.md#scope). Two conditions: the claim is tied to
+an accepted result in the literature, published or preprint, and it is plausibly connected to the
+network, meaning it imports something already here or something already here could import it.
+Anywhere in explicit analytic number theory is welcome on those terms. If you are unsure, open an
+issue describing the result and the connection; that is cheaper than a node that has to be
+withdrawn.
 
 **Do:**
 
