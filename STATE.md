@@ -7,17 +7,17 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-102 node version(s), 219 conclusion(s).  2 state nothing yet.
+105 node version(s), 222 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
 | Designated justification | Conclusions |
 |---|---:|
-| `asserted` | 1 |
+| `asserted` | 2 |
 | `bridged` | 6 |
 | `lean-comparator` | 81 |
-| `literature` | 63 |
-| `none-yet` | 32 |
+| `literature` | 64 |
+| `none-yet` | 33 |
 | `numerical` | 36 |
 
 ## Nodes
@@ -45,12 +45,15 @@ adds the environment detail.
 | `Buthe.v1` | active | `table_2_interval_bounds` | literature | 0 | - |
 | `Buthe.v2` | awaiting-solution | `lemma_3_bounds` | refuted | 0 | #56 |
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
+| `Buthe.v3` | awaiting-solution | `lemma_3_bounds` | none-yet | 0 | #268 |
+| `Buthe.v4` | active | `theorem_2_theta` | literature | 1 | #283 |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | refuted | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_pi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table1` | numerical | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table2` | numerical | 0 | - |
+| `Buthe2016.v2` | awaiting-solution | `theorem_2_li_minus_riemann_pi` | asserted | 0 | #284 |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_nonpos` | bridged | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_gt_at_10` | refuted | 0 | - |
@@ -276,7 +279,7 @@ downstream.
 |---|---:|
 | `PlattTrudgian.v1.rh_up_to` | 10 |
 | `RosserSchoenfeld1962.v1.equation_3_35` | 7 |
-| `FKBJ.v1.rh_up_to` | 6 |
+| `FKBJ.v1.rh_up_to` | 7 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
 | `MT.v1.zero_free_region_sharpened` | 5 |
 | `Kadiri2005.v1.zero_free_region` | 5 |

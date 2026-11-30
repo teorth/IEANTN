@@ -12,7 +12,10 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 0 | — |
 | [`Buthe.v1`](Buthe-v1.md) | paper | 8 | refuted |
 | [`Buthe.v2`](Buthe-v2.md) | pipeline | 2 | refuted |
+| [`Buthe.v3`](Buthe-v3.md) | pipeline | 1 | unjustified |
+| [`Buthe.v4`](Buthe-v4.md) | paper | 1 | cited |
 | [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
+| [`Buthe2016.v2`](Buthe2016-v2.md) | paper | 1 | asserted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
 | [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | verified |
