@@ -219,8 +219,8 @@ conclusions:
     conclusion: theorem_2_theta_lower
   - node: Buthe.v2
     conclusion: lemma_3_positivity
-  - node: ButheNumerics.v1
-    conclusion: lemma_3_constant_gt_at_10
+  - node: ButheNumerics.v3
+    conclusion: neg_lemma_3_constant_gt_at_10
   imports_status: identified
   justifications:
   - id: buthe-paper
@@ -251,7 +251,9 @@ conclusions:
       same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node.
       But it turns out not to be needed as an edge: Lemma 3's own "Furthermore" clause,
       Buthe.v2.lemma_3_positivity, has exactly the shape (1.7) => (1.10) requires, and Buthe proves it
-      by taking a = 10 in (6.17) using ButheNumerics.v1.lemma_3_constant_gt_at_10. So the inputs are all
+      by taking a = 10 in (6.17). The inequality that step needs is ButheNumerics.v3.neg_lemma_3_constant_gt_at_10,
+      0.1 < li(10) - pi(10) - (10 - theta(10))/log 10; the version the paper prints,
+      ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). So the inputs are all
       nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or
       a step inside that clause has not been determined here, and is worth settling.
   designated: buthe-paper
