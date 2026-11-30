@@ -12,8 +12,9 @@ import Support
 `x ≥ 2`.
 
 Two ranges. Above `e³⁰` it is Proposition 13 applied to `FKS`'s bound, with the multiplier at most
-`6.3376·10⁻⁷` — which is what carries `A` from `121.096` to `121.0961` and no further. Below `e³⁰`
-the asymptotic bound is at least `1`, so `BKLNW`'s `Eθ ≤ 1` covers the range outright.
+`6.3381·10⁻⁷` (`FKS2NuAsymp.v1`; the printed `6.3376·10⁻⁷` is refuted, #273), which carries `A`
+from `121.096` to `121.0961`, as anything up to about `8.26·10⁻⁷` would. Below `e³⁰` the
+asymptotic bound is at least `1`, so `BKLNW`'s `Eθ ≤ 1` covers the range outright.
 
 **Proposition 13 arrives as a hypothesis**, because it is now a conclusion of `FKS2.v2` and this
 conclusion imports it. Previously it was a lemma in this same solution.
@@ -30,7 +31,7 @@ theorem corollary_14
     (hpsi : FKS.v1.psi_classical_bound)
     (hconv : BKLNW.v1.corollary_5_1)
     (hsmall : BKLNW.v1.theta_error_le_one)
-    (hnu : FKS2Numerics.v1.nu_asymp_e30_le)
+    (hnu : FKS2NuAsymp.v1.nu_asymp_e30_le)
     (hfloor : FKS2Numerics.v1.theta_asymp_ge_one_below_e30) :
     FKS2.v1.corollary_14 := by
   intro x hx
@@ -49,7 +50,7 @@ theorem corollary_14
     refine admissibleBound_mono_A (by norm_num) hx1 ?_
     rw [nuAsymp_e30_eq]
     have := hnu
-    unfold FKS2Numerics.v1.nu_asymp_e30_le at this
+    unfold FKS2NuAsymp.v1.nu_asymp_e30_le at this
     simp only [IEANTN.margin, pow_zero, one_mul] at this
     nlinarith [this]
 
