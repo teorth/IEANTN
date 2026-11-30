@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-95 node version(s), 206 conclusion(s).  2 state nothing yet.
+96 node version(s), 207 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -17,7 +17,7 @@ adds the environment detail.
 | `bridged` | 6 |
 | `lean-comparator` | 69 |
 | `literature` | 62 |
-| `none-yet` | 37 |
+| `none-yet` | 38 |
 | `numerical` | 31 |
 
 ## Nodes
@@ -72,6 +72,7 @@ adds the environment detail.
 | `ChebyshevNumerics.v1` | active | `psi_le_below_11723` | bridged | 0 | - |
 | `ChebyshevNumerics.v2` | active | `psi_le_all` | bridged | 0 | - |
 | `ChengGraham2004.v1` | stub | *(none yet)* | - | - | - |
+| `ContourIntegration.v1` | awaiting-verification | `residue_theorem_rectangle` | none-yet | 0 | #64 |
 | `CotangentSeries.v1` | active | `cot_series_zeta_values` | lean-comparator | 0 | #257 |
 | `DudekPlatt.v1` | stub | `ramanujan_inequality` | literature | 2 | - |
 | `DudekPlatt.v1` | stub | `largest_counterexample_on_rh` | literature | 0 | - |
@@ -364,4 +365,3 @@ Retired without a successor: out of the build and the graph, kept on disk. `pyth
 | Node | Why |
 |---|---|
 | `CH2.v4` | Not currently needed in the network. Built to supply CH2.v1's contour shift, but CH2.v1's solution uses PNT+'s own section 5 ladder machinery instead: it needs the lam < 0 branch and infinitely many trivial-zero poles, which this L-shaped, finitely-many-poles statement cannot express. Nothing imports it. Its verified receipt and solution are kept, in case a future consumer wants the statement. |
-| `ContourIntegration.v1` | Not currently needed in the network. A residue theorem for rectangles, stated once so several nodes could import it; its only consumer was CH2.v4, which is now inactive. Mathlib still lacks the statement, so this is the first thing to reactivate if a future node needs contour integration. |
