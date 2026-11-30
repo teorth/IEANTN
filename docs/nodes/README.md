@@ -83,7 +83,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RosserSchoenfeld1962.v8`](RosserSchoenfeld1962-v8.md) | paper | 1 | verified |
 | [`RosserYoheSchoenfeld.v1`](RosserYoheSchoenfeld-v1.md) | computation | 1 | computation |
 | [`Saouter1998.v1`](Saouter1998-v1.md) | paper | 2 | cited |
-| [`Saouter1998.v2`](Saouter1998-v2.md) | paper | 1 | unjustified |
+| [`Saouter1998.v2`](Saouter1998-v2.md) | paper | 1 | verified |
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
 | [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
