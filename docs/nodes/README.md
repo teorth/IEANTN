@@ -93,7 +93,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
 | [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | unjustified |
+| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v3`](ZetaZeroLocations-v3.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v4`](ZetaZeroLocations-v4.md) | computation | 3 | unjustified |
