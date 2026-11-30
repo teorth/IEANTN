@@ -137,7 +137,7 @@ noncomputable def deriv_logDeriv_neg_one : Prop :=
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `computed`** — **designated** — numerical, statement of Lemma 8.3 (`lem:arles`), through the stated c
+**Justification `computed`** — **designated** — numerical, statement of Lemma 8.4 (`lem:arles`), through the stated c
 
 > (zeta'/zeta)'(-1) = -0.9379851994605893330396714295..., computed here with mpmath at 30 decimal places. CH2 DO NOT STATE THIS VALUE DIRECTLY EITHER; they state c = zeta'/zeta(-1) - 2 (zeta'/zeta)'(-1) = 3.86102..., which together with logDeriv_neg_one recovers it. The recomputed c is 3.8610241233265898166463787818, agreeing with all six digits CH2 give, and (c - gamma)/2 = 1.6419042292125284780199333459 agrees with the "1.6419..." CH2 quote in the proof of prop:coronidis. THE DERIVATIVE IS OF THE LOGARITHMIC DERIVATIVE, not of zeta. The statement puts the quotient inside the outer `deriv` so there is no room to read it the other way; that is the transcription error this conclusion is most exposed to. Imports `none`.
 
@@ -192,7 +192,7 @@ def logDeriv_laurent_alternating : Prop :=
 | Assumes | nothing recorded |
 | Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi) |
 
-**Justification `ch2-kalmynin`** — **designated** — numerical, Lemma B.6 (`lem:kalmynin`)
+**Justification `ch2-kalmynin`** — **designated** — numerical, Lemma A.7 (`lem:kalmynin`)
 
 > Asserted on the authority of an interval-arithmetic computation, not of an argument alone. The proof runs the maximum modulus principle on G(s) = -zeta'/zeta(s) - 1/(s-1) + 1/(s+2), bounding \|G\| <= 1.396 on the boundary of [-3,5] + i[-4,4] by bisection in FLINT/Arb; Cauchy then gives \|b_n\| < 1.4/4^n, the pole at -2 contributes (-1)^n 3^{-(n+1)} and dominates for n >= 5, and the first five coefficients are computed separately. So re-establishing this means re-running something, not re-reading something -- which is what `numerical` records. CH2 attribute the argument to A. Kalmynin (MathOverflow 501199). CHECKED INDEPENDENTLY HERE: the Taylor coefficients of -zeta'/zeta(s) - 1/(s-1) at s = 1 were computed with mpmath through n = 8 and alternate as claimed, with a_0 = 0.577215664902 matching Euler's constant to twelve places and a_8 = 5.1345e-5 against the predicted 3^{-9} = 5.0805e-5. a_0 = gamma IS PART OF THE CLAIM rather than a remark, because a consumer needs it: it is the leading coefficient of every estimate built on this expansion, and identifying it otherwise would mean redoing the limit at s = 1 that the expansion already encodes. Real.eulerMascheroniConstant is Mathlib's, and comes with numerical bounds attached. NO MARGIN SITE: the claim is a sign pattern with no rounded numeral in it, so a multiplicative factor could not weaken it. Imports `none`.
 
