@@ -2366,13 +2366,13 @@ def fingerprint(check_only: bool) -> bool:
 
     if not check_only:
         try:
-            split = fingerprints_by_node(current)
             changed = before != fingerprint_source_stamp()
         except OSError:
             changed = True
         if changed:
             print("error: the tree changed while fingerprinting; rerun")
             return False
+        split = fingerprints_by_node(current)
         written = 0
         for directory, digests in sorted(split.items()):
             path = fingerprints_path(directory)
