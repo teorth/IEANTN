@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-97 node version(s), 208 conclusion(s).  2 state nothing yet.
+99 node version(s), 212 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -16,9 +16,9 @@ adds the environment detail.
 | `asserted` | 1 |
 | `bridged` | 6 |
 | `lean-comparator` | 75 |
-| `literature` | 61 |
+| `literature` | 64 |
 | `none-yet` | 33 |
-| `numerical` | 32 |
+| `numerical` | 33 |
 
 ## Nodes
 
@@ -172,6 +172,7 @@ adds the environment detail.
 | `RosserSchoenfeld1962.v6` | active | `theorem_25` | lean-comparator | 1 | - |
 | `RosserSchoenfeld1962.v7` | active | `equation_3_9` | lean-comparator | 0 | - |
 | `RosserSchoenfeld1962.v8` | active | `equation_3_19` | lean-comparator | 0 | - |
+| `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_upper_theorem_11` | literature | 0 | - |
@@ -182,6 +183,9 @@ adds the environment detail.
 | `Schoenfeld1976.v1` | stub | `psi_theta_log_5_6b` | literature | 0 | - |
 | `Schoenfeld1976Numerics.v1` | active | `psi_error_b23` | lean-comparator | 3 | - |
 | `Trudgian2011.v1` | stub | `integral_S_bound` | literature | 0 | - |
+| `TruncatedPerron.v1` | awaiting-verification | `perron_single_term` | literature | 0 | #254 |
+| `TruncatedPerron.v1` | awaiting-verification | `perron_general` | literature | 0 | #254 |
+| `TruncatedPerron.v1` | awaiting-verification | `perron_psi` | literature | 0 | #254 |
 | `Wedeniwski.v1` | stub | `rh_up_to` | asserted | 0 | - |
 | `ZeroCount.v1` | stub | `rvm_error_bound` | literature | 0 | #64 |
 | `ZeroCount.v1` | stub | `rvm_error_small` | literature | 0 | #64 |
