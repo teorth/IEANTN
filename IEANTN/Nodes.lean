@@ -61,6 +61,7 @@ import IEANTN.Nodes.KadiriLumley.v1.Challenge
 import IEANTN.Nodes.Lcm.v1.Challenge
 import IEANTN.Nodes.Lcm.v1.Examples
 import IEANTN.Nodes.Lcm.v2.Challenge
+import IEANTN.Nodes.LeanCertTheta.v1.Challenge
 import IEANTN.Nodes.LowZeroes.v1.Challenge
 import IEANTN.Nodes.MT.v1.Challenge
 import IEANTN.Nodes.MT.v2.Challenge

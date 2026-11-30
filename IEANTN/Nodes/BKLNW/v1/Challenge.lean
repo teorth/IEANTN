@@ -45,3 +45,6 @@ theorem BKLNW.v1.challenge_theta_error_le_one
     (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower) :
     BKLNW.v1.theta_error_le_one := by
   sorry
+
+theorem BKLNW.v1.challenge_thm_1b_table : BKLNW.v1.thm_1b_table := by
+  sorry
