@@ -55,7 +55,7 @@ conclusions:
       justification deliberately remains none-yet.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326758001'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336525476'
   designated: comparator
 
 sources:
