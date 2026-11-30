@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Steve Hubbard |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -38,14 +38,19 @@ def odd_up_to_1e20 : Prop :=
 | Challenge | `Saouter1998.v2.challenge_odd_up_to_1e20` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Saouter1998/v2/Conclusions.lean#L32) |
 | Solution | [`Solutions/Saouter1998.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/Saouter1998.v2) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`Saouter1998.v2.odd_up_to_1e20.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Saouter1998.v2.odd_up_to_1e20.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`Saouter1998.v1.prime_ladder`](Saouter1998-v1.md#prime_ladder), [`Richstein2001.v1.even_up_to_4e14`](Richstein2001-v1.md#even_up_to_4e14) |
 | Assumed by | nothing yet |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Proved in Solutions/Saouter1998.v2. Stays none-yet until the verification workflow writes a receipt. The proof: odd n up to 4 x 10^14 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, the highest rung p at or below n - 4 exists because the ladder starts at 138412033 and ends above 10^20, and n - p is even and lies in [4, 4 x 10^11 + 4), inside the even range. The covering lemma is an induction on the ladder.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351531986
 
 ## Limitations
 
