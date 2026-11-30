@@ -42,7 +42,7 @@ def corollary_14 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13) |
-| Assumed by | nothing yet |
+| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
 
 **Justification `fks2-paper`** — literature, Corollary 14
 

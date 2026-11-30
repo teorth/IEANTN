@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-101 node version(s), 216 conclusion(s).  2 state nothing yet.
+102 node version(s), 219 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -16,9 +16,9 @@ adds the environment detail.
 | `asserted` | 1 |
 | `bridged` | 6 |
 | `lean-comparator` | 81 |
-| `literature` | 62 |
+| `literature` | 63 |
 | `none-yet` | 32 |
-| `numerical` | 34 |
+| `numerical` | 36 |
 
 ## Nodes
 
@@ -29,6 +29,7 @@ adds the environment detail.
 | `BKLNW.v1` | active | `table8_psi_bound` | literature | 2 | - |
 | `BKLNW.v1` | active | `table8_psi_bound_above` | literature | 2 | - |
 | `BKLNW.v1` | active | `theta_error_le_one` | literature | 1 | - |
+| `BKLNW.v1` | active | `thm_1b_table` | literature | 0 | - |
 | `BKLNW.v2` | awaiting-solution | `corollary_5_1` | literature | 1 | - |
 | `BKLNW.v2` | awaiting-solution | `table8_psi_bound_above` | literature | 1 | - |
 | `BKLNWNumerics.v1` | stub | `table8_psi_bound` | numerical | 2 | - |
@@ -81,8 +82,8 @@ adds the environment detail.
 | `DudekPlatt.v3` | active | `criterion` | lean-comparator-stale | 0 | #54 |
 | `DudekPlatt.v4` | active | `ramanujan_inequality_9401` | lean-comparator | 2 | #63 |
 | `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | numerical | 0 | - |
-| `DudekPlattNumerics.v2` | stub | `pi_lower_pnt` | numerical | 0 | - |
-| `DudekPlattNumerics.v2` | stub | `pi_upper_pnt` | numerical | 0 | - |
+| `DudekPlattNumerics.v2` | stub | `pi_lower_pnt` | numerical | 6 | - |
+| `DudekPlattNumerics.v2` | stub | `pi_upper_pnt` | numerical | 6 | - |
 | `DudekPlattNumerics.v3` | stub | `pi_two_sided_footnote` | numerical | 0 | #63 |
 | `DudekPlattNumerics.v4` | active | `pi_two_sided_footnote` | lean-comparator | 1 | #63 |
 | `Dusart2018.v1` | stub | `proposition_5_4` | literature | 0 | - |
@@ -134,6 +135,8 @@ adds the environment detail.
 | `KadiriLumley.v1` | active | `table_2` | literature | 2 | - |
 | `Lcm.v1` | active | `lcmUpto_not_highlyAbundant` | lean-comparator-stale | 1 | - |
 | `Lcm.v2` | active | `lcmUpto_not_highlyAbundant_of_primeGap` | lean-comparator-stale | 0 | #10 |
+| `LeanCertTheta.v1` | active | `theta_rel_error_below_599` | numerical | 0 | - |
+| `LeanCertTheta.v1` | active | `theta_rel_error_at_599` | numerical | 0 | - |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
 | `LowZeroes.v1` | stub | `no_zeroes_below_first_ordinate` | numerical | 0 | #64 |
 | `MT.v1` | active | `zero_free_region` | literature | 2 | - |
@@ -271,7 +274,7 @@ downstream.
 
 | Conclusion | Dependants |
 |---|---:|
-| `PlattTrudgian.v1.rh_up_to` | 8 |
+| `PlattTrudgian.v1.rh_up_to` | 10 |
 | `RosserSchoenfeld1962.v1.equation_3_35` | 7 |
 | `FKBJ.v1.rh_up_to` | 6 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
@@ -309,16 +312,21 @@ downstream.
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
 | `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
+| `LeanCertTheta.v1.theta_rel_error_below_599` | 2 |
+| `LeanCertTheta.v1.theta_rel_error_at_599` | 2 |
 | `KLN.v1.zero_density` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 2 |
 | `FKSNumerics.v1.psi_classical_above_e200000` | 2 |
 | `FKS2Numerics.v1.table6_row2_floor` | 2 |
 | `FKS2Numerics.v1.corollary_23_mid_range` | 2 |
+| `FKS2.v1.corollary_14` | 2 |
 | `CotangentSeries.v1.cot_series_zeta_values` | 2 |
 | `CH2.v2.proposition_2_4_upper` | 2 |
 | `CH2.v2.proposition_2_4_lower` | 2 |
+| `Buthe2016.v1.theorem_2_theta` | 2 |
 | `Buthe.v1.theorem_2_psi` | 2 |
+| `BKLNW.v1.thm_1b_table` | 2 |
 | `BKLNW.v1.table8_psi_bound_above` | 2 |
 | `ZetaZeroLocations.v9.located_8000_9000` | 1 |
 | `ZetaZeroLocations.v9.count_8000_9000` | 1 |

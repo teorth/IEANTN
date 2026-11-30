@@ -180,7 +180,58 @@ def theta_error_le_one : Prop :=
 
 **Justification `bklnw-paper`** — **designated** — literature, Tables 13 and 14, as used in FKS2 Corollary 14
 
-> Asserted on the authority of the paper. Stated as the consequence FKS2 draws from those tables -- E_theta(x) <= 1 on [2, e^30] -- rather than as the tables themselves, because the consequence is what is consumed and it is a single clean inequality. Transcribed from FKS2's proof of its Corollary 14, not read off the tables directly; confirm against the published tables before relying on it for anything sharper. Attribution confirmed from FKS2's LaTeX source, which reads 'The results found in \cite[Table~13 and 14]{BKLNW21} give E_theta(x) <= 1 < eps_{theta,asymp}(2) <= eps_{theta,asymp}(x) for all 2 <= x <= e^30' -- exactly this conclusion. Previously this was transcribed from the PDF. Imports, preliminary. BKLNW says of that range: "Buthe's [4, Theorem 2, (1.7)] implies that, for all x < 10^19, theta(x) < x, giving M_k = 0 for all k and x in this range. In addition we did direct calculations for values of x up to 7 * 10^11 (see Table 13)." The second is BKLNW's own computation and internal. The first is Buthe.v1.theorem_2_theta_lower, and it is what carries the claim: e^30 is about 1.07e13, well inside x < 10^19, so theta(x) < x there, whence \|theta(x) - x\| = x - theta(x) <= x because theta is non-negative -- which is exactly E_theta(x) <= 1. Marked identified rather than undetermined because the one external input is an edge and the other input is internal. It is called preliminary because Tables 13 and 14 are commented out in BKLNW's arXiv source and have not been read directly; they establish far more than this weak bound, and a node wanting their sharper values must read the published tables.
+> Asserted on the authority of the paper. Stated as the consequence FKS2 draws from those tables -- E_theta(x) <= 1 on [2, e^30] -- rather than as the tables themselves, because the consequence is what is consumed and it is a single clean inequality. Transcribed from FKS2's proof of its Corollary 14 rather than read off the tables; the tables themselves are now read directly, at the end of this note. Attribution confirmed from FKS2's LaTeX source, which reads 'The results found in \cite[Table~13 and 14]{BKLNW21} give E_theta(x) <= 1 < eps_{theta,asymp}(2) <= eps_{theta,asymp}(x) for all 2 <= x <= e^30' -- exactly this conclusion. Previously this was transcribed from the PDF. Imports, preliminary. BKLNW says of that range: "Buthe's [4, Theorem 2, (1.7)] implies that, for all x < 10^19, theta(x) < x, giving M_k = 0 for all k and x in this range. In addition we did direct calculations for values of x up to 7 * 10^11 (see Table 13)." The second is BKLNW's own computation and internal. The first is Buthe.v1.theorem_2_theta_lower, and it is what carries the claim: e^30 is about 1.07e13, well inside x < 10^19, so theta(x) < x there, whence \|theta(x) - x\| = x - theta(x) <= x because theta is non-negative -- which is exactly E_theta(x) <= 1. Marked identified rather than undetermined because the one external input is an edge and the other input is internal. WHY THE CONSTANT IS 1 AND NOT SMALLER. Tables 13 and 14 have now been read directly, in the LaTeX source of arXiv:2002.11068v2, and an earlier version of this note was wrong to say they are commented out there: Table 13 is `Table-Dk` and Table 14 is `ThetaEpsilon`, both present, the latter printing selected rows. Table 13's first row runs over [1, 10^5) with D_0 = 1.00000 exactly, and that value is sharp for that interval because the interval contains x < 2, where theta(x) = 0 and so (x - theta(x))/x is identically 1. Their D_k is a maximum over prime gaps, and the first gap contributes (2 - theta(1))/2 = 1. So the 1 is not a weak computation showing through, it is the trivial cell. Restrict to x >= 2, as this conclusion does, and the sharp constant drops at once to 1 - log 2 / 3 = 0.768951..., approached as x -> 3- where theta(x) = log 2. That is not a value the paper states, and the table has no row below 10^5, so no citation from BKLNW can supply it at any constant below 1 -- which is the reason LeanCertTheta.v1 exists to carry the computation that can. Separately, the paper's own small-range upper bound on theta(x) - x is literally zero (M_k = 0 from Buthe's (1.7)); the computation it did run on that range, Table 13, bounds theta from below.
+
+### `thm_1b_table`
+
+**Theorem 1b in the table form, from Table 15**: for every row `(b, M)` of `table15` with
+`b > 0`, and every `k`, `|θ(x) − x| ≤ M_k x / (log x)^k` for all `x > e^b` — written as the two
+one-sided bounds the paper writes.
+
+This is the table's own caption: for `k ∈ {1,…,5}`, `−m_k x/(log x)^k < θ(x) − x` for `x > X₀` and
+`θ(x) − x < M_k x/(log x)^k` for `x > X₁`, with `b = log X₀ = log X₁` the first column. The
+tabulated `m_k` and `M_k` coincide, so one vector per row carries both sides.
+
+Three places where the transcription had a choice, and what it did:
+
+* **The range is strict.** The caption says `x > X₀`, so this says `e^b < x`.
+  PrimeNumberTheoremAnd's version of the same table asserts `x ≥ exp b`, which includes an endpoint
+  the paper does not claim. Strictness costs no consumer anything — `pi_bound_3` applies it on
+  `[e⁵⁸, e¹¹⁶⁹)`, well inside `x > e⁴³`.
+* **The inequalities are not strict**, though the paper's are. That is the weaker direction and so
+  the safe one; a consumer wanting the strict form has to go back to the paper.
+* **`b > 0` is required**, excluding the `b = 0` first row. See `table15`'s docstring: the paper's
+  claim there is harmless, but in Lean `log 1 = 0` makes the bound junk at `x = 1` and the
+  statement false rather than vacuous. This is the same guard PNT+ uses.
+
+`M 0` is the paper's `M_1` and carries exponent `1`, so the exponent is `k + 1` throughout — the
+index shift is the price of `Fin 5`.
+
+What consumes this: the `(e⁵⁸, e¹¹⁶⁹)` piece of PrimeNumberTheoremAnd's six-piece bound on `Eθ`,
+which takes row `b = 43` at `k = 1`, i.e. `Eθ(x) ≤ 3.7979 · 10⁻⁵ / (log x)²`. That is far sharper
+than the Trudgian shape the piece is finally stated in, so the slack is in the assembly, not
+here.
+
+```lean
+def thm_1b_table : Prop :=
+  ∀ p ∈ table15, 0 < p.1 → ∀ k : Fin 5, ∀ x : ℝ, Real.exp p.1 < x →
+    x * (1 - p.2 k / (Real.log x) ^ (k.val + 1)) ≤ Chebyshev.theta x ∧
+    Chebyshev.theta x ≤ x * (1 + p.2 k / (Real.log x) ^ (k.val + 1))
+```
+
+| | |
+|---|---|
+| Lean name | `BKLNW.v1.thm_1b_table` |
+| Challenge | `BKLNW.v1.challenge_thm_1b_table` |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNW/v1/Conclusions.lean#L155) |
+| Evidence | cited (`literature`) |
+| Sources traced | undetermined |
+| Assumes | nothing recorded |
+| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
+
+**Justification `bklnw-paper-table-15`** — **designated** — literature, Table 15 (`Table:MasterResults`), with Theorem 1b
+
+> Asserted on the authority of the paper. Stated as the table rather than as the one row a consumer currently wants, because the table is the paper's claim and the rest of it is free. The values were extracted from the LaTeX source of arXiv:2002.11068v2 rather than retyped, and cross-checked against PrimeNumberTheoremAnd's independent transcription of the same table in IEANTN/BKLNW/BKLNW.lean: 86 rows, 430 values, no discrepancies. That also settles what PNT+'s `[FIX]: This fixes a typo in the original paper` comment near its `thm_1b_table` refers to -- the shape of Theorem 1b's statement, not any tabulated value. Three transcription choices are recorded in the Lean docstring and repeated here because they are what a reviewer should check. The range is STRICT, `e^b < x`, because the caption says `x > X_0`; PNT+ writes `x >= exp b`, claiming an endpoint the paper does not. The inequalities are NON-strict although the paper's are strict, which is the weaker and therefore safe direction. And `b > 0` is required, which excludes the table's first row: the paper's claim at `b = 0` is for `x > 1` and is harmless, but `log 1 = 0` makes the bound junk at `x = 1` in Lean and the statement false rather than vacuous. PNT+ guards it the same way. `undetermined` imports: the paper's route to Table 15 runs through its Theorem 1b, Theorem 2 and the zero-density and zero-free-region inputs behind them, and nobody has traced which of those the tabulated values depend on. Several are already nodes, so this is worth doing, but saying the inputs are known would overstate it.
 
 ## Limitations
 
