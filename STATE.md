@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-96 node version(s), 207 conclusion(s).  2 state nothing yet.
+97 node version(s), 208 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 71 |
-| `literature` | 62 |
-| `none-yet` | 36 |
-| `numerical` | 31 |
+| `lean-comparator` | 75 |
+| `literature` | 61 |
+| `none-yet` | 33 |
+| `numerical` | 32 |
 
 ## Nodes
 
@@ -56,6 +56,7 @@ adds the environment detail.
 | `ButheNumerics.v1` | stub | `eq_6_2` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_riemann_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v2` | active | `lemma_3_constant_nonpos` | lean-comparator | 0 | - |
+| `ButheNumerics.v3` | active | `neg_lemma_3_constant_gt_at_10` | numerical | 0 | #260 |
 | `CH2.v1` | active | `corollary_1_2_psi` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_2_lambda_sum` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_3_psi` | lean-comparator | 3 | - |
@@ -115,7 +116,7 @@ adds the environment detail.
 | `FKSNumerics.v1` | stub | `psi_classical_above_e200000` | literature | 3 | - |
 | `FKSRescaling.v1` | active | `rescaled_A_exceeds_printed` | lean-comparator | 0 | - |
 | `FKSRescaling.v1` | active | `rescaled_C_is_short_of_two` | lean-comparator | 0 | - |
-| `GammaAsymptotics.v1` | awaiting-verification | `digamma_sub_log_isBigO` | none-yet | 0 | - |
+| `GammaAsymptotics.v1` | active | `digamma_sub_log_isBigO` | lean-comparator | 0 | - |
 | `GammaAsymptotics.v2` | active | `digamma_sub_log_isBigO_strip` | lean-comparator | 0 | #64 |
 | `Goldbach.v1` | active | `even_implies_odd` | lean-comparator | 0 | - |
 | `Goldbach.v1` | active | `even_and_gaps_imply_odd` | lean-comparator | 0 | - |
@@ -127,9 +128,9 @@ adds the environment detail.
 | `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
 | `Kadiri2005.v1` | stub | `zero_free_region` | literature | 2 | - |
-| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_59` | literature | 0 | - |
-| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_60` | literature | 0 | - |
-| `KadiriLumley.v1` | active | `table_2` | literature | 0 | - |
+| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_59` | literature | 2 | - |
+| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_60` | literature | 2 | - |
+| `KadiriLumley.v1` | active | `table_2` | literature | 2 | - |
 | `Lcm.v1` | active | `lcmUpto_not_highlyAbundant` | lean-comparator-stale | 1 | - |
 | `Lcm.v2` | active | `lcmUpto_not_highlyAbundant_of_primeGap` | lean-comparator-stale | 0 | #10 |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
@@ -179,7 +180,7 @@ adds the environment detail.
 | `Schoenfeld1976.v1` | stub | `theta_log_5_6` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_log_upper_5_6a` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theta_log_5_6b` | literature | 0 | - |
-| `Schoenfeld1976Numerics.v1` | awaiting-verification | `psi_error_b23` | literature | 3 | - |
+| `Schoenfeld1976Numerics.v1` | active | `psi_error_b23` | lean-comparator | 3 | - |
 | `Trudgian2011.v1` | stub | `integral_S_bound` | literature | 0 | - |
 | `Wedeniwski.v1` | stub | `rh_up_to` | asserted | 0 | - |
 | `ZeroCount.v1` | stub | `rvm_error_bound` | literature | 0 | #64 |
@@ -201,8 +202,8 @@ adds the environment detail.
 | `ZetaZeroLocations.v10` | awaiting-solution | `located_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `unique_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `count_9000_10000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v11` | awaiting-verification | `on_line_and_simple_0_10000` | none-yet | 10 | #214 |
-| `ZetaZeroLocations.v11` | awaiting-verification | `count_0_10000` | none-yet | 10 | #214 |
+| `ZetaZeroLocations.v11` | active | `on_line_and_simple_0_10000` | lean-comparator | 10 | #214 |
+| `ZetaZeroLocations.v11` | active | `count_0_10000` | lean-comparator | 10 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `located_1000_2000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `unique_1000_2000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v2` | awaiting-solution | `count_1000_2000` | none-yet | 0 | #214 |
@@ -272,8 +273,10 @@ downstream.
 | `FKBJ.v1.rh_up_to` | 6 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
 | `MT.v1.zero_free_region_sharpened` | 5 |
+| `Kadiri2005.v1.zero_free_region` | 5 |
 | `KLN.v1.subconvexity_bound` | 5 |
 | `ZeroCount.v1.rvm_error_bound` | 4 |
+| `Platt2017.v1.rh_up_to` | 4 |
 | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` | 4 |
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.proposition_13` | 4 |
@@ -301,7 +304,6 @@ downstream.
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
 | `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
-| `Kadiri2005.v1.zero_free_region` | 2 |
 | `KLN.v1.zero_density` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 2 |
@@ -336,7 +338,6 @@ downstream.
 | `Trudgian2011.v1.integral_S_bound` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
 | `Richstein2001.v1.even_up_to_4e14` | 1 |
-| `Platt2017.v1.rh_up_to` | 1 |
 | `Platt2015.v1.rh_up_to` | 1 |
 | `MTY.v1.korobov_vinogradov_region` | 1 |
 | `MT.v2.corollary_1` | 1 |
@@ -350,9 +351,9 @@ downstream.
 | `ChebyshevNumerics.v1.psi_le_below_11723` | 1 |
 | `CH2.v1.corollary_1_2_psi` | 1 |
 | `CH2.v1.corollary_1_2_lambda_sum` | 1 |
+| `ButheNumerics.v3.neg_lemma_3_constant_gt_at_10` | 1 |
 | `ButheNumerics.v1.li_minus_pi_below_1e7` | 1 |
 | `ButheNumerics.v1.lemma_3_constant_nonpos` | 1 |
-| `ButheNumerics.v1.lemma_3_constant_gt_at_10` | 1 |
 | `Buthe.v2.lemma_3_positivity` | 1 |
 | `Buthe.v2.lemma_3_bounds` | 1 |
 | `Buthe.v1.theorem_2_theta` | 1 |
