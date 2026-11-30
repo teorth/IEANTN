@@ -47,9 +47,18 @@ class TestDerivedViews(unittest.TestCase):
         self.target = self.commit(self.upstream_files, [self.initial], "upstream views")
 
     def git(self, *args, data=None):
-        result = subprocess.run(["git", *args], cwd=self.root, env=self.env, input=data,
-                                capture_output=True, text=True, check=True, timeout=10)
-        return result.stdout.strip()
+        # Bytes, not text mode. In text mode Python rewrites LF as CRLF on the way into
+        # git's stdin on Windows, so a raw commit object arrives with a stray CR after the
+        # tree id and git refuses it outright:
+        #   error: object fails fsck: badTreeSha1: invalid 'tree' line format - bad sha1
+        #   fatal: refusing to create malformed object
+        # Blob and tree input are corrupted the same way, just silently. CI is Linux, so
+        # all fifteen tests in this file passed there and all fifteen failed on the
+        # maintainer's machine. Encoding here makes the bytes git receives the bytes meant.
+        result = subprocess.run(["git", *args], cwd=self.root, env=self.env,
+                                input=None if data is None else data.encode(),
+                                capture_output=True, check=True, timeout=10)
+        return result.stdout.decode().strip()
 
     def tree(self, files):
         nested = {}
