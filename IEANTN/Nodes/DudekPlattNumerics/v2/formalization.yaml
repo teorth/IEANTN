@@ -36,8 +36,20 @@ conclusions:
 - id: pi_lower_pnt
   declaration: DudekPlattNumerics.v2.pi_lower_pnt
   challenge: DudekPlattNumerics.v2.challenge_pi_lower_pnt
-  imports: []
-  imports_status: undetermined
+  imports:
+  - node: LeanCertTheta.v1
+    conclusion: theta_rel_error_below_599
+  - node: LeanCertTheta.v1
+    conclusion: theta_rel_error_at_599
+  - node: Buthe2016.v1
+    conclusion: theorem_2_theta
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: BKLNW.v1
+    conclusion: thm_1b_table
+  - node: FKS2.v1
+    conclusion: corollary_14
+  imports_status: identified
   justifications:
   - id: pnt-plus-computation
     kind: numerical
@@ -54,17 +66,47 @@ conclusions:
       These constants are load-bearing to two significant figures. At log x = 3915 the threshold
       condition clears by 0.4989 -- about half a unit of slack -- so loosening either eats directly
       into it. The thinness is not accidental: exp(3914) was chosen to sit just inside.
-      `undetermined` imports, honestly. PNT+'s pi_lower_specific and pi_upper_specific rest on a
-      large development -- its Ramanujan closure spans 72 modules, 14 of them carrying sorries and
-      19 using native_decide -- and nobody here has traced which parts these two constants actually
-      depend on. Saying the sources are known would overstate it. Tracing them is worthwhile work
-      and would probably shorten this note considerably.
+      IMPORTS, NOW TRACED. Both halves run through the same chain: pi_lower_specific and
+      pi_upper_specific use pi_bound_abs_mul, which uses pi_bound, which bounds E_theta(x) (log x)^5
+      by a six-piece function a(x) on [2, infinity). The step from theta to pi is a partial summation
+      that integrates a(t)/(log t)^7 over [2, x], so every piece is load-bearing and not just the one
+      containing exp 3915. Piece by piece: [2, 3) is Mathlib, since the only prime below x there is 2;
+      [3, 599) is LeanCertTheta.v1.theta_rel_error_below_599; the point 599 is
+      LeanCertTheta.v1.theta_rel_error_at_599; (599, e^58) is Buthe2016.v1.theorem_2_theta applied at
+      the height PlattTrudgian.v1.rh_up_to supplies; [e^58, e^1169) is BKLNW.v1.thm_1b_table at row
+      b = 43, k = 1; and [e^1169, infinity) is three rows of Platt-Trudgian's Table 1, each of which
+      PNT+ proves from FKS2.v1.corollary_14 by weakening the constants. All six are edges, hence
+      `identified`.
+      What that buys: of the unproved inputs, exactly two are computations -- the LeanCert theta
+      checks, which are the only native_decide sites in the chain -- and three are sorries in PNT+:
+      Buthe2.theorem_2b, ZetaSummary.PT_theorem_1 and BKLNW.thm_1b_table. All three are literature
+      claims that this network already states or now states, which is why they can be edges at all.
+      CAVEAT, and it matters. The chain was traced by reading it, not by `#print axioms`, which could
+      not be run: the local PNT+ build tree spans two toolchains and no installed Lean can read it. A
+      sorry or a native_decide reached by a path not followed would not have been caught. So
+      `identified` records that the inputs found now have edges, not that a kernel has confirmed the
+      list is complete. The figures an earlier version of this note quoted -- 72 modules in the
+      Ramanujan closure, 14 with sorries, 19 with native_decide -- are a module-level upper bound on
+      what these theorems could use, and are no longer the relevant measure now that the chain itself
+      is written down.
   designated: pnt-plus-computation
 - id: pi_upper_pnt
   declaration: DudekPlattNumerics.v2.pi_upper_pnt
   challenge: DudekPlattNumerics.v2.challenge_pi_upper_pnt
-  imports: []
-  imports_status: undetermined
+  imports:
+  - node: LeanCertTheta.v1
+    conclusion: theta_rel_error_below_599
+  - node: LeanCertTheta.v1
+    conclusion: theta_rel_error_at_599
+  - node: Buthe2016.v1
+    conclusion: theorem_2_theta
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: BKLNW.v1
+    conclusion: thm_1b_table
+  - node: FKS2.v1
+    conclusion: corollary_14
+  imports_status: identified
   justifications:
   - id: pnt-plus-computation-upper
     kind: numerical
@@ -83,9 +125,10 @@ conclusions:
       shape was carried over from DudekPlattNumerics.v1 and .v4, where it is sound because their
       constants come from a single formula evaluated at that point rather than from two lemmas.
       Splitting the conclusion is what makes the asymmetry impossible to lose again.
-      `undetermined` imports, for the same reason as the lower half: nobody has traced which of
-      PNT+'s inputs Mₐ exₐ depends on, and its Ramanujan closure carries sorries and
-      native_decide. Saying the sources are known would overstate it.
+      Imports `identified`, and they are the same six as the lower half, for the same reason: both
+      halves go through pi_bound_abs_mul and so through the whole of PNT+'s six-piece bound on
+      E_theta. The trace, what it leaves unproved and the caveat on how it was obtained are written
+      out once, in pi_lower_pnt's note above.
   designated: pnt-plus-computation-upper
 
 sources:
@@ -143,7 +186,9 @@ limitations:
   reviewed paper. That is a different kind of trust from `literature` and arguably a weaker one, and
   it is worth being uncomfortable about rather than reassured by the word "Lean".
 - >-
-  `undetermined` imports: nobody has traced which of PNT+'s inputs these two constants depend on.
+  The imports are now traced and drawn, but by reading PNT+'s proof chain rather than by
+  `#print axioms`, which could not be run here. An input reached by a path not followed would have
+  been missed, so the edge list is the best available account and not a verified one.
 - >-
   It quantifies over an unbounded range, so unlike ButheNumerics.v1's conclusions it is not a finite
   check. `numerical` records where its constants came from, not that the claim is bounded.
