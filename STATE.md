@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-94 node version(s), 204 conclusion(s).  2 state nothing yet.
+95 node version(s), 206 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -17,7 +17,7 @@ adds the environment detail.
 | `bridged` | 6 |
 | `lean-comparator` | 69 |
 | `literature` | 62 |
-| `none-yet` | 35 |
+| `none-yet` | 37 |
 | `numerical` | 31 |
 
 ## Nodes
@@ -112,6 +112,8 @@ adds the environment detail.
 | `FKS2ThetaFloor.v1` | active | `theta_asymp_ge_one_below_e30` | lean-comparator | 0 | #232 |
 | `FKSNumerics.v1` | stub | `psi_classical_mid_range` | numerical | 0 | - |
 | `FKSNumerics.v1` | stub | `psi_classical_above_e200000` | literature | 3 | - |
+| `FKSRescaling.v1` | awaiting-verification | `rescaled_A_exceeds_printed` | none-yet | 0 | - |
+| `FKSRescaling.v1` | awaiting-verification | `rescaled_C_is_short_of_two` | none-yet | 0 | - |
 | `GammaAsymptotics.v1` | awaiting-verification | `digamma_sub_log_isBigO` | none-yet | 0 | - |
 | `GammaAsymptotics.v2` | active | `digamma_sub_log_isBigO_strip` | lean-comparator | 0 | #64 |
 | `Goldbach.v1` | active | `even_implies_odd` | lean-comparator | 0 | - |
