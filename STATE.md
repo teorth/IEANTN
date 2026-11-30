@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-98 node version(s), 211 conclusion(s).  2 state nothing yet.
+99 node version(s), 212 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -18,7 +18,7 @@ adds the environment detail.
 | `lean-comparator` | 75 |
 | `literature` | 64 |
 | `none-yet` | 33 |
-| `numerical` | 32 |
+| `numerical` | 33 |
 
 ## Nodes
 
@@ -172,6 +172,7 @@ adds the environment detail.
 | `RosserSchoenfeld1962.v6` | active | `theorem_25` | lean-comparator | 1 | - |
 | `RosserSchoenfeld1962.v7` | active | `equation_3_9` | lean-comparator | 0 | - |
 | `RosserSchoenfeld1962.v8` | active | `equation_3_19` | lean-comparator | 0 | - |
+| `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_upper_theorem_11` | literature | 0 | - |
