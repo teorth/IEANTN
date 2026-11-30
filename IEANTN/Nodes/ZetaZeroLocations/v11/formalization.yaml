@@ -62,7 +62,7 @@ conclusions:
       agree, and it uses only propext, Classical.choice and Quot.sound.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326758001'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336541360'
   designated: comparator
 
 - id: count_0_10000
@@ -101,7 +101,7 @@ conclusions:
       as for on_line_and_simple_0_10000.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326758001'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336541360'
   designated: comparator
 
 sources:
