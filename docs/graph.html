@@ -2869,7 +2869,7 @@ from: Platt2017.v1.rh_up_to</title>
     </a>
   </g>
 </svg></div>
-  <h3>Stands alone <span class="count">63</span></h3>
+  <h3>Stands alone <span class="count">66</span></h3>
   <p class="blurb">Nothing in the network imports these, and they import nothing. That is not a defect -- an unconditional theorem has nothing to assume -- but it is why they are not in the picture.</p>
   <ul class="alone">
     <li class="box" data-key="Buthe.v1.table_1_interval_bounds" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:dashed"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe-v1.md#table_1_interval_bounds" target="_blank" rel="noopener" title="Buthe.v1.table_1_interval_bounds
@@ -3310,6 +3310,41 @@ evidence: cited
 imports: traced
 
 Theorem 11, (7.3). `|θ(x) − x| &lt; x ε₀(x)` for `x ≥ 101`.">Schoenfeld1976.v1.theta_theorem_11</a></li>
+    <li class="box" data-key="TruncatedPerron.v1.perron_general" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/TruncatedPerron-v1.md#perron_general" target="_blank" rel="noopener" title="TruncatedPerron.v1.perron_general
+evidence: cited
+imports: none
+
+Truncated Perron formula for a Dirichlet series, with an explicit error
+(Titchmarsh §3.12; Montgomery–Vaughan Theorem 5.2, before its error is
+simplified).
+Let `α(s) = ∑ aₙ n^{-s}` (Mathlib's `LSeries a`) converge absolutely at `σ₀ &gt;
+0`. Then for `x &gt; 0` and `T &gt; 0`,
+`| ∑'_{n ≤ x} aₙ − (1/2πi) ∫_{σ₀-iT}^{σ₀+iT} α(s) x^s/s ds | ≤ ∑_{n ≥ 1} |aₙ|
+(x/n)^{σ₀} · K(x/n)`,
+...">TruncatedPerron.v1.perron_general</a></li>
+    <li class="box" data-key="TruncatedPerron.v1.perron_psi" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/TruncatedPerron-v1.md#perron_psi" target="_blank" rel="noopener" title="TruncatedPerron.v1.perron_psi
+evidence: cited
+imports: none
+
+Truncated Perron formula for `ψ` (Montgomery–Vaughan, proof of Theorem 12.5:
+the bound for `R₁`; also Davenport ch. 17).
+With `c = 1 + 1/log x`, there is an absolute constant `C` such that for `x ≥
+2` and `T ≥ 1`,
+`| ψ₀(x) − (1/2πi) ∫_{c-iT}^{c+iT} (−ζ'/ζ)(s) x^s/s ds | ≤ C (x log²x / T +
+log x · min(1, x/(T⟨x⟩)))`,
+where `ψ₀(x) = ψ(x) − Λ(x)/2` when `x` is an integer and `ψ(x)` otherwise, and
+`⟨x⟩` is the ...">TruncatedPerron.v1.perron_psi</a></li>
+    <li class="box" data-key="TruncatedPerron.v1.perron_single_term" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/TruncatedPerron-v1.md#perron_single_term" target="_blank" rel="noopener" title="TruncatedPerron.v1.perron_single_term
+evidence: cited
+imports: none
+
+The single-term truncated Perron bound: the kernel estimate behind Titchmarsh
+§3.12, Montgomery–Vaughan Theorem 5.2 and Davenport ch. 17.
+For `c &gt; 0`, `T &gt; 0` and `y &gt; 0` with `y ≠ 1`,
+`| (1/2πi) ∫_{c-iT}^{c+iT} y^s/s ds − 1_{y&gt;1} | ≤ y^c · min(1, 1/(πT|log
+y|))`.
+The `1/(πT|log y|)` half comes from shifting the contour to the left (`y &gt; 1`,
+picking up the residue `1` at `s = 0`) or to the right (`y &lt; 1`), and ...">TruncatedPerron.v1.perron_single_term</a></li>
     <li class="box" data-key="ZeroFreeHeight.v1.classical_region_descends" data-kind="lean-comparator-stale" style="--fill:#e9f7ec;--stroke:#2da44e;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroFreeHeight-v1.md#classical_region_descends" target="_blank" rel="noopener" title="ZeroFreeHeight.v1.classical_region_descends
 evidence: verified, stale
 imports: none
@@ -4782,7 +4817,7 @@ riemannZeta_1 divided by s - 1, ...</title>
     </a>
   </g>
 </svg></div>
-  <h3>Stands alone <span class="count">20</span></h3>
+  <h3>Stands alone <span class="count">21</span></h3>
   <p class="blurb">Nothing in the network imports these, and they import nothing. That is not a defect -- an unconditional theorem has nothing to assume -- but it is why they are not in the picture.</p>
   <ul class="alone">
     <li class="box" data-key="Brown1967.v1" data-kind="none-yet" style="--fill:#ffebe9;--stroke:#cf222e;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Brown1967-v1.md" target="_blank" rel="noopener" title="Brown1967.v1
@@ -4955,6 +4990,16 @@ form c x / log x), each with its published threshold, from Schoenfeld's 1976
 paper. Every conclusion assumes the Riemann hypothesis up to 1894438.5122, the
 height A = 1894438.51224... of Rosser-Schoenfeld (1975) rounded down, as an
 explicit premise.">Schoenfeld1976.v1</a></li>
+    <li class="box" data-key="TruncatedPerron.v1" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/TruncatedPerron-v1.md" target="_blank" rel="noopener" title="TruncatedPerron.v1
+weakest evidence: cited
+3 conclusion(s)
+
+Perron's formula cut off at height T, with an explicit error, in three
+conclusions: the single-term kernel bound |(1/2 pi i) int_{c-iT}^{c+iT} y^s/s
+ds - 1_{y&gt;1}| &lt;= y^c min(1, 1/(pi T |log y|)); the formula for an absolutely
+convergent Dirichlet series with the error left as an explicit sum over n; and
+the psi case with c = 1 + 1/log x and Davenport's error O(x log^2 x/T + log x
+min(1, x/(T&lt;x&gt;))). Finite ...">TruncatedPerron.v1</a></li>
     <li class="box" data-key="ZeroFreeHeight.v1" data-kind="lean-comparator-stale" style="--fill:#e9f7ec;--stroke:#2da44e;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZeroFreeHeight-v1.md" target="_blank" rel="noopener" title="ZeroFreeHeight.v1
 weakest evidence: verified, stale
 1 conclusion(s)
