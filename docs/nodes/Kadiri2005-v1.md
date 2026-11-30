@@ -41,7 +41,7 @@ def zero_free_region : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`RosserSchoenfeld.v1.zero_free_region_classical`](RosserSchoenfeld-v1.md#zero_free_region_classical), [`Wedeniwski.v1.rh_up_to`](Wedeniwski-v1.md#rh_up_to) |
-| Assumed by | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened) |
+| Assumed by | [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened) |
 
 **Justification `kadiri-paper`** — **designated** — literature, Theoreme 1.1 (Principal), p. 305 of the published Acta Arith. version
 

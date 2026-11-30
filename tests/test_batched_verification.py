@@ -133,5 +133,91 @@ class TestRunIsAskedAboutOnce(BatchedReceipts):
         self.assertEqual(len(calls), 4, calls)
 
 
+class TestWithoutTheNetwork(BatchedReceipts):
+    """What the check may claim when it cannot ask GitHub anything.
+
+    The binding above needs the job names, so offline it is unavailable. The old behaviour was to
+    fall back to one-run-one-node and *fail*, which rejected a legitimate batch -- and `check` ran
+    the pass offline, so `check-receipts` bound three nodes by job name and passed while `check`
+    rejected the same three receipts. The pull requests carrying them could not merge.
+
+    Offline the pass now does what its docstring always promised -- confirms the shape of the URL
+    -- and says out loud that provenance went unchecked. The gate is unaffected: CI runs it online.
+    """
+
+    def offline_verdict(self) -> tuple[bool, str]:
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            passed = ieantn.check_receipts(online=False)
+        return passed, printed.getvalue()
+
+    def test_a_batched_run_is_not_rejected_offline(self) -> None:
+        """The regression that blocked #300 and #301."""
+        self.receipt("A.v1.main")
+        self.receipt("B.v1.main")
+        passed, output = self.offline_verdict()
+        self.assertTrue(passed, output)
+        self.assertNotIn("also cites", output)
+
+    def test_it_says_that_provenance_was_not_checked(self) -> None:
+        """Passing silently would read as "provenance checked, all good"."""
+        self.receipt("A.v1.main")
+        passed, output = self.offline_verdict()
+        self.assertTrue(passed)
+        self.assertIn("offline", output)
+        self.assertIn("not that any run exists", output)
+
+    def test_a_missing_gh_degrades_instead_of_crashing(self) -> None:
+        """`subprocess.run` RAISES where `gh` is absent; it does not return a code.
+
+        The first version of the degrade checked only `returncode`, so with no `gh` installed the
+        whole command died with a `FileNotFoundError` traceback -- the opposite of staying usable
+        without network access.
+        """
+        self.receipt("A.v1.main")
+
+        def no_gh(args, **kwargs):
+            if args[0] == "git":
+                return ieantn.subprocess.CompletedProcess(
+                    args, 0, "https://github.com/teorth/IEANTN.git\n", "")
+            raise FileNotFoundError(2, "The system cannot find the file specified")
+
+        printed = io.StringIO()
+        with unittest.mock.patch.object(ieantn.subprocess, "run", side_effect=no_gh), \
+                contextlib.redirect_stdout(printed):
+            passed = ieantn.check_receipts(online=True)
+        output = printed.getvalue()
+        self.assertTrue(passed, output)
+        self.assertIn("no workflow run could be read", output)
+
+    def test_a_run_that_404s_still_fails_when_others_answer(self) -> None:
+        """The security property. A forged URL must not be excused by the degrade path.
+
+        Deciding per run is why the verdict is deferred: one unreadable run among readable ones is
+        a fault, the same fault whether the run never existed or was deleted.
+        """
+        self.receipt("A.v1.main", RUN)
+        self.receipt("B.v1.main", OTHER_RUN)
+
+        def one_missing(args, **kwargs):
+            if args[0] == "git":
+                return ieantn.subprocess.CompletedProcess(
+                    args, 0, "https://github.com/teorth/IEANTN.git\n", "")
+            if "/456" in args[2]:
+                return ieantn.subprocess.CompletedProcess(args, 1, "", "gh: Not Found (HTTP 404)")
+            if args[2].endswith("/jobs"):
+                return ieantn.subprocess.CompletedProcess(args, 0, "Run Comparator (A.v1)", "")
+            return ieantn.subprocess.CompletedProcess(
+                args, 0, "success\t.github/workflows/verify.yml\n", "")
+
+        printed = io.StringIO()
+        with unittest.mock.patch.object(ieantn.subprocess, "run", side_effect=one_missing), \
+                contextlib.redirect_stdout(printed):
+            passed = ieantn.check_receipts(online=True)
+        output = printed.getvalue()
+        self.assertFalse(passed, output)
+        self.assertIn("404", output)
+
+
 if __name__ == "__main__":
     unittest.main()

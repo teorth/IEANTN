@@ -728,6 +728,8 @@ def check_receipts(online: bool = True) -> bool:
     # url -> [(path, node, repository, run id)]; several receipts may share a run.
     citations: dict[str, list[tuple[pathlib.Path, str, str, str]]] = {}
     run_state: dict[str, tuple[str | None, str]] = {}
+    #: Runs the API would not give up, decided after the loop -- see where it is appended.
+    unreadable: list[tuple[pathlib.Path, str, str]] = []
     run_jobs: dict[str, tuple[list[str] | None, str]] = {}
     bound_by_job_name: set[str] = set()
 
@@ -769,16 +771,30 @@ def check_receipts(online: bool = True) -> bool:
         if not online:
             continue
         if run_id not in run_state:
-            finished = subprocess.run(
-                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}",
-                 "--jq", "[.conclusion, .path] | @tsv"],
-                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-            )
-            run_state[run_id] = (None if finished.returncode != 0 else finished.stdout.strip(),
-                                 finished.stderr.strip())
+            # `OSError` as well as a non-zero exit. Where `gh` is not installed at all,
+            # `subprocess.run` RAISES rather than returning a code, so the degrade-to-shape-only
+            # path below was never reached and this crashed with a traceback instead -- which is
+            # precisely the offline usability this pass is meant to keep.
+            try:
+                finished = subprocess.run(
+                    ["gh", "api", f"repos/{repository}/actions/runs/{run_id}",
+                     "--jq", "[.conclusion, .path] | @tsv"],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                )
+                run_state[run_id] = (
+                    None if finished.returncode != 0 else finished.stdout.strip(),
+                    finished.stderr.strip())
+            except OSError as error:
+                run_state[run_id] = (None, f"could not run `gh`: {error}")
         recorded, error = run_state[run_id]
         if recorded is None:
-            problems.add(rel(path), f"run {run_id} could not be read: {error}")
+            # Deferred, not reported yet. A run that cannot be read is a real fault when the API
+            # is otherwise answering -- a receipt citing a run that does not exist is exactly what
+            # this check is for. But when NOTHING can be read there is no network or no token, and
+            # failing then would make `check` unusable offline, which is the trade this pass is
+            # built to avoid. Which of the two it is cannot be known until every run has been
+            # tried, so the verdict waits until after the loop.
+            unreadable.append((path, run_id, error))
             continue
         parts = recorded.split("\t")
         conclusion, workflow = (parts + ["", ""])[:2]
@@ -795,17 +811,22 @@ def check_receipts(online: bool = True) -> bool:
         # parenthesised job name; those fall back to uniqueness, since re-running them is not
         # possible. Asked once per run, not once per receipt.
         if run_id not in run_jobs:
-            jobs = subprocess.run(
-                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
-                 "--jq", ".jobs[].name"],
-                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-            )
-            run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.split("\n"),
-                                jobs.stderr.strip())
+            # `OSError` too: where `gh` is absent, `subprocess.run` raises rather than
+            # returning a code, so the degrade path below was unreachable and this crashed.
+            try:
+                jobs = subprocess.run(
+                    ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
+                     "--jq", ".jobs[].name"],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                )
+                run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.splitlines(),
+                                    jobs.stderr.strip())
+            except OSError as error:
+                run_jobs[run_id] = (None, f"could not run `gh`: {error}")
         names, jobs_error = run_jobs[run_id]
         if names is None:
-            problems.add(rel(path),
-                         f"run {run_id} jobs could not be read: {jobs_error}")
+            # Deferred like the run read above, and for the same reason.
+            unreadable.append((path, run_id, f"jobs: {jobs_error}"))
             continue
         if any("(" in name for name in names):
             bound_by_job_name.add(run_id)
@@ -821,12 +842,44 @@ def check_receipts(online: bool = True) -> bool:
     # the check above has already established the binding per node, and insisting on uniqueness as
     # well would reject a run that verified several nodes under one approval. Where they do not --
     # a run predating that convention -- uniqueness is all there is, so it still applies.
+    # Was the API answering at all? If some run was read, the ones that were not are genuine
+    # faults. If none was, there is no access and this pass degrades to what it can do offline.
+    reachable = any(recorded is not None for recorded, _ in run_state.values())
+    if not online:
+        # Asked for offline, so nothing was fetched and `unreadable` is empty -- but silence here
+        # would read as "provenance checked, all good", which is the one thing this must not say.
+        problems.warn(
+            "receipts",
+            f"offline: only the shape of each recorded run URL was checked across "
+            f"{len(citations)} cited run(s), not that any run exists, succeeded, or verified the "
+            "node claiming it. Drop `--offline`, or run `ieantn.py check-receipts`, to check the "
+            "binding.",
+        )
+    if unreadable and reachable:
+        for path, run_id, error in unreadable:
+            problems.add(rel(path), f"run {run_id} could not be read: {error}")
+    elif unreadable:
+        problems.warn(
+            "receipts",
+            f"no workflow run could be read ({len(unreadable)} tried; last error: "
+            f"{unreadable[-1][2] or 'none'}). Only the shape of each recorded URL was checked, "
+            "not that the run exists, succeeded, or verified the node claiming it. Run this with "
+            "`gh` authenticated -- CI does -- to check the binding.",
+        )
+
     for url, cited in citations.items():
         nodes = {node for _, node, _, _ in cited}
         if len(nodes) < 2:
             continue
         run_id = cited[0][3]
         if run_id in bound_by_job_name:
+            continue
+        if not reachable:
+            # Uniqueness is a provenance rule, and without the job names it cannot tell a
+            # legitimate multi-node run from a run URL copied into a fabricated receipt. The
+            # docstring's contract is that offline checks shape only, so it says what it does not
+            # know rather than guessing -- and the warning above has already said provenance went
+            # unchecked.
             continue
         for path, node_of, _, _ in cited:
             others = sorted(nodes - {node_of})
@@ -6596,9 +6649,18 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in (
         "check-closure", "check-graph", "check-pins", "check-receipts", "report", "housekeeping",
-        "status", "check"
+        "status"
     ):
         sub.add_parser(name)
+    everything = sub.add_parser("check", help="every network invariant")
+    # Checking receipt provenance costs one API call per cited run, which took `check` from a
+    # couple of seconds to about a minute. That is the right default -- it is the check that binds
+    # a receipt to a verification, and CI must run it -- but `check` is also the command a
+    # contributor runs repeatedly while iterating, so the network half can be skipped. Skipping it
+    # says so loudly rather than quietly passing.
+    everything.add_argument("--offline", action="store_true",
+                            help="skip the network half of the receipt check; it then confirms "
+                                 "only the shape of each recorded run URL, and says so")
     exported = sub.add_parser("export", help="write the versioned evidence graph as JSON")
     exported.add_argument("--include-inactive", action="store_true",
                           help="also include retained inactive nodes and their conclusions")
@@ -6716,8 +6778,18 @@ def main() -> int:
     if args.command == "check":
         # The last three are views, not sources: CI regenerates them on `main`, so `check`
         # reports a stale one and does not fail on it. See DERIVED_NOTE.
+        # Receipts are checked ONLINE here. Offline, `check_receipts` can only confirm the shape of
+        # a recorded URL -- its own docstring says so -- and the rule that actually binds a receipt
+        # to a verification is the node appearing in one of the run's job names, which needs the
+        # network. Running it offline inside `check` made the two disagree: one run verified three
+        # nodes under one approval, exactly as `verify.yml` offers, `check-receipts` bound each by
+        # job name and passed, and `check` rejected the same receipts as a shared run. It degrades
+        # to shape-only with a warning where there is no network or no token, so a local run still
+        # works. Settled by the maintainer in favour of always checking the binding where it can be
+        # checked.
         return 0 if all(
-            [check_closure(), check_graph(), check_pins(), check_receipts(online=False),
+            [check_closure(), check_graph(), check_pins(),
+             check_receipts(online=not args.offline),
              gen_challenges(True), state(True, advisory=True), graph(True, advisory=True),
              pages(True, advisory=True)]
         ) else 1
