@@ -14,6 +14,7 @@ directions are costly and neither is cosmetic:
 from __future__ import annotations
 
 import importlib.util
+import json
 import pathlib
 import unittest
 
@@ -72,6 +73,55 @@ class TestAHoleIsAHole(unittest.TestCase):
 
     def test_a_sorry_at_end_of_file_without_a_newline(self) -> None:
         self.assertEqual(real_sorries("theorem a : True := by sorry"), 1)
+
+
+class TestVoidedReceipts(unittest.TestCase):
+    """A receipt covers a challenge with one particular hypothesis set.
+
+    #293 rerouted four `FKS2.v1` corollaries off a refuted premise onto its corrected
+    replacement -- right, and what `housekeeping` asked for -- but all four held receipts, so all
+    four went `BROKEN` on merge. Nothing said so beforehand: `Network impact` passed, `check` does
+    not compare a receipt to the node's imports, and the dispatch section looks for a missing
+    receipt rather than an invalidated one.
+    """
+
+    def test_it_reads_the_hypotheses_out_of_a_receipt(self) -> None:
+        text = json.dumps({"statement": {"A.v1.main": "d1", "B.v1.main": "d2"}})
+        self.assertEqual(maintenance.recorded_hypotheses("A.v1.main", text), ["B.v1.main"])
+
+    def test_no_receipt_is_not_a_mismatch(self) -> None:
+        """None, not an empty list -- "no receipt" and "a receipt assuming nothing" differ."""
+        self.assertIsNone(maintenance.recorded_hypotheses("A.v1.main", None))
+
+    def test_an_unreadable_receipt_is_not_silently_a_match(self) -> None:
+        self.assertIsNone(maintenance.recorded_hypotheses("A.v1.main", "{not json"))
+
+    def test_a_receipt_assuming_nothing_reads_as_an_empty_set(self) -> None:
+        text = json.dumps({"statement": {"A.v1.main": "d1"}})
+        self.assertEqual(maintenance.recorded_hypotheses("A.v1.main", text), [])
+
+    def test_every_report_is_a_genuine_mismatch(self) -> None:
+        """A property against the real tree, so it survives `FKS2.v1` being re-verified.
+
+        Asserting the four FKS2 findings by name would pass today and fail the moment the
+        re-verification lands, which is the wrong way round for a regression test.
+        """
+        reported = {
+            line.split("`")[1] for line in maintenance.voided_receipts() if "`" in line
+        }
+        for node_id, node in maintenance.ieantn.load_nodes().items():
+            for conclusion in maintenance.ieantn.conclusions_of(node):
+                key = f"{node_id}.{conclusion.get('id')}"
+                path = ROOT / "receipts" / f"{key}.json"
+                if not path.is_file():
+                    self.assertNotIn(key, reported, f"{key} has no receipt to void")
+                    continue
+                recorded = maintenance.recorded_hypotheses(
+                    key, path.read_text(encoding="utf-8", errors="replace"))
+                expected = sorted(dict.fromkeys(
+                    maintenance.ieantn.imported_conclusion_keys(conclusion)))
+                with self.subTest(conclusion=key):
+                    self.assertEqual(key in reported, recorded != expected)
 
 
 class TestTheCommittedSolutions(unittest.TestCase):
