@@ -6,15 +6,17 @@ node:
   family: ZetaZeroLocations
   version: v1
   kind: computation
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "The zeros of the Riemann zeta function up to height 1000"
   description: >-
     Every zero of the Riemann zeta function with 0 < Im s <= 1000 is simple, lies on the critical
     line, and has its ordinate within 10^-20 of m/10^24 for one of 649 listed integers m; each
-    listed m has exactly one zero near it; and there are exactly 649 such zeros. A Lean proof with
-    kernel-evaluated certificates exists in Garald1/zeta-zero-locations and is not yet integrated.
+    listed m has exactly one zero near it; and there are exactly 649 such zeros. The solution in
+    Solutions/ZetaZeroLocations.v1 is the Lean proof of Garald1/zeta-zero-locations, with
+    kernel-evaluated certificates, pinned at 8e8df5644675808aad3b41370fd1d46c8d9b56d3 on its branch
+    ieantn-pin (ported to the core's Lean and Mathlib). It awaits verification.
   authors: ["Harald Helfgott"]
   license: "Apache-2.0"
   responsible_maintainers: ["Harald Helfgott"]
@@ -41,10 +43,15 @@ conclusions:
           the network's vocabulary (zetaZeroesIn and zetaOrder; see the module docstring for why
           the two forms agree). That repository proves it on Lean v4.35.0-rc2 with Mathlib
           06535612, and its STATUS.md records a passing Comparator run on the Lean kernel and
-          NanoDa (58 minutes, peak resident memory 6.8 GB). It is not integrated here: the proof
-          would have to be ported to the core's Lean v4.34.0-rc2 and Mathlib 71a80585, and given a
-          solution under Solutions/ZetaZeroLocations.v1. That run is not an IEANTN receipt.
+          NanoDa (58 minutes, peak resident memory 6.8 GB); that run is not an IEANTN receipt. The
+          solution is in Solutions/ZetaZeroLocations.v1, pinning zeta-zero-locations at
+          8e8df5644675808aad3b41370fd1d46c8d9b56d3 on branch ieantn-pin, which ports the proof to the
+          core's Lean v4.34.0-rc2 and Mathlib 71a80585. It awaits verification.
     designated: integration-pending
+    progress:
+      solution: Solutions/ZetaZeroLocations.v1/
+      state: in-progress
+      remaining_holes: 0
 
   - id: unique_0_1000
     issue: 214
@@ -57,9 +64,13 @@ conclusions:
         kind: none-yet
         note: >-
           The statement `unique` of challenge/Zeros0to1000.lean in Garald1/zeta-zero-locations,
-          with `s ∈ zetaZeroes` for `riemannZeta s = 0` (the same by definition). Proved there and
-          not yet integrated, as for located_0_1000.
+          with `s ∈ zetaZeroes` for `riemannZeta s = 0` (the same by definition). Proved there; the
+          solution in Solutions/ZetaZeroLocations.v1 awaits verification, as for located_0_1000.
     designated: integration-pending
+    progress:
+      solution: Solutions/ZetaZeroLocations.v1/
+      state: in-progress
+      remaining_holes: 0
 
   - id: count_0_1000
     issue: 214
@@ -73,8 +84,13 @@ conclusions:
         note: >-
           The statement `count` of challenge/Zeros0to1000.lean in Garald1/zeta-zero-locations,
           with zetaZeroesIn Set.univ (Set.Ioc 0 1000) for zerosBetween 0 1000 (equal sets). Proved
-          there by the argument principle and not yet integrated, as for located_0_1000.
+          there by the argument principle; the solution in Solutions/ZetaZeroLocations.v1 awaits
+          verification, as for located_0_1000.
     designated: integration-pending
+    progress:
+      solution: Solutions/ZetaZeroLocations.v1/
+      state: in-progress
+      remaining_holes: 0
 
 sources:
   - title: "Kernel-checked locations of the zeros of the Riemann zeta function up to height 10 000"
@@ -103,5 +119,5 @@ review:
 
 limitations:
   - "Only the range 0 < Im s <= 1000; the ranges up to height 10 000 are the versions v2 to v10."
-  - "No Lean solution is integrated here yet."
+  - "The Lean solution in Solutions/ZetaZeroLocations.v1 awaits verification: there is no receipt yet."
   - "No novelty is claimed."

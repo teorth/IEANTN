@@ -4,7 +4,7 @@
 # on the node's formalization.yaml and is derived by `ieantn.py progress --write`.
 
 solution: Solutions/ZetaZeroLocations.v1/
-state: in-progress
+state: awaiting-verification
 source: >-
   Garald1/zeta-zero-locations @ cb923ae (main, 14 November 2026). It proves the three statements
   of challenge/Zeros0to1000.lean on Lean v4.35.0-rc2 with Mathlib 0653561; Palomar's preflight of
@@ -86,3 +86,35 @@ risks:
     NanoDa versions: Palomar ran the NanoDa bundled with the toolchain, and verify-comparator.sh
     pins its own. The 0-1000 proof no longer uses zeta-lab's interval code, which overflowed the
     stack of NanoDa 0.4.17.
+
+results:
+  port: >-
+    Branch ieantn-pin of Garald1/zeta-zero-locations, commit
+    8e8df5644675808aad3b41370fd1d46c8d9b56d3 (main cb923ae plus two commits). Pins: Lean
+    v4.34.0-rc2, Mathlib 71a80585 and the core's support packages, in both lakefiles and both
+    manifests. Mathlib 71a8058 is an ancestor of 0653561, so the port went nine days back. Six
+    proof files changed, nothing under challenge/ and no statement (PORTING-IEANTN.md, file by
+    file): Real.arctan_le_self and Real.self_le_arctan, absent from the pin, replaced by their
+    proofs from Real.le_tan and Real.tan_arctan (HardyFirstZero/Phase, ZetaCert/Window,
+    RHHeight/LegSupport); `convert ... using 1` on HasDerivAt given
+    `(config := { preTransparency := .instances })` to close instance-equality side goals
+    (RHHeight/GammaIncrement, HardyFirstZero/EulerMaclaurin); norm_num given
+    Nat.shiftRight_eq_div_pow (ZetaCert/Eval/SigmaSound). Only the closure of
+    Zeros0to1000Solution was ported; the other ranges were not built on the branch.
+  upstream_axioms: >-
+    #print axioms on the branch: Zeros0to1000.located, unique and count depend on propext,
+    Classical.choice and Quot.sound only.
+  lake: >-
+    lake update resolves vendor/zeta23 inside the pinned checkout (as a path dependency of
+    ZetaCert); no lean_lib workaround was needed. lake-manifest.json pins Mathlib and all eight
+    support packages exactly as the core does.
+  build: >-
+    30 November 2026, 12-core 32 GB laptop, clean build of the solution (Mathlib from the cache):
+    30 min 38 s wall, staged to bound memory (ZetaCert.BernTable alone, 61 s; the shared
+    dependencies in one lake build, 1355 s; leg and certificate chunks three at a time, 363 s;
+    Zeros0to1000Solution 19 s; Solution 29 s; a final lake build, 11 s). Largest single process
+    6.8 GB (BernTable); system memory in use peaked at 26.8 GB against a 9.1 GB baseline.
+  precheck: >-
+    docs/NODES.md step 4 on the three challenge theorems: the types are identical under pp.all,
+    and each depends on propext, Classical.choice and Quot.sound only. ieantn.py progress:
+    remaining_holes 0 on all three conclusions.

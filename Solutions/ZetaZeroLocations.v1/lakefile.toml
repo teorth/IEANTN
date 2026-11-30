@@ -7,7 +7,7 @@ defaultTargets = ["Solution"]
 [[require]]
 name = "ZetaCert"
 git = "https://github.com/Garald1/zeta-zero-locations.git"
-rev = "PIN-ME-full-commit-of-ieantn-pin"
+rev = "8e8df5644675808aad3b41370fd1d46c8d9b56d3"
 
 # Lake visits later requirements first: inherit IEANTN's Mathlib and support-package pins.
 [[require]]
