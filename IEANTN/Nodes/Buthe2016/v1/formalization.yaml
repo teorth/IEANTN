@@ -87,6 +87,7 @@ conclusions:
       sqrt(x)/log x, which is the size of the bound itself.
   designated: buthe2016-paper
   refuted:
+    corrected: Buthe2016.v2.theorem_2_li_minus_riemann_pi
     issue: 284
     counterexample: >-
       x = 96.9 satisfies x > 59, and 4.92 sqrt(x / log x) = 22.65, so the range condition holds for
