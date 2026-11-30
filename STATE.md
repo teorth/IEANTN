@@ -72,7 +72,7 @@ adds the environment detail.
 | `ChebyshevNumerics.v1` | active | `psi_le_below_11723` | bridged | 0 | - |
 | `ChebyshevNumerics.v2` | active | `psi_le_all` | bridged | 0 | - |
 | `ChengGraham2004.v1` | stub | *(none yet)* | - | - | - |
-| `ContourIntegration.v1` | awaiting-solution | `residue_theorem_rectangle` | none-yet | 0 | #64 |
+| `ContourIntegration.v1` | awaiting-verification | `residue_theorem_rectangle` | none-yet | 0 | #64 |
 | `CotangentSeries.v1` | active | `cot_series_zeta_values` | lean-comparator | 0 | #257 |
 | `DudekPlatt.v1` | stub | `ramanujan_inequality` | literature | 2 | - |
 | `DudekPlatt.v1` | stub | `largest_counterexample_on_rh` | literature | 0 | - |
