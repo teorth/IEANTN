@@ -42,14 +42,19 @@ noncomputable def neg_lemma_3_constant_gt_at_10 : Prop :=
 | Challenge | `ButheNumerics.v3.challenge_neg_lemma_3_constant_gt_at_10` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v3/Conclusions.lean#L38) |
 | Solution | [`Solutions/ButheNumerics.v3`](https://github.com/teorth/IEANTN/tree/main/Solutions/ButheNumerics.v3) |
-| Evidence | computation (`numerical`) |
+| Receipt | [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10.json`](https://github.com/teorth/IEANTN/blob/main/receipts/ButheNumerics.v3.neg_lemma_3_constant_gt_at_10.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`Buthe.v1.theorem_2_li_gt_pi`](Buthe-v1.md#theorem_2_li_gt_pi) |
 
-**Justification `point-computation`** — **designated** — numerical, Proof of Lemma 3, the positivity clause, with the sign of A corrected as in
+**Justification `point-computation`** — numerical, Proof of Lemma 3, the positivity clause, with the sign of A corrected as in
 
 > pi(10) = 4; li(10) = 6.16559950478729793752 (the principal value); theta(10) = log 210 = 5.34710753071746868052; log 10 = 2.30258509299404568402. So li(10) - pi(10) - (10 - theta(10))/log 10 = 0.14487398048869892902, which exceeds 0.1 by 0.0449. Computed with mpmath at 30 digits; it agrees with the value in #260. A closed evaluation, so housekeeping queues it for a Lean proof. Imports none: three evaluations at one point.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351516002
 
 ## Limitations
 
