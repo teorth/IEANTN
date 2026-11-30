@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 79 |
+| `lean-comparator` | 80 |
 | `literature` | 62 |
 | `none-yet` | 33 |
-| `numerical` | 34 |
+| `numerical` | 33 |
 
 ## Nodes
 
@@ -56,7 +56,7 @@ adds the environment detail.
 | `ButheNumerics.v1` | stub | `eq_6_2` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_riemann_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v2` | active | `lemma_3_constant_nonpos` | lean-comparator | 0 | - |
-| `ButheNumerics.v3` | active | `neg_lemma_3_constant_gt_at_10` | numerical | 0 | #260 |
+| `ButheNumerics.v3` | active | `neg_lemma_3_constant_gt_at_10` | lean-comparator | 0 | #260 |
 | `CH2.v1` | active | `corollary_1_2_psi` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_2_lambda_sum` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_3_psi` | lean-comparator | 3 | - |
