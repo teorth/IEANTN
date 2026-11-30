@@ -10,9 +10,9 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | cited |
 | [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 2 | computation |
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 0 | — |
-| [`Buthe.v1`](Buthe-v1.md) | paper | 8 | cited |
+| [`Buthe.v1`](Buthe-v1.md) | paper | 8 | refuted |
 | [`Buthe.v2`](Buthe-v2.md) | pipeline | 2 | refuted |
-| [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | cited |
+| [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
 | [`CH2.v1`](CH2-v1.md) | paper | 4 | verified |
