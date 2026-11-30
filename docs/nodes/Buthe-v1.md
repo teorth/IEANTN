@@ -59,7 +59,7 @@ def theorem_2_theta : Prop :=
 | Lean name | `Buthe.v1.theorem_2_theta` |
 | Challenge | `Buthe.v1.challenge_theorem_2_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L39) |
-| Evidence | cited (`literature`) |
+| Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to) |
 | Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi) |
