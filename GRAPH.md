@@ -64,6 +64,7 @@ graph LR
   NButhe2016_2e_v1["<b>Buthe2016.v1</b><br/>6 claims<br/><i>weakest: refuted</i>"]
   NButheNumerics_2e_v1["<b>ButheNumerics.v1</b><br/>5 claims<br/><i>weakest: refuted</i>"]
   NButheNumerics_2e_v2["<b>ButheNumerics.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
+  NButheNumerics_2e_v3["<b>ButheNumerics.v3</b><br/>1 claim<br/><i>weakest: computation</i>"]
   NCH2_2e_v1["<b>CH2.v1</b><br/>4 claims<br/><i>weakest: verified</i>"]
   NCH2_2e_v2["<b>CH2.v2</b><br/>2 claims<br/><i>weakest: verified, stale</i>"]
   NCH2_2e_v3["<b>CH2.v3</b><br/>2 claims<br/><i>weakest: verified</i>"]
@@ -161,7 +162,8 @@ graph LR
   NButhe_2e_v2 -->|2| NButhe_2e_v1
   NButhe2016_2e_v1 -->|2| NBKLNW_2e_v1
   NButhe2016_2e_v1 --> NBKLNWNumerics_2e_v1
-  NButheNumerics_2e_v1 -->|3| NButhe_2e_v1
+  NButheNumerics_2e_v1 -->|2| NButhe_2e_v1
+  NButheNumerics_2e_v3 --> NButhe_2e_v1
   NCH2_2e_v2 -->|4| NCH2_2e_v1
   NChebyshevNumerics_2e_v1 --> NChebyshev_2e_v1
   NCotangentSeries_2e_v1 -->|2| NCH2_2e_v1
@@ -276,7 +278,7 @@ graph LR
   class NFKS2_2e_v1 lean_2d_comparator_2d_drifted;
   class NWedeniwski_2e_v1 asserted;
   class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NSchoenfeld1976Numerics_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
-  class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
+  class NBKLNWNumerics_2e_v1,NButheNumerics_2e_v3,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
   class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
   class NButheNumerics_2e_v2,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSRescaling_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NZeroCountOpen_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroes_2e_v1 lean_2d_comparator;
@@ -288,6 +290,7 @@ graph LR
   click NButhe2016_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016-v1.md" _blank
   click NButheNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v1.md" _blank
   click NButheNumerics_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v2.md" _blank
+  click NButheNumerics_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v3.md" _blank
   click NCH2_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v1.md" _blank
   click NCH2_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v2.md" _blank
   click NCH2_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/CH2-v3.md" _blank
@@ -456,7 +459,7 @@ A line is one claim, indented under whatever assumes it.
   - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited — *sources known, not all drawable*
     - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation *(above)* — *sources known, not all drawable*
   - [`Buthe.v2.lemma_3_positivity`](docs/nodes/Buthe-v2.md#lemma_3_positivity) — unjustified
-  - [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) — refuted
+  - [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) — computation
 
 - [`Buthe.v1.theorem_2_li_minus_pi`](docs/nodes/Buthe-v1.md#theorem_2_li_minus_pi) — cited
   - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
@@ -480,6 +483,8 @@ A line is one claim, indented under whatever assumes it.
 - [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) — cited
 
 - [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) — computation
+
+- [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) — refuted
 
 - [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) — computation
 
@@ -975,9 +980,9 @@ rather than maintained.
 | [`Buthe.v1.theorem_2_theta`](docs/nodes/Buthe-v1.md#theorem_2_theta) | refuted | 1 | known, not all drawable |
 | [`Buthe.v2.lemma_3_bounds`](docs/nodes/Buthe-v2.md#lemma_3_bounds) | refuted | 1 | none |
 | [`Buthe.v2.lemma_3_positivity`](docs/nodes/Buthe-v2.md#lemma_3_positivity) | unjustified | 1 | none |
-| [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) | refuted | 1 | none |
 | [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) | bridged | 1 | none |
 | [`ButheNumerics.v1.li_minus_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_pi_below_1e7) | computation | 1 | none |
+| [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) | computation | 1 | none |
 | [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) | bridged | 1 | none |
 | [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | computation | 1 | known, not all drawable |
 | [`DudekPlattNumerics.v2.pi_two_sided_pnt`](docs/nodes/DudekPlattNumerics-v2.md#pi_two_sided_pnt) | computation | 1 | **not yet traced** |
@@ -1029,6 +1034,7 @@ rather than maintained.
 | [`Buthe2016.v1.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_riemann_pi) | refuted | 0 | none |
 | [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) | cited | 0 | none |
 | [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) | computation | 0 | none |
+| [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) | refuted | 0 | none |
 | [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) | computation | 0 | none |
 | [`ChebyshevNumerics.v2.psi_le_all`](docs/nodes/ChebyshevNumerics-v2.md#psi_le_all) | bridged | 0 | none |
 | [`ContourIntegration.v1.residue_theorem_rectangle`](docs/nodes/ContourIntegration-v1.md#residue_theorem_rectangle) | unjustified | 0 | none |

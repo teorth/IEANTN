@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ButheNumerics.v3.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ButheNumerics.v3.challenge_neg_lemma_3_constant_gt_at_10"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

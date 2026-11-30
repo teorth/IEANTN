@@ -135,6 +135,7 @@ conclusions:
       exactly the work the positivity clause wants. Kept rather than deleted because a published
       lemma that is false as printed is a fact about the literature, and this node's job is to
       record the literature. See Buthe.v2.lemma_3_bounds for the same error's other appearance.
+    corrected: ButheNumerics.v3.neg_lemma_3_constant_gt_at_10
 - id: eq_6_2
   declaration: ButheNumerics.v1.eq_6_2
   challenge: ButheNumerics.v1.challenge_eq_6_2
