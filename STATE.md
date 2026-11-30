@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-101 node version(s), 215 conclusion(s).  2 state nothing yet.
+101 node version(s), 216 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -18,7 +18,7 @@ adds the environment detail.
 | `lean-comparator` | 81 |
 | `literature` | 62 |
 | `none-yet` | 32 |
-| `numerical` | 33 |
+| `numerical` | 34 |
 
 ## Nodes
 
@@ -77,11 +77,12 @@ adds the environment detail.
 | `CotangentSeries.v1` | active | `cot_series_zeta_values` | lean-comparator | 0 | #257 |
 | `DudekPlatt.v1` | stub | `ramanujan_inequality` | literature | 2 | - |
 | `DudekPlatt.v1` | stub | `largest_counterexample_on_rh` | literature | 0 | - |
-| `DudekPlatt.v2` | active | `ramanujan_inequality_3915` | lean-comparator-stale | 2 | #54 |
+| `DudekPlatt.v2` | active | `ramanujan_inequality_3915` | lean-comparator | 3 | #54 |
 | `DudekPlatt.v3` | active | `criterion` | lean-comparator-stale | 0 | #54 |
 | `DudekPlatt.v4` | active | `ramanujan_inequality_9401` | lean-comparator | 2 | #63 |
 | `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | numerical | 0 | - |
-| `DudekPlattNumerics.v2` | stub | `pi_two_sided_pnt` | numerical | 0 | - |
+| `DudekPlattNumerics.v2` | stub | `pi_lower_pnt` | numerical | 0 | - |
+| `DudekPlattNumerics.v2` | stub | `pi_upper_pnt` | numerical | 0 | - |
 | `DudekPlattNumerics.v3` | stub | `pi_two_sided_footnote` | numerical | 0 | #63 |
 | `DudekPlattNumerics.v4` | active | `pi_two_sided_footnote` | lean-comparator | 1 | #63 |
 | `Dusart2018.v1` | stub | `proposition_5_4` | literature | 0 | - |
@@ -252,7 +253,6 @@ node now claims, and only a fresh verification restores it.
 |---|---|---|
 | `CH2.v2.proposition_2_4_lower` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `CH2.v2.proposition_2_4_upper` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
-| `DudekPlatt.v2.ramanujan_inequality_3915` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `DudekPlatt.v3.criterion` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `FKS2.v2.proposition_13` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | `FKS2.v2.theorem_3` | yellow | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
@@ -350,7 +350,8 @@ downstream.
 | `Hiary2016.v1.zeta_half_line_bound` | 1 |
 | `Dusart2018.v1.proposition_5_4` | 1 |
 | `DudekPlattNumerics.v3.pi_two_sided_footnote` | 1 |
-| `DudekPlattNumerics.v2.pi_two_sided_pnt` | 1 |
+| `DudekPlattNumerics.v2.pi_upper_pnt` | 1 |
+| `DudekPlattNumerics.v2.pi_lower_pnt` | 1 |
 | `DudekPlattNumerics.v1.pi_two_sided_paper` | 1 |
 | `ChebyshevNumerics.v1.psi_le_below_11723` | 1 |
 | `CH2.v1.corollary_1_2_psi` | 1 |

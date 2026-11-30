@@ -21,47 +21,87 @@
 
 ## Conclusions
 
-### `pi_two_sided_pnt`
+### `pi_lower_pnt`
 
-**The two-sided bound on `π(x)` at `PrimeNumberTheoremAnd`'s constants**: for every
-`x > exp(3914)`,
+**The lower bound on `π(x)` at `PrimeNumberTheoremAnd`'s constant**: for every `x > exp(3914)`,
 
-`mainTerm x − 1194 · x/(log x)⁶ < π(x) < mainTerm x + 1426 · x/(log x)⁶`.
+`mainTerm x − 1194 · x/(log x)⁶ < π(x)`.
 
-These are `mₐ_xₐ_ge_neg1194` and `Mₐ_exₐ_le_1426`, the literal bounds PNT+ proves on its own
-constants, so this conclusion is implied by its `pi_lower_specific` and `pi_upper_specific` and is
-the weaker claim.
+`1194` is `mₐ_xₐ_ge_neg1194`, the literal bound PNT+ proves on its own `mₐ xₐ`, so this is implied
+by its `pi_lower_specific` and is the weaker claim — a more negative `m` lowers the left side.
+`pi_lower_specific` is stated `∀ x > xₐ` with `xₐ = exp 3914`, which is this threshold exactly.
 
-Stated on the single range `x > exp(3914)` although `DudekPlatt.v3.criterion` needs the upper half
-only above `exp(3915)`. Claiming both from the lower point is the stronger statement and is what
-PNT+ supports; a consumer needing only the weaker one can restrict.
-
-Carries `margin 0` factors — see `IEANTN.margin`. At index `0` the factor is `1`, so this says
-exactly what it says without them. The sites mark the two constants, whose provenance is a
-computation. **Raising either index would be a real weakening here**, since the downstream threshold
-condition clears by only about `0.5`; that is the sort of thing a margin index is meant to make
-visible rather than hide.
+Carries a `margin 0` factor — see `IEANTN.margin`. At index `0` the factor is `1`, so this says
+exactly what it says without it. The site marks the constant, whose provenance is a computation.
+**Raising the index would be a real weakening here**, since the downstream threshold condition
+clears by only about `0.5`; that is the sort of thing a margin index is meant to make visible
+rather than hide.
 
 ```lean
-noncomputable def pi_two_sided_pnt : Prop :=
+noncomputable def pi_lower_pnt : Prop :=
   ∀ x : ℝ, Real.exp 3914 < x →
-    mainTerm x - margin 0 * (1194 * (x / Real.log x ^ (6 : ℕ))) < primeCounting x ∧
-      primeCounting x < mainTerm x + margin 0 * (1426 * (x / Real.log x ^ (6 : ℕ)))
+    mainTerm x - margin 0 * (1194 * (x / Real.log x ^ (6 : ℕ))) < primeCounting x
 ```
 
 | | |
 |---|---|
-| Lean name | `DudekPlattNumerics.v2.pi_two_sided_pnt` |
-| Challenge | `DudekPlattNumerics.v2.challenge_pi_two_sided_pnt` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L81) |
+| Lean name | `DudekPlattNumerics.v2.pi_lower_pnt` |
+| Challenge | `DudekPlattNumerics.v2.challenge_pi_lower_pnt` |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L76) |
 | Evidence | computation (`numerical`) |
 | Sources traced | undetermined |
 | Assumes | nothing recorded |
 | Assumed by | [`DudekPlatt.v2.ramanujan_inequality_3915`](DudekPlatt-v2.md#ramanujan_inequality_3915) |
 
-**Justification `pnt-plus-computation`** — **designated** — numerical, Ramanujan.Mₐ_exₐ_le_1426 and Ramanujan.mₐ_xₐ_ge_neg1194, with pi_upper_specific and pi_lower_specific
+**Justification `pnt-plus-computation`** — **designated** — numerical, Ramanujan.mₐ_xₐ_ge_neg1194, with pi_lower_specific (stated for x > xₐ = exp 3914)
 
 > The constants are the output of a computation rather than of an argument, so `numerical`. They are LITERAL BOUNDS on PNT+'s own constants, not the exact values: PNT+ carries Mₐ and mₐ as functions and proves Mₐ exₐ <= 1426 and -1194 <= mₐ xₐ. That direction is the safe one -- a larger M weakens the upper estimate and a more negative m weakens the lower -- so this conclusion is IMPLIED BY PNT+'s pi_upper_specific and pi_lower_specific and is the weaker claim. Stating literals rather than functions is what lets DudekPlatt.v2's solution discharge the criterion's threshold condition by computation. These constants are load-bearing to two significant figures. At log x = 3915 the threshold condition clears by 0.4989 -- about half a unit of slack -- so loosening either eats directly into it. The thinness is not accidental: exp(3914) was chosen to sit just inside. `undetermined` imports, honestly. PNT+'s pi_lower_specific and pi_upper_specific rest on a large development -- its Ramanujan closure spans 72 modules, 14 of them carrying sorries and 19 using native_decide -- and nobody here has traced which parts these two constants actually depend on. Saying the sources are known would overstate it. Tracing them is worthwhile work and would probably shorten this note considerably.
+
+### `pi_upper_pnt`
+
+**The upper bound on `π(x)` at `PrimeNumberTheoremAnd`'s constant**: for every `x > exp(3915)`,
+
+`π(x) < mainTerm x + 1426 · x/(log x)⁶`.
+
+`1426` is `Mₐ_exₐ_le_1426`, the literal bound PNT+ proves on its own `Mₐ exₐ`, so this is implied
+by its `pi_upper_specific` and is the weaker claim — a larger `M` raises the right side.
+
+**The threshold is `exp(3915)`, not `exp(3914)`, and that asymmetry is the point.**
+`pi_upper_specific` is stated `∀ x > exₐ`, and PNT+ proves `exₐ = exp 1 * xₐ = exp 3915` itself
+(`exₐ_eq`). The two bounds genuinely start at different places, which the lemma names record:
+`mₐ_x`**`ₐ`**`_ge_neg1194` against `Mₐ_e`**`xₐ`**`_le_1426`.
+
+This node previously stated both halves as one conjunction from `exp 3914`, and its docstring said
+that range "is what PNT+ supports". It is not: on `(exp 3914, exp 3915]` the upper half rested on
+nothing. The safety argument recorded at the time — a larger `M` and a more negative `m` both
+weaken the claim — is correct about the *constants* and says nothing about the *threshold*, and the
+shape was carried over from `DudekPlattNumerics.v1` and `.v4`, where both halves legitimately share
+a lower point because their constants come from one formula evaluated there. Here they come from
+two lemmas with two thresholds baked in. Splitting the conclusion in two is what makes that
+impossible to conflate again, and `DudekPlatt.v3.criterion` already takes the two thresholds
+separately, so nothing downstream wanted the conjunction in the first place.
+
+Carries a `margin 0` factor, as on the lower bound.
+
+```lean
+noncomputable def pi_upper_pnt : Prop :=
+  ∀ x : ℝ, Real.exp 3915 < x →
+    primeCounting x < mainTerm x + margin 0 * (1426 * (x / Real.log x ^ (6 : ℕ)))
+```
+
+| | |
+|---|---|
+| Lean name | `DudekPlattNumerics.v2.pi_upper_pnt` |
+| Challenge | `DudekPlattNumerics.v2.challenge_pi_upper_pnt` |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L103) |
+| Evidence | computation (`numerical`) |
+| Sources traced | undetermined |
+| Assumes | nothing recorded |
+| Assumed by | [`DudekPlatt.v2.ramanujan_inequality_3915`](DudekPlatt-v2.md#ramanujan_inequality_3915) |
+
+**Justification `pnt-plus-computation-upper`** — **designated** — numerical, Ramanujan.Mₐ_exₐ_le_1426, with pi_upper_specific (stated for x > exₐ = exp 3915)
+
+> The upper half, separated from the lower one because THE TWO START AT DIFFERENT PLACES. 1426 is a LITERAL BOUND on PNT+'s own Mₐ exₐ, not the exact value, and that direction is the safe one -- a larger M raises the right side -- so this is implied by pi_upper_specific and is the weaker claim. The threshold is exp(3915). PNT+ states pi_upper_specific as "for all x > exₐ" and proves exₐ = exp 1 * xₐ = exp 3915 itself, in exₐ_eq. This node previously stated both halves as one conjunction from exp(3914) and asserted in its note that doing so "is what PNT+ supports"; on (exp 3914, exp 3915] it was not supported by anything. The safety argument recorded at the time is correct about the constants and silent about the threshold, and the one-lower-point shape was carried over from DudekPlattNumerics.v1 and .v4, where it is sound because their constants come from a single formula evaluated at that point rather than from two lemmas. Splitting the conclusion is what makes the asymmetry impossible to lose again. `undetermined` imports, for the same reason as the lower half: nobody has traced which of PNT+'s inputs Mₐ exₐ depends on, and its Ramanujan closure carries sorries and native_decide. Saying the sources are known would overstate it.
 
 ## Limitations
 
