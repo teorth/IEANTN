@@ -15,8 +15,8 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 76 |
-| `literature` | 65 |
+| `lean-comparator` | 79 |
+| `literature` | 62 |
 | `none-yet` | 33 |
 | `numerical` | 34 |
 
@@ -186,9 +186,9 @@ adds the environment detail.
 | `Schoenfeld1976.v1` | stub | `psi_theta_log_5_6b` | literature | 0 | - |
 | `Schoenfeld1976Numerics.v1` | active | `psi_error_b23` | lean-comparator | 3 | - |
 | `Trudgian2011.v1` | stub | `integral_S_bound` | literature | 0 | - |
-| `TruncatedPerron.v1` | awaiting-verification | `perron_single_term` | literature | 0 | #254 |
-| `TruncatedPerron.v1` | awaiting-verification | `perron_general` | literature | 0 | #254 |
-| `TruncatedPerron.v1` | awaiting-verification | `perron_psi` | literature | 0 | #254 |
+| `TruncatedPerron.v1` | active | `perron_single_term` | lean-comparator | 0 | #254 |
+| `TruncatedPerron.v1` | active | `perron_general` | lean-comparator | 0 | #254 |
+| `TruncatedPerron.v1` | active | `perron_psi` | lean-comparator | 0 | #254 |
 | `Wedeniwski.v1` | stub | `rh_up_to` | asserted | 0 | - |
 | `ZeroCount.v1` | stub | `rvm_error_bound` | literature | 0 | #64 |
 | `ZeroCount.v1` | stub | `rvm_error_small` | literature | 0 | #64 |

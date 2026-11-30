@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | standard |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Finn Doolan |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -55,14 +55,19 @@ def perron_single_term : Prop :=
 | Challenge | `TruncatedPerron.v1.challenge_perron_single_term` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/TruncatedPerron/v1/Conclusions.lean#L57) |
 | Solution | [`Solutions/TruncatedPerron.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/TruncatedPerron.v1) |
-| Evidence | cited (`literature`) |
+| Receipt | [`TruncatedPerron.v1.perron_single_term.json`](https://github.com/teorth/IEANTN/blob/main/receipts/TruncatedPerron.v1.perron_single_term.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `titchmarsh`** — **designated** — literature, Section 3.12
+**Justification `titchmarsh`** — literature, Section 3.12
 
 > Imports `none`: y, c and T are universally quantified with every condition a hypothesis. The single-term estimate is the kernel of the truncated Perron formula in Titchmarsh Section 3.12 and of Montgomery-Vaughan Theorem 5.2 (Section 5.1; their Theorem 5.1 is the untruncated formula). The explicit constants -- error below both y^c and y^c/(pi T \|log y\|), from a rectangle and a circular arc respectively -- are the standard ones; the 1/pi is two horizontal sides, each at most y^c/(T\|log y\|), divided by 2 pi. The Titchmarsh numbering was checked only through secondary citations, not against the book. A SORRY-FREE LEAN PROOF OF EXACTLY THIS STATEMENT EXISTS (about 620 lines, axioms propext, Classical.choice, Quot.sound only), by rectangle contour shifts for the 1/(pi T \|log y\|) half and a circular arc for the 1 half. It is in Solutions/TruncatedPerron.v1 (PerronDev.lean, bridged in Solution.lean), together with proofs of the other two conclusions, awaiting the verification workflow.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227
 
 ### `perron_general`
 
@@ -110,14 +115,19 @@ def perron_general : Prop :=
 | Challenge | `TruncatedPerron.v1.challenge_perron_general` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/TruncatedPerron/v1/Conclusions.lean#L89) |
 | Solution | [`Solutions/TruncatedPerron.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/TruncatedPerron.v1) |
-| Evidence | cited (`literature`) |
+| Receipt | [`TruncatedPerron.v1.perron_general.json`](https://github.com/teorth/IEANTN/blob/main/receipts/TruncatedPerron.v1.perron_general.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `montgomery-vaughan`** — **designated** — literature, Theorem 5.2 (Section 5.1), before the error is simplified in Corollary 5.3
+**Justification `montgomery-vaughan`** — literature, Theorem 5.2 (Section 5.1), before the error is simplified in Corollary 5.3
 
 > Imports `none`: the coefficients a, sigma_0, x and T are universally quantified. This is the inequality Montgomery-Vaughan (and Titchmarsh, Section 3.12) obtain by applying the single-term bound to each term of the absolutely convergent series and interchanging sum and finite integral; they then simplify the right-hand side. The simplification is not stated here, so none of its constants is transcribed unchecked. EXPECTED ROUTE for a Lean proof: perron_single_term for n != x; the explicit integral (1/pi) arctan(T/sigma_0) for n = x; interchange by dominated convergence on the compact segment (the series is dominated by x^sigma_0 sum \|a_n\| n^-sigma_0 / sigma_0). A sorry-free Lean proof along this route is in Solutions/TruncatedPerron.v1 (PerronGeneral.lean), awaiting the verification workflow.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227
 
 ### `perron_psi`
 
@@ -161,14 +171,19 @@ def perron_psi : Prop :=
 | Challenge | `TruncatedPerron.v1.challenge_perron_psi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/TruncatedPerron/v1/Conclusions.lean#L117) |
 | Solution | [`Solutions/TruncatedPerron.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/TruncatedPerron.v1) |
-| Evidence | cited (`literature`) |
+| Receipt | [`TruncatedPerron.v1.perron_psi.json`](https://github.com/teorth/IEANTN/blob/main/receipts/TruncatedPerron.v1.perron_psi.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `montgomery-vaughan-12-5`** — **designated** — literature, Proof of Theorem 12.5, the bound for R1 (Section 12.1, pp. 400-401)
+**Justification `montgomery-vaughan-12-5`** — literature, Proof of Theorem 12.5, the bound for R1 (Section 12.1, pp. 400-401)
 
 > Imports `none`. Checked against the text: in the proof of Theorem 12.5 Montgomery-Vaughan apply Theorem 5.2 and Corollary 5.3 with sigma_0 = 1 + 1/log x to -zeta'/zeta = sum Lambda(n) n^-s and obtain psi_0(x) = (1/2 pi i) int_{sigma_0 - iT}^{sigma_0 + iT} (-zeta'/zeta)(s) x^s/s ds + R1 with R1 << (log x) min(1, x/(T<x>)) + (x/T)(log x)^2, where <x> is "the distance from x to the nearest prime power, other than x itself". That is this conclusion. Their hypotheses are x >= c > 1 and T >= 2; this conclusion takes x >= 2 and T >= 1. The range 1 <= T < 2 is not in the source; it is covered by the same argument, since every term of the error sum is bounded by the same expression for any T > 0, and only changes C. Davenport ch. 17 gives the same estimate. A sorry-free Lean proof, derived from perron_general, is in Solutions/TruncatedPerron.v1 (PerronPsi.lean), awaiting the verification workflow.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351543227
 
 ## Limitations
 
