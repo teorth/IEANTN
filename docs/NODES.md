@@ -133,9 +133,8 @@ node:
   family: Dusart2018
   version: v1
   kind: paper
-  status: stub          # template | stub | awaiting-solution | awaiting-verification |
-                        # active | deprecated | inactive.  `template` is a hard CI failure;
-                        # `inactive` also needs `inactive_reason:` -- see below.
+  status: stub          # see the table below. `template` is a hard CI failure;
+                        # `inactive` also needs `inactive_reason:`.
 
 project:
   name: "..."
@@ -174,6 +173,33 @@ sources:
     id: "..."
     relationship: formalizes
 ```
+
+### `node.status`
+
+The field says **how far this node has got**, which is not the same question as how well its
+conclusions are justified — that is each conclusion's `justifications`. A node can be `active` on a
+citation and never acquire a solution; another can designate `literature` and still be
+`awaiting-verification` because a solution is sitting there unverified.
+
+| value | means |
+|---|---|
+| `template` | scaffolding, never committed. **A hard CI failure.** |
+| `stub` | the node exists to carry a citation so an edge can be drawn; it may state nothing yet. A legitimate resting state, not a defect. |
+| `awaiting-solution` | the conclusions are stated and nobody has written a solution. |
+| `awaiting-verification` | **a solution is present and holds no receipt.** |
+| `active` | nothing is outstanding: either no solution is intended, or the solution is verified. |
+| `deprecated` | superseded by a later version; set by `deprecate`, which records the successor. |
+| `inactive` | taken out of the build by `deactivate`, which also writes `inactive_reason`, `deactivated` and `status_before_deactivation`. `reactivate` undoes it. |
+
+**The one that gets mistaken is `awaiting-verification`.** It turns on whether a receipt exists,
+*not* on whether the node is otherwise justified. A node whose conclusions designate `literature`
+or `numerical` is still `awaiting-verification` once a solution is committed, because the solution
+is outstanding work and `status` is what says so. `Schoenfeld1976Numerics.v1` is the standing
+example: designated `literature`, solution present, `awaiting-verification`.
+
+Four pull requests in one week set `active` or `awaiting-solution` on a node with a complete,
+unverified solution, which is what prompted this table. If you are unsure, the rule is:
+`Solutions/<node>/` exists and `receipts/<node>.*.json` does not ⇒ `awaiting-verification`.
 
 Notes:
 

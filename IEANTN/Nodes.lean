@@ -22,6 +22,7 @@ import IEANTN.Nodes.Chebyshev.v1.Challenge
 import IEANTN.Nodes.ChebyshevNumerics.v1.Challenge
 import IEANTN.Nodes.ChebyshevNumerics.v2.Challenge
 import IEANTN.Nodes.ChengGraham2004.v1.Challenge
+import IEANTN.Nodes.ContourIntegration.v1.Challenge
 import IEANTN.Nodes.CotangentSeries.v1.Challenge
 import IEANTN.Nodes.DudekPlatt.v1.Challenge
 import IEANTN.Nodes.DudekPlatt.v2.Challenge
@@ -45,6 +46,7 @@ import IEANTN.Nodes.FKS2Numerics.v1.Challenge
 import IEANTN.Nodes.FKS2PiFloor.v1.Challenge
 import IEANTN.Nodes.FKS2ThetaFloor.v1.Challenge
 import IEANTN.Nodes.FKSNumerics.v1.Challenge
+import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
