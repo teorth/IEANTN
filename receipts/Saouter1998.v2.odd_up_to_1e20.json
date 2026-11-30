@@ -1,0 +1,31 @@
+{
+  "challenge": "Saouter1998.v2.challenge_odd_up_to_1e20",
+  "conclusion": "Saouter1998.v2.odd_up_to_1e20",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b61e14cb24c99bfd4d0ea8182ac7965ec8035302"
+  },
+  "run": {
+    "recorded_at": "2026-11-30T04:25:24Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46351531986"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Saouter1998.v2"
+  },
+  "statement": {
+    "Richstein2001.v1.even_up_to_4e14": "6472959125cd2c41bfc301b976f568ee0e643c927bf218e56ad6b630ae83b7b8",
+    "Saouter1998.v1.prime_ladder": "0c37ef1d28dc378a7b6db128b6e04fe12cdb4a793f9a8cb3f716628f4d1fa2a9",
+    "Saouter1998.v2.odd_up_to_1e20": "889cbcfa776a9d886aadc9641896893745b197976ac63624c364c1918fb624e9"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
