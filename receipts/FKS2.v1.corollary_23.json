@@ -3,17 +3,18 @@
   "conclusion": "FKS2.v1.corollary_23",
   "environment": {
     "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
-    "mathlib_rev": "5b1c3618759375e0ef0033d39000b1338e99f133"
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
   },
   "repository": {
-    "commit": "576b7282159c9ebda771c5548699c05a6dc59afb"
+    "commit": "9c14e24526c441da6c0baf7b836acbf784ed5822"
   },
   "run": {
-    "recorded_at": "2026-08-29T17:57:00Z",
-    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/33265874834"
+    "recorded_at": "2026-11-30T04:01:06Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46348897523"
   },
   "schema": 2,
   "solution": {
+    "dependencies": [],
     "project": "Solutions/FKS2.v1"
   },
   "statement": {
@@ -23,9 +24,9 @@
     "FKS2.v1.corollary_23": "a4e8b9028e790796ea6cfd90000b6a6c8128a62bc8b12351cc4986cd3483380a",
     "FKS2.v2.proposition_13": "27141570586026979433c0a2bbc7ba601dd5dd914132419ab5a91bc400111aa6",
     "FKS2.v2.theorem_3": "0dff8180fff07d30d4270abf0048e38d81554595b0e000af305b0571fd3122ad",
+    "FKS2NuAsymp.v1.nu_asymp_e30_le": "62f5e7e8e71bfc50cc8692b4a70a361e74b663d333432df401dc9749b8098de9",
     "FKS2Numerics.v1.corollary_22_mid_range": "e3b9e7d89ea2115fea405a25f8b0c874e33f55d929a5bac6d9adb455cfa6cdcb",
     "FKS2Numerics.v1.corollary_23_mid_range": "abb216d460d550cdc48c012c8edfe5f560d8d36ff988e4d3edb195202352c7f6",
-    "FKS2Numerics.v1.nu_asymp_e30_le": "aa5de4333ab80f8a24184095966f57e810c9b089fdcf513ff9c771abffd10ac0",
     "FKS2Numerics.v1.table6_row2_floor": "9ffe27ea7d004b84edd59278b24954a63298b3459debab073a0bb8a3cd0dac22",
     "FKS2Numerics.v1.theta_asymp_ge_one_below_e30": "8efc716aa8c51b4b92aeed3164cb59cc26a86c6ce817fed0af2d6974c56e18f8"
   },
