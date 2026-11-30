@@ -13,7 +13,7 @@ import IEANTN.Nodes.GammaAsymptotics.v2.Conclusions
 The first consumer of the ported §5 machinery, and the step that tells us whether that machinery is
 *usable* rather than merely compiling.
 
-Chirre–Helfgott's §10 (`prop:sagaro`) says what is wanted:
+Chirre–Helfgott's §9 (`prop:sagaro`) says what is wanted:
 
 > Apply Theorem 1.1 with `A(s) = -ζ'(s)/ζ(s)`. The poles of `A(s)` are the zeros of `ζ(s)` and the
 > pole of `ζ(s)` at `s = 1`. The residue of `A(s)` at a zero of `ζ(s)` is `-1` times the zero's

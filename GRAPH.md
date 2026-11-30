@@ -87,7 +87,7 @@ graph LR
   NFKS_2e_v1["<b>FKS.v1</b><br/>4 claims<br/><i>weakest: cited</i>"]
   NFKS_2e_v2["<b>FKS.v2</b><br/>2 claims<br/><i>weakest: bridged</i>"]
   NFKS_2e_v3["<b>FKS.v3</b><br/>2 claims<br/><i>weakest: verified</i>"]
-  NFKS2_2e_v1["<b>FKS2.v1</b><br/>4 claims<br/><i>weakest: verified, stale</i>"]
+  NFKS2_2e_v1["<b>FKS2.v1</b><br/>4 claims<br/><i>weakest: verified, drifted</i>"]
   NFKS2_2e_v2["<b>FKS2.v2</b><br/>2 claims<br/><i>weakest: verified, stale</i>"]
   NFKS2NuAsymp_2e_v1["<b>FKS2NuAsymp.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NFKS2Numerics_2e_v1["<b>FKS2Numerics.v1</b><br/>5 claims<br/><i>weakest: refuted</i>"]
@@ -175,7 +175,8 @@ graph LR
   NFKBJ_2e_v1 -->|6| NButhe_2e_v1
   NFKS_2e_v1 -->|4| NFKS2_2e_v1
   NFKS2_2e_v2 -->|7| NFKS2_2e_v1
-  NFKS2Numerics_2e_v1 -->|15| NFKS2_2e_v1
+  NFKS2NuAsymp_2e_v1 -->|4| NFKS2_2e_v1
+  NFKS2Numerics_2e_v1 -->|11| NFKS2_2e_v1
   NFKSNumerics_2e_v1 -->|4| NFKS_2e_v3
   NGammaAsymptotics_2e_v2 -->|2| NCH2_2e_v1
   NHiary2016_2e_v1 --> NKLN_2e_v1
@@ -272,11 +273,12 @@ graph LR
   style NWedeniwski_2e_v1 stroke-dasharray: 2 3;
   class NButhe_2e_v1,NButhe_2e_v2,NButhe2016_2e_v1,NButheNumerics_2e_v1,NFKS2Numerics_2e_v1 refuted;
   class NBrown1967_2e_v1,NChengGraham2004_2e_v1,NContourIntegration_2e_v1,NGammaAsymptotics_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
+  class NFKS2_2e_v1 lean_2d_comparator_2d_drifted;
   class NWedeniwski_2e_v1 asserted;
   class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NSchoenfeld1976Numerics_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
   class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
   class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
-  class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v1,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
+  class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
   class NButheNumerics_2e_v2,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSRescaling_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NZeroCountOpen_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
   click NBKLNW_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v2.md" _blank
@@ -646,7 +648,7 @@ A line is one claim, indented under whatever assumes it.
       - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
 
-- [`FKS2.v1.corollary_14`](docs/nodes/FKS2-v1.md#corollary_14) — verified, stale
+- [`FKS2.v1.corollary_14`](docs/nodes/FKS2-v1.md#corollary_14) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -661,11 +663,11 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
 
-- [`FKS2.v1.corollary_22`](docs/nodes/FKS2-v1.md#corollary_22) — verified, stale
+- [`FKS2.v1.corollary_22`](docs/nodes/FKS2-v1.md#corollary_22) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -680,13 +682,13 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
   - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
 
-- [`FKS2.v1.corollary_23`](docs/nodes/FKS2-v1.md#corollary_23) — verified, stale
+- [`FKS2.v1.corollary_23`](docs/nodes/FKS2-v1.md#corollary_23) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -701,7 +703,7 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
   - [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) — computation
@@ -709,7 +711,7 @@ A line is one claim, indented under whatever assumes it.
   - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
   - [`FKS2.v2.theorem_3`](docs/nodes/FKS2-v2.md#theorem_3) — verified, stale
 
-- [`FKS2.v1.corollary_26`](docs/nodes/FKS2-v1.md#corollary_26) — verified, stale
+- [`FKS2.v1.corollary_26`](docs/nodes/FKS2-v1.md#corollary_26) — verified, drifted
   - [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
       - [`Hiary2016.v1.zeta_half_line_bound`](docs/nodes/Hiary2016-v1.md#zeta_half_line_bound) — cited — *sources known, not all drawable*
@@ -724,7 +726,7 @@ A line is one claim, indented under whatever assumes it.
       - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
   - [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) — cited
     - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited *(above)* — *sources known, not all drawable*
-  - [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
+  - [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
   - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
   - [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) — computation
   - [`FKS2Numerics.v1.table6_row2_floor`](docs/nodes/FKS2Numerics-v1.md#table6_row2_floor) — computation
@@ -734,7 +736,7 @@ A line is one claim, indented under whatever assumes it.
 
 - [`FKS2NuAsymp.v1.nu_asymp_e30_gt`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_gt) — verified
 
-- [`FKS2NuAsymp.v1.nu_asymp_e30_le`](docs/nodes/FKS2NuAsymp-v1.md#nu_asymp_e30_le) — verified
+- [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) — refuted
 
 - [`FKS2PiFloor.v1.table6_row2_floor`](docs/nodes/FKS2PiFloor-v1.md#table6_row2_floor) — verified
 
@@ -943,7 +945,6 @@ rather than maintained.
 | [`BKLNW.v1.corollary_5_1`](docs/nodes/BKLNW-v1.md#corollary_5_1) | cited | 4 | traced |
 | [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) | cited | 4 | traced |
 | [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) | cited | 4 | known, not all drawable |
-| [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) | refuted | 4 | none |
 | [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) | computation | 4 | none |
 | [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) | cited | 4 | none |
 | [`Buthe2016.v1.theorem_2_psi`](docs/nodes/Buthe2016-v1.md#theorem_2_psi) | cited | 3 | none |
@@ -1038,6 +1039,7 @@ rather than maintained.
 | [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) | computation | 0 | none |
 | [`FKS.v2.psi_bound_all_x`](docs/nodes/FKS-v2.md#psi_bound_all_x) | bridged | 0 | known, not all drawable |
 | [`FKS.v2.psi_classical_bound`](docs/nodes/FKS-v2.md#psi_classical_bound) | bridged | 0 | known, not all drawable |
+| [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) | refuted | 0 | none |
 | [`GammaAsymptotics.v1.digamma_sub_log_isBigO`](docs/nodes/GammaAsymptotics-v1.md#digamma_sub_log_isBigO) | unjustified | 0 | none |
 | [`KadiriLumley.v1.table_2`](docs/nodes/KadiriLumley-v1.md#table_2) | cited | 0 | known, not all drawable |
 | [`LowZeroes.v1.no_zeroes_below_first_ordinate`](docs/nodes/LowZeroes-v1.md#no_zeroes_below_first_ordinate) | computation | 0 | none |

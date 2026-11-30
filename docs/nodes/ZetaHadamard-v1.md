@@ -15,11 +15,11 @@
 ## The source
 
 - **Multiplicative Number Theory I: Classical Theory** — Hugh L. Montgomery, Robert C. Vaughan. MontgomeryVaughan2007  
-  _Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007. doi:10.1017/CBO9780511618314. Corollary 10.14 is the partial-fraction expansion of zeta'/zeta; Theorem 10.13 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same corollary for the same purpose in the proof of their Proposition B.7 (prop:titch96A)._
+  _Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007. doi:10.1017/CBO9780511618314. Corollary 10.14 is the partial-fraction expansion of zeta'/zeta; Theorem 10.12 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same corollary for the same purpose in the proof of their Proposition B.8 (prop:titch96A)._
 - **Multiplicative Number Theory** — Harold Davenport. Davenport2000  
   _Third edition, revised by Hugh L. Montgomery, Graduate Texts in Mathematics 74, Springer, 2000. Chapter 12 derives the same identity. Recorded as a second account of the same classical fact, not as an independent source._
 - **Optimal bounds for sums of non-negative arithmetic functions** — Andres Chirre, Harald Andres Helfgott. CH2  
-  _arXiv:2512.15709. The consumer, not the source: its Proposition B.7 (prop:titch96A) applies the subtracted identity at s and at 3/2 + i t, which is why this node states the subtracted form._
+  _arXiv:2512.15709. The consumer, not the source: its Proposition B.8 (prop:titch96A) applies the subtracted identity at s and at 3/2 + i t, which is why this node states the subtracted form._
 
 ## Conclusions
 

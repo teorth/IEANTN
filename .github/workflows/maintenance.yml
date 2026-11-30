@@ -1,0 +1,113 @@
+name: Maintenance report
+
+# A scheduled read-only pass. It runs in GitHub's infrastructure: no local machine, no editor
+# session, nothing to keep open.
+#
+# **It only reads and reports.** It never merges, closes, edits, dispatches a verification or
+# commits. `contents: read` is what enforces that rather than good intentions; `issues: write` is
+# the single capability it has, and it is used for one report issue.
+#
+# Deliberately NOT a verification dispatcher. Approving a `verify.yml` run means vouching for a
+# branch's core Lean, which is a maintainer's act and cannot be delegated to a timer. This job
+# says what is *ready* to dispatch and leaves the dispatching alone.
+#
+# No Lean toolchain, and nothing here may need one -- `scripts/ieantn.py check`, `housekeeping`
+# and `maintenance.py` are all text-level. Anything calling `compute_fingerprints` would shell out
+# to `lake` and die here, exactly as a unit test once did.
+#
+# 08:30 UTC is 00:30 US Pacific, the quiet window. `*/3` on day-of-month means roughly every 72
+# hours, with the usual cron caveat that it restarts at the 1st, so a month boundary can make two
+# runs land a day apart. That is harmless for a report and keeps the expression readable.
+
+on:
+  schedule:
+    - cron: "30 8 */3 * *"      # roughly every 72 hours, 00:30 Pacific
+  workflow_dispatch:            # and on demand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    name: Maintenance report
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0        # the pull request pre-review fetches each head
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      - name: Network invariants
+        id: check
+        run: |
+          set +e
+          python3 scripts/ieantn.py check 2>&1 | tee check.txt
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          set -e
+
+      - name: The derived task queue
+        run: python3 scripts/ieantn.py housekeeping 2>&1 | tee housekeeping.txt
+
+      - name: What each conclusion rests on
+        run: python3 scripts/ieantn.py report 2>&1 | tee report.txt
+
+      - name: Verification opportunities and pull request pre-review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/maintenance.py 2>&1 | tee maintenance.txt
+
+      - name: Post or update the report issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="Maintenance report"
+          {
+            echo "Automated pass, $(date -u '+%Y-%m-%d %H:%M UTC'), commit \`$(git rev-parse --short HEAD)\`."
+            echo
+            echo "This run **reads only**: it does not merge, close, edit, commit or dispatch a"
+            echo "verification. Approving a Comparator run stays a maintainer's act."
+            echo
+            cat maintenance.txt
+            echo
+            echo '## Derived task queue'
+            echo
+            echo 'From `ieantn.py housekeeping`. `restate` and `reroute` come from a refutation;'
+            echo '`prove` means a `numerical` conclusion that is really one closed evaluation.'
+            echo
+            echo '```'
+            tail -60 housekeeping.txt
+            echo '```'
+            echo
+            echo '## Network invariants'
+            echo
+            echo '```'
+            tail -40 check.txt
+            echo '```'
+            echo
+            echo "Full dependency report in the run log. See [docs/NODES.md](../blob/main/docs/NODES.md)"
+            echo "for the node file formats and what each \`status\` means, and"
+            echo "[CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for the ten kinds of change."
+          } > body.md
+
+          NUM=$(gh issue list --state open --search "$TITLE in:title" \
+                  --json number,title \
+                  --jq "[.[] | select(.title == \"$TITLE\")] | first | .number // empty")
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body-file body.md
+            echo "commented on #$NUM"
+          else
+            gh issue create --title "$TITLE" --body-file body.md
+          fi
+
+      - name: Fail if an invariant is broken
+        run: |
+          test "${{ steps.check.outputs.status }}" = "0" \
+            || { echo "ieantn.py check reported a failure; see the report issue"; exit 1; }
