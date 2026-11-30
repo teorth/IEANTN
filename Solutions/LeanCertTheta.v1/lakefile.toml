@@ -1,0 +1,27 @@
+name = "solution_LeanCertTheta_v1"
+defaultTargets = ["Solution", "Audit"]
+
+# LeanCert supplies the certified ChebyshevTheta engine. Pinned at the same revision
+# `Solutions/FKS2PiFloor.v1` uses, and unmodified: the engine's own theorems are what carry each
+# checked integer to the reals of its cell.
+[[require]]
+name = "leancert"
+git = "https://github.com/alerad/leancert.git"
+rev = "9c4bde501499fb50ec22d08d072cb47019f9dbe5"
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "ThetaChecks"
+roots = ["Checks", "Theta"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Audit"
+roots = ["Audit"]
