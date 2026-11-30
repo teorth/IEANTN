@@ -128,9 +128,9 @@ adds the environment detail.
 | `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
 | `Kadiri2005.v1` | stub | `zero_free_region` | literature | 2 | - |
-| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_59` | literature | 0 | - |
-| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_60` | literature | 0 | - |
-| `KadiriLumley.v1` | active | `table_2` | literature | 0 | - |
+| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_59` | literature | 2 | - |
+| `KadiriLumley.v1` | active | `prime_in_interval_above_exp_60` | literature | 2 | - |
+| `KadiriLumley.v1` | active | `table_2` | literature | 2 | - |
 | `Lcm.v1` | active | `lcmUpto_not_highlyAbundant` | lean-comparator-stale | 1 | - |
 | `Lcm.v2` | active | `lcmUpto_not_highlyAbundant_of_primeGap` | lean-comparator-stale | 0 | #10 |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
@@ -273,8 +273,10 @@ downstream.
 | `FKBJ.v1.rh_up_to` | 6 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
 | `MT.v1.zero_free_region_sharpened` | 5 |
+| `Kadiri2005.v1.zero_free_region` | 5 |
 | `KLN.v1.subconvexity_bound` | 5 |
 | `ZeroCount.v1.rvm_error_bound` | 4 |
+| `Platt2017.v1.rh_up_to` | 4 |
 | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` | 4 |
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.proposition_13` | 4 |
@@ -302,7 +304,6 @@ downstream.
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
 | `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
-| `Kadiri2005.v1.zero_free_region` | 2 |
 | `KLN.v1.zero_density` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 2 |
@@ -337,7 +338,6 @@ downstream.
 | `Trudgian2011.v1.integral_S_bound` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
 | `Richstein2001.v1.even_up_to_4e14` | 1 |
-| `Platt2017.v1.rh_up_to` | 1 |
 | `Platt2015.v1.rh_up_to` | 1 |
 | `MTY.v1.korobov_vinogradov_region` | 1 |
 | `MT.v2.corollary_1` | 1 |
