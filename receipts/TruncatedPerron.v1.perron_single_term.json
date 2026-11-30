@@ -1,0 +1,29 @@
+{
+  "challenge": "TruncatedPerron.v1.challenge_perron_single_term",
+  "conclusion": "TruncatedPerron.v1.perron_single_term",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b61e14cb24c99bfd4d0ea8182ac7965ec8035302"
+  },
+  "run": {
+    "recorded_at": "2026-11-30T04:23:57Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46351543227"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/TruncatedPerron.v1"
+  },
+  "statement": {
+    "TruncatedPerron.v1.perron_single_term": "2b55e8ac07045caa5baed7ff1f509a319c5931894381e4e93b8a25ecf3d65ecf"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
