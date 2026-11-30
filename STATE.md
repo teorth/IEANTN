@@ -15,9 +15,9 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 1 |
 | `bridged` | 6 |
-| `lean-comparator` | 80 |
+| `lean-comparator` | 81 |
 | `literature` | 62 |
-| `none-yet` | 33 |
+| `none-yet` | 32 |
 | `numerical` | 33 |
 
 ## Nodes
@@ -175,7 +175,7 @@ adds the environment detail.
 | `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Saouter1998.v1` | stub | `prime_ladder` | numerical | 0 | - |
 | `Saouter1998.v1` | stub | `odd_up_to_1e20` | literature | 2 | - |
-| `Saouter1998.v2` | awaiting-verification | `odd_up_to_1e20` | none-yet | 2 | - |
+| `Saouter1998.v2` | active | `odd_up_to_1e20` | lean-comparator | 2 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_upper_theorem_11` | literature | 0 | - |
