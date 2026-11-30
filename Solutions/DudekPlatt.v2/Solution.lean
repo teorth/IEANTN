@@ -86,7 +86,8 @@ end DudekPlattV2Sol
 
 theorem DudekPlatt.v2.challenge_ramanujan_inequality_3915
     (dudekplatt_v3_criterion : DudekPlatt.v3.criterion)
-    (dudekplattnumerics_v2_pi_two_sided_pnt : DudekPlattNumerics.v2.pi_two_sided_pnt) :
+    (dudekplattnumerics_v2_pi_lower_pnt : DudekPlattNumerics.v2.pi_lower_pnt)
+    (dudekplattnumerics_v2_pi_upper_pnt : DudekPlattNumerics.v2.pi_upper_pnt) :
     DudekPlatt.v2.ramanujan_inequality_3915 := by
   intro x hx
   have hxa1 : (1 : ℝ) < Real.exp 3914 := by
@@ -95,9 +96,10 @@ theorem DudekPlatt.v2.challenge_ramanujan_inequality_3915
   have hexa : Real.exp 1 * Real.exp 3914 = Real.exp 3915 := by
     rw [← Real.exp_add]; norm_num
   -- `margin 0 = 1`, so the numerical input says exactly what it appears to.
-  have hnum := dudekplattnumerics_v2_pi_two_sided_pnt
-  simp only [DudekPlattNumerics.v2.pi_two_sided_pnt, IEANTN.margin, pow_zero, one_mul]
-    at hnum
+  have hlow := dudekplattnumerics_v2_pi_lower_pnt
+  have hupp := dudekplattnumerics_v2_pi_upper_pnt
+  simp only [DudekPlattNumerics.v2.pi_lower_pnt, IEANTN.margin, pow_zero, one_mul] at hlow
+  simp only [DudekPlattNumerics.v2.pi_upper_pnt, IEANTN.margin, pow_zero, one_mul] at hupp
   refine dudekplatt_v3_criterion (-1194) 1426 (Real.exp 3914) (Real.exp 3915) hxa1
     ?_ ?_ ?_ ?_ x hx
   · intro y hy
@@ -107,7 +109,7 @@ theorem DudekPlatt.v2.challenge_ramanujan_inequality_3915
       simp only [DudekPlatt.v3.mainTerm, DudekPlattNumerics.v2.mainTerm]
       ring
     rw [e]
-    exact (hnum y hy).1
+    exact hlow y hy
   · intro y hy
     rw [hexa] at hy
     have e : DudekPlatt.v3.mainTerm y + 1426 * y / Real.log y ^ (6 : ℕ)
@@ -115,7 +117,7 @@ theorem DudekPlatt.v2.challenge_ramanujan_inequality_3915
       simp only [DudekPlatt.v3.mainTerm, DudekPlattNumerics.v2.mainTerm]
       ring
     rw [e]
-    exact (hnum y (lt_trans (Real.exp_lt_exp.mpr (by norm_num)) hy)).2
+    exact hupp y hy
   · exact le_of_eq hexa
   · intro y hy
     exact DudekPlattV2Sol.threshold y hy

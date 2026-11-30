@@ -60,27 +60,48 @@ imported so each node stands alone. -/
 noncomputable def mainTerm (x : ℝ) : ℝ :=
   x * ∑ k ∈ Finset.range 5, (Nat.factorial k : ℝ) / Real.log x ^ (k + 1)
 
-/-- **The two-sided bound on `π(x)` at `PrimeNumberTheoremAnd`'s constants**: for every
-`x > exp(3914)`,
+/-- **The lower bound on `π(x)` at `PrimeNumberTheoremAnd`'s constant**: for every `x > exp(3914)`,
 
-`mainTerm x − 1194 · x/(log x)⁶ < π(x) < mainTerm x + 1426 · x/(log x)⁶`.
+`mainTerm x − 1194 · x/(log x)⁶ < π(x)`.
 
-These are `mₐ_xₐ_ge_neg1194` and `Mₐ_exₐ_le_1426`, the literal bounds PNT+ proves on its own
-constants, so this conclusion is implied by its `pi_lower_specific` and `pi_upper_specific` and is
-the weaker claim.
+`1194` is `mₐ_xₐ_ge_neg1194`, the literal bound PNT+ proves on its own `mₐ xₐ`, so this is implied
+by its `pi_lower_specific` and is the weaker claim — a more negative `m` lowers the left side.
+`pi_lower_specific` is stated `∀ x > xₐ` with `xₐ = exp 3914`, which is this threshold exactly.
 
-Stated on the single range `x > exp(3914)` although `DudekPlatt.v3.criterion` needs the upper half
-only above `exp(3915)`. Claiming both from the lower point is the stronger statement and is what
-PNT+ supports; a consumer needing only the weaker one can restrict.
-
-Carries `margin 0` factors — see `IEANTN.margin`. At index `0` the factor is `1`, so this says
-exactly what it says without them. The sites mark the two constants, whose provenance is a
-computation. **Raising either index would be a real weakening here**, since the downstream threshold
-condition clears by only about `0.5`; that is the sort of thing a margin index is meant to make
-visible rather than hide. -/
-noncomputable def pi_two_sided_pnt : Prop :=
+Carries a `margin 0` factor — see `IEANTN.margin`. At index `0` the factor is `1`, so this says
+exactly what it says without it. The site marks the constant, whose provenance is a computation.
+**Raising the index would be a real weakening here**, since the downstream threshold condition
+clears by only about `0.5`; that is the sort of thing a margin index is meant to make visible
+rather than hide. -/
+noncomputable def pi_lower_pnt : Prop :=
   ∀ x : ℝ, Real.exp 3914 < x →
-    mainTerm x - margin 0 * (1194 * (x / Real.log x ^ (6 : ℕ))) < primeCounting x ∧
-      primeCounting x < mainTerm x + margin 0 * (1426 * (x / Real.log x ^ (6 : ℕ)))
+    mainTerm x - margin 0 * (1194 * (x / Real.log x ^ (6 : ℕ))) < primeCounting x
+
+/-- **The upper bound on `π(x)` at `PrimeNumberTheoremAnd`'s constant**: for every `x > exp(3915)`,
+
+`π(x) < mainTerm x + 1426 · x/(log x)⁶`.
+
+`1426` is `Mₐ_exₐ_le_1426`, the literal bound PNT+ proves on its own `Mₐ exₐ`, so this is implied
+by its `pi_upper_specific` and is the weaker claim — a larger `M` raises the right side.
+
+**The threshold is `exp(3915)`, not `exp(3914)`, and that asymmetry is the point.**
+`pi_upper_specific` is stated `∀ x > exₐ`, and PNT+ proves `exₐ = exp 1 * xₐ = exp 3915` itself
+(`exₐ_eq`). The two bounds genuinely start at different places, which the lemma names record:
+`mₐ_x`**`ₐ`**`_ge_neg1194` against `Mₐ_e`**`xₐ`**`_le_1426`.
+
+This node previously stated both halves as one conjunction from `exp 3914`, and its docstring said
+that range "is what PNT+ supports". It is not: on `(exp 3914, exp 3915]` the upper half rested on
+nothing. The safety argument recorded at the time — a larger `M` and a more negative `m` both
+weaken the claim — is correct about the *constants* and says nothing about the *threshold*, and the
+shape was carried over from `DudekPlattNumerics.v1` and `.v4`, where both halves legitimately share
+a lower point because their constants come from one formula evaluated there. Here they come from
+two lemmas with two thresholds baked in. Splitting the conclusion in two is what makes that
+impossible to conflate again, and `DudekPlatt.v3.criterion` already takes the two thresholds
+separately, so nothing downstream wanted the conjunction in the first place.
+
+Carries a `margin 0` factor, as on the lower bound. -/
+noncomputable def pi_upper_pnt : Prop :=
+  ∀ x : ℝ, Real.exp 3915 < x →
+    primeCounting x < mainTerm x + margin 0 * (1426 * (x / Real.log x ^ (6 : ℕ)))
 
 end DudekPlattNumerics.v2
