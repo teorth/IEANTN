@@ -131,6 +131,8 @@ graph LR
   NRosserSchoenfeld1962_2e_v7["<b>RosserSchoenfeld1962.v7</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NRosserSchoenfeld1962_2e_v8["<b>RosserSchoenfeld1962.v8</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NRosserYoheSchoenfeld_2e_v1["<b>RosserYoheSchoenfeld.v1</b><br/>1 claim<br/><i>weakest: computation</i>"]
+  NSaouter1998_2e_v1["<b>Saouter1998.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
+  NSaouter1998_2e_v2["<b>Saouter1998.v2</b><br/>1 claim<br/><i>weakest: unjustified</i>"]
   NSchoenfeld1976_2e_v1["<b>Schoenfeld1976.v1</b><br/>8 claims<br/><i>weakest: cited</i>"]
   NSchoenfeld1976Numerics_2e_v1["<b>Schoenfeld1976Numerics.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NTrudgian2011_2e_v1["<b>Trudgian2011.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
@@ -213,12 +215,15 @@ graph LR
   NPlattZeroSum_2e_v1 -->|2| NCH2_2e_v1
   NRamareSaouter2003_2e_v1 -->|3| NGoldbach_2e_v1
   NRichstein2001_2e_v1 --> NGoldbach_2e_v1
+  NRichstein2001_2e_v1 --> NSaouter1998_2e_v1
+  NRichstein2001_2e_v1 --> NSaouter1998_2e_v2
   NRosserSchoenfeld_2e_v1 --> NKadiri2005_2e_v1
   NRosserSchoenfeld1962_2e_v1 -->|2| NRosserSchoenfeld1962_2e_v2
   NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v3
   NRosserSchoenfeld1962_2e_v1 -->|2| NRosserSchoenfeld1962_2e_v4
   NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v5
   NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v6
+  NSaouter1998_2e_v1 --> NSaouter1998_2e_v2
   NTrudgian2011_2e_v1 --> NPlatt2017_2e_v1
   NWedeniwski_2e_v1 --> NKadiri2005_2e_v1
   NZeroCount_2e_v1 -->|4| NCH2_2e_v1
@@ -251,6 +256,7 @@ graph LR
   NPlatt2017_2e_v1 ==>|bridge| NWedeniwski_2e_v1
   NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v1
   NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v2
+  NSaouter1998_2e_v2 ==>|bridge| NSaouter1998_2e_v1
   NZetaZeroLocations_2e_v1 ==>|bridge| NLowZeroes_2e_v1
   style NBKLNW_2e_v1 stroke-dasharray: 8 4;
   style NBKLNWNumerics_2e_v1 stroke-dasharray: 8 4;
@@ -276,14 +282,15 @@ graph LR
   style NRamareSaouter2003_2e_v1 stroke-dasharray: 8 4;
   style NRosserSchoenfeld_2e_v1 stroke-dasharray: 2 3;
   style NRosserYoheSchoenfeld_2e_v1 stroke-dasharray: 2 3;
+  style NSaouter1998_2e_v1 stroke-dasharray: 8 4;
   style NSchoenfeld1976_2e_v1 stroke-dasharray: 8 4;
   style NTrudgian2011_2e_v1 stroke-dasharray: 2 3;
   style NWedeniwski_2e_v1 stroke-dasharray: 2 3;
   class NButhe_2e_v1,NButhe_2e_v2,NButhe2016_2e_v1,NButheNumerics_2e_v1,NFKS2Numerics_2e_v1 refuted;
-  class NBrown1967_2e_v1,NChengGraham2004_2e_v1,NContourIntegration_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
+  class NBrown1967_2e_v1,NChengGraham2004_2e_v1,NContourIntegration_2e_v1,NSaouter1998_2e_v2,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
   class NFKS2_2e_v1 lean_2d_comparator_2d_drifted;
   class NWedeniwski_2e_v1 asserted;
-  class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTruncatedPerron_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
+  class NBKLNW_2e_v1,NBKLNW_2e_v2,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSaouter1998_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTruncatedPerron_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
   class NBKLNWNumerics_2e_v1,NButheNumerics_2e_v3,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
   class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
@@ -362,6 +369,8 @@ graph LR
   click NRosserSchoenfeld1962_2e_v7 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v7.md" _blank
   click NRosserSchoenfeld1962_2e_v8 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserSchoenfeld1962-v8.md" _blank
   click NRosserYoheSchoenfeld_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/RosserYoheSchoenfeld-v1.md" _blank
+  click NSaouter1998_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Saouter1998-v1.md" _blank
+  click NSaouter1998_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Saouter1998-v2.md" _blank
   click NSchoenfeld1976_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976-v1.md" _blank
   click NSchoenfeld1976Numerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Schoenfeld1976Numerics-v1.md" _blank
   click NTrudgian2011_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Trudgian2011-v1.md" _blank
@@ -867,6 +876,14 @@ A line is one claim, indented under whatever assumes it.
 
 - [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) — computation — *sources not traced*
 
+- [`Saouter1998.v1.odd_up_to_1e20`](docs/nodes/Saouter1998-v1.md#odd_up_to_1e20) — cited
+  - [`Saouter1998.v1.prime_ladder`](docs/nodes/Saouter1998-v1.md#prime_ladder) — computation — *sources known, not all drawable*
+  - [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) — computation
+
+- [`Saouter1998.v2.odd_up_to_1e20`](docs/nodes/Saouter1998-v2.md#odd_up_to_1e20) — unjustified
+  - [`Saouter1998.v1.prime_ladder`](docs/nodes/Saouter1998-v1.md#prime_ladder) — computation — *sources known, not all drawable*
+  - [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) — computation
+
 - [`Schoenfeld1976.v1.psi_log_5_5a`](docs/nodes/Schoenfeld1976-v1.md#psi_log_5_5a) — cited — *sources known, not all drawable*
 
 - [`Schoenfeld1976.v1.psi_log_lower_5_5b`](docs/nodes/Schoenfeld1976-v1.md#psi_log_lower_5_5b) — cited — *sources known, not all drawable*
@@ -987,6 +1004,7 @@ rather than maintained.
 | [`MT.v1.zero_free_region`](docs/nodes/MT-v1.md#zero_free_region) | cited | 3 | traced |
 | [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) | cited | 3 | traced |
 | [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) | cited | 3 | known, not all drawable |
+| [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) | computation | 3 | none |
 | [`BKLNW.v1.table8_psi_bound_above`](docs/nodes/BKLNW-v1.md#table8_psi_bound_above) | cited | 2 | known, not all drawable |
 | [`Buthe.v1.theorem_2_psi`](docs/nodes/Buthe-v1.md#theorem_2_psi) | cited | 2 | known, not all drawable |
 | [`FKS2Numerics.v1.corollary_23_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_23_mid_range) | computation | 2 | none |
@@ -997,6 +1015,7 @@ rather than maintained.
 | [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) | computation | 2 | none |
 | [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) | cited | 2 | known, not all drawable |
 | [`PlattZeroSum.v1.inv_ordinate_sum_le`](docs/nodes/PlattZeroSum-v1.md#inv_ordinate_sum_le) | cited | 2 | none |
+| [`Saouter1998.v1.prime_ladder`](docs/nodes/Saouter1998-v1.md#prime_ladder) | computation | 2 | known, not all drawable |
 | [`ZeroCount.v1.rvm_error_small`](docs/nodes/ZeroCount-v1.md#rvm_error_small) | cited | 2 | none |
 | [`ZetaHadamard.v1.logDeriv_partial_fractions`](docs/nodes/ZetaHadamard-v1.md#logDeriv_partial_fractions) | cited | 2 | none |
 | [`ZetaLogDerivValues.v1.logDeriv_laurent_alternating`](docs/nodes/ZetaLogDerivValues-v1.md#logDeriv_laurent_alternating) | computation | 2 | none |
@@ -1023,7 +1042,6 @@ rather than maintained.
 | [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) | cited | 1 | traced |
 | [`MTY.v1.korobov_vinogradov_region`](docs/nodes/MTY-v1.md#korobov_vinogradov_region) | cited | 1 | known, not all drawable |
 | [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) | computation | 1 | known, not all drawable |
-| [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) | computation | 1 | none |
 | [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) | bridged | 1 | none |
 | [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) | cited | 1 | **not yet traced** |
 | [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) | asserted | 1 | **not yet traced** |
@@ -1086,6 +1104,8 @@ rather than maintained.
 | [`PrimesBetweenCubes.v1.prime_between_successive_cubes`](docs/nodes/PrimesBetweenCubes-v1.md#prime_between_successive_cubes) | cited | 0 | known, not all drawable |
 | [`RosserSchoenfeld.v1.zero_free_region`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region) | cited | 0 | **not yet traced** |
 | [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) | computation | 0 | **not yet traced** |
+| [`Saouter1998.v1.odd_up_to_1e20`](docs/nodes/Saouter1998-v1.md#odd_up_to_1e20) | cited | 0 | traced |
+| [`Saouter1998.v2.odd_up_to_1e20`](docs/nodes/Saouter1998-v2.md#odd_up_to_1e20) | unjustified | 0 | traced |
 | [`Schoenfeld1976.v1.psi_log_5_5a`](docs/nodes/Schoenfeld1976-v1.md#psi_log_5_5a) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.psi_log_lower_5_5b`](docs/nodes/Schoenfeld1976-v1.md#psi_log_lower_5_5b) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.psi_theorem_11`](docs/nodes/Schoenfeld1976-v1.md#psi_theorem_11) | cited | 0 | known, not all drawable |

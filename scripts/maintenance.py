@@ -183,6 +183,66 @@ def dispatch_candidates() -> tuple[list[str], list[str]]:
 
 # ---------------------------------------------------------------------------- graph loose ends
 
+def recorded_hypotheses(key: str, receipt_text: str | None) -> list[str] | None:
+    """What a receipt says the verified challenge assumed, or None if there is no receipt.
+
+    A receipt's `statement` maps every proposition Comparator was shown to its fingerprint: the
+    conclusion itself, and one entry per declared import. So the hypothesis set it attests to is
+    readable from the file -- no Lean, no network.
+    """
+    if receipt_text is None:
+        return None
+    try:
+        statement = (json.loads(receipt_text) or {}).get("statement") or {}
+    except (json.JSONDecodeError, AttributeError):
+        return None
+    return sorted(name for name in statement if name != key)
+
+
+def voided_receipts() -> list[str]:
+    """Receipts whose recorded hypotheses no longer match the node's declared imports.
+
+    This is the gap that let #293 through. Rerouting four `FKS2.v1` corollaries off a refuted
+    premise onto its corrected replacement was exactly right, and exactly what `housekeeping`
+    asked for -- but all four carry Comparator receipts, and a receipt attests that a challenge
+    with a PARTICULAR hypothesis set was proved. Change the set and the receipt no longer covers
+    the challenge: "adding one leaves a claim Comparator was not asked about", as `assess` puts
+    it. Four receipts went `BROKEN` on merge.
+
+    Nothing caught it beforehand. `Network impact` passed, `check` does not compare a receipt to
+    the node's imports, and the ready-to-dispatch section above looks for a MISSING receipt rather
+    than an invalidated one. `status` does report it, but only after the fact and only where Lean
+    can be built.
+
+    Comparing the two sets needs neither, so it belongs here.
+    """
+    found = []
+    for node_id, node in sorted(ieantn.load_nodes().items()):
+        for conclusion in ieantn.conclusions_of(node):
+            key = f"{node_id}.{conclusion.get('id')}"
+            path = ROOT / "receipts" / f"{key}.json"
+            if not path.is_file():
+                continue
+            recorded = recorded_hypotheses(
+                key, path.read_text(encoding="utf-8", errors="replace"))
+            if recorded is None:
+                found.append(f"- `{key}`: receipt is unreadable")
+                continue
+            expected = sorted(dict.fromkeys(ieantn.imported_conclusion_keys(conclusion)))
+            if recorded == expected:
+                continue
+            gained = [name for name in expected if name not in recorded]
+            dropped = [name for name in recorded if name not in expected]
+            parts = []
+            if gained:
+                parts.append("the receipt does not record "
+                             + ", ".join(f"`{n}`" for n in gained))
+            if dropped:
+                parts.append("it still records " + ", ".join(f"`{n}`" for n in dropped))
+            found.append(f"- `{key}` needs re-verifying: " + "; ".join(parts))
+    return found
+
+
 def loose_ends() -> list[str]:
     """Facts about the graph that nothing else reports."""
     found = []
@@ -271,6 +331,30 @@ def review_notes(pr: dict) -> list[str]:
                              f"`status: {status}` -- the convention is `awaiting-verification` "
                              "(see docs/NODES.md)")
 
+            # Does this pull request change the imports of a conclusion that already holds a
+            # receipt? That voids the receipt, because a receipt attests a challenge with one
+            # particular hypothesis set. #293 did it to four `FKS2.v1` corollaries and nothing
+            # said so until they went `BROKEN` on `main` after merge. The receipt read here is
+            # the one on disk -- the merged state the pull request would land against.
+            for entry in conclusions:
+                if not isinstance(entry, dict):
+                    continue
+                cid = entry.get("id")
+                conclusion_key = f"{node_id}.{cid}"
+                receipt_path = ROOT / "receipts" / f"{conclusion_key}.json"
+                if not receipt_path.is_file():
+                    continue
+                recorded = recorded_hypotheses(
+                    conclusion_key, receipt_path.read_text(encoding="utf-8", errors="replace"))
+                theirs = sorted(dict.fromkeys(ieantn.imported_conclusion_keys(entry)))
+                if recorded is not None and recorded != theirs:
+                    notes.append(
+                        f"`{conclusion_key}` holds a receipt recording "
+                        f"{', '.join(f'`{n}`' for n in recorded) or 'no hypotheses'}, but this "
+                        f"branch imports {', '.join(f'`{n}`' for n in theirs) or 'none'} -- the "
+                        "receipt would not cover the new challenge, so the node needs "
+                        "re-verifying after merge")
+
             # A solution must pin exactly what the core pins, or the receipt records a different
             # environment than the one the statements were elaborated in.
             core_toolchain = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -298,6 +382,14 @@ def main() -> int:
     if blocked:
         print("## Has a solution, but cannot be verified yet\n")
         print("\n".join(blocked) + "\n")
+
+    voided = voided_receipts()
+    if voided:
+        print("## Receipts that no longer cover their challenge\n")
+        print("A receipt attests that a challenge with a particular hypothesis set was proved. "
+              "These no longer match the node's imports, so the verification does not cover what "
+              "is now claimed. Re-verify the node; `status` grades these `BROKEN`.\n")
+        print("\n".join(voided) + "\n")
 
     ends = loose_ends()
     if ends:

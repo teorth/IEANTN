@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-99 node version(s), 212 conclusion(s).  2 state nothing yet.
+101 node version(s), 215 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -16,9 +16,9 @@ adds the environment detail.
 | `asserted` | 1 |
 | `bridged` | 6 |
 | `lean-comparator` | 75 |
-| `literature` | 64 |
-| `none-yet` | 33 |
-| `numerical` | 33 |
+| `literature` | 65 |
+| `none-yet` | 34 |
+| `numerical` | 34 |
 
 ## Nodes
 
@@ -173,6 +173,9 @@ adds the environment detail.
 | `RosserSchoenfeld1962.v7` | active | `equation_3_9` | lean-comparator | 0 | - |
 | `RosserSchoenfeld1962.v8` | active | `equation_3_19` | lean-comparator | 0 | - |
 | `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
+| `Saouter1998.v1` | stub | `prime_ladder` | numerical | 0 | - |
+| `Saouter1998.v1` | stub | `odd_up_to_1e20` | literature | 2 | - |
+| `Saouter1998.v2` | awaiting-verification | `odd_up_to_1e20` | none-yet | 2 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `psi_upper_theorem_11` | literature | 0 | - |
@@ -289,6 +292,7 @@ downstream.
 | `BKLNW.v1.corollary_5_1` | 4 |
 | `ZetaZeroes.v1.zeroes_off_axis_in_strip` | 3 |
 | `ZetaZeroes.v1.finite_zeroes_on_compact` | 3 |
+| `Richstein2001.v1.even_up_to_4e14` | 3 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 3 |
 | `PlattTrudgian2021.v1.theorem_1_numerical` | 3 |
 | `MT.v1.zero_free_region` | 3 |
@@ -305,6 +309,7 @@ downstream.
 | `ZetaLogDeriv.v1.logDeriv_functional_equation` | 2 |
 | `ZetaHadamard.v1.logDeriv_partial_fractions` | 2 |
 | `ZeroCount.v1.rvm_error_small` | 2 |
+| `Saouter1998.v1.prime_ladder` | 2 |
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
 | `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
@@ -341,7 +346,6 @@ downstream.
 | `Wedeniwski.v1.rh_up_to` | 1 |
 | `Trudgian2011.v1.integral_S_bound` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
-| `Richstein2001.v1.even_up_to_4e14` | 1 |
 | `Platt2015.v1.rh_up_to` | 1 |
 | `MTY.v1.korobov_vinogradov_region` | 1 |
 | `MT.v2.corollary_1` | 1 |
