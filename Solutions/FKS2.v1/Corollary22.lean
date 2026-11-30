@@ -344,7 +344,7 @@ theorem corollary_22
     (hpsi : FKS.v1.psi_classical_bound)
     (hconv : BKLNW.v1.corollary_5_1)
     (hsmall : BKLNW.v1.theta_error_le_one)
-    (hnu : FKS2Numerics.v1.nu_asymp_e30_le)
+    (hnu : FKS2NuAsymp.v1.nu_asymp_e30_le)
     (hfloor : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (hmid : FKS2Numerics.v1.corollary_22_mid_range)
     (hprop13 : FKS2.v2.proposition_13)

@@ -76,8 +76,8 @@ sources:
   note: >-
     Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
     doi:10.1017/CBO9780511618314. Corollary 10.14 is the partial-fraction expansion of zeta'/zeta;
-    Theorem 10.13 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same
-    corollary for the same purpose in the proof of their Proposition B.7 (prop:titch96A).
+    Theorem 10.12 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same
+    corollary for the same purpose in the proof of their Proposition B.8 (prop:titch96A).
 - title: "Multiplicative Number Theory"
   authors: ["Harold Davenport"]
   type: "book"
@@ -93,7 +93,7 @@ sources:
   id: "CH2"
   relationship: background
   note: >-
-    arXiv:2512.15709. The consumer, not the source: its Proposition B.7 (prop:titch96A) applies the
+    arXiv:2512.15709. The consumer, not the source: its Proposition B.8 (prop:titch96A) applies the
     subtracted identity at s and at 3/2 + i t, which is why this node states the subtracted form.
 
 automation:

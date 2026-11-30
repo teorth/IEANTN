@@ -83,7 +83,7 @@ def nu_asymp_e30_le : Prop :=
 | Evidence | refuted (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14), [`FKS2.v1.corollary_22`](FKS2-v1.md#corollary_22), [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
+| Assumed by | nothing yet |
 
 **Justification `fks2-multiplier-computation`** — **designated** — numerical, the proof of Corollary 14, at the displayed bound nu_asymp(x0) <= 6.3376e-7
 
