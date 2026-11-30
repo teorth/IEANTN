@@ -15,6 +15,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
+| [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | computation |
 | [`CH2.v1`](CH2-v1.md) | paper | 4 | verified |
 | [`CH2.v2`](CH2-v2.md) | pipeline | 2 | verified, stale |
 | [`CH2.v3`](CH2-v3.md) | pipeline | 2 | verified |

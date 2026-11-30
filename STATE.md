@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-96 node version(s), 207 conclusion(s).  2 state nothing yet.
+97 node version(s), 208 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -18,7 +18,7 @@ adds the environment detail.
 | `lean-comparator` | 71 |
 | `literature` | 62 |
 | `none-yet` | 36 |
-| `numerical` | 31 |
+| `numerical` | 32 |
 
 ## Nodes
 
@@ -56,6 +56,7 @@ adds the environment detail.
 | `ButheNumerics.v1` | stub | `eq_6_2` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_riemann_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v2` | active | `lemma_3_constant_nonpos` | lean-comparator | 0 | - |
+| `ButheNumerics.v3` | active | `neg_lemma_3_constant_gt_at_10` | numerical | 0 | #260 |
 | `CH2.v1` | active | `corollary_1_2_psi` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_2_lambda_sum` | lean-comparator | 13 | - |
 | `CH2.v1` | active | `corollary_1_3_psi` | lean-comparator | 3 | - |
@@ -350,9 +351,9 @@ downstream.
 | `ChebyshevNumerics.v1.psi_le_below_11723` | 1 |
 | `CH2.v1.corollary_1_2_psi` | 1 |
 | `CH2.v1.corollary_1_2_lambda_sum` | 1 |
+| `ButheNumerics.v3.neg_lemma_3_constant_gt_at_10` | 1 |
 | `ButheNumerics.v1.li_minus_pi_below_1e7` | 1 |
 | `ButheNumerics.v1.lemma_3_constant_nonpos` | 1 |
-| `ButheNumerics.v1.lemma_3_constant_gt_at_10` | 1 |
 | `Buthe.v2.lemma_3_positivity` | 1 |
 | `Buthe.v2.lemma_3_bounds` | 1 |
 | `Buthe.v1.theorem_2_theta` | 1 |
