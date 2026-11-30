@@ -9,7 +9,7 @@ node:
   family: ContourIntegration
   version: v1
   kind: standard
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "The residue theorem on a rectangle"
