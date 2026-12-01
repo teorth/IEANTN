@@ -88,8 +88,8 @@ review:
   status: self-assessed
   reviewers: ["Teddy Tennant"]
   notes: >-
-    The statements are FKS.v1's verbatim; the bridges back are the identity. They are compiled and
-    left undesignated until this node has a receipt.
+    The statements are FKS.v1's verbatim; the bridges back are the identity. They are compiled, and
+    designated on FKS.v1 now that this node has a receipt (run 46326758001).
 
 limitations:
 - >-
