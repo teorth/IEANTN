@@ -257,6 +257,18 @@ conclusions:
       ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). So the inputs are all
       nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or
       a step inside that clause has not been determined here, and is worth settling.
+  - id: from-theta-lower-and-lemma-3
+    kind: bridged
+    from:
+    - Buthe.v1.theorem_2_theta_lower
+    - Buthe.v2.lemma_3_positivity
+    bridge: IEANTN/Bridges/Buthe/Theorem2LiGtPi.lean
+    note: >-
+      Direct Lean bridge from Büthe's (1.7) (Buthe.v1.theorem_2_theta_lower) and the positivity
+      clause of Lemma 3 (Buthe.v2.lemma_3_positivity) at T = 10^19. Not designated:
+      Buthe.v2.lemma_3_positivity is still none-yet, and designating this bridge would replace
+      the literature leaf with an unverified one. Designate it once Buthe.v2.lemma_3_positivity
+      is verified.
   designated: buthe-paper
 - id: table_1_interval_bounds
   declaration: Buthe.v1.table_1_interval_bounds
