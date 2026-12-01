@@ -55,6 +55,10 @@ conclusions:
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/42554427084'
+  - id: from-schoenfeld1976
+    kind: bridged
+    from: Schoenfeld1976Numerics.v1.psi_error_b23
+    bridge: IEANTN/Bridges/RosserSchoenfeld/FromSchoenfeld1976.lean
   designated: comparator
 
 sources:
