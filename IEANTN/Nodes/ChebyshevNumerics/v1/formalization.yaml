@@ -17,8 +17,9 @@ project:
   name: "The finite check behind Chebyshev's clean upper bound"
   description: >-
     psi(n) <= 1.11 n for every integer n <= 11723. This is the base case of the induction proving
-    psi(x) <= 1.11 x for all x > 0: the inductive step, which passes from x to x/6, closes only
-    once 5 log x - 5 <= (37/10000) x, and 11723 is where that begins. The check is a finite
+    psi(x) <= 1.11 x for all x > 0: the inductive step, which passes from x to x/6, closes once
+    5 log x - 5 <= (37/10000) x, which holds for every x >= 11255; 11723 is the range of
+    PrimeNumberTheoremAnd's check and covers more than is needed. The check is a finite
     computation over a step function -- eleven thousand comparisons -- rather than an argument, and
     is recorded here as a computation so that the analytic half of the bound can carry a Lean proof.
   authors: ["Terence Tao"]

@@ -72,6 +72,11 @@ These are the `mₐ = −3103.33`, `Mₐ = 3343.48` and `xₐ = exp(9656.8)` the
 one conclusion rather than two because the lemma consumes them together, and neither half alone is
 of any use to it.
 
+The printed constants are rounded toward the stronger bound: the paper's formulas (M) and (m) at
+`a = 3223`, `xₐ = exp(9656.8)` give `Mₐ = 3343.4840…` and `mₐ = −3103.3337…`. The statement still
+follows by the paper's own method, with room: at `exp(9656.8)` and `R = 6.455` its inequality for
+`xₐ` already holds with `a = 3219.82`, which gives `Mₐ ≈ 3340.30` and `mₐ ≈ −3100.15` (issue #323).
+
 A finite computation in the sense that matters here — its constants come from evaluating an
 explicit formula at a chosen `a`, not from an argument — so `numerical`. It is not, however, a
 bounded-range check like `ButheNumerics.v1`'s: it quantifies over all `x > exp(9656.8)` and rests
