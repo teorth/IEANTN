@@ -9,7 +9,7 @@ node:
   family: ZetaHadamard
   version: v1
   kind: standard
-  status: active
+  status: awaiting-verification
 
 project:
   name: "The partial-fraction expansion of the logarithmic derivative of zeta"
