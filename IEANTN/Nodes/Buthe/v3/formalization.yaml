@@ -21,8 +21,9 @@ project:
     rests on, (6.17), gives the minus sign, and since A is negative wherever Buthe evaluates it the
     printed upper bound is stronger than the identity permits. Buthe.v2 records the statement as
     printed, with a counterexample; this node states the lemma the proof gives. It imports nothing --
-    every input arrives as a hypothesis -- so a Lean proof is its whole justification, and the
-    corrected form is provable from (6.17) and the paper's integral bound (6.14).
+    every input arrives as a hypothesis -- so a Lean proof is its whole justification. The paper's own
+    route to it does not work: its integral bound (6.14) is false as printed for x below about
+    1.92 * 10^14. See the note on the conclusion.
   authors: ["Terence Tao"]
   license: "Apache-2.0"
   responsible_maintainers: ["Terence Tao"]
@@ -45,19 +46,28 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      Open, claimable work, and unusually self-contained: the conclusion imports nothing, so a Lean
-      solution is its whole justification and no numerical input stands in the way. The route is the
-      paper's own -- rearrange (6.17) to li(x) - pi(x) = (x - theta(x))/log x + I - A, bound I with the
-      paper's (6.14), and divide by sqrt x / log x. Neither of those two inputs is in question; only
-      the sign in the display was wrong.
-      Note which conjunct is the work. Negating the A term weakens the upper bound and strengthens the
-      lower one, so Buthe.v2's upper conjunct was the false one and its lower conjunct was true but
-      wasteful. Here it is the reverse: the lower conjunct is the one that now needs the full strength
-      of the identity.
+      Open, but the paper's route does not prove it. That route rearranges (6.17) to
+      li(x) - pi(x) = (x - theta(x))/log x + I - A, bounds I with (6.14), and divides by
+      sqrt x / log x. (6.17) is correct, but (6.14),
+      int_a^x dt/(sqrt t log^2 t) <= 2 sqrt x/log^2 x (1 + 5/log x) for a >= 12 and x >= 10^7, is false.
+      At a = 12 and x = 10^7 the left side is 35.4002 and the right side 31.8965. With a = 12 it fails
+      for every x from 10^7 to about 1.924 * 10^14, and with Buthe's own a = 1500 up to about
+      1.782 * 10^14.
+      The slip is a lost power of alpha in the proof of (6.14). The remainder after (6.15) is at most
+      24 * 4/(3 alpha^3) = 32/alpha^3, which relative to 2/alpha^2 is 16/alpha, not the printed
+      16/alpha^2. The next term of the expansion, 24/alpha^2, already exceeds the printed error.
+      This does not refute the conclusion, and no counterexample is known. (6.14) is only needed when
+      (t - theta(t))/sqrt t stays near C or c over most of [a, x], which is not expected in the range where
+      it fails. But ruling that out takes information about theta that is not among the hypotheses, so
+      the conclusion is not self-contained in the way its empty import list suggests. A larger constant
+      avoids this: at a = 12 the smallest that works in place of 5 at x = 10^7 is about 7.32, and 8 works
+      for all x >= 10^7. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not
+      compared.
+      Negating the A term weakens the upper bound and strengthens the lower one, so Buthe.v2's upper
+      conjunct was the false one and its lower conjunct was true but wasteful.
       Deliberately not `literature`. The paper does not print this statement, and a citation may only
-      claim what its source claims. It is also not `asserted`: the correction is a derivation from two
-      displayed equations of the same paper, not an assertion on anyone's authority, so `none-yet` with
-      the route written down is the honest state until someone walks it.
+      claim what its source claims. It is also not `asserted`: nobody's authority stands behind it, so
+      `none-yet` is the honest state.
   designated: unjustified
 
 sources:
@@ -91,6 +101,12 @@ automation:
       Found the sign error by checking the lemma numerically against its own identity, constructed the
       counterexample recorded on Buthe.v2, and stated the corrected lemma here, under the direction of
       the maintainer. No proof is claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found that the paper's integral bound (6.14) is false as printed, located the slip in its proof, and
+      computed the figures recorded about it here. No change to the statement.
 
 review:
   status: self-assessed
@@ -104,7 +120,8 @@ review:
 
 limitations:
 - >-
-  Not proved. The route is written down and nothing numerical blocks it, but nobody has walked it.
+  Not proved, and the paper's route does not prove it, because (6.14) is false as printed on the range
+  the lemma needs. See the note on the conclusion.
 - >-
   Correcting the sign does not restore the paper's own derivation of (1.9) at the bottom of its range.
   Buthe gets (1.9) on [10^7, 10^19] from this lemma at a = 1500 with C = 1.95 and checks x <= 10^7
@@ -112,7 +129,9 @@ limitations:
   A(1500) = -3.635606, which exceeds the room the printed constants leave until about x = 2.96 * 10^7.
   So there is a gap on (10^7, 2.96 * 10^7) that is neither derived nor directly checked. The printed
   (1.9) still looks comfortably true there -- 1.7299 actual against 2.2671 claimed at x = 10^7 -- so
-  this is a defect in the route, not evidence against the equation.
+  this is a defect in the route, not evidence against the equation. The figure 2.96 * 10^7 takes this
+  node's conclusion as given. Bounding the integral by C = 1.94 times its true value instead of by
+  (6.14), the route closes only from about x = 5.40 * 10^8.
 - >-
   Two knock-ons for Buthe.v1.theorem_2_li_minus_pi, which imports the refuted version and has not yet
   been rerouted. The fact it needs from ButheNumerics is now a LOWER bound on A(1500), not
