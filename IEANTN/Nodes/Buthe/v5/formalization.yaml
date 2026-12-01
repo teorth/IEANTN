@@ -1,0 +1,98 @@
+# Node metadata for `Buthe.v5`.  See docs/NODES.md.
+#
+# Buthe.v3.lemma_3_bounds with 1 + 8/log x in place of 1 + 5/log x. The 5 comes from the paper's
+# integral bound (6.14), which is false as printed. With 8 the bound holds and the lemma is proved.
+version: "v0.4"
+
+node:
+  id: Buthe.v5
+  family: Buthe
+  version: v5
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Buthe's Lemma 3 with a corrected integral bound"
+  description: >-
+    The two-sided estimate of Jan Buthe's Lemma 3, carrying a bound on x - theta(x) to one on
+    li(x) - pi(x). It differs from Buthe.v3 only in the factor 1 + 8/log x, where Buthe.v3 and the
+    paper have 1 + 5/log x. The paper takes its 5 from (6.14), which is false as printed. With 8 in
+    place of 5, (6.14) holds for all 12 <= a <= x with x >= 10^7, and the paper's argument goes
+    through. It imports nothing, because every input arrives as a hypothesis.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11A41"]
+
+conclusions:
+- id: lemma_3_bounds
+  declaration: Buthe.v5.lemma_3_bounds
+  challenge: Buthe.v5.challenge_lemma_3_bounds
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Buthe.v5. Stays none-yet until the verification workflow writes a receipt.
+      The proof is the paper's, with (6.14) replaced by
+      int_a^x dt/(sqrt t log^2 t) <= G(x) = (2 sqrt x/log^2 x)(1 + 8/log x) for 12 <= a <= x and
+      x >= 10^7. G'(t) - 1/(sqrt t log^2 t) = (4 log t - 48)/(sqrt t log^4 t), which is nonnegative
+      from t = e^12 on, so it is enough to bound the integral from e^2.4 to e^16 by G(e^16). Chords
+      of 1/u^2 over seven intervals of u = log t give at most 34.661, against G(e^16) = 34.933. The
+      identity (6.17) comes from Mathlib's
+      Chebyshev.primeCounting_eq_theta_div_log_add_integral.
+  designated: unjustified
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), no. 312, 1991-2009, Lemma 3 and equations (6.14), (6.17)"
+  relationship: adapts
+  note: >-
+    Lemma 3 with two changes. The A term has the sign that (6.17) gives, as in Buthe.v3, and the
+    constant 5 is 8. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not
+    compared. At a = 12, x = 10^7 the integral in (6.14) is 35.4002 and the printed bound is 31.8965.
+    The proof of (6.14) has Theta(16/alpha^2) where its own estimate gives Theta(16/alpha).
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Buthe.v3.lemma_3_bounds has 5 where this has 8, and so implies it. Buthe.v3 is not known to be
+    false, but the paper's route does not prove it. The proof here copies the Stieltjes identity from
+    Solutions/FKS2.v2 and the li lemmas from Solutions/ButheNumerics.v3.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found that (6.14) is false as printed, chose the constant 8, stated the conclusion, and wrote the
+      Lean proof. The identity and li lemmas are copied from existing solutions, as noted above.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    The statement is Buthe.v3's with both occurrences of 5/log x changed to 8/log x, and lemma3A is
+    imported from Buthe.v2. The failure of (6.14) was checked with the closed form
+    Ei(u/2)/2 - e^(u/2)/u, by quadrature, and by a lower Riemann sum in interval arithmetic.
+
+limitations:
+- >-
+  8 is the smallest integer that works for this route. At a = 12, x = 10^7 the constant must be at
+  least 7.32.
+- >-
+  It does not give the printed (1.9), whose 19.5 is 10C with C = 1.95. With the 8, that term is 16C.
+- >-
+  No novelty is claimed. The lemma and the argument are Buthe's.
