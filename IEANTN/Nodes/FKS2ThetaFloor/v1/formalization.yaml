@@ -77,8 +77,8 @@ review:
   - Taksh Kothari
   notes: >-
     The statement matches FKS2Numerics.v1.theta_asymp_ge_one_below_e30, including margin 0 and the
-    four constants. The bridge back is compiled and left undesignated until this node has a
-    receipt, so the numerical leaf on FKS2Numerics.v1 is not replaced by an unverified one.
+    four constants. The bridge back is compiled and is designated on FKS2Numerics.v1 now that this
+    node has a receipt (run 44987695107).
 
 limitations:
 - >-
