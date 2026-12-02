@@ -42,6 +42,10 @@ all `x ≥ x₀`. Since `f` decreases for `y > 9R/4 ≈ 12.52`, each check cover
 
 The table (arXiv v2 and v3 alike), per range of `b_i`: the step, the largest `ε(e^b) / f(b)`, the
 largest `f(b) / f(b + step)`, and the "Bound on `A`", their product rounded up.
+The row `[8250, 9000)` is the exception the paper itself prints: `120.805 × 1.0009 = 120.9137245…`,
+and both this table and FKS round that down to `120.913`. It does not touch the stated constant.
+The largest product of the printed columns is `121.0955…`, on `[7250, 8250)`, and `121.096` remains
+the constant this node states.
 
 | range of `b_i` | step | max `ε/f` | at `b` | max ratio | bound on `A` |
 |---|---|---|---|---|---|

@@ -18,7 +18,9 @@ project:
   description: >-
     psi(n) <= 1.11 n for every integer n <= 11723. This is the base case of the induction proving
     psi(x) <= 1.11 x for all x > 0: the inductive step, which passes from x to x/6, closes only
-    once 5 log x - 5 <= (37/10000) x, and 11723 is where that begins. The check is a finite
+    once 5 log x - 5 <= (37/10000) x. That already holds for integers from 11255, and
+    1.11/6 + a + (5 log x - 5)/x <= 1.11 from 11228. 11723 is only the cutoff of the recorded
+    computation, past both. The check is a finite
     computation over a step function -- eleven thousand comparisons -- rather than an argument, and
     is recorded here as a computation so that the analytic half of the bound can carry a Lean proof.
   authors: ["Terence Tao"]

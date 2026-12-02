@@ -33,6 +33,10 @@ Lemma 2.1, that `xₐ = exp(9657.8)` will work." That is `e · exp(9656.8) = exp
 confirms the lemma's threshold is `e·xₐ` rather than `e^{xₐ}` — and `exp(9657.8)` rounded up is the
 `exp(9658)` of Theorem 1.2.
 
+The printed `mₐ = −3103.33` and `Mₐ = 3343.48` are kept, because they are what the paper prints.
+Both round toward the stronger side of the paper's formulas (m) and (M). The node does not replace
+them with the longer values.
+
 The bound below is that input, at those parameters. It rests in turn on Trudgian's explicit error
 term for `θ(x)` — the paper's Lemma 2.2, with `R = 6.455` — which the network does not yet hold.
 

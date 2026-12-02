@@ -99,7 +99,7 @@ conclusions:
       Faithful to the paper and false in the paper, for non-integer x only. The bound holds at every
       integer; it fails just below the prime 97, where li(x) has grown and pi*(x) has not yet jumped.
       From x = 97 on it passes a direct check at every prime power up to 2e7. Johnston
-      (arXiv:2109.02249, Theorem 1.1) restates the same bound for x >= 59.
+      (arXiv:2109.02249, Theorem 3.2) restates the same bound for x >= 59.
 - id: theorem_2_li_minus_pi
   declaration: Buthe2016.v1.theorem_2_li_minus_pi
   challenge: Buthe2016.v1.challenge_theorem_2_li_minus_pi

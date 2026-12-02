@@ -49,8 +49,10 @@ Stated over `ℕ` because that is what the computation ranges over — `ψ` is c
 consecutive integers, so the real-variable form follows from this one by monotonicity, and a
 consumer that wants it can do that step in Lean.
 
-`11723` is not a round number and not tuned here: it is where
-`1.11/6 + a + (5 log x − 5)/x ≤ 1.11` first holds, with `a = 0.921292…` Chebyshev's constant. The
+`11723` is not where the induction closes. Over the integers,
+`5 log x − 5 ≤ 0.0037 x` already holds from `x = 11255`, and
+`1.11/6 + a + (5 log x − 5)/x ≤ 1.11` from `x = 11228`, with `a = 0.921292…`. The recorded
+computation runs through `11723`, which is past both, so it covers more than the step needs. The
 inequality is comfortable at every `n` in range — the true maximum of `ψ(n)/n` is `1.03883…`, at
 `n = 113` — so the `1.11` has room; what it does not have is a proof short enough to want inline. -/
 def psi_le_below_11723 : Prop :=
