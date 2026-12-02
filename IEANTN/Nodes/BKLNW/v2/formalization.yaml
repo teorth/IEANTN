@@ -8,7 +8,7 @@ node:
   family: BKLNW
   version: v2
   kind: pipeline
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "BKLNW pipeline: Corollary 5.1 and the Table 8 tail"
@@ -34,15 +34,22 @@ conclusions:
   imports:
   - node: Buthe.v1
     conclusion: theorem_2_theta_lower
+  - node: BKLNWNumerics.v1
+    conclusion: table8_psi_bound
+  - node: PlattTrudgian2021.v1
+    conclusion: theorem_1_numerical
   justifications:
   - id: bklnw-paper
     kind: literature
     source: BKLNW
     locator: Corollary 5.1, equations (2.10) to (2.12), restricted to b <= 38 log 10
     note: >-
-      Same statement as BKLNW.v1.corollary_5_1. Imports Buthe's (1.7) as on v1.
-      The Table 8 half of Corollary 2.1 is not an import here; it lives on
-      BKLNWNumerics.v1.
+      Same statement as BKLNW.v1.corollary_5_1. Imports Buthe's (1.7) on
+      (0, 10^19], BKLNWNumerics.v1.table8_psi_bound (rows b = 40..24000,
+      using monotone ε ≤ 1.93378e-8) on (10^19, e^25000], and
+      PlattTrudgian2021.v1.theorem_1_numerical (row X = 2000,
+      ε₀ = 8.35e-10 < 1.93378e-8, valid for all y ≥ e^2000) on (e^25000, ∞),
+      closing Corollary 2.1 (θ(y) ≤ (1 + 1.93378e-8) y for all y > 0) without gaps.
   designated: bklnw-paper
   imports_status: identified
 - id: table8_psi_bound_above
@@ -51,6 +58,8 @@ conclusions:
   imports:
   - node: BKLNWNumerics.v1
     conclusion: table8_psi_bound
+  - node: BKLNWNumerics.v1
+    conclusion: table8_last_row
   imports_status: identified
   justifications:
   - id: from-table8
@@ -58,11 +67,10 @@ conclusions:
     source: BKLNW
     locator: Table 8 in the form used by Corollaries 2.1 and 15.1
     note: >-
-      Follows from BKLNWNumerics.v1.table8_psi_bound together with the
-      tabulated ε strictly decreasing, checked on v1 across consecutive
-      pairs. Cutoff e^25000 is the last tabulated b. The rows are
-      BKLNW.v1.table8 -- the single copy of the data, which both this node
-      and BKLNWNumerics.v1 import rather than transcribe again.
+      Follows from BKLNWNumerics.v1.table8_psi_bound (the 57 consecutive pairs
+      with non-increasing ε) together with BKLNWNumerics.v1.table8_last_row
+      (the final row b = 25000, valid on [e^25000, e^26000] per Appendix B.1),
+      retaining all 58 rows of BKLNW.v1.table8 unchanged.
   designated: from-table8
 
 sources:
@@ -79,6 +87,14 @@ automation:
     role: >-
       Branched v2 so the Table 8 tail imports the computation node instead
       of duplicating the table on this family.
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Audited missing imports against arXiv:2002.11068v2, completed the Lean
+      proof of both challenges in Solutions/BKLNW.v2 (retaining all 58 rows of
+      table8_psi_bound_above via BKLNWNumerics.v1.table8_last_row), and ran
+      local build, axiom, and metadata checks under human direction.
 
 review:
   status: self-assessed
@@ -90,4 +106,5 @@ limitations:
 - >-
   BKLNW.v1 is not deprecated; it remains the paper-faithful node.
 - >-
-  No Lean proof is claimed.
+  A complete Lean proof is in Solutions/BKLNW.v2 (no sorry, permitted axioms
+  only), awaiting maintainer-side Comparator verification and receipt.
