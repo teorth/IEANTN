@@ -138,8 +138,8 @@ adds the environment detail.
 | `KadiriLumley.v1` | active | `table_2` | literature | 2 | - |
 | `Lcm.v1` | active | `lcmUpto_not_highlyAbundant` | lean-comparator-stale | 1 | - |
 | `Lcm.v2` | active | `lcmUpto_not_highlyAbundant_of_primeGap` | lean-comparator-stale | 0 | #10 |
-| `LeanCertTheta.v1` | active | `theta_rel_error_below_599` | numerical | 0 | - |
-| `LeanCertTheta.v1` | active | `theta_rel_error_at_599` | numerical | 0 | - |
+| `LeanCertTheta.v1` | awaiting-verification | `theta_rel_error_below_599` | numerical | 0 | - |
+| `LeanCertTheta.v1` | awaiting-verification | `theta_rel_error_at_599` | numerical | 0 | - |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
 | `LowZeroes.v1` | stub | `no_zeroes_below_first_ordinate` | numerical | 0 | #64 |
 | `MT.v1` | active | `zero_free_region` | literature | 2 | - |
