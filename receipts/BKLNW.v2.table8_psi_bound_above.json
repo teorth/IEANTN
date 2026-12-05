@@ -1,0 +1,31 @@
+{
+  "challenge": "BKLNW.v2.challenge_table8_psi_bound_above",
+  "conclusion": "BKLNW.v2.table8_psi_bound_above",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b0956d0419bb85c1552a71f2b13e9a8ec96dd5b7"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T01:06:36Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47457552688"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/BKLNW.v2"
+  },
+  "statement": {
+    "BKLNW.v2.table8_psi_bound_above": "82db1a5f1d93030d6af49b8fee381dec3d4e9e3cf67570c7ad4da1e097247c49",
+    "BKLNWNumerics.v1.table8_last_row": "4cbf388c7ac39b7523890c5c34d7adeb119f21826e175ab41b3da07aa89d4bc6",
+    "BKLNWNumerics.v1.table8_psi_bound": "ca438b3fd179bb808eea0af5e6e5756972119f77cac4594002ac23026b21fd88"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

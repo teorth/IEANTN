@@ -1031,7 +1031,7 @@ def report_pr_followup(pr: int, branch: str) -> None:
 
 
 def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
-           pr: int | None = None) -> bool:
+           pr: int | None = None, timeout: int | None = None) -> bool:
     """Dispatch `verify.yml` and follow it, making the approval gate impossible to miss.
 
     This exists because `gh run watch` draws a run that has not started identically to one that is
@@ -1053,6 +1053,10 @@ def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
     if dispatch:
         # Two guards before spending someone's approval. A dispatch that cannot succeed is not
         # free: the gate exists so that a human looks at the branch, and an hour of compute follows.
+        if timeout is not None and not 10 <= timeout <= 360:
+            print(f"error: --timeout {timeout} is outside 10..360 minutes. GitHub kills a hosted")
+            print("       job at 360 regardless, so a larger number would only hide the kill.")
+            return False
         sha = remote_branch_sha(branch)
         if sha is None:
             print(f"error: `origin` has no branch `{branch}`, so the workflow would fail at")
@@ -1102,13 +1106,20 @@ def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
                     print("       Re-run with --skip-precheck to dispatch anyway.")
                     return False
 
+        command = ["gh", "workflow", "run", "verify.yml",
+                   "-f", f"node={node}", "-f", f"branch={branch}"]
+        # Omitted rather than sent as 180, so that the workflow's own default is the one default.
+        if timeout is not None:
+            command += ["-f", f"timeout={timeout}"]
         started = subprocess.run(
-            ["gh", "workflow", "run", "verify.yml", "-f", f"node={node}", "-f", f"branch={branch}"],
-            cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if started.returncode != 0:
             print(f"dispatch failed: {started.stderr.strip()}")
             return False
         print(f"dispatched verify.yml for {node} on {branch}")
+        if timeout is not None:
+            print(f"  Comparator may run for {timeout} minutes; the approver sees that figure")
+            print("  in the run summary before the gate.")
         # `gh workflow run` returns the created run's URL. Looking up the latest run instead
         # can select another contributor's dispatch, or an old success before ours is listed.
         created = re.search(
@@ -1816,6 +1827,30 @@ def check_graph() -> bool:
                         f"conclusion `{cid}`, justification `{jid}`: kind `{kind}` is not one of "
                         + ", ".join(sorted(JUSTIFICATION_KINDS)),
                     )
+                # Every one of the 335 justifications on `main` carries a `note`, and nothing
+                # required it. #326 nearly became the first without: four fields, valid YAML, past
+                # every other gate here. That is also the case where the omission costs most --
+                # the note is where an *undesignated* justification says why it is undesignated,
+                # and without it the natural reading of "not designated" is "not verified". On
+                # #326 that reading would have been false, both nodes involved holding receipts.
+                #
+                # Presence, not quality: this cannot tell a five-word note from a useful one, and
+                # the `lean-comparator` notes are written by the verification workflow so they
+                # always pass. Presence is what was being lost silently.
+                #
+                # `lean-noncompliant` is exempt here because it has its own, more demanding
+                # version of this below -- it must say what stands between the proof and a
+                # receipt, and reporting both for one omission would say it twice.
+                if kind != NONCOMPLIANT_KIND and not str(justification.get("note") or "").strip():
+                    problems.add(
+                        where,
+                        f"conclusion `{cid}`, justification `{jid}`: needs a `note`. That is "
+                        "where the reasoning lives -- why this `kind` and not another, what the "
+                        "source actually says, and, for a justification that is not designated, "
+                        "why it is not. None of that is recoverable from `id`, `kind` and `from`, "
+                        "and a reader who cannot recover it will guess.",
+                    )
+
                 if kind == "lean-comparator":
                     key = f"{node_id}.{cid}"
                     receipt = load_receipt(key)
@@ -6707,6 +6742,9 @@ def main() -> int:
                               help="follow the latest run instead of dispatching a new one")
     verification.add_argument("--skip-precheck", action="store_true",
                               help="dispatch without first checking the solution is complete")
+    verification.add_argument("--timeout", type=int, metavar="MINUTES",
+                              help="minutes Comparator may run (default 180, ceiling 360); the "
+                                   "heavy ZetaZeroLocations ranges need more than the default")
     snapshot = sub.add_parser("state")
     snapshot.add_argument("--check", action="store_true", help="fail instead of rewriting")
     fresh = sub.add_parser("new-node")
@@ -6789,7 +6827,8 @@ def main() -> int:
             if branch is None:
                 return 1
         return 0 if verify(args.node, branch, not args.watch_only,
-                           precheck=not args.skip_precheck, pr=args.pr) else 1
+                           precheck=not args.skip_precheck, pr=args.pr,
+                           timeout=args.timeout) else 1
     if args.command == "spinoff":
         return 0 if spinoff(args.conclusion, args.out, args.compile) else 1
     if args.command == "new-version":

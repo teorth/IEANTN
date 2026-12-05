@@ -172,9 +172,19 @@ def quietly(function, *args, **kwargs):
         return function(*args, **kwargs)
 
 
-def view(state: str, checks: list[dict], pr_state: str = "OPEN") -> tuple[int, str, str]:
+def view(state: str, checks: list[dict], pr_state: str = "OPEN",
+         head: str = "headsha") -> tuple[int, str, str]:
     return 0, json.dumps({"number": 1, "state": pr_state, "mergeStateStatus": state,
-                          "statusCheckRollup": checks, "title": "t"}), ""
+                          "statusCheckRollup": checks, "title": "t",
+                          "headRefName": "contrib", "headRefOid": head}), ""
+
+
+def runs(*entries: tuple[str, str]) -> tuple[int, str, str]:
+    """`gh run list` output from `(headSha, conclusion)` pairs."""
+    return 0, json.dumps([
+        {"databaseId": 1000 + index, "status": "completed", "conclusion": conclusion,
+         "headSha": head, "url": f"https://github.com/o/r/actions/runs/{1000 + index}"}
+        for index, (head, conclusion) in enumerate(entries)]), ""
 
 
 class TestSettled(unittest.TestCase):
@@ -249,6 +259,108 @@ class TestQueueExecution(unittest.TestCase):
             self.assertIn("--merge", call)
             self.assertNotIn("--squash", call)
             self.assertNotIn("--rebase", call)
+
+
+class TestTheApprovalGateIsNotSlowCI(unittest.TestCase):
+    """A fork run parked at `action_required` reports no checks -- the same as CI being slow.
+
+    The queue used to poll that for its whole budget and print "gave up", which reads like a
+    stuck pull request rather than one waiting on a person nobody had told. #321 and #328 both
+    ended that way in one run.
+    """
+
+    def test_a_run_awaiting_approval_is_named_and_the_queue_stops(self) -> None:
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [])] * 8,
+            "run list": [runs(("headsha", "action_required"))] * 8,
+        })
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            code = triage.queue(shell, [1], execute=True, rounds=8, pause=0.0)
+        out = printed.getvalue()
+        self.assertEqual(code, 1, "nothing merged, so the run did not succeed")
+        # The budget was eight rounds and it must use one. Before this, #321 and #328 each
+        # burned all eight polling a run that could not start without a person.
+        self.assertEqual(out.count("  attempt "), 1,
+                         "it must stop after one round, not poll the budget out")
+        self.assertNotIn("GAVE UP", out, "that message reads like a stuck pull request")
+
+    def test_it_prints_the_run_to_approve(self) -> None:
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [])] * 8,
+            "run list": [runs(("headsha", "action_required"))] * 8,
+        })
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            triage.queue(shell, [1], execute=True, rounds=8, pause=0.0)
+        out = printed.getvalue()
+        self.assertIn("1000", out, "the run id a maintainer has to approve")
+        self.assertIn("approve", out)
+        self.assertIn("awaiting your approval", out, "and it is summarised separately")
+
+    def test_a_stale_run_is_not_offered(self) -> None:
+        """The #321 trap: approving a run on a replaced commit does nothing for the branch."""
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [], head="newhead")] * 8,
+            "run list": [runs(("oldhead", "action_required"))] * 8,
+        })
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            triage.queue(shell, [1], execute=True, rounds=2, pause=0.0)
+        out = printed.getvalue()
+        self.assertNotIn("awaiting your approval", out,
+                         "a run on a replaced commit is not something to approve")
+        self.assertIn("no checks have started yet", out)
+
+    def test_both_at_once_names_the_live_one_and_counts_the_rest(self) -> None:
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [], head="newhead")] * 8,
+            "run list": [runs(("oldhead", "action_required"),
+                              ("newhead", "action_required"))] * 8,
+        })
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            triage.queue(shell, [1], execute=True, rounds=8, pause=0.0)
+        out = printed.getvalue()
+        self.assertIn("1001", out, "the run on the current head")
+        self.assertIn("1 older run", out)
+
+    def test_ordinary_slow_ci_still_waits(self) -> None:
+        """The distinction is the whole point; without an awaiting run nothing changes."""
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [])] * 8,
+            "run list": [runs(("headsha", "success"))] * 8,
+        })
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            triage.queue(shell, [1], execute=True, rounds=3, pause=0.0)
+        out = printed.getvalue()
+        self.assertIn("no checks have started yet", out)
+        self.assertNotIn("awaiting your approval", out)
+
+
+class TestAnUpdateWaitsForItsOwnRun(unittest.TestCase):
+    """`ci.yml` groups on the ref with `cancel-in-progress`, so two updates in a minute can
+    cancel one of the two runs and leave the green one on a commit that is no longer the head."""
+
+    def test_it_waits_until_a_run_exists_for_the_new_head(self) -> None:
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [], head="newhead")] * 4,
+            "run list": [runs(("oldhead", "success")), runs(("oldhead", "success")),
+                         runs(("newhead", "success"))],
+        })
+        quietly(triage.wait_for_run_on_head, shell, 1, tries=5, pause=0.0)
+        polls = [c for c in shell.calls if "run list" in " ".join(c)]
+        self.assertEqual(len(polls), 3, "it stops as soon as the new head has a run")
+
+    def test_it_gives_up_rather_than_spinning(self) -> None:
+        shell = FakeShell({
+            "pr view": [view("BLOCKED", [], head="newhead")] * 8,
+            "run list": [runs(("oldhead", "success"))] * 20,
+        })
+        quietly(triage.wait_for_run_on_head, shell, 1, tries=3, pause=0.0)
+        polls = [c for c in shell.calls if "run list" in " ".join(c)]
+        self.assertEqual(len(polls), 3, "bounded by `tries`")
 
 
 class TestWaitingDoesNotSpendTheBudget(unittest.TestCase):
