@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-105 node version(s), 222 conclusion(s).  2 state nothing yet.
+106 node version(s), 224 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 6 |
-| `lean-comparator` | 81 |
-| `literature` | 64 |
-| `none-yet` | 33 |
-| `numerical` | 36 |
+| `lean-comparator` | 90 |
+| `literature` | 61 |
+| `none-yet` | 30 |
+| `numerical` | 35 |
 
 ## Nodes
 
@@ -30,9 +30,10 @@ adds the environment detail.
 | `BKLNW.v1` | active | `table8_psi_bound_above` | literature | 2 | - |
 | `BKLNW.v1` | active | `theta_error_le_one` | literature | 1 | - |
 | `BKLNW.v1` | active | `thm_1b_table` | literature | 0 | - |
-| `BKLNW.v2` | awaiting-solution | `corollary_5_1` | literature | 1 | - |
-| `BKLNW.v2` | awaiting-solution | `table8_psi_bound_above` | literature | 1 | - |
+| `BKLNW.v2` | active | `corollary_5_1` | lean-comparator | 3 | - |
+| `BKLNW.v2` | active | `table8_psi_bound_above` | lean-comparator | 2 | - |
 | `BKLNWNumerics.v1` | stub | `table8_psi_bound` | numerical | 2 | - |
+| `BKLNWNumerics.v1` | stub | `table8_last_row` | numerical | 1 | - |
 | `BKLNWNumerics.v1` | stub | `theta_error_le_one` | numerical | 1 | - |
 | `Brown1967.v1` | stub | *(none yet)* | - | - | - |
 | `Buthe.v1` | active | `theorem_2_psi` | literature | 1 | - |
@@ -47,6 +48,7 @@ adds the environment detail.
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
 | `Buthe.v3` | awaiting-solution | `lemma_3_bounds` | none-yet | 0 | #268 |
 | `Buthe.v4` | active | `theorem_2_theta` | literature | 1 | #283 |
+| `Buthe.v5` | active | `lemma_3_bounds` | lean-comparator | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | refuted | 0 | - |
@@ -138,8 +140,8 @@ adds the environment detail.
 | `KadiriLumley.v1` | active | `table_2` | literature | 2 | - |
 | `Lcm.v1` | active | `lcmUpto_not_highlyAbundant` | lean-comparator-stale | 1 | - |
 | `Lcm.v2` | active | `lcmUpto_not_highlyAbundant_of_primeGap` | lean-comparator-stale | 0 | #10 |
-| `LeanCertTheta.v1` | active | `theta_rel_error_below_599` | numerical | 0 | - |
-| `LeanCertTheta.v1` | active | `theta_rel_error_at_599` | numerical | 0 | - |
+| `LeanCertTheta.v1` | active | `theta_rel_error_below_599` | lean-comparator | 0 | - |
+| `LeanCertTheta.v1` | active | `theta_rel_error_at_599` | lean-comparator | 0 | - |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
 | `LowZeroes.v1` | stub | `no_zeroes_below_first_ordinate` | numerical | 0 | #64 |
 | `MT.v1` | active | `zero_free_region` | literature | 2 | - |
@@ -203,16 +205,16 @@ adds the environment detail.
 | `ZeroCountOpen.v1` | active | `rvm_error_bound_open` | lean-comparator | 3 | #261 |
 | `ZeroCountOpen.v1` | active | `hasRvMBound` | lean-comparator | 3 | #261 |
 | `ZeroFreeHeight.v1` | active | `classical_region_descends` | lean-comparator-stale | 0 | #30 |
-| `ZetaHadamard.v1` | active | `logDeriv_partial_fractions` | literature | 0 | - |
+| `ZetaHadamard.v1` | active | `logDeriv_partial_fractions` | lean-comparator | 0 | - |
 | `ZetaLogDeriv.v1` | active | `logDeriv_functional_equation` | lean-comparator | 0 | #64 |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_two` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_three_halves` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_neg_one` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `deriv_logDeriv_neg_one` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_laurent_alternating` | numerical | 0 | - |
-| `ZetaZeroLocations.v1` | awaiting-solution | `located_0_1000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v1` | awaiting-solution | `unique_0_1000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v1` | awaiting-solution | `count_0_1000` | none-yet | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `located_0_1000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `unique_0_1000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `count_0_1000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `located_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `unique_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `count_9000_10000` | none-yet | 0 | #214 |
@@ -281,6 +283,7 @@ downstream.
 | `RosserSchoenfeld1962.v1.equation_3_35` | 7 |
 | `FKBJ.v1.rh_up_to` | 7 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
+| `PlattTrudgian2021.v1.theorem_1_numerical` | 5 |
 | `MT.v1.zero_free_region_sharpened` | 5 |
 | `Kadiri2005.v1.zero_free_region` | 5 |
 | `KLN.v1.subconvexity_bound` | 5 |
@@ -296,7 +299,6 @@ downstream.
 | `ZetaZeroes.v1.finite_zeroes_on_compact` | 3 |
 | `Richstein2001.v1.even_up_to_4e14` | 3 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 3 |
-| `PlattTrudgian2021.v1.theorem_1_numerical` | 3 |
 | `MT.v1.zero_free_region` | 3 |
 | `FKS2Numerics.v1.corollary_22_mid_range` | 3 |
 | `FKS2.v2.theorem_3` | 3 |
@@ -329,6 +331,7 @@ downstream.
 | `CH2.v2.proposition_2_4_lower` | 2 |
 | `Buthe2016.v1.theorem_2_theta` | 2 |
 | `Buthe.v1.theorem_2_psi` | 2 |
+| `BKLNWNumerics.v1.table8_psi_bound` | 2 |
 | `BKLNW.v1.thm_1b_table` | 2 |
 | `BKLNW.v1.table8_psi_bound_above` | 2 |
 | `ZetaZeroLocations.v9.located_8000_9000` | 1 |
@@ -373,7 +376,7 @@ downstream.
 | `Buthe.v2.lemma_3_positivity` | 1 |
 | `Buthe.v2.lemma_3_bounds` | 1 |
 | `Buthe.v1.theorem_2_theta` | 1 |
-| `BKLNWNumerics.v1.table8_psi_bound` | 1 |
+| `BKLNWNumerics.v1.table8_last_row` | 1 |
 
 ## Inactive nodes
 

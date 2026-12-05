@@ -13,6 +13,7 @@ import IEANTN.Nodes.Buthe.v1.Challenge
 import IEANTN.Nodes.Buthe.v2.Challenge
 import IEANTN.Nodes.Buthe.v3.Challenge
 import IEANTN.Nodes.Buthe.v4.Challenge
+import IEANTN.Nodes.Buthe.v5.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.Buthe2016.v2.Challenge

@@ -60,21 +60,28 @@ noncomputable def logDeriv_partial_fractions : Prop :=
 | Lean name | `ZetaHadamard.v1.logDeriv_partial_fractions` |
 | Challenge | `ZetaHadamard.v1.challenge_logDeriv_partial_fractions` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaHadamard/v1/Conclusions.lean#L107) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/ZetaHadamard.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/ZetaHadamard.v1) |
+| Builds on | [`RiemannStieltjes`](https://github.com/Garald1/RiemannStieltjes/tree/8a936560784ebf946f6ab98c7f23d27a6cf39fd6) `8a9365607`, [`WeilExplicitFormula`](https://github.com/Garald1/WeilExplicitFormula/tree/3ccf39d34fc42465a47ed2a7b8be6f014fc08427) `3ccf39d34` |
+| Receipt | [`ZetaHadamard.v1.logDeriv_partial_fractions.json`](https://github.com/teorth/IEANTN/blob/main/receipts/ZetaHadamard.v1.logDeriv_partial_fractions.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi) |
 
-**Justification `montgomery-vaughan`** — **designated** — literature, Corollary 10.14
+**Justification `montgomery-vaughan`** — literature, Corollary 10.14
 
 > Montgomery and Vaughan prove the unsubtracted identity, with the constant left implicit and the sum over zeroes taken in the symmetric order. THIS NODE STATES THE DIFFERENCE OF THAT IDENTITY AT TWO POINTS, and the step from theirs to this is subtraction: nothing analytic is added and nothing is weakened. What subtraction buys is that the constant cancels -- so no normalisation has to be pinned down -- and that the terms become (w-s)/((s-rho)(w-rho)) = O(1/\|rho\|^2), hence absolutely summable, so the claim can be made with HasSum and carries its own convergence. THE SUBTRACTED FORM IS ALSO THE FORM CONSUMERS USE. Titchmarsh Theorem 9.6(A), and its explicit version as Chirre-Helfgott's prop:titch96A, evaluate the identity at s and at s_+ = sigma_+ + i t with sigma_+ > 1 and subtract; the unsubtracted version never appears. Davenport chapter 12 gives the same identity, as does Titchmarsh's own chapter 3. IMPORTS `none`, AND IT IS A REAL NONE. s and w are universally quantified with every side condition a hypothesis, so this conclusion consumes nothing from the network. A LEAN SOLUTION IS NOT CHEAP. It would need the Hadamard factorisation of xi -- order-one entire function, Jensen's formula, the product over zeroes -- none of which Mathlib has. That is why the designated justification is the literature and not a receipt; see `limitations`.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47459177720
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
 - THE JUSTIFICATION IS THE LITERATURE, NOT A RECEIPT. Montgomery and Vaughan prove Corollary 10.14; this node asserts it on that authority, plus the one line of algebra that turns their statement into the subtracted one. Nothing here has been through Comparator.
-- A LEAN PROOF IS A REAL PROJECT, and that is the honest reason there is no solution. It needs the Hadamard factorisation of xi: that xi is entire of order 1, which needs a growth bound; that the zeroes satisfy sum 1/\|rho\|^2 < infinity, which needs Jensen's formula; and the product formula itself. Mathlib has none of these for xi. It does now have the discreteness of the zero set (Mathlib.NumberTheory.LSeries.ZetaZeros, 2026), which is a start and not much more.
+- A LEAN SOLUTION NOW EXISTS AND AWAITS VERIFICATION. Solutions/ZetaHadamard.v1 applies WeilExplicitFormula.logDeriv_partial_fractions of Garald1/WeilExplicitFormula (pinned at a full commit), which proves the paired expansion without the Hadamard factorisation of xi: the paired sum over zeroes converges absolutely; xi'/xi minus that sum extends to an entire function G; bounds on G at good heights, with the maximum modulus principle and Cauchy's estimate, give G' = 0; and the pairing cancels the constant. Until Comparator has run, the designated justification remains the literature.
 - ONE IDENTITY, AND ONLY IN SUBTRACTED FORM. A consumer who genuinely needs the unsubtracted expansion, with its constant and its symmetric ordering, gets nothing from this conclusion. That is deliberate: the unsubtracted form cannot be stated in Lean without either fixing a summation order or naming the constant, and no consumer in this network needs it.
 - THE MULTIPLICITY CONVENTION IS zetaOrder, matching IEANTN.zetaZeroesSum. If a zero were ever a pole -- it is not, zeta being holomorphic away from s = 1 -- zetaOrder would be negative and the weight would have the wrong sign. The convention is safe here and is recorded because it is the kind of thing that is safe until it is not.
 - No novelty is claimed. The identity is classical and is not this repository's.

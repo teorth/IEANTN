@@ -52,6 +52,17 @@ SCAFFOLD = re.compile(r"\bDRAFT\b|not compiled|to be moved into|Replace each `so
 #: the maintainer specifically, so say so rather than letting it sit looking mergeable.
 OWNED = ("IEANTN/Vocabulary/", ".github/", "scripts/verify-comparator.sh", "receipts/")
 
+#: Append-only import registries. Two pull requests sharing one of these have not thereby
+#: collided, so they are excluded from the overlapping-file check below.
+REGISTRIES = {"IEANTN/Nodes.lean", "IEANTN/Bridges.lean"}
+
+#: `mergeStateStatus` values that say nothing, and so are not printed beside a pull request.
+#: `BEHIND` is the one that matters: `main` is not a protected branch here, so a branch merges
+#: perfectly well while behind it, and every open pull request is behind it almost always. The
+#: report was tagging all fifteen `(BEHIND)`, which reads like a blocker and is not one -- noise
+#: that crowds out `DIRTY`, the value that really does mean a human has to intervene.
+UNINFORMATIVE = {"BEHIND", "CLEAN", "UNKNOWN", "HAS_HOOKS", None, ""}
+
 
 def sh(*args: str, check: bool = False) -> str:
     """A command's stdout, or `""`. Never raises on a non-zero exit unless asked."""
@@ -264,20 +275,83 @@ def loose_ends() -> list[str]:
 
 # -------------------------------------------------------------------------- pull request triage
 
-def open_pull_requests() -> list[dict]:
-    out = sh("gh", "pr", "list", "--limit", "60", "--json",
-             "number,title,author,mergeStateStatus,isDraft,files,headRefName")
+#: What `gh pr list` is asked for. `statusCheckRollup` is here so the pre-review can see that a
+#: pull request has no check runs at all, which on a fork usually means the workflow runs are
+#: sitting in `action_required` waiting for a maintainer -- six were, and nothing said so.
+PR_FIELDS = ("number,title,author,mergeStateStatus,isDraft,files,headRefName,"
+             "statusCheckRollup")
+
+
+def open_pull_requests() -> tuple[list[dict], str | None]:
+    """The open pull requests, and an error string if they could not be listed.
+
+    **The error must be returned rather than swallowed.** This function used to go through `sh`,
+    which discards stderr, and return `[]` on any failure -- so when the scheduled job lacked the
+    `pull-requests: read` scope, every run reported "No mechanical findings on any open pull
+    request" having examined none of them. An empty list and a failed call look identical from the
+    outside and mean opposite things, so they are no longer spelled the same way.
+    """
+    result = subprocess.run(
+        ["gh", "pr", "list", "--limit", "60", "--json", PR_FIELDS],
+        cwd=ROOT, capture_output=True, encoding="utf-8", errors="replace")
+    if result.returncode != 0:
+        detail = " ".join((result.stderr or "").split())[:400] or "no stderr"
+        return [], f"`gh pr list` failed (exit {result.returncode}): {detail}"
+    if not result.stdout.strip():
+        return [], "`gh pr list` returned nothing at all, not even an empty list"
     try:
-        return json.loads(out) if out.strip() else []
-    except json.JSONDecodeError:
-        return []
+        return json.loads(result.stdout), None
+    except json.JSONDecodeError as exc:
+        return [], f"`gh pr list` returned unparseable JSON: {exc}"
 
 
-def review_notes(pr: dict) -> list[str]:
+def changed_paths(pr: dict) -> list[str]:
+    return [f["path"] for f in pr.get("files") or []]
+
+
+def review_notes(pr: dict, others: list[dict] | None = None) -> list[str]:
     """The mechanical findings for one pull request, each one a fact rather than an opinion."""
     number = pr["number"]
-    paths = [f["path"] for f in pr.get("files") or []]
+    paths = changed_paths(pr)
     notes: list[str] = []
+
+    # Conflicts against the base. This is a finding rather than a parenthetical: `DIRTY` is the
+    # one `mergeStateStatus` value that always needs a person, and while every pull request was
+    # being tagged `(BEHIND)` it would have been read as more of the same.
+    if pr.get("mergeStateStatus") == "DIRTY":
+        notes.append("conflicts with the base branch and cannot be merged as it stands -- it "
+                     "needs a rebase, or `python scripts/triage.py integrate` if it is one of a "
+                     "set meant to land together")
+
+    # No check runs at all. On a fork from a new contributor GitHub holds the workflow runs in
+    # `action_required` until a maintainer approves them, and the pull request then shows no
+    # checks rather than a pending or failing one -- indistinguishable, from the pull request
+    # page, from a repository with no CI. Six were sitting like this at once, all reviewed as
+    # though CI had passed. A draft is exempt; so is a pull request touching nothing CI covers.
+    if not (pr.get("statusCheckRollup") or []) and not pr.get("isDraft") and paths:
+        notes.append("no check runs at all -- if this is a fork, the runs are probably held in "
+                     "`action_required` awaiting a maintainer's approval, so nothing has been "
+                     "built or checked")
+
+    # Two open pull requests editing the same file. Not a conflict by itself -- it is the cheap
+    # signal that one is worth computing, and `python scripts/triage.py compose` is the thing
+    # that actually decides. #327 and #333 were independent rewrites of one audit, and #322 and
+    # #328 both edited one note in `Buthe/v1/formalization.yaml`.
+    #
+    # The two registries are excluded. Every new node touches `Nodes.lean` and every new bridge
+    # touches `Bridges.lean`, both by appending an `import` line, and git merges those appends
+    # without complaint -- `compose` passed #290/#330 and #326/#328 even though each pair shares
+    # one. A check that fires on every pull request of a kind is one reviewers learn to skip.
+    mine = set(paths) - REGISTRIES
+    for other in others or []:
+        if other["number"] == number:
+            continue
+        shared = sorted(mine & (set(changed_paths(other)) - REGISTRIES))
+        if shared:
+            notes.append(f"edits the same file(s) as **#{other['number']}**: "
+                         + ", ".join(f"`{x}`" for x in shared[:4])
+                         + (f" (+{len(shared) - 4} more)" if len(shared) > 4 else "")
+                         + " -- run `python scripts/triage.py compose` before queueing both")
 
     owned = sorted({p for p in paths for o in OWNED if p.startswith(o)})
     if owned:
@@ -355,6 +429,32 @@ def review_notes(pr: dict) -> list[str]:
                         "receipt would not cover the new challenge, so the node needs "
                         "re-verifying after merge")
 
+            # Does `comparator.json` name every challenge? `record_receipt` refuses a node that
+            # is only partly listed, so a solution missing one name passes every local check and
+            # then fails at the end of a verification run. This is the check the module docstring
+            # has always promised and never performed.
+            cj = git_text(ref, f"Solutions/{node_id}/comparator.json")
+            if cj is not None:
+                try:
+                    names = set(json.loads(cj).get("theorem_names") or [])
+                except json.JSONDecodeError:
+                    notes.append(f"`Solutions/{node_id}/comparator.json` is not valid JSON")
+                else:
+                    wanted: set[str] = {str(c["challenge"]) for c in conclusions
+                                        if isinstance(c, dict) and c.get("challenge")}
+                    missing = sorted(wanted - names)
+                    extra = sorted(names - wanted)
+                    if missing:
+                        notes.append(
+                            f"`Solutions/{node_id}/comparator.json` does not name "
+                            + ", ".join(f"`{m}`" for m in missing)
+                            + " -- `record_receipt` refuses a partly-listed node, so the "
+                              "verification would fail after Comparator has already run")
+                    if extra:
+                        notes.append(f"`Solutions/{node_id}/comparator.json` names "
+                                     + ", ".join(f"`{e}`" for e in extra)
+                                     + ", which is not a challenge of this node")
+
             # A solution must pin exactly what the core pins, or the receipt records a different
             # environment than the one the statements were elaborated in.
             core_toolchain = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
@@ -403,12 +503,24 @@ def main() -> int:
     print("Mechanical findings only -- facts a reviewer would otherwise establish by hand. "
           "A pull request with nothing listed is not thereby approved; the mathematics is "
           "still unread.\n")
+    prs, error = open_pull_requests()
+    if error:
+        print(f"**The pull requests could not be read, so none were examined.** {error}\n")
+        print("This is a failure, not a clean bill of health. The scheduled job needs "
+              "`pull-requests: read`; a local run needs `gh auth login`.\n")
+        return 1
+    if not prs:
+        print("No open pull requests.\n")
+        return 0
+
     any_notes = False
-    for pr in sorted(open_pull_requests(), key=lambda p: -p["number"]):
-        notes = review_notes(pr)
+    for pr in sorted(prs, key=lambda p: -p["number"]):
+        notes = review_notes(pr, prs)
         state = pr.get("mergeStateStatus")
-        flags = [state] + (["draft"] if pr.get("isDraft") else [])
-        head = (f"- **#{pr['number']}** ({'/'.join(f for f in flags if f)}) "
+        flags = ([] if state in UNINFORMATIVE else [state]) \
+            + (["draft"] if pr.get("isDraft") else [])
+        label = f" ({'/'.join(f for f in flags if f)})" if any(flags) else ""
+        head = (f"- **#{pr['number']}**{label} "
                 f"by `{(pr.get('author') or {}).get('login')}` -- {pr.get('title')}")
         if notes:
             any_notes = True

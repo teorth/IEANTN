@@ -1,0 +1,29 @@
+{
+  "challenge": "Buthe.v5.challenge_lemma_3_bounds",
+  "conclusion": "Buthe.v5.lemma_3_bounds",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "ddaedaee21300a43485df6093ed0a6c96e04c856"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T00:52:21Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47451789586"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Buthe.v5"
+  },
+  "statement": {
+    "Buthe.v5.lemma_3_bounds": "cc0f7c273144b7a3ff20e17d5046de022cc87e4e6b8bb33855ade9ad54ec5e7e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

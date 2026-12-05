@@ -1,0 +1,28 @@
+name = "solution_BKLNW_v2"
+defaultTargets = ["Table8Tail", "ThetaUpper", "FMonotone", "Corollary51", "Solution"]
+
+# The core library, for the node's `Conclusions`. Nothing else is required: the proof avoids
+# LeanCert and `native_decide`, keeping axioms strictly within {propext, Quot.sound, Classical.choice}.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Table8Tail"
+roots = ["Table8Tail"]
+
+[[lean_lib]]
+name = "ThetaUpper"
+roots = ["ThetaUpper"]
+
+[[lean_lib]]
+name = "FMonotone"
+roots = ["FMonotone"]
+
+[[lean_lib]]
+name = "Corollary51"
+roots = ["Corollary51"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
