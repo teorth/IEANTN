@@ -12,7 +12,7 @@ node:
   family: LeanCertTheta
   version: v1
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The certified theta checks below 599"
@@ -69,7 +69,10 @@ conclusions:
       D_0 = 1.00000 over [1, 10^5) -- see BKLNW.v1.theta_error_le_one's note. Nothing in the
       literature bounds E_theta on [2, 599) below 1, so the computation is not avoidable by reading
       a paper.
-  designated: pnt-plus-native-decide
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367'
+  designated: comparator
 
 - id: theta_rel_error_at_599
   declaration: LeanCertTheta.v1.theta_rel_error_at_599
@@ -97,7 +100,10 @@ conclusions:
       kernel proof. It was not: the checker certifies whatever tolerance it is invoked with, and
       Solutions/LeanCertTheta.v1 discharges both with decide +kernel at almost the same cost --
       33 s here against 34 s for the range.
-  designated: pnt-plus-native-decide-599
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367'
+  designated: comparator
 
 sources:
 - title: "Values of the Chebyshev theta function below 599"
