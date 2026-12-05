@@ -1,0 +1,31 @@
+{
+  "challenge": "RosserSchoenfeld1962MertensLimit.v1.challenge_finite_upper_for_limit_constant",
+  "conclusion": "RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "6702a28872862b27222586e4210c2094ed15e2fe"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T17:32:53Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47544823649"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RosserSchoenfeld1962MertensLimit.v1"
+  },
+  "statement": {
+    "RosserSchoenfeld1962MertensConstant.v1.series_constant_gt": "9993b51e0eb631ce9718d1c57e61b50ddccdc4013fdcd2cc0a8362ac0b0a49de",
+    "RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant": "7bc8122c188e84cff42d6a56f8e554377a7483efce8d35a140925235c487bed8",
+    "RosserSchoenfeld1962Theorem5Finite.v1.upper_bound_from_constant_lower": "c9f0d953235228a4b54f436894e28bf2437c3d81f9bddf361c823fe872c90748"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

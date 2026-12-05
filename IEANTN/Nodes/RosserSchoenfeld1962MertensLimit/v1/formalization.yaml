@@ -1,0 +1,111 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962MertensLimit.v1
+  family: RosserSchoenfeld1962MertensLimit
+  version: v1
+  kind: standard
+  status: active
+project:
+  name: 'Rosser-Schoenfeld 1962: identification of the Mertens constant'
+  description: Mertens limits for the von Mangoldt and inclusive prime reciprocal sums, and 
+    identification with the convergent series constant in (2.7). Reuses the Mathlib-only PNTMertens 
+    proof already present in RosserSchoenfeld.v2. No RH, theta integrability, or numerical input.
+  authors:
+  - Håkon Xue-Lønmo
+  license: Apache-2.0
+  responsible_maintainers:
+  - Håkon Xue-Lønmo
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+conclusions:
+- id: von_mangoldt_limit
+  declaration: RosserSchoenfeld1962MertensLimit.v1.von_mangoldt_limit
+  challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_von_mangoldt_limit
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: reciprocal_limit
+  declaration: RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit
+  challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_reciprocal_limit
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: constant_identification
+  declaration: RosserSchoenfeld1962MertensLimit.v1.constant_identification
+  challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_constant_identification
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: finite_upper_for_limit_constant
+  declaration: RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant
+  challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_finite_upper_for_limit_constant
+  imports:
+  - node: RosserSchoenfeld1962MertensConstant.v1
+    conclusion: series_constant_gt
+  - node: RosserSchoenfeld1962Theorem5Finite.v1
+    conclusion: upper_bound_from_constant_lower
+  imports_status: identified
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. This implication explicitly imports the previously locally proved series lower bound 
+      and finite-range comparison.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors:
+  - J. Barkley Rosser
+  - Lowell Schoenfeld
+  type: paper
+  id: https://doi.org/10.1215/ijm/1255631807
+  location: Illinois J. Math. 6 (1962), 64-94; equation (2.7), p. 65; equation (4.20), p. 74
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Reuse of existing Mertens proof, prime-power correction, Lean proofs and local validation.
+review:
+  status: self-assessed
+  reviewers:
+  - Håkon Xue-Lønmo
+  notes: The inclusive prime sum and series constant are reused without redefining either. No 
+    independent review or official verification is claimed.
+limitations:
+- The quantitative estimates in Theorem 20 and Lemma 13 are not proved by these limits.
+- Local compilation and type/axiom audits do not replace official Comparator verification.
