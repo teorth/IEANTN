@@ -1,0 +1,97 @@
+# Node metadata for `HelfgottPlatt2013.v2`.  See docs/NODES.md.
+#
+# HelfgottPlatt2013.v1.odd_up_to_8_875e30 on its own, so it can be proved and verified without
+# HelfgottPlatt2013.v1.proth_ladders, which stays numerical there. A variant of v1, not a
+# replacement.
+version: "v0.4"
+
+node:
+  id: HelfgottPlatt2013.v2
+  family: HelfgottPlatt2013
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "The odd Goldbach range to 8.875 x 10^30 from the Helfgott and Platt ladders"
+  description: >-
+    HelfgottPlatt2013.v1.odd_up_to_8_875e30, split out so that it can be proved on its own: every
+    odd integer between 7 and T = 8875694145621773516800000000000 is a sum of three primes, given
+    the ladders of primes over 492700 ranges of width 2^54 x 10^9 with no gap above 4 x 10^18, and
+    the even Goldbach verification to 4 x 10^18. The ladders themselves stay numerical in
+    HelfgottPlatt2013.v1.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11Y11"]
+
+conclusions:
+- id: odd_up_to_8_875e30
+  declaration: HelfgottPlatt2013.v2.odd_up_to_8_875e30
+  challenge: HelfgottPlatt2013.v2.challenge_odd_up_to_8_875e30
+  imports:
+  - node: HelfgottPlatt2013.v1
+    conclusion: proth_ladders
+  - node: OliveiraESilva2014.v1
+    conclusion: even_up_to_4e18
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/HelfgottPlatt2013.v2. Stays none-yet until the verification workflow
+      writes a receipt. The proof: odd n up to 4 x 10^18 + 3 follow from the even input by
+      subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n lies in a range
+      [i W, (i + 1) W] with W = 2^54 x 10^9, and the highest rung p of that range's ladder at or
+      below n - 4 exists, since the first rung is at most i W + 2 x 10^18 and the last is above
+      (i + 1) W - 2 x 10^18. Then n - p is even and lies in [4, 4 x 10^18 + 2], inside the even
+      range. The covering lemma is an induction on the ladder.
+  designated: unjustified
+
+sources:
+- title: "Numerical verification of the ternary Goldbach conjecture up to 8.875e30"
+  authors: ["Harald A. Helfgott", "David J. Platt"]
+  type: "paper"
+  id: "arXiv:1305.3062"
+  location: "Experimental Mathematics 22 (2013); arXiv:1305.3062v2, Theorem 4.1, page 4"
+  relationship: formalizes
+  note: >-
+    The same statement and imports as HelfgottPlatt2013.v1.odd_up_to_8_875e30. Nothing is
+    weakened. The paper's even input is the verification to 4 x 10^18 of Oliveira e Silva, Herzog
+    and Pardi, which is OliveiraESilva2014.v1.even_up_to_4e18.
+
+related_formalizations:
+- id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000012&version=1"
+  relationship: other
+  note: >-
+    The Palomar entry for this paper, by the same maintainer, whose proof of Theorem 4.1 from
+    both inputs as hypotheses this solution is ported from.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Cowork"
+    role: >-
+      Wrote the node, the Lean proof and this metadata under the direction of the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    The statement and imports are HelfgottPlatt2013.v1.odd_up_to_8_875e30 verbatim; the bridge
+    back is the identity. It is compiled and left undesignated on v1 until this node has a
+    receipt.
+
+limitations:
+- >-
+  One statement only. The ladders, HelfgottPlatt2013.v1.proth_ladders, are an import here and stay
+  numerical in HelfgottPlatt2013.v1.
+- >-
+  No novelty is claimed. The argument is Helfgott and Platt's, after Saouter.
