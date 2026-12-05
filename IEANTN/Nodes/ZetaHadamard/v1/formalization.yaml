@@ -9,7 +9,7 @@ node:
   family: ZetaHadamard
   version: v1
   kind: standard
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The partial-fraction expansion of the logarithmic derivative of zeta"
@@ -65,12 +65,10 @@ conclusions:
       A LEAN SOLUTION IS NOT CHEAP. It would need the Hadamard factorisation of xi -- order-one
       entire function, Jensen's formula, the product over zeroes -- none of which Mathlib has. That
       is why the designated justification is the literature and not a receipt; see `limitations`.
-  designated: montgomery-vaughan
-  progress:
-    solution: Solutions/ZetaHadamard.v1/
-    state: in-progress
-    remaining_holes: 0
-
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47459177720'
+  designated: comparator
 sources:
 - title: "Multiplicative Number Theory I: Classical Theory"
   authors: ["Hugh L. Montgomery", "Robert C. Vaughan"]
