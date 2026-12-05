@@ -269,6 +269,7 @@ graph LR
   NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v1
   NRosserSchoenfeld1962_2e_v1 ==>|bridge| NChebyshevNumerics_2e_v2
   NSaouter1998_2e_v2 ==>|bridge| NSaouter1998_2e_v1
+  NSchoenfeld1976Numerics_2e_v1 ==>|bridge| NRosserSchoenfeld_2e_v2
   NZetaZeroLocations_2e_v1 ==>|bridge| NLowZeroes_2e_v1
   style NBKLNW_2e_v1 stroke-dasharray: 2 3;
   style NBKLNWNumerics_2e_v1 stroke-dasharray: 8 4;
