@@ -173,9 +173,10 @@ def quietly(function, *args, **kwargs):
 
 
 def view(state: str, checks: list[dict], pr_state: str = "OPEN",
-         head: str = "headsha") -> tuple[int, str, str]:
+         head: str = "headsha", fork: bool = False) -> tuple[int, str, str]:
     return 0, json.dumps({"number": 1, "state": pr_state, "mergeStateStatus": state,
                           "statusCheckRollup": checks, "title": "t",
+                          "isCrossRepository": fork,
                           "headRefName": "contrib", "headRefOid": head}), ""
 
 
@@ -442,6 +443,138 @@ class TestFailingRunId(unittest.TestCase):
     def test_a_failure_without_a_run_url_is_not_invented(self) -> None:
         self.assertIsNone(triage.failing_run_id(
             [{"conclusion": "FAILURE", "detailsUrl": "https://example.test/elsewhere"}]))
+
+
+CONFLICTED = (1, "\n".join([
+    "190155154e16e8af99c1a516387429350dc92baf",
+    "IEANTN/Nodes/Buthe/v1/formalization.yaml",
+    "",
+    "Auto-merging IEANTN/Nodes/Buthe/v1/formalization.yaml",
+    "CONFLICT (content): Merge conflict in IEANTN/Nodes/Buthe/v1/formalization.yaml",
+]), "")
+
+
+class TestPairwiseConflicts(unittest.TestCase):
+    """`git merge-tree --write-tree` is the only read-only three-way merge available.
+
+    `compose` and `integrate` both hard-reset a worktree, which is why they refuse to run in
+    the main checkout. `queue` lives in the main checkout, so it cannot use them -- and the
+    whole point of the advice is that it arrives *before* the queue spends an approval, which
+    means it cannot ask the maintainer to make a worktree first.
+    """
+
+    def test_a_clean_merge_is_not_a_conflict(self) -> None:
+        shell = FakeShell()
+        self.assertEqual(triage.pairwise_conflicts(shell, [1, 2]), [])
+
+    def test_every_pair_is_tried(self) -> None:
+        shell = FakeShell()
+        triage.pairwise_conflicts(shell, [1, 2, 3])
+        tried = [argv for argv in shell.calls if "merge-tree" in argv]
+        self.assertEqual(len(tried), 3)
+        self.assertEqual({(argv[-2], argv[-1]) for argv in tried},
+                         {("pr1", "pr2"), ("pr1", "pr3"), ("pr2", "pr3")})
+
+    def test_the_object_id_is_not_mistaken_for_a_path(self) -> None:
+        """merge-tree prints the merged tree's id on the first line, then the conflicted
+        files, then a blank line and its own commentary. Only the middle part is paths."""
+        shell = FakeShell({"merge-tree": [CONFLICTED]})
+        self.assertEqual(triage.pairwise_conflicts(shell, [1, 2]),
+                         [(1, 2, ["IEANTN/Nodes/Buthe/v1/formalization.yaml"])])
+
+    def test_the_pair_is_named_not_just_the_second_one(self) -> None:
+        """A running merge blames whichever branch was second. The pair names both authors
+        whose edits collide, which is who has to be told."""
+        shell = FakeShell({"merge-tree": [(0, "", ""), CONFLICTED, (0, "", "")]})
+        self.assertEqual([(left, right) for left, right, _ in
+                          triage.pairwise_conflicts(shell, [7, 8, 9])], [(7, 9)])
+
+
+class TestBatchingAdvice(unittest.TestCase):
+    def test_one_fork_cannot_be_batched(self) -> None:
+        facts = {1: json.loads(view("CLEAN", [], fork=True)[1]),
+                 2: json.loads(view("CLEAN", [], fork=False)[1])}
+        self.assertIsNone(quietly(triage.batching_advice, FakeShell(), [1, 2], facts))
+
+    def test_two_composing_forks_get_the_integrate_command(self) -> None:
+        facts = {n: json.loads(view("CLEAN", [], fork=True)[1]) for n in (321, 328)}
+        advice = quietly(triage.batching_advice, FakeShell(), [321, 328], facts)
+        assert advice is not None
+        self.assertIn("integrate", advice)
+        self.assertIn("--branch batch/321-328 321 328", advice)
+        self.assertIn("--serial", advice)
+
+    def test_only_one_side_of_a_clash_is_dropped(self) -> None:
+        """#322 and #328 rewrite the same justification note. That is a real conflict and no
+        tool resolves it -- but #328 composes with everything else in the round, so dropping
+        both sides would serialize a pull request that had no conflict with anything."""
+        facts = {n: json.loads(view("CLEAN", [], fork=True)[1]) for n in (318, 321, 322, 328)}
+        shell = FakeShell({"merge-tree": [(0, "", ""), (0, "", ""), (0, "", ""),
+                                          (0, "", ""), (0, "", ""), CONFLICTED]})
+        advice = quietly(triage.batching_advice, shell, [318, 321, 322, 328], facts)
+        assert advice is not None
+        self.assertIn("--branch batch/318-321-322 318 321 322", advice)
+        self.assertIn("so #328 is not in that branch", advice)
+
+    def test_the_argument_order_decides_which_side_survives(self) -> None:
+        """The earlier pull request wins a clash. That is the whole tie-break: a maintainer
+        who wants the other one batched reorders the arguments, rather than discovering some
+        rule about ages or check counts that only this function knows."""
+        facts = {n: json.loads(view("CLEAN", [], fork=True)[1]) for n in (318, 321, 322, 328)}
+        shell = FakeShell({"merge-tree": [(0, "", ""), (0, "", ""), (0, "", ""),
+                                          (0, "", ""), (0, "", ""), CONFLICTED]})
+        advice = quietly(triage.batching_advice, shell, [318, 321, 328, 322], facts)
+        assert advice is not None
+        self.assertIn("--branch batch/318-321-328 318 321 328", advice)
+        self.assertIn("so #322 is not in that branch", advice)
+
+    def test_nothing_is_advised_when_nothing_composes(self) -> None:
+        facts = {n: json.loads(view("CLEAN", [], fork=True)[1]) for n in (322, 328)}
+        shell = FakeShell({"merge-tree": [CONFLICTED]})
+        self.assertIsNone(quietly(triage.batching_advice, shell, [322, 328], facts))
+
+
+class TestTheQueueDoesNotSerializeWhatItCouldBatch(unittest.TestCase):
+    """The cost this exists to stop.
+
+    `main` carries a ruleset with strict required checks, so each merge puts every other
+    branch behind, and updating a fork's branch can start a run that waits for an approval.
+    A round of n fork pull requests therefore costs up to n approvals, each invalidated by
+    the next merge. #321 and #328 paid that four and three times over before anyone noticed;
+    the branch that finally carried them shows one `Merge branch 'main' into ...` commit per
+    wasted approval.
+    """
+
+    def test_it_refuses_and_merges_nothing(self) -> None:
+        green = rollup(("COMPLETED", "SUCCESS"))
+        shell = FakeShell({"pr view": [view("CLEAN", green, fork=True)] * 8})
+        self.assertEqual(
+            quietly(triage.queue, shell, [321, 328], execute=True, rounds=2, pause=0.0), 1)
+        self.assertEqual([argv for argv in shell.calls if "merge" in argv], [])
+
+    def test_serial_overrides_it(self) -> None:
+        green = rollup(("COMPLETED", "SUCCESS"))
+        shell = FakeShell({"pr view": [view("CLEAN", green, fork=True)] * 12})
+        quietly(triage.queue, shell, [321, 328], execute=True, rounds=2, pause=0.0, serial=True)
+        self.assertEqual(len([argv for argv in shell.calls if "merge" in argv]), 2)
+        self.assertEqual([argv for argv in shell.calls if "merge-tree" in argv], [])
+
+    def test_a_single_pull_request_is_not_asked_about_twice(self) -> None:
+        """One pull request cannot be batched with anything, so the guard must not cost it
+        an extra pair of API calls to discover that."""
+        green = rollup(("COMPLETED", "SUCCESS"))
+        shell = FakeShell({"pr view": [view("CLEAN", green, fork=True)] * 8})
+        quietly(triage.queue, shell, [321], execute=True, rounds=2, pause=0.0)
+        self.assertEqual([argv for argv in shell.calls if "merge-tree" in argv], [])
+
+    def test_a_plan_without_execute_still_only_plans(self) -> None:
+        """`--execute` is what the guard protects. Without it nothing is spent, so the plan
+        should go on describing each pull request rather than refusing to describe them."""
+        green = rollup(("COMPLETED", "SUCCESS"))
+        shell = FakeShell({"pr view": [view("CLEAN", green, fork=True)] * 12})
+        self.assertEqual(
+            quietly(triage.queue, shell, [321, 328], execute=False), 0)
+        self.assertEqual([argv for argv in shell.calls if "merge-tree" in argv], [])
 
 
 if __name__ == "__main__":

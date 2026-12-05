@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 2 |
-| `bridged` | 9 |
-| `lean-comparator` | 93 |
-| `literature` | 61 |
+| `bridged` | 10 |
+| `lean-comparator` | 96 |
+| `literature` | 58 |
 | `none-yet` | 30 |
-| `numerical` | 32 |
+| `numerical` | 31 |
 
 ## Nodes
 
@@ -114,7 +114,7 @@ adds the environment detail.
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_gt` | lean-comparator | 0 | #273 |
 | `FKS2Numerics.v1` | stub | `table6_row2_floor` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `nu_asymp_e30_le` | refuted | 0 | - |
-| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | numerical | 0 | - |
+| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | bridged | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_22_mid_range` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_23_mid_range` | numerical | 0 | - |
 | `FKS2PiFloor.v1` | active | `table6_row2_floor` | lean-comparator | 0 | #258 |
@@ -151,9 +151,9 @@ adds the environment detail.
 | `MTY.v1` | stub | `korobov_vinogradov_region` | literature | 0 | - |
 | `MTY.v1` | stub | `intermediate_zero_free_region` | literature | 0 | - |
 | `OliveiraESilva2014.v1` | active | `even_up_to_4e18` | numerical | 0 | - |
-| `Patel2020.v1` | stub | `zeta_one_bound` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_2` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_3` | literature | 0 | - |
+| `Patel2020.v1` | active | `zeta_one_bound` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_2` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_3` | lean-comparator | 0 | - |
 | `Platt2015.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Platt2017.v1` | stub | `rh_up_to` | numerical | 1 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to` | literature | 0 | - |
