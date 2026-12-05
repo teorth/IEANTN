@@ -326,6 +326,15 @@ conclusions:
       row (x, M-, M+) bounds (li(t) - pi*(t)) * log(t) / sqrt(t) on [x, 2x]. The paper reads
       Theorem 2 equation (1.8) for x >= 10^7 from these bounds together with its Lemma 2; no
       external node is an input.
+      The paper gets Table 2 from Lemma 2 at a = 100, with (6.2) and Table 1 bounding
+      (t - psi(t)) / sqrt t. Lemma 2 bounds its integral with (6.14), which is false as printed (see
+      Buthe.v3): at a = 100, x = 10^10 the integral is 471.05 and the bound 459.14. With (6.14) and one
+      pair of constants per row, the calculation gives all 62 printed entries, 8 of them 0.01 wider.
+      With the true integral, Ei(u/2)/2 - e^(u/2)/u from u = log a to u = log x, it gives 0.76076 for
+      M+ at 16 * 10^10, above the printed 0.76. Using (6.2) on [100, 5 * 10^10] and then each Table 1
+      row on its own [x, 2x] gives 0.75710, and all 62 entries hold, the tightest by 0.0029. So Table 2
+      still follows from (6.2) and Table 1. The A term is -A log t / sqrt t with A(100) = -0.29976.
+      Checked on all of [x, 2x] by branch and bound in mpmath at 30 digits, not interval arithmetic.
   designated: buthe-paper
 sources:
 - title: An analytic method for bounding psi(x)
