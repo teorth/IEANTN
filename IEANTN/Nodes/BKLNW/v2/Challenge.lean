@@ -6,6 +6,7 @@ Authors: Taksh Kothari
 import IEANTN.Nodes.BKLNW.v2.Conclusions
 import IEANTN.Nodes.BKLNWNumerics.v1.Conclusions
 import IEANTN.Nodes.Buthe.v1.Conclusions
+import IEANTN.Nodes.PlattTrudgian2021.v1.Conclusions
 
 /-!
 # Challenge: `BKLNW.v2`
@@ -19,11 +20,14 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
 theorem BKLNW.v2.challenge_corollary_5_1
-    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower) :
+    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower)
+    (bklnwnumerics_v1_table8_psi_bound : BKLNWNumerics.v1.table8_psi_bound)
+    (platttrudgian2021_v1_theorem_1_numerical : PlattTrudgian2021.v1.theorem_1_numerical) :
     BKLNW.v2.corollary_5_1 := by
   sorry
 
 theorem BKLNW.v2.challenge_table8_psi_bound_above
-    (bklnwnumerics_v1_table8_psi_bound : BKLNWNumerics.v1.table8_psi_bound) :
+    (bklnwnumerics_v1_table8_psi_bound : BKLNWNumerics.v1.table8_psi_bound)
+    (bklnwnumerics_v1_table8_last_row : BKLNWNumerics.v1.table8_last_row) :
     BKLNW.v2.table8_psi_bound_above := by
   sorry

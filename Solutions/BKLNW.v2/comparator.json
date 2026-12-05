@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.BKLNW.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BKLNW.v2.challenge_corollary_5_1",
+    "BKLNW.v2.challenge_table8_psi_bound_above"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
