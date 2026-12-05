@@ -27,11 +27,26 @@ open IEANTN
 `|ψ(x) − x| ≤ ε · x` for all `e^b ≤ x ≤ e^b'`.
 
 Same reading as `BKLNW.v1.table8_psi_bound` / Corollary 8.1, over the same rows —
-`BKLNW.v1.table8` is the one copy of the data. `zip` with `tail` is consecutive entries
-and says nothing about the last row. -/
+`BKLNW.v1.table8` is the one copy of the data. `zip` with `tail` covers the 57 consecutive
+intervals up to `e^25000`; the last row's interval `[e^25000, e^26000]` is stated
+separately as `table8_last_row`. -/
 def table8_psi_bound : Prop :=
   ∀ p ∈ BKLNW.v1.table8.zip BKLNW.v1.table8.tail, ∀ x : ℝ,
     Real.exp (p.1.1 : ℝ) ≤ x → x ≤ Real.exp (p.2.1 : ℝ) → |Chebyshev.psi x - x| ≤ p.1.2 * x
+
+/-- **Table 8, last row (`b = 25000`)**: `|ψ(x) − x| ≤ 7.57240 × 10⁻⁵⁰ · x` for all
+`e^25000 ≤ x ≤ e^26000`.
+
+In Broadbent–Kadiri–Lumley–Ng–Wilk Appendix B.1 (p. 26 of `arXiv:2002.11068v2`), the text
+above Table 8 specifies: *"Here `b'` is the entry following `b` in the table below. The result
+in the last row is valid in the interval `[e^25000, e^26000]`."* Since `table8_psi_bound` zips
+`BKLNW.v1.table8` with its tail, this final interval is stated separately so existing
+fingerprints remain unchanged. As in `table8_psi_bound` and `BKLNW.v1.thm_1b_table`,
+the paper's strict inequality `<` is transcribed as non-strict `≤` (the weaker, safe
+direction). -/
+def table8_last_row : Prop :=
+  ∀ x : ℝ, Real.exp 25000 ≤ x → x ≤ Real.exp 26000 →
+    |Chebyshev.psi x - x| ≤ 7.57240e-50 * x
 
 /-- **Tables 13 and 14**, as `FKS2` uses them: `Eθ(x) ≤ 1` for every `2 ≤ x ≤ e³⁰`.
 

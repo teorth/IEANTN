@@ -11,8 +11,12 @@ import IEANTN.Nodes.Brown1967.v1.Challenge
 import IEANTN.Nodes.Buthe.v1.Tables
 import IEANTN.Nodes.Buthe.v1.Challenge
 import IEANTN.Nodes.Buthe.v2.Challenge
+import IEANTN.Nodes.Buthe.v3.Challenge
+import IEANTN.Nodes.Buthe.v4.Challenge
+import IEANTN.Nodes.Buthe.v5.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
+import IEANTN.Nodes.Buthe2016.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge
@@ -97,9 +101,11 @@ import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Challenge
 import IEANTN.Nodes.Trudgian2011.v1.Challenge
 import IEANTN.Nodes.TruncatedPerron.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
+import IEANTN.Nodes.WeilExplicitFormula.v1.Challenge
 import IEANTN.Nodes.ZeroCount.v1.Challenge
 import IEANTN.Nodes.ZeroCountOpen.v1.Challenge
 import IEANTN.Nodes.ZeroFreeHeight.v1.Challenge
+import IEANTN.Nodes.ZetaGoodHeights.v1.Challenge
 import IEANTN.Nodes.ZetaHadamard.v1.Challenge
 import IEANTN.Nodes.ZetaLogDeriv.v1.Challenge
 import IEANTN.Nodes.ZetaLogDerivValues.v1.Challenge

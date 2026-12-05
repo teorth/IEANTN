@@ -41,7 +41,7 @@ def rh_up_to : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`Buthe.v1.theorem_2_li_gt_pi`](Buthe-v1.md#theorem_2_li_gt_pi), [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi), [`Buthe.v1.theorem_2_li_minus_riemann_pi`](Buthe-v1.md#theorem_2_li_minus_riemann_pi), [`Buthe.v1.theorem_2_psi`](Buthe-v1.md#theorem_2_psi), [`Buthe.v1.theorem_2_theta`](Buthe-v1.md#theorem_2_theta), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower) |
+| Assumed by | [`Buthe.v1.theorem_2_li_gt_pi`](Buthe-v1.md#theorem_2_li_gt_pi), [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi), [`Buthe.v1.theorem_2_li_minus_riemann_pi`](Buthe-v1.md#theorem_2_li_minus_riemann_pi), [`Buthe.v1.theorem_2_psi`](Buthe-v1.md#theorem_2_psi), [`Buthe.v1.theorem_2_theta`](Buthe-v1.md#theorem_2_theta), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`Buthe.v4.theorem_2_theta`](Buthe-v4.md#theorem_2_theta) |
 
 **Justification `fkbj-paper`** — **designated** — numerical, the zero computation the paper reports
 

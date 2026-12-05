@@ -1,0 +1,35 @@
+{
+  "challenge": "LeanCertTheta.v1.challenge_theta_rel_error_at_599",
+  "conclusion": "LeanCertTheta.v1.theta_rel_error_at_599",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "c50c02132695d325aece08dd3f72e91d027719e4"
+  },
+  "run": {
+    "recorded_at": "2026-12-04T22:58:29Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/46444438367"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [
+      {
+        "name": "leancert",
+        "rev": "9c4bde501499fb50ec22d08d072cb47019f9dbe5",
+        "url": "https://github.com/alerad/leancert.git"
+      }
+    ],
+    "project": "Solutions/LeanCertTheta.v1"
+  },
+  "statement": {
+    "LeanCertTheta.v1.theta_rel_error_at_599": "91e89b08ffccce0d8eed4189ba271e9fd64e085cbcd92baf3772fbbf7bb9d30e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

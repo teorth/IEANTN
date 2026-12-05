@@ -31,6 +31,11 @@ These are the `mₐ = −3103.33`, `Mₐ = 3343.48` and `xₐ = exp(9656.8)` the
 one conclusion rather than two because the lemma consumes them together, and neither half alone is
 of any use to it.
 
+The printed constants are rounded toward the stronger bound: the paper's formulas (M) and (m) at
+`a = 3223`, `xₐ = exp(9656.8)` give `Mₐ = 3343.4840…` and `mₐ = −3103.3337…`. The statement still
+follows by the paper's own method, with room: at `exp(9656.8)` and `R = 6.455` its inequality for
+`xₐ` already holds with `a = 3219.82`, which gives `Mₐ ≈ 3340.30` and `mₐ ≈ −3100.15` (issue #323).
+
 A finite computation in the sense that matters here — its constants come from evaluating an
 explicit formula at a chosen `a`, not from an argument — so `numerical`. It is not, however, a
 bounded-range check like `ButheNumerics.v1`'s: it quantifies over all `x > exp(9656.8)` and rests
@@ -52,7 +57,7 @@ noncomputable def pi_two_sided_paper : Prop :=
 |---|---|
 | Lean name | `DudekPlattNumerics.v1.pi_two_sided_paper` |
 | Challenge | `DudekPlattNumerics.v1.challenge_pi_two_sided_paper` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v1/Conclusions.lean#L84) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v1/Conclusions.lean#L89) |
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -60,7 +65,7 @@ noncomputable def pi_two_sided_paper : Prop :=
 
 **Justification `dudek-platt-computation`** — **designated** — numerical, Section 2, the paragraph choosing a = 3223
 
-> The constants come from evaluating an explicit formula at a chosen a rather than from an argument, so `numerical`. From the paper: "It can be verified that choosing a = 3223 gives x_a = exp(9656.8) with the values m_a = -3103.33, M_a = 3343.48. One then computes, using Lemma 2.1, that x_a = exp(9657.8) will work." The second value is e times the first, which is what confirms Lemma 2.1's threshold is e*x_a rather than e^(x_a), and exp(9657.8) rounded up is the exp(9658) of Theorem 1.2. NOT a bounded-range check like ButheNumerics.v1's: this quantifies over all x > exp(9656.8) and rests on Trudgian's explicit theta error term, the paper's Lemma 2.2 with R = 6.455, which the network does not hold. `traced` rather than `none` for exactly that reason -- the input is known and written down but is not yet a node. If it becomes one, this conclusion gains an edge and may become derivable rather than asserted.
+> The constants come from evaluating an explicit formula at a chosen a rather than from an argument, so `numerical`. From the paper: "It can be verified that choosing a = 3223 gives x_a = exp(9656.8) with the values m_a = -3103.33, M_a = 3343.48. One then computes, using Lemma 2.1, that x_a = exp(9657.8) will work." The second value is e times the first, which is what confirms Lemma 2.1's threshold is e*x_a rather than e^(x_a), and exp(9657.8) rounded up is the exp(9658) of Theorem 1.2. NOT a bounded-range check like ButheNumerics.v1's: this quantifies over all x > exp(9656.8) and rests on Trudgian's explicit theta error term, the paper's Lemma 2.2 with R = 6.455, which the network does not hold. `traced` rather than `none` for exactly that reason -- the input is known and written down but is not yet a node. If it becomes one, this conclusion gains an edge and may become derivable rather than asserted. The printed m_a and M_a round toward the stronger bound: formulas (M) and (m) at a = 3223 and x_a = exp(9656.8) give M_a = 3343.4840... and m_a = -3103.3337.... The stated constants still follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and m_a ~ -3100.15 (issue #323).
 
 ## Limitations
 

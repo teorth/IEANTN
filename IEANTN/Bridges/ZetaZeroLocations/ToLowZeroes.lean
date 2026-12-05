@@ -15,11 +15,12 @@ for a listed `m`, and every listed `m` is at least `14134725141734693790457252`,
 `m / 10²⁴ ≥ 14.1347251417…`, more than `10⁻⁷` above `14.134725`. That lower bound on the list is
 checked by the kernel on the list itself.
 
-## Why this is a spare rather than the designated ground
+## Why this is designated
 
-As with `Platt2017` → `Wedeniwski`: `LowZeroes.v1` records the numerical fact the literature uses,
-and its designated justification says where the literature takes it from. This bridge gives the
-same fact on the evidence of `ZetaZeroLocations.v1`, recompiled on every push.
+`ZetaZeroLocations.v1` holds a `lean-comparator` receipt, so this chain is machine-checked from
+the located zeros to the first-ordinate bound, and it recompiles on every push. It replaces a fact
+asserted on a computation over zero data the network does not hold. That computational
+justification stays recorded as the spare, because it is where the literature takes the fact from.
 -/
 
 namespace IEANTN.Bridges.ZetaZeroLocations

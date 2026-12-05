@@ -66,7 +66,7 @@ def residue_theorem_rectangle : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`WeilExplicitFormula.v1.theorem_12_13`](WeilExplicitFormula-v1.md#theorem_12_13) |
 
 **Justification `unjustified`** — none-yet
 

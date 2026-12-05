@@ -1,0 +1,136 @@
+# Node metadata for `Buthe2016.v2`.  See docs/NODES.md.
+#
+# The corrected form of Buthe2016.v1.theorem_2_li_minus_riemann_pi, which is refuted. Unlike
+# Buthe.v4, the repair here is NOT published -- no restatement with a working threshold exists, so
+# this node is `asserted`. A variant of Buthe2016.v1, not a successor: that node has five other
+# conclusions and only (7.1) is refuted.
+version: "v0.4"
+
+node:
+  id: Buthe2016.v2
+  family: Buthe2016
+  version: v2
+  kind: paper
+  status: awaiting-solution
+
+project:
+  name: "Buthe 2016 equation (7.1) with a threshold that works"
+  description: >-
+    |pi*(x) - li(x)| <= sqrt x log x / (8 pi) for x >= 97, under a partial verification of the
+    Riemann hypothesis to height T with 4.92 sqrt(x / log x) <= T. This is equation (7.1) of Buthe's
+    paper on estimating pi(x) under partial RH assumptions, with the threshold raised from the printed
+    59. The printed form is false: on all of (96.2870, 97) the left side reaches 1.9174 against a
+    bound of 1.7914, because pi* is a step function and li is not, so the gap peaks just below the
+    prime 97. Buthe2016.v1 records the published form with a counterexample; this node states the
+    smallest change that steps over the last failure window. The threshold rests on a direct check at
+    every cell between consecutive primes, not on a published restatement.
+  authors: ["Terence Tao"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11A41"]
+
+conclusions:
+- id: theorem_2_li_minus_riemann_pi
+  issue: 284
+  declaration: Buthe2016.v2.theorem_2_li_minus_riemann_pi
+  challenge: Buthe2016.v2.challenge_theorem_2_li_minus_riemann_pi
+  imports: []
+  imports_status: none
+  justifications:
+  - id: threshold-asserted
+    kind: asserted
+    note: >-
+      `asserted`, and the choice of kind is the substance of this node. The constant, the shape and the
+      range condition are the paper's; the threshold is not. No published restatement repairs it --
+      Johnston (arXiv:2109.02249, Theorem 3.2) gives the same bound for x >= 59 and so inherits the
+      defect -- so a `literature` justification would claim for a source something no source prints.
+      What the threshold rests on: a direct check at every cell between consecutive primes. pi* is
+      constant between prime powers and li is increasing, so the worst case on each cell is approached
+      at its right end, which makes the check exact rather than sampled. On [97, 10^5] the bound holds
+      with the tightest margin at x -> 101-, where the slack is 0.0357; the refutation issue reports no
+      failure up to 2 * 10^7. The margin grows with x, because the bound grows like sqrt x log x while
+      the jumps of pi* do not, so the failures are a small-x phenomenon and 97 is where they stop.
+      97 is not claimed to be optimal, only to be a threshold the inequality survives. The last failure
+      window is (96.2870, 97), so nothing between 96.287 and 97 can work and the next prime up is the
+      natural stopping point. Non-strict 97 <= x is correct because pi* has already jumped at 97
+      itself -- the mirror image of Buthe.v4.theorem_2_theta, where the surviving threshold is strict
+      for the same reason.
+      Imports `none` and genuinely so, not untraced: the conclusion is universally quantified in T with
+      the verification as a hypothesis, as the paper states it, so a consumer supplies the height.
+  designated: threshold-asserted
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3060"
+  location: "Math. Comp. 85 (2016), no. 301, 2483-2498, equation (7.1)"
+  relationship: adapts
+  note: >-
+    `adapts` rather than `formalizes`: the estimate is the paper's and so is everything about its shape,
+    but the threshold is not. The paper prints x > 59. Buthe2016.v1 is the node that formalizes what is
+    printed, and it carries the counterexample. The paper's argument is about a smoothed pi* and so says
+    nothing directly about the step discontinuities that break the printed form, which is why the repair
+    cannot be read off the proof either.
+
+- title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+  authors: ["Daniel R. Johnston"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2109.02249"
+  relationship: background
+  note: >-
+    Theorem 3.2 restates the same bound for x >= 59, so it inherits the defect rather than repairing it.
+    Recorded because a reader looking for a published corrected threshold will find this first and should
+    know it is not one.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: supersedes
+  note: >-
+    Supersedes Buthe2016.v1.theorem_2_li_minus_riemann_pi in the sense that a consumer should import
+    this instead. It does not supersede the NODE: the other five conclusions there are unaffected,
+    including the psi and theta estimates and (7.2), the statement about pi rather than pi*, and the
+    refuted statement stays as a record of what the paper prints.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found the counterexample to the printed form, located the last failure window, and stated the
+      bound above it here, under the direction of the maintainer. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Terence Tao"]
+  notes: >-
+    The statement is Buthe2016.v1's with the threshold changed and nothing else; withinRange is imported
+    from v1 rather than restated, so the range condition cannot drift between them. The check on
+    [97, 10^5] and the margin 0.0357 at x -> 101- were recomputed here, with li evaluated at 40 decimal
+    digits, rather than carried over from the refutation issue.
+
+limitations:
+- >-
+  Asserted, and asserted on a numerical check rather than on a citation -- the weakest standing in this
+  network short of `none-yet`. A reader should treat the threshold as plausible and unproved.
+- >-
+  Checked to 10^5 here and to 2 * 10^7 when the refutation was written. Above that nothing is checked
+  and nothing is cited, because the paper's printed threshold is the only published one and it is wrong.
+  The claim therefore rests on the paper's argument being sound away from the step discontinuities,
+  which is believable and not established here.
+- >-
+  No Lean proof exists even of the refutation of the printed form, because that needs a lower bound on
+  li at a non-integer point. The same obstacle stands in the way of proving this.
+- >-
+  About pi*, the Riemann prime-counting function, not pi. The two differ by roughly sqrt x / log x,
+  which is the size of this bound, so reading it as a statement about pi would be vacuous rather than
+  merely imprecise. The paper's (7.2) is the statement about pi and is not refuted.
+- >-
+  No novelty is claimed. The estimate is Buthe's; only the threshold is this repository's.

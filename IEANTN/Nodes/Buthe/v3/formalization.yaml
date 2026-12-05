@@ -1,0 +1,127 @@
+# Node metadata for `Buthe.v3`.  See docs/NODES.md.
+#
+# The corrected form of Buthe.v2.lemma_3_bounds, which is refuted: the paper prints `+ A log x/sqrt x`
+# and its own proof gives `- A log x/sqrt x`. One conclusion only -- Buthe.v2's other conclusion,
+# lemma_3_positivity, is not refuted and is not duplicated here.
+version: "v0.4"
+
+node:
+  id: Buthe.v3
+  family: Buthe
+  version: v3
+  kind: pipeline
+  status: awaiting-solution
+
+project:
+  name: "Buthe's Lemma 3 with the sign of A corrected"
+  description: >-
+    The two-sided estimate of Jan Buthe's Lemma 3, carrying a bound on x - theta(x) to one on
+    li(x) - pi(x), with the additive constant entering as - A log x / sqrt x rather than
+    + A log x / sqrt x. The paper prints the plus sign; the partial-summation identity its own proof
+    rests on, (6.17), gives the minus sign, and since A is negative wherever Buthe evaluates it the
+    printed upper bound is stronger than the identity permits. Buthe.v2 records the statement as
+    printed, with a counterexample; this node states the lemma the proof gives. It imports nothing --
+    every input arrives as a hypothesis -- so a Lean proof is its whole justification, and the
+    corrected form is provable from (6.17) and the paper's integral bound (6.14).
+  authors: ["Terence Tao"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11A41"]
+
+conclusions:
+- id: lemma_3_bounds
+  issue: 268
+  declaration: Buthe.v3.lemma_3_bounds
+  challenge: Buthe.v3.challenge_lemma_3_bounds
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Open, claimable work, and unusually self-contained: the conclusion imports nothing, so a Lean
+      solution is its whole justification and no numerical input stands in the way. The route is the
+      paper's own -- rearrange (6.17) to li(x) - pi(x) = (x - theta(x))/log x + I - A, bound I with the
+      paper's (6.14), and divide by sqrt x / log x. Neither of those two inputs is in question; only
+      the sign in the display was wrong.
+      Note which conjunct is the work. Negating the A term weakens the upper bound and strengthens the
+      lower one, so Buthe.v2's upper conjunct was the false one and its lower conjunct was true but
+      wasteful. Here it is the reverse: the lower conjunct is the one that now needs the full strength
+      of the identity.
+      Deliberately not `literature`. The paper does not print this statement, and a citation may only
+      claim what its source claims. It is also not `asserted`: the correction is a derivation from two
+      displayed equations of the same paper, not an assertion on anyone's authority, so `none-yet` with
+      the route written down is the honest state until someone walks it.
+  designated: unjustified
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), no. 312, 1991-2009, Lemma 3 (page 2008) and equations (6.14), (6.17)"
+  relationship: adapts
+  note: >-
+    `adapts` rather than `formalizes`, and the distinction is the whole point of this node: the
+    hypotheses, the ranges, the middle term and the lower endpoint max{a, 10^7} are Lemma 3's as
+    printed, but the sign of the A term is not. It is taken from (6.17), which is correct as printed
+    and was checked to zero residual at five (a, x) pairs. Buthe.v2 is the node that formalizes what
+    the paper prints, and it carries the counterexample.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: supersedes
+  note: >-
+    Supersedes Buthe.v2.lemma_3_bounds in the sense that a consumer should import this instead. It does
+    not supersede the NODE: Buthe.v2.lemma_3_positivity is unaffected and stays there, and the refuted
+    statement itself stays as a record of what the literature prints.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found the sign error by checking the lemma numerically against its own identity, constructed the
+      counterexample recorded on Buthe.v2, and stated the corrected lemma here, under the direction of
+      the maintainer. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Terence Tao"]
+  notes: >-
+    The statement is Buthe.v2's with two signs changed and nothing else, which was checked by
+    diffing the two Conclusions.lean files; lemma3A is imported from Buthe.v2 rather than restated, so
+    the definition cannot drift between them. The constant A(1500) = -3.635606 and the crossover
+    x = 2.96e7 quoted in the limitations below were recomputed here rather than carried over from the
+    refutation issue.
+
+limitations:
+- >-
+  Not proved. The route is written down and nothing numerical blocks it, but nobody has walked it.
+- >-
+  Correcting the sign does not restore the paper's own derivation of (1.9) at the bottom of its range.
+  Buthe gets (1.9) on [10^7, 10^19] from this lemma at a = 1500 with C = 1.95 and checks x <= 10^7
+  directly. With the sign corrected the derivation acquires +|A(1500)| log x / sqrt x, and
+  A(1500) = -3.635606, which exceeds the room the printed constants leave until about x = 2.96 * 10^7.
+  So there is a gap on (10^7, 2.96 * 10^7) that is neither derived nor directly checked. The printed
+  (1.9) still looks comfortably true there -- 1.7299 actual against 2.2671 claimed at x = 10^7 -- so
+  this is a defect in the route, not evidence against the equation.
+- >-
+  Two knock-ons for Buthe.v1.theorem_2_li_minus_pi, which imports the refuted version and has not yet
+  been rerouted. The fact it needs from ButheNumerics is now a LOWER bound on A(1500), not
+  lemma_3_constant_nonpos's A(1500) <= 0, which is the wrong direction once the sign flips. And its
+  direct-check threshold has to move past 2.96 * 10^7. Both are recorded on that conclusion; the
+  reroute is a separate piece of work and `housekeeping` queues it.
+- >-
+  The lemma is stated at the paper's own generality, with a and b as parameters, not in the more useful
+  form "given an admissible classical bound on E_theta, conclude one on E_pi" that FKS2.v2's pipelines
+  use. Converting between the shapes is real work and is deliberately not attempted here.
+- >-
+  No novelty is claimed. The lemma is Buthe's and so is the identity that corrects it.

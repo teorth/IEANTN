@@ -1,6 +1,6 @@
 # Node metadata for `BKLNWNumerics.v1`.  See docs/NODES.md.
 #
-# Table 8 (consecutive-interval reading) and the Eθ ≤ 1 range FKS2 consumes.
+# Table 8 (consecutive-interval reading plus last-row interval) and the Eθ ≤ 1 range FKS2 consumes.
 # Analytic Corollary 5.1 stays on BKLNW.v1 / BKLNW.v2.
 version: "v0.4"
 
@@ -50,9 +50,32 @@ conclusions:
           of Table 8, so the two cannot drift apart. The tabulated ε(b)
           are the output of Buthe 2016 Theorem 2, Platt–Trudgian 2021
           Theorem 1, and the algorithm of Buthe 2018 Theorem 1 (not an
-          importable proposition). zip/tail is consecutive rows; the last
-          row has no upper endpoint.
+          importable proposition). zip/tail covers the 57 consecutive intervals
+          up to e^25000; the final row's interval [e^25000, e^26000] is stated
+          separately as table8_last_row.
     designated: bklnw-table8
+  - id: table8_last_row
+    declaration: BKLNWNumerics.v1.table8_last_row
+    challenge: BKLNWNumerics.v1.challenge_table8_last_row
+    imports:
+      - node: PlattTrudgian2021.v1
+        conclusion: theorem_1_numerical
+    imports_status: traced
+    justifications:
+      - id: bklnw-table8-last-row
+        kind: numerical
+        source: BKLNW
+        locator: "Appendix B.1, Table 8, last row (b = 25000)"
+        note: >-
+          Appendix B.1 (p. 26 of arXiv:2002.11068v2) states above Table 8:
+          "Here b' is the entry following b in the table below. The result in
+          the last row is valid in the interval [e^25000, e^26000]." Values for
+          b in {2500, ..., 25000} are computed as in BKLNW Theorem 13 using the
+          method of Platt-Trudgian (2021) and Wedeniwski's RH verification
+          H₀ = 2,445,999,556,030 (matching the traced import convention of
+          table8_psi_bound). Stated separately from table8_psi_bound so
+          existing fingerprints remain unchanged.
+    designated: bklnw-table8-last-row
   - id: theta_error_le_one
     declaration: BKLNWNumerics.v1.theta_error_le_one
     challenge: BKLNWNumerics.v1.challenge_theta_error_le_one
@@ -85,6 +108,13 @@ automation:
       role: >-
         Split the table-driven claims off BKLNW.v1 onto a computation node.
         Statements copied; no independent numerical verification.
+    - method: agent
+      models: ["Gemini (Google)"]
+      framework: "Antigravity"
+      role: >-
+        Verified the last-row interval [e^25000, e^26000] from the arXiv:2002.11068v2
+        LaTeX source (Appendix B.1, p. 26) and added table8_last_row without
+        modifying existing conclusions, under human direction.
 
 review:
   status: self-assessed

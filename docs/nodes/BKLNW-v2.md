@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | pipeline |
-| Status | awaiting-solution |
+| Status | active |
 | Maintainers | Taksh |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,14 +37,20 @@ def corollary_5_1 : Prop :=
 | Lean name | `BKLNW.v2.corollary_5_1` |
 | Challenge | `BKLNW.v2.challenge_corollary_5_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNW/v2/Conclusions.lean#L41) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/BKLNW.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/BKLNW.v2) |
+| Receipt | [`BKLNW.v2.corollary_5_1.json`](https://github.com/teorth/IEANTN/blob/main/receipts/BKLNW.v2.corollary_5_1.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
-| Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower) |
+| Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
 | Assumed by | nothing yet |
 
-**Justification `bklnw-paper`** — **designated** — literature, Corollary 5.1, equations (2.10) to (2.12), restricted to b <= 38 log 10
+**Justification `bklnw-paper`** — literature, Corollary 5.1, equations (2.10) to (2.12), restricted to b <= 38 log 10
 
-> Same statement as BKLNW.v1.corollary_5_1. Imports Buthe's (1.7) as on v1. The Table 8 half of Corollary 2.1 is not an import here; it lives on BKLNWNumerics.v1.
+> Same statement as BKLNW.v1.corollary_5_1. Imports Buthe's (1.7) on (0, 10^19], BKLNWNumerics.v1.table8_psi_bound (rows b = 40..24000, using monotone ε ≤ 1.93378e-8) on (10^19, e^25000], and PlattTrudgian2021.v1.theorem_1_numerical (row X = 2000, ε₀ = 8.35e-10 < 1.93378e-8, valid for all y ≥ e^2000) on (e^25000, ∞), closing Corollary 2.1 (θ(y) ≤ (1 + 1.93378e-8) y for all y > 0) without gaps.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47457552688
 
 ### `table8_psi_bound_above`
 
@@ -66,14 +72,20 @@ def table8_psi_bound_above : Prop :=
 | Lean name | `BKLNW.v2.table8_psi_bound_above` |
 | Challenge | `BKLNW.v2.challenge_table8_psi_bound_above` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNW/v2/Conclusions.lean#L52) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/BKLNW.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/BKLNW.v2) |
+| Receipt | [`BKLNW.v2.table8_psi_bound_above.json`](https://github.com/teorth/IEANTN/blob/main/receipts/BKLNW.v2.table8_psi_bound_above.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
-| Assumes | [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound) |
+| Assumes | [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`BKLNWNumerics.v1.table8_last_row`](BKLNWNumerics-v1.md#table8_last_row) |
 | Assumed by | nothing yet |
 
-**Justification `from-table8`** — **designated** — literature, Table 8 in the form used by Corollaries 2.1 and 15.1
+**Justification `from-table8`** — literature, Table 8 in the form used by Corollaries 2.1 and 15.1
 
-> Follows from BKLNWNumerics.v1.table8_psi_bound together with the tabulated ε strictly decreasing, checked on v1 across consecutive pairs. Cutoff e^25000 is the last tabulated b. The rows are BKLNW.v1.table8 -- the single copy of the data, which both this node and BKLNWNumerics.v1 import rather than transcribe again.
+> Follows from BKLNWNumerics.v1.table8_psi_bound (the 57 consecutive pairs with non-increasing ε) together with BKLNWNumerics.v1.table8_last_row (the final row b = 25000, valid on [e^25000, e^26000] per Appendix B.1), retaining all 58 rows of BKLNW.v1.table8 unchanged.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47457552688
 
 ## Limitations
 
@@ -81,11 +93,12 @@ Recorded by the node itself, not derived.
 
 - corollary_5_1 is still only the b ≤ 38 log 10 branch.
 - BKLNW.v1 is not deprecated; it remains the paper-faithful node.
-- No Lean proof is claimed.
+- A complete Lean proof is in Solutions/BKLNW.v2 (no sorry, permitted axioms only), awaiting maintainer-side Comparator verification and receipt.
 
 ## How this node was made
 
 - **manual** — Branched v2 so the Table 8 tail imports the computation node instead of duplicating the table on this family.
+- **agent** (Gemini (Google)) — Audited missing imports against arXiv:2002.11068v2, completed the Lean proof of both challenges in Solutions/BKLNW.v2 (retaining all 58 rows of table8_psi_bound_above via BKLNWNumerics.v1.table8_last_row), and ran local build, axiom, and metadata checks under human direction.
 
 ---
 

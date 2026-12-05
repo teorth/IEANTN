@@ -53,6 +53,10 @@ largest `f(b) / f(b + step)`, and the "Bound on `A`", their product rounded up.
 | `[12000, 100000)` | `5` | `113.332` | `12000` | `1.0190` | `115.486` |
 | `[100000, 200000)` | `100` | `84.520` | `100000` | `1.1420` | `96.522` |
 
+One row departs from "rounded up": for `[8250, 9000)`, `120.805 · 1.0009 = 120.9137245`, and the
+paper prints `120.913` (line 1241 of the v3 source), transcribed here as printed. Every product is
+at most `121.0955175`, so nothing below changes (issue #323).
+
 `121.096` is the largest entry, which is why it is the constant stated. The per-range constants
 are not stated: nothing in the network consumes them, and they sit closer to the unprinted
 `ε(e^{b_i})` than the fold does. The review notes in `formalization.yaml` record what was checked.

@@ -88,6 +88,7 @@ conclusions:
       than only in this note.
   designated: buthe-paper
   refuted:
+    corrected: Buthe.v4.theorem_2_theta
     issue: 283
     counterexample: >-
       x = 1426.9 lies in the stated range 1423 <= x <= 10^19. The primes up to 1426.9 are the primes
