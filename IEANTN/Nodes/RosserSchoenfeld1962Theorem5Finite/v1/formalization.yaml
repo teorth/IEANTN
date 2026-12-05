@@ -4,7 +4,7 @@ node:
   family: RosserSchoenfeld1962Theorem5Finite
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 project:
   name: 'Rosser-Schoenfeld 1962: the small upper range of Theorem 5'
   description: >-
@@ -32,7 +32,10 @@ conclusions:
       Unconditional elementary monotonicity on x >= 3. The solution compiles locally;
       exact pp.all challenge/solution types agree and the axiom audit reports only
       propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: endpoint_reduction
   declaration: RosserSchoenfeld1962Theorem5Finite.v1.endpoint_reduction
   challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_endpoint_reduction
@@ -45,7 +48,10 @@ conclusions:
       General reduction for integer endpoints a >= 3 and b. Its finite endpoint hypotheses
       occur inside the quantified statement. The solution compiles locally and passes
       exact-type and standard-axiom audits. No official Comparator receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: numerical_upper_bound
   declaration: RosserSchoenfeld1962Theorem5Finite.v1.numerical_upper_bound
   challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_numerical_upper_bound
@@ -61,7 +67,10 @@ conclusions:
       table, integer rounding bounds and seven-term Mathlib log expansions are rechecked
       by the Lean kernel. The generator is not a trusted input. No official Comparator
       receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: upper_bound_from_constant_lower
   declaration: RosserSchoenfeld1962Theorem5Finite.v1.upper_bound_from_constant_lower
   challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_upper_bound_from_constant_lower
@@ -75,7 +84,10 @@ conclusions:
       653/2500 <= B. The numerical constant is not an axiom defining B. The solution
       compiles locally and passes exact-type and standard-axiom audits; no official
       Comparator receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 sources:
 - title: Approximate formulas for some functions of prime numbers
   authors: [J. Barkley Rosser, Lowell Schoenfeld]
