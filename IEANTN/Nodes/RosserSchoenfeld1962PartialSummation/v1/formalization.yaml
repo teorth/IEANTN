@@ -1,0 +1,94 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962PartialSummation.v1
+  family: RosserSchoenfeld1962PartialSummation
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+project:
+  name: 'Rosser-Schoenfeld 1962: prime-reciprocal partial summation'
+  description: >-
+    Unconditional equation (4.18), followed by a prime-reciprocal limit formula and
+    equation (4.20) conditional on integrability of the theta-error tail. The constant B
+    is identified by the reciprocal-sum limit. The vanishing boundary term is proved
+    from Mathlib's elementary Chebyshev bound. No numerical certificates are used.
+  authors: [Håkon Xue-Lønmo]
+  license: Apache-2.0
+  responsible_maintainers: [Håkon Xue-Lønmo]
+classification:
+  arxiv: [math.NT]
+  msc2020: ['11N05']
+conclusions:
+- id: equation_4_18
+  declaration: RosserSchoenfeld1962PartialSummation.v1.equation_4_18
+  challenge: RosserSchoenfeld1962PartialSummation.v1.challenge_equation_4_18
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional finite identity for all real x > 1, proved by Mathlib Abel summation
+      and an empty-prime-sum argument below 2. The complete solution compiles locally;
+      full pp.all challenge/solution types agree and the axiom audit reports only
+      propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed.
+  designated: pending-verification
+- id: mertens_limit_from_integrable_error
+  declaration: RosserSchoenfeld1962PartialSummation.v1.mertens_limit_from_integrable_error
+  challenge: RosserSchoenfeld1962PartialSummation.v1.challenge_mertens_limit_from_integrable_error
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Conditional on IntegrableOn thetaErrorKernel (Ioi 2), which occurs inside the
+      pipeline statement. The complete solution compiles locally, with matching full
+      pp.all challenge/solution types and only the three permitted axioms. No convergence
+      or integrability theorem is silently imported, and no official Comparator receipt
+      is claimed.
+  designated: pending-verification
+- id: equation_4_20_from_mertens_limit
+  declaration: RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit
+  challenge: RosserSchoenfeld1962PartialSummation.v1.challenge_equation_4_20_from_mertens_limit
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Equation (4.20) for all real x > 1, conditional on explicit tail integrability and
+      identification of the same parameter B by the prime-reciprocal limit. The complete
+      solution compiles locally, with matching full pp.all challenge/solution types and
+      only the three permitted axioms. No official Comparator receipt is claimed.
+  designated: pending-verification
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors: [J. Barkley Rosser, Lowell Schoenfeld]
+  type: paper
+  id: 'https://doi.org/10.1215/ijm/1255631807'
+  location: 'Illinois J. Math. 6 (1962), 64-94; equations (4.18) and (4.20), p. 74'
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Source comparison, Lean proofs and local validation under user direction.
+review:
+  status: self-assessed
+  reviewers: [Håkon Xue-Lønmo]
+  notes: >-
+    Statements checked against the original scan and the existing Theorem 5 sum definition.
+    No independent review or official verification is claimed.
+limitations:
+- >-
+  The integrability of the signed theta-error kernel on (2, infinity) is an explicit
+  unproved premise of the two infinite-range conclusions. Lean's IntegrableOn requires
+  absolute integrability; totalized integrals do not replace this condition.
+- >-
+  No certified bound on B or identification with the Euler-constant/prime-series
+  formula (2.7) is proved. B in (4.20) is identified by its reciprocal-sum limit.
+- >-
+  The imported Theorem 5 Conclusions module supplies only its sum definition; none of
+  its propositions is an assumption. Its four completed reductions remain unchanged.
+- Local compilation and type/axiom audits are not an official Comparator receipt.
