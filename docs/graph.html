@@ -916,8 +916,8 @@ Stated over `ℕ` because that is what the computation ranges over — `ψ` is
 constant between consecutive integers, so the real-variable form follows from
 this one by monotonicity, and a consumer that wants it can do that step in
 Lean.
-`11723` is not a round number and not tuned here: it is where `1.11/6 + a + (5
-log x − 5)/x ≤ 1.11` first holds, with `a = 0.921292…` ...</title>
+`11723` is not a round number and not tuned here: it is the range of
+PrimeNumberTheoremAnd's check. The induction needs less: `1.11/6 ...</title>
     <a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723" target="_blank" rel="noopener">
       <rect x="596" y="462" width="208" height="46" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
       <text x="700" y="481" class="top">ChebyshevNumerics.v1</text>
@@ -4120,10 +4120,10 @@ weakest evidence: bridged
 
 psi(n) &lt;= 1.11 n for every integer n &lt;= 11723. This is the base case of the
 induction proving psi(x) &lt;= 1.11 x for all x &gt; 0: the inductive step, which
-passes from x to x/6, closes only once 5 log x - 5 &lt;= (37/10000) x, and 11723
-is where that begins. The check is a finite computation over a step function
--- eleven thousand comparisons -- rather than an argument, and is recorded
-here as a computation so that the ...</title>
+passes from x to x/6, closes once 5 log x - 5 &lt;= (37/10000) x, which holds for
+every x &gt;= 11255; 11723 is the range of PrimeNumberTheoremAnd's check and
+covers more than is needed. The check is a finite computation over a step
+function -- eleven thousand ...</title>
     <a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/ChebyshevNumerics-v1.md" target="_blank" rel="noopener">
       <rect x="28" y="28" width="208" height="46" rx="7" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
       <text x="132" y="47" class="top">ChebyshevNumerics.v1</text>
