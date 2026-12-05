@@ -1,0 +1,106 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962Theorem5.v1
+  family: RosserSchoenfeld1962Theorem5
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+project:
+  name: 'Rosser-Schoenfeld 1962: elementary reductions for Theorem 5'
+  description: Conditional deductions from Theorem 20 and Lemma 13, and assembly with a small finite upper
+    range. Every premise and conclusion uses the same real parameter B. No assertion that the input estimates
+    hold is made.
+  authors:
+  - Håkon Xue-Lønmo
+  license: Apache-2.0
+  responsible_maintainers:
+  - Håkon Xue-Lønmo
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+conclusions:
+- id: lower_bound_from_theorem20
+  declaration: RosserSchoenfeld1962Theorem5.v1.lower_bound_from_theorem20
+  challenge: RosserSchoenfeld1962Theorem5.v1.challenge_lower_bound_from_theorem20
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Theorem 20 (4.7) to Theorem 5 (3.17), restricted to 1 < x <= 10^8. The complete elementary solution
+      compiles locally; full pp.all challenge/solution types agree and the axiom audit reports only propext,
+      Classical.choice and Quot.sound. Official Comparator verification has not been requested. The hypotheses
+      occur inside the quantified pipeline statement, so no unproved imported theorem is hidden.
+  designated: pending-verification
+- id: upper_bound_from_theorem20
+  declaration: RosserSchoenfeld1962Theorem5.v1.upper_bound_from_theorem20
+  challenge: RosserSchoenfeld1962Theorem5.v1.challenge_upper_bound_from_theorem20
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Theorem 20 (4.7) to Theorem 5 (3.18), restricted to 681 <= x <= 10^8. The complete elementary
+      solution compiles locally; full pp.all challenge/solution types agree and the axiom audit reports
+      only propext, Classical.choice and Quot.sound. Official Comparator verification has not been requested.
+      The hypotheses occur inside the quantified pipeline statement, so no unproved imported theorem is
+      hidden.
+  designated: pending-verification
+- id: bounds_from_lemma13
+  declaration: RosserSchoenfeld1962Theorem5.v1.bounds_from_lemma13
+  challenge: RosserSchoenfeld1962Theorem5.v1.challenge_bounds_from_lemma13
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Lemma 13 (8.9) to both Theorem 5 bounds for x >= 10^8. The complete elementary solution compiles
+      locally; full pp.all challenge/solution types agree and the axiom audit reports only propext, Classical.choice
+      and Quot.sound. Official Comparator verification has not been requested. The hypotheses occur inside
+      the quantified pipeline statement, so no unproved imported theorem is hidden.
+  designated: pending-verification
+- id: theorem5_from_inputs
+  declaration: RosserSchoenfeld1962Theorem5.v1.theorem5_from_inputs
+  challenge: RosserSchoenfeld1962Theorem5.v1.challenge_theorem5_from_inputs
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Theorem 5 assembly, with the remaining upper interval 286 <= x < 681 explicit. The complete
+      elementary solution compiles locally; full pp.all challenge/solution types agree and the axiom audit
+      reports only propext, Classical.choice and Quot.sound. Official Comparator verification has not
+      been requested. The hypotheses occur inside the quantified pipeline statement, so no unproved imported
+      theorem is hidden.
+  designated: pending-verification
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors:
+  - J. Barkley Rosser
+  - Lowell Schoenfeld
+  type: paper
+  id: RS1962
+  location: Illinois J. Math. 6 (1962), 64-94; pp. 70, 72, 86-87; DOI 10.1215/ijm/1255631807
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Source audit, elementary Lean proofs and local validation under user direction.
+review:
+  status: self-assessed
+  reviewers:
+  - Håkon Xue-Lønmo
+  notes: Statements checked against rendered pages of the original scan. No official verification or receipt
+    is claimed.
+limitations:
+- Theorem 20, Lemma 13, and the small finite upper bound are explicit consumer-supplied hypotheses, not
+  proved here.
+- B is a shared arbitrary real parameter. Instantiating it with the Meissel-Mertens constant requires
+  a separate definition and proof of the premises for that definition.
+- The upper-range cutoff 681 is an elementary refinement of the paper's split at 16000. The original final
+  strict inequalities and domains are unchanged.
+- No external numerical certificates or additional axioms are used. Local checks are not an official Comparator
+  receipt.
