@@ -27,6 +27,12 @@ on:
 permissions:
   contents: read
   issues: write
+  # `gh pr list` reads pull requests through GraphQL, which needs this scope even on a public
+  # repository: naming any `permissions` block sets every scope not listed to `none`. Without it
+  # the pre-review listed *nothing* and then printed "No mechanical findings on any open pull
+  # request" -- a reassuring sentence about fifteen pull requests it had never seen. It was dead
+  # from the day it was added. Read, never write: this job does not comment on a pull request.
+  pull-requests: read
 
 jobs:
   report:
@@ -50,6 +56,22 @@ jobs:
         run: |
           set +e
           python3 scripts/ieantn.py check 2>&1 | tee check.txt
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          set -e
+
+      # Online, and so a step of its own rather than part of `check` above: it fetches each
+      # receipt's recorded run and confirms it really is a successful run of the verification
+      # workflow here. `check` alone is offline, and without a token it degrades to shape-only --
+      # it warns "no workflow run could be read" and then reports `ok`, so the scheduled pass has
+      # never checked the one binding that makes a receipt mean anything. `ci.yml` has always done
+      # this properly in a step of its own; this mirrors it.
+      - name: Receipt provenance
+        id: receipts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 scripts/ieantn.py check-receipts 2>&1 | tee receipts.txt
           echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
           set -e
 
@@ -92,6 +114,17 @@ jobs:
             tail -40 check.txt
             echo '```'
             echo
+            echo '## Receipt provenance'
+            echo
+            echo 'Every receipt, fetched and confirmed to cite a successful run of `verify.yml`'
+            echo 'in this repository. This is the only check that a receipt was written by the'
+            echo 'workflow rather than by hand, and it needs a token -- the offline `check` above'
+            echo 'reports `ok` on receipts it could not read.'
+            echo
+            echo '```'
+            tail -20 receipts.txt
+            echo '```'
+            echo
             echo "Full dependency report in the run log. See [docs/NODES.md](../blob/main/docs/NODES.md)"
             echo "for the node file formats and what each \`status\` means, and"
             echo "[CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for the ten kinds of change."
@@ -109,5 +142,9 @@ jobs:
 
       - name: Fail if an invariant is broken
         run: |
+          rc=0
           test "${{ steps.check.outputs.status }}" = "0" \
-            || { echo "ieantn.py check reported a failure; see the report issue"; exit 1; }
+            || { echo "ieantn.py check reported a failure"; rc=1; }
+          test "${{ steps.receipts.outputs.status }}" = "0" \
+            || { echo "ieantn.py check-receipts reported a failure"; rc=1; }
+          test "$rc" = "0" || { echo "see the report issue"; exit 1; }
