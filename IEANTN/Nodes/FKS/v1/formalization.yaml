@@ -137,17 +137,15 @@ conclusions:
       Proved as IEANTN.Bridges.FKS.rescaled_A_exceeds_printed in
       IEANTN/Bridges/FKS/ClassicalToAllX.lean, from sqrt R > 2.3593705 and a norm_num product.
       The all-x bridge calls that theorem rather than repeating the arithmetic. The core lake build
-      compiles the file. The designated kind stays numerical: there is no Comparator receipt, and
-      the paper's own check is still the citation.
+      compiles the file. Kept as the spare, because the paper's own check is what it cites.
   - id: proved-rescaling
     kind: bridged
     from: FKSRescaling.v1.rescaled_A_exceeds_printed
     bridge: IEANTN/Bridges/FKS/Rescaling.lean
     note: >-
-      The same statement, proved as FKSRescaling.v1. Not designated: that node is still none-yet,
-      and designating this bridge would replace the numerical leaf with an unverified one.
-      Designate it once the receipt exists.
-  designated: fks-rescaling-A
+      The same statement, proved as FKSRescaling.v1 and now designated: that node holds a
+      lean-comparator receipt from run 46326758001. The numerical justification above is the spare.
+  designated: proved-rescaling
 - id: rescaled_C_is_short_of_two
   declaration: FKS.v1.rescaled_C_is_short_of_two
   challenge: FKS.v1.challenge_rescaled_C_is_short_of_two
@@ -168,9 +166,9 @@ conclusions:
     from: FKSRescaling.v1.rescaled_C_is_short_of_two
     bridge: IEANTN/Bridges/FKS/Rescaling.lean
     note: >-
-      The same statement, proved as FKSRescaling.v1. Not designated, for the same reason as on
-      rescaled_A_exceeds_printed. Designate it once the receipt exists.
-  designated: fks-rescaling-C
+      The same statement, proved as FKSRescaling.v1 and now designated, as on
+      rescaled_A_exceeds_printed. The receipt is from the same run.
+  designated: proved-rescaling
 sources:
 - title: "Sharper bounds for the Chebyshev function psi(x)"
   authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
@@ -203,8 +201,9 @@ review:
 limitations:
 - >-
   The two analytic bounds rest on the cited paper; neither is proved in Lean here. The two
-  rescaling comparisons are proved in IEANTN/Bridges/FKS/ClassicalToAllX.lean and are what
-  Lemma 5.3's "we now simply verify" step is.
+  rescaling comparisons rest on FKSRescaling.v1, which holds a lean-comparator receipt. They are
+  also proved in IEANTN/Bridges/FKS/ClassicalToAllX.lean, and are what Lemma 5.3's "we now simply
+  verify" step is.
 - >-
   Numbering, settled in #52. The published version and arXiv:2204.02588v2 and v3 number the all-x bound
   Corollary 1.4 and have no Corollary 1.3. The "[8, Corollary 1.3]" that FKS2 cites is the arXiv v1

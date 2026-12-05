@@ -9,8 +9,8 @@ import IEANTN.Nodes.FKSRescaling.v1.Conclusions
 /-!
 # Bridge: `FKSRescaling.v1`'s two comparisons give `FKS.v1`'s
 
-Each pair is the same proposition. Not designated on `FKS.v1` until `FKSRescaling.v1` has a
-receipt: designating them sooner would replace a numerical leaf with an unverified one.
+Each pair is the same proposition. Both are designated on `FKS.v1`, because `FKSRescaling.v1` has
+a receipt.
 -/
 
 namespace FKS
