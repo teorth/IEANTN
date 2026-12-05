@@ -67,6 +67,7 @@ conclusions:
       its own lean-comparator receipt. This conclusion holds one too, directly, and a direct
       receipt outranks one reached through another node: the bridge is a second route to the same
       place rather than a better one. Requested in #214 as the spare for this conclusion.
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x)"
