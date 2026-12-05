@@ -378,5 +378,40 @@ class TestMergeStateIsReportedOnlyWhenItMeansSomething(unittest.TestCase):
         self.assertNotIn("DIRTY", maintenance.UNINFORMATIVE)
 
 
+class TestBehindIsReportedOnceForTheSet(unittest.TestCase):
+    """Suppressing the per-pull-request tag was right; calling it harmless was not.
+
+    The default branch's ruleset sets `strict_required_status_checks_policy`, so a behind branch
+    is refused outright -- `gh pr merge` answers "the head branch is not up to date with the base
+    branch". #337 suppressed the flag with a comment claiming the opposite, which would leave a
+    maintainer reading this file believing a blocked merge was something else.
+    """
+
+    @staticmethod
+    def _prs(*states: str) -> list[dict]:
+        return [{"number": 300 + i, "mergeStateStatus": s} for i, s in enumerate(states)]
+
+    def test_nothing_is_said_when_no_branch_is_behind(self) -> None:
+        self.assertEqual(maintenance.behind_note(self._prs("CLEAN", "DIRTY", "BLOCKED")), "")
+        self.assertEqual(maintenance.behind_note([]), "")
+
+    def test_every_behind_pull_request_is_named(self) -> None:
+        note = maintenance.behind_note(self._prs("BEHIND", "CLEAN", "BEHIND"))
+        self.assertIn("#300", note)
+        self.assertIn("#302", note)
+        self.assertNotIn("#301", note)
+        self.assertIn("2 of these", note)
+
+    def test_the_note_says_it_blocks_the_merge(self) -> None:
+        """The whole point of the correction: a reader must not think it is cosmetic."""
+        note = maintenance.behind_note(self._prs("BEHIND"))
+        self.assertIn("cannot merge", note)
+        self.assertIn("update-branch", note, "and how to clear it")
+
+    def test_the_note_warns_that_a_fork_rerun_needs_approval(self) -> None:
+        """Updating a fork's branch starts a run that sits at `action_required`."""
+        self.assertIn("approve", maintenance.behind_note(self._prs("BEHIND")))
+
+
 if __name__ == "__main__":
     unittest.main()
