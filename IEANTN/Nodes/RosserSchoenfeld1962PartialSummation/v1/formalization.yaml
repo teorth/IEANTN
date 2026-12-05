@@ -4,7 +4,7 @@ node:
   family: RosserSchoenfeld1962PartialSummation
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 project:
   name: 'Rosser-Schoenfeld 1962: prime-reciprocal partial summation'
   description: >-
@@ -32,7 +32,10 @@ conclusions:
       and an empty-prime-sum argument below 2. The complete solution compiles locally;
       full pp.all challenge/solution types agree and the axiom audit reports only
       propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: mertens_limit_from_integrable_error
   declaration: RosserSchoenfeld1962PartialSummation.v1.mertens_limit_from_integrable_error
   challenge: RosserSchoenfeld1962PartialSummation.v1.challenge_mertens_limit_from_integrable_error
@@ -47,7 +50,10 @@ conclusions:
       pp.all challenge/solution types and only the three permitted axioms. No convergence
       or integrability theorem is silently imported, and no official Comparator receipt
       is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: equation_4_20_from_mertens_limit
   declaration: RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit
   challenge: RosserSchoenfeld1962PartialSummation.v1.challenge_equation_4_20_from_mertens_limit
@@ -61,7 +67,10 @@ conclusions:
       identification of the same parameter B by the prime-reciprocal limit. The complete
       solution compiles locally, with matching full pp.all challenge/solution types and
       only the three permitted axioms. No official Comparator receipt is claimed.
-  designated: pending-verification
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 sources:
 - title: Approximate formulas for some functions of prime numbers
   authors: [J. Barkley Rosser, Lowell Schoenfeld]
