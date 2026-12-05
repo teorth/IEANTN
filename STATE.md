@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 2 |
-| `bridged` | 9 |
+| `bridged` | 10 |
 | `lean-comparator` | 93 |
 | `literature` | 61 |
 | `none-yet` | 30 |
-| `numerical` | 32 |
+| `numerical` | 31 |
 
 ## Nodes
 
@@ -114,7 +114,7 @@ adds the environment detail.
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_gt` | lean-comparator | 0 | #273 |
 | `FKS2Numerics.v1` | stub | `table6_row2_floor` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `nu_asymp_e30_le` | refuted | 0 | - |
-| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | numerical | 0 | - |
+| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | bridged | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_22_mid_range` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_23_mid_range` | numerical | 0 | - |
 | `FKS2PiFloor.v1` | active | `table6_row2_floor` | lean-comparator | 0 | #258 |
