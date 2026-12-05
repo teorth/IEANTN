@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 2 |
-| `bridged` | 6 |
+| `bridged` | 7 |
 | `lean-comparator` | 90 |
 | `literature` | 61 |
 | `none-yet` | 30 |
-| `numerical` | 35 |
+| `numerical` | 34 |
 
 ## Nodes
 
@@ -143,7 +143,7 @@ adds the environment detail.
 | `LeanCertTheta.v1` | active | `theta_rel_error_below_599` | lean-comparator | 0 | - |
 | `LeanCertTheta.v1` | active | `theta_rel_error_at_599` | lean-comparator | 0 | - |
 | `LowZeroes.v1` | stub | `sum_inv_ordinates_below_2e4` | numerical | 0 | #64 |
-| `LowZeroes.v1` | stub | `no_zeroes_below_first_ordinate` | numerical | 0 | #64 |
+| `LowZeroes.v1` | stub | `no_zeroes_below_first_ordinate` | bridged | 0 | #64 |
 | `MT.v1` | active | `zero_free_region` | literature | 2 | - |
 | `MT.v1` | active | `zero_free_region_sharpened` | literature | 2 | - |
 | `MT.v2` | active | `corollary_1` | literature | 1 | #63 |
