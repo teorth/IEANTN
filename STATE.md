@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-105 node version(s), 222 conclusion(s).  2 state nothing yet.
+106 node version(s), 223 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,7 +15,7 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 6 |
-| `lean-comparator` | 83 |
+| `lean-comparator` | 84 |
 | `literature` | 64 |
 | `none-yet` | 33 |
 | `numerical` | 34 |
@@ -47,6 +47,7 @@ adds the environment detail.
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
 | `Buthe.v3` | awaiting-solution | `lemma_3_bounds` | none-yet | 0 | #268 |
 | `Buthe.v4` | active | `theorem_2_theta` | literature | 1 | #283 |
+| `Buthe.v5` | active | `lemma_3_bounds` | lean-comparator | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_riemann_pi` | refuted | 0 | - |

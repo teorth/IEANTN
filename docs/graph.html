@@ -3080,7 +3080,7 @@ from: Platt2017.v1.rh_up_to</title>
     </a>
   </g>
 </svg></div>
-  <h3>Stands alone <span class="count">67</span></h3>
+  <h3>Stands alone <span class="count">68</span></h3>
   <p class="blurb">Nothing in the network imports these, and they import nothing. That is not a defect -- an unconditional theorem has nothing to assume -- but it is why they are not in the picture.</p>
   <ul class="alone">
     <li class="box" data-key="Buthe.v1.table_1_interval_bounds" data-kind="literature" style="--fill:#ddf4ff;--stroke:#0969da;--edge:dashed"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe-v1.md#table_1_interval_bounds" target="_blank" rel="noopener" title="Buthe.v1.table_1_interval_bounds
@@ -3115,6 +3115,18 @@ b`, `c ≤ 0 ≤ C`, then for every `x ∈ [max(a, 10⁷), b]`,
 A(a) log x / √x`
 and the matching lower bound with `c` in place of `C`.
 ...">Buthe.v3.lemma_3_bounds</a></li>
+    <li class="box" data-key="Buthe.v5.lemma_3_bounds" data-kind="lean-comparator" style="--fill:#dafbe1;--stroke:#1a7f37;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe-v5.md#lemma_3_bounds" target="_blank" rel="noopener" title="Buthe.v5.lemma_3_bounds
+evidence: verified
+imports: none
+
+Lemma 3, the two-sided estimate, with the sign of `A` from (6.17) and `8` in
+place of `5`.
+If `c ≤ (x − θ(x))/√x ≤ C` for every `x ∈ [a, b]`, with `b &gt; 10⁷`, `12 &lt; a &lt;
+b`, `c ≤ 0 ≤ C`, then for every `x ∈ [max(a, 10⁷), b]`,
+`(li(x) − π(x)) / (√x / log x) ≤ (x − θ(x))/√x + (2C / log x)(1 + 8 / log x) −
+A(a) log x / √x`
+and the matching lower bound with `c` in place of `C`. It imports nothing,
+since every input ...">Buthe.v5.lemma_3_bounds</a></li>
     <li class="box" data-key="Buthe2016.v1.theorem_1_table1" data-kind="numerical" style="--fill:#fff8c5;--stroke:#9a6700;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016-v1.md#theorem_1_table1" target="_blank" rel="noopener" title="Buthe2016.v1.theorem_1_table1
 evidence: computation
 imports: none
@@ -5119,7 +5131,7 @@ riemannZeta_1 divided by s - 1, ...</title>
     </a>
   </g>
 </svg></div>
-  <h3>Stands alone <span class="count">24</span></h3>
+  <h3>Stands alone <span class="count">25</span></h3>
   <p class="blurb">Nothing in the network imports these, and they import nothing. That is not a defect -- an unconditional theorem has nothing to assume -- but it is why they are not in the picture.</p>
   <ul class="alone">
     <li class="box" data-key="Brown1967.v1" data-kind="none-yet" style="--fill:#ffebe9;--stroke:#cf222e;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Brown1967-v1.md" target="_blank" rel="noopener" title="Brown1967.v1
@@ -5141,6 +5153,16 @@ log x / sqrt x rather than + A log x / sqrt x. The paper prints the plus sign;
 the partial-summation identity its own proof rests on, (6.17), gives the minus
 sign, and since A is negative wherever Buthe evaluates it the printed upper
 bound is stronger than the ...">Buthe.v3</a></li>
+    <li class="box" data-key="Buthe.v5" data-kind="lean-comparator" style="--fill:#dafbe1;--stroke:#1a7f37;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe-v5.md" target="_blank" rel="noopener" title="Buthe.v5
+weakest evidence: verified
+1 conclusion(s)
+
+The two-sided estimate of Jan Buthe's Lemma 3, carrying a bound on x -
+theta(x) to one on li(x) - pi(x). It differs from Buthe.v3 only in the factor
+1 + 8/log x, where Buthe.v3 and the paper have 1 + 5/log x. The paper takes
+its 5 from (6.14), which is false as printed. With 8 in place of 5, (6.14)
+holds for all 12 &lt;= a &lt;= x with x &gt;= 10^7, and the paper's argument goes
+through. It imports nothing, because every ...">Buthe.v5</a></li>
     <li class="box" data-key="Buthe2016.v2" data-kind="asserted" style="--fill:#fff1e5;--stroke:#bc4c00;--edge:solid"><a href="https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016-v2.md" target="_blank" rel="noopener" title="Buthe2016.v2
 weakest evidence: asserted
 1 conclusion(s)
