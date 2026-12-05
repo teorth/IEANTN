@@ -1,0 +1,17 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962MertensConstant.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962MertensConstant.v1.challenge_correction_summable",
+    "RosserSchoenfeld1962MertensConstant.v1.challenge_euler_lower_bound",
+    "RosserSchoenfeld1962MertensConstant.v1.challenge_series_truncation_lower",
+    "RosserSchoenfeld1962MertensConstant.v1.challenge_series_constant_gt",
+    "RosserSchoenfeld1962MertensConstant.v1.challenge_lower_bound_from_series_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
