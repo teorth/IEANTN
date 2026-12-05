@@ -92,6 +92,7 @@ LITERATURE = """
   justifications:
     - id: paper
       kind: literature
+      note: "a fixture, standing in for the reasoning a real justification carries"
   designated: paper
 """
 
@@ -105,6 +106,7 @@ IMPORTING = """
   justifications:
     - id: unjustified
       kind: none-yet
+      note: "a fixture, standing in for the reasoning a real justification carries"
   designated: unjustified
 """
 
@@ -120,6 +122,7 @@ def bridged(source: str) -> str:
         "      kind: bridged\n"
         f"      from: {source}\n"
         "      bridge: IEANTN/Bridges/a.lean\n"
+        '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
         "  designated: bridge\n"
     )
 
@@ -137,6 +140,7 @@ def bridged_from(sources: list[str]) -> str:
         "      from:\n"
         f"{listed}"
         "      bridge: IEANTN/Bridges/a.lean\n"
+        '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
         "  designated: bridge\n"
     )
 
@@ -152,6 +156,7 @@ def importing(source_node: str) -> str:
         "  justifications:\n"
         "    - id: u\n"
         "      kind: none-yet\n"
+        '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
         "  designated: u\n"
     )
 
@@ -373,6 +378,7 @@ class TestGraphChecks(FixtureRepo):
                 "      kind: bridged\n"
                 "      from: A.v1.main\n"
                 "      bridge: IEANTN/Bridges/a.lean\n"
+                '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
                 "  designated: paper\n",
             ),
         )
@@ -1041,7 +1047,9 @@ class TestTracedStatus(FixtureRepo):
     def test_traced_needs_somewhere_for_the_tracing_to_live(self) -> None:
         """The note is the only place the named inputs can be, so a justification is required."""
         self.write_node("A.v1", LITERATURE.replace(
-            "  justifications:\n    - id: paper\n      kind: literature\n  designated: paper",
+            "  justifications:\n    - id: paper\n      kind: literature\n"
+            '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
+            "  designated: paper",
             "  imports_status: traced\n  justifications: []\n  designated: paper"))
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
@@ -1719,6 +1727,7 @@ class TestGeneratedLeanIsNotInjectable(FixtureRepo):
             "  justifications:\n"
             "    - id: paper\n"
             "      kind: literature\n"
+            '      note: "a fixture, standing in for the reasoning a real justification carries"\n'
             "  designated: paper\n"
         ))
         printed = io.StringIO()
@@ -1914,6 +1923,7 @@ class TestInactiveNodes(FixtureRepo):
   justifications:
     - id: paper
       kind: literature
+      note: "a fixture, standing in for the reasoning a real justification carries"
   designated: paper
 - id: later
   declaration: {node}.later
@@ -1924,6 +1934,7 @@ class TestInactiveNodes(FixtureRepo):
   justifications:
     - id: paper
       kind: literature
+      note: "a fixture, standing in for the reasoning a real justification carries"
   designated: paper
 """)
         self.assertTrue(ieantn.deactivate(["A.v1"], "Parked."))
@@ -3144,6 +3155,7 @@ REFUTED = """
   justifications:
     - id: paper
       kind: literature
+      note: "a fixture, standing in for the reasoning a real justification carries"
   designated: paper
   refuted:
     issue: 260

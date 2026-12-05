@@ -53,6 +53,12 @@ def psi_error_b23 : Prop :=
 
 > Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/42554427084
 
+**Justification `from-schoenfeld1976`** — bridged
+  
+  Bridged from Schoenfeld1976Numerics.v1.psi_error_b23 via `IEANTN/Bridges/RosserSchoenfeld/FromSchoenfeld1976.lean`.
+
+> The same statement with a smaller coefficient. Schoenfeld's 1976 table row gives 0.00020171 where Rosser-Schoenfeld 1975 gives 0.00020211, at the same finite RH height 1894438.5122 and the same threshold exp(23), so the implication is the coefficient comparison and nothing else. NOT DESIGNATED, and not because the premise is weak -- Schoenfeld1976Numerics.v1 holds its own lean-comparator receipt. This conclusion holds one too, directly, and a direct receipt outranks one reached through another node: the bridge is a second route to the same place rather than a better one. Requested in #214 as the spare for this conclusion.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
