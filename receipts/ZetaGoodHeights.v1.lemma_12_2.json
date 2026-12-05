@@ -1,0 +1,41 @@
+{
+  "challenge": "ZetaGoodHeights.v1.challenge_lemma_12_2",
+  "conclusion": "ZetaGoodHeights.v1.lemma_12_2",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "5962c1bc3ff48a2cd31258074a5bb0c9cf1ec338"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T04:57:15Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47479867726"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [
+      {
+        "name": "RiemannStieltjes",
+        "rev": "8a936560784ebf946f6ab98c7f23d27a6cf39fd6",
+        "url": "https://github.com/Garald1/RiemannStieltjes.git"
+      },
+      {
+        "name": "WeilExplicitFormula",
+        "rev": "73bf461039578a0a089164c99fd8445e8d28b24e",
+        "url": "https://github.com/Garald1/WeilExplicitFormula.git"
+      }
+    ],
+    "project": "Solutions/ZetaGoodHeights.v1"
+  },
+  "statement": {
+    "ZetaGoodHeights.v1.lemma_12_2": "d3e3e47dd5157d16727a854d62a26becc35352d6514566784d267c5b6e24b584",
+    "ZetaLogDeriv.v1.logDeriv_functional_equation": "d8fdd0ed83c200d19ee197abe94d3c28b07a57378676bfece5a428e811820293"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

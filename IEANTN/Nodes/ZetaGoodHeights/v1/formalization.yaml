@@ -10,7 +10,7 @@ node:
   family: ZetaGoodHeights
   version: v1
   kind: standard
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Zeroes of zeta near a given height, and heights where zeta'/zeta is under control"
@@ -46,11 +46,10 @@ conclusions:
       N(T+2) - N(T-1)). Their proof: Jensen's inequality (their Lemma 6.1) applied to xi(s) on the disc
       with centre 2 + i(T + 1/2) and radius 11/6, with r = 7/4. The planned Lean proof applies it on the
       same disc to (s - 1) zeta(s), Mathlib's riemannZeta_1, so that no estimate for Gamma is needed.
-  designated: montgomery-vaughan
-  progress:
-    solution: Solutions/ZetaGoodHeights.v1/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47479867726'
+  designated: comparator
 - id: lemma_12_2
   declaration: ZetaGoodHeights.v1.lemma_12_2
   challenge: ZetaGoodHeights.v1.challenge_lemma_12_2
@@ -75,12 +74,11 @@ conclusions:
       1 <= sigma <= 5/2, proved in the pinned Riemann-Stieltjes library (so GammaAsymptotics.v1 is
       not imported). The finiteness of the zeroes in compact sets, for this and for theorem_10_13,
       is Mathlib's IsCompact.inter_riemannZetaZeros_finite, so ZetaZeroes.v1 is not imported.
-  designated: montgomery-vaughan
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47479867726'
+  designated: comparator
 
-  progress:
-    solution: Solutions/ZetaGoodHeights.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Multiplicative Number Theory I: Classical Theory"
   authors: ["Hugh L. Montgomery", "Robert C. Vaughan"]
