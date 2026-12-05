@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-114 node version(s), 251 conclusion(s).  2 state nothing yet.
+116 node version(s), 254 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 10 |
-| `lean-comparator` | 120 |
-| `literature` | 58 |
+| `lean-comparator` | 121 |
+| `literature` | 59 |
 | `none-yet` | 30 |
-| `numerical` | 31 |
+| `numerical` | 32 |
 
 ## Nodes
 
@@ -131,6 +131,9 @@ adds the environment detail.
 | `Goldbach.v1` | active | `odd_up_to_ramare_saouter` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_1_1325e26` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_kadiri_lumley` | lean-comparator | 4 | - |
+| `HelfgottPlatt2013.v1` | stub | `proth_ladders` | numerical | 0 | - |
+| `HelfgottPlatt2013.v1` | stub | `odd_up_to_8_875e30` | literature | 2 | - |
+| `HelfgottPlatt2013.v2` | active | `odd_up_to_8_875e30` | lean-comparator | 2 | - |
 | `Hiary2016.v1` | stub | `zeta_half_line_bound` | literature | 0 | - |
 | `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
@@ -316,6 +319,7 @@ downstream.
 | `KLN.v1.subconvexity_bound` | 5 |
 | `ZeroCount.v1.rvm_error_bound` | 4 |
 | `Platt2017.v1.rh_up_to` | 4 |
+| `OliveiraESilva2014.v1.even_up_to_4e18` | 4 |
 | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` | 4 |
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.proposition_13` | 4 |
@@ -344,10 +348,10 @@ downstream.
 | `RosserSchoenfeld1962.v4.equation_3_36` | 2 |
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
-| `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
 | `LeanCertTheta.v1.theta_rel_error_below_599` | 2 |
 | `LeanCertTheta.v1.theta_rel_error_at_599` | 2 |
 | `KLN.v1.zero_density` | 2 |
+| `HelfgottPlatt2013.v1.proth_ladders` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 2 |
 | `FKSNumerics.v1.psi_classical_above_e200000` | 2 |
