@@ -1,0 +1,15 @@
+{
+  "challenge_module": "IEANTN.Nodes.Patel2020.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Patel2020.v1.challenge_zeta_one_bound",
+    "Patel2020.v1.challenge_cheng_graham_lemma_2",
+    "Patel2020.v1.challenge_cheng_graham_lemma_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
