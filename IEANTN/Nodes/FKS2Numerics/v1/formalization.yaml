@@ -133,10 +133,10 @@ conclusions:
     from: FKS2ThetaFloor.v1.theta_asymp_ge_one_below_e30
     bridge: IEANTN/Bridges/FKS2Numerics/ThetaFloor.lean
     note: >-
-      The same statement, proved as FKS2ThetaFloor.v1. Not designated: that node is still
-      none-yet, and designating this bridge would replace the numerical leaf with an unverified
-      one. Designate it once the receipt exists.
-  designated: fks2-small-range-computation
+      The same statement, proved as FKS2ThetaFloor.v1 and now designated: that node holds a
+      lean-comparator receipt from run 44987695107. The `numerical` justification is retained above as the
+      spare, because it is what the paper actually did. Issue #314 asked for this promotion.
+  designated: proved-floor
 - id: corollary_22_mid_range
   declaration: FKS2Numerics.v1.corollary_22_mid_range
   challenge: FKS2Numerics.v1.challenge_corollary_22_mid_range
@@ -212,12 +212,13 @@ review:
     two agree on every constant; see docs/SOURCES.md.
 limitations:
 - >-
-  A finite computation asserted on the paper's authority. Nothing here is proved in Lean, and the check
-  has not been re-run.
+  A finite computation asserted on the paper's authority. Apart from `theta_asymp_ge_one_below_e30`
+  (next item), the designated justifications here are not proved in Lean, and the checks have not been
+  re-run.
 - >-
   `theta_asymp_ge_one_below_e30` is not a finite check at all: it quantifies over [2, e^30] and is
-  provable outright, only its endpoint evaluation being numerical. Asserting it is weaker than the node's
-  other four claims deserve to be read as, and it should be promoted to a proof.
+  provable outright, only its endpoint evaluation being numerical. It has been promoted: its designated
+  justification is the bridge from FKS2ThetaFloor.v1, which holds a lean-comparator receipt.
 - >-
   Only Table 6's row 2 is stated, because it is the only floor a stated FKS2.v1 conclusion consumes. The
   paper's other rows, and its Table 7, have their own; upstream states ten and twenty-five respectively.
