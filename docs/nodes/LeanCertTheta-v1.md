@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | computation |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -47,14 +47,19 @@ def theta_rel_error_below_599 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/LeanCertTheta/v1/Conclusions.lean#L78) |
 | Solution | [`Solutions/LeanCertTheta.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/LeanCertTheta.v1) |
 | Builds on | [`leancert`](https://github.com/alerad/leancert/tree/9c4bde501499fb50ec22d08d072cb47019f9dbe5) `9c4bde501` |
-| Evidence | computation (`numerical`) |
+| Receipt | [`LeanCertTheta.v1.theta_rel_error_below_599.json`](https://github.com/teorth/IEANTN/blob/main/receipts/LeanCertTheta.v1.theta_rel_error_below_599.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
 
-**Justification `pnt-plus-native-decide`** — **designated** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 500, `allThetaChecks_3_599`
+**Justification `pnt-plus-native-decide`** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 500, `allThetaChecks_3_599`
 
 > Verified by computation, not by proof. PrimeNumberTheoremAnd evaluates LeanCert's checkAllThetaRelErrorReal 3 599 (768/1000) 20 with native_decide, and carries each integer's check to the reals of its cell with LeanCert.CertifiedBounds.Chebyshev.abs_theta_sub_le_mul_of_checkThetaRelErrorReal. That is Lean.ofReduceBool, which Comparator does not admit, so the computation is named here as a node rather than left inside the surrounding argument, where it would make the whole of that argument unverifiable. Solutions/LeanCertTheta.v1 now proves the same check with decide +kernel, against the same pinned LeanCert at the same tolerance and Taylor depth. Until that solution is verified this justification is what the conclusion rests on, and the node is awaiting-verification. 0.768 is a certified tolerance and not the truth: the supremum of E_theta on [3, 599) is 0.641648..., approached as x -> 5-. The slack cannot be spent, because 0.768 was chosen to sit under 1 - log 2 / 3 = 0.768951..., the exact supremum on the [2, 3) cell this conclusion excludes, with 0.00095 to spare; a consumer assembling the [2, 599) bound takes the larger of the two. No sharper citation is available. BKLNW's finest small-range table (Table 13) begins at x = 1, where theta(x) = 0 and so the relative error is exactly 1, which pins its first row at D_0 = 1.00000 over [1, 10^5) -- see BKLNW.v1.theta_error_le_one's note. Nothing in the literature bounds E_theta on [2, 599) below 1, so the computation is not avoidable by reading a paper.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367
 
 ### `theta_rel_error_at_599`
 
@@ -80,14 +85,19 @@ def theta_rel_error_at_599 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/LeanCertTheta/v1/Conclusions.lean#L90) |
 | Solution | [`Solutions/LeanCertTheta.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/LeanCertTheta.v1) |
 | Builds on | [`leancert`](https://github.com/alerad/leancert/tree/9c4bde501499fb50ec22d08d072cb47019f9dbe5) `9c4bde501` |
-| Evidence | computation (`numerical`) |
+| Receipt | [`LeanCertTheta.v1.theta_rel_error_at_599.json`](https://github.com/teorth/IEANTN/blob/main/receipts/LeanCertTheta.v1.theta_rel_error_at_599.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
 
-**Justification `pnt-plus-native-decide-599`** — **designated** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 505, `thetaCheck599`
+**Justification `pnt-plus-native-decide-599`** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 505, `thetaCheck599`
 
 > Verified by computation, not by proof: LeanCert's checkThetaRelErrorReal 599 (65/1000) 20, evaluated by native_decide. Separate from the conclusion above, and not merged into it, because the two constants are an order of magnitude apart and come from two separate runs of the engine. One point rather than a range, because 599 is the left endpoint of the next piece of PrimeNumberTheoremAnd's bound and the theorem that piece rests on -- Buethe's Theorem 2(b), which this network states as Buthe2016.v1.theorem_2_theta -- is stated for x > 599 strictly. So the endpoint has to be supplied on its own. The margin is thin and must not be rounded away: the consumer needs E_theta(599) <= (log 599)^2 / (8 pi sqrt 599) = 0.0664910..., and 0.065 clears that by 0.0015. The thin margin suggested this would be the harder of the two to replace with a kernel proof. It was not: the checker certifies whatever tolerance it is invoked with, and Solutions/LeanCertTheta.v1 discharges both with decide +kernel at almost the same cost -- 33 s here against 34 s for the range.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367
 
 ## Limitations
 

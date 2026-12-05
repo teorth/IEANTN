@@ -59,7 +59,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`KadiriLumley.v1`](KadiriLumley-v1.md) | paper | 3 | cited |
 | [`Lcm.v1`](Lcm-v1.md) | paper | 1 | verified, stale |
 | [`Lcm.v2`](Lcm-v2.md) | pipeline | 1 | verified, stale |
-| [`LeanCertTheta.v1`](LeanCertTheta-v1.md) | computation | 2 | computation |
+| [`LeanCertTheta.v1`](LeanCertTheta-v1.md) | computation | 2 | verified |
 | [`LowZeroes.v1`](LowZeroes-v1.md) | computation | 2 | computation |
 | [`MT.v1`](MT-v1.md) | paper | 2 | cited |
 | [`MT.v2`](MT-v2.md) | paper | 1 | cited |

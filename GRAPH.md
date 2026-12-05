@@ -108,7 +108,7 @@ graph LR
   NKadiriLumley_2e_v1["<b>KadiriLumley.v1</b><br/>3 claims<br/><i>weakest: cited</i>"]
   NLcm_2e_v1["<b>Lcm.v1</b><br/>1 claim<br/><i>weakest: verified, stale</i>"]
   NLcm_2e_v2["<b>Lcm.v2</b><br/>1 claim<br/><i>weakest: verified, stale</i>"]
-  NLeanCertTheta_2e_v1["<b>LeanCertTheta.v1</b><br/>2 claims<br/><i>weakest: computation</i>"]
+  NLeanCertTheta_2e_v1["<b>LeanCertTheta.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NLowZeroes_2e_v1["<b>LowZeroes.v1</b><br/>2 claims<br/><i>weakest: computation</i>"]
   NMT_2e_v1["<b>MT.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NMT_2e_v2["<b>MT.v2</b><br/>1 claim<br/><i>weakest: cited</i>"]
@@ -300,10 +300,10 @@ graph LR
   class NBrown1967_2e_v1,NButhe_2e_v3,NChengGraham2004_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
   class NButhe2016_2e_v2,NWedeniwski_2e_v1 asserted;
   class NBKLNW_2e_v1,NBKLNW_2e_v2,NButhe_2e_v4,NDudekPlatt_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NHiary2016_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPatel2020_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSaouter1998_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NZeroCount_2e_v1,NZetaHadamard_2e_v1 literature;
-  class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLeanCertTheta_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
+  class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
   class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
-  class NButheNumerics_2e_v2,NButheNumerics_2e_v3,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSRescaling_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NSaouter1998_2e_v2,NSchoenfeld1976Numerics_2e_v1,NTruncatedPerron_2e_v1,NZeroCountOpen_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroes_2e_v1 lean_2d_comparator;
+  class NButheNumerics_2e_v2,NButheNumerics_2e_v3,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlattNumerics_2e_v4,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSRescaling_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NLeanCertTheta_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NSaouter1998_2e_v2,NSchoenfeld1976Numerics_2e_v1,NTruncatedPerron_2e_v1,NZeroCountOpen_2e_v1,NZetaLogDeriv_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
   click NBKLNW_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v2.md" _blank
   click NBKLNWNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNWNumerics-v1.md" _blank
@@ -591,8 +591,8 @@ A line is one claim, indented under whatever assumes it.
 - [`DudekPlatt.v2.ramanujan_inequality_3915`](docs/nodes/DudekPlatt-v2.md#ramanujan_inequality_3915) — verified
   - [`DudekPlatt.v3.criterion`](docs/nodes/DudekPlatt-v3.md#criterion) — verified, stale
   - [`DudekPlattNumerics.v2.pi_lower_pnt`](docs/nodes/DudekPlattNumerics-v2.md#pi_lower_pnt) — computation
-    - [`LeanCertTheta.v1.theta_rel_error_below_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_below_599) — computation
-    - [`LeanCertTheta.v1.theta_rel_error_at_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_at_599) — computation
+    - [`LeanCertTheta.v1.theta_rel_error_below_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_below_599) — verified
+    - [`LeanCertTheta.v1.theta_rel_error_at_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_at_599) — verified
     - [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) — cited
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
     - [`BKLNW.v1.thm_1b_table`](docs/nodes/BKLNW-v1.md#thm_1b_table) — cited — *sources not traced*
@@ -615,8 +615,8 @@ A line is one claim, indented under whatever assumes it.
       - [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) — computation
       - [`FKS2.v2.proposition_13`](docs/nodes/FKS2-v2.md#proposition_13) — verified, stale
   - [`DudekPlattNumerics.v2.pi_upper_pnt`](docs/nodes/DudekPlattNumerics-v2.md#pi_upper_pnt) — computation
-    - [`LeanCertTheta.v1.theta_rel_error_below_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_below_599) — computation *(above)*
-    - [`LeanCertTheta.v1.theta_rel_error_at_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_at_599) — computation *(above)*
+    - [`LeanCertTheta.v1.theta_rel_error_below_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_below_599) — verified *(above)*
+    - [`LeanCertTheta.v1.theta_rel_error_at_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_at_599) — verified *(above)*
     - [`Buthe2016.v1.theorem_2_theta`](docs/nodes/Buthe2016-v1.md#theorem_2_theta) — cited *(above)*
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
     - [`BKLNW.v1.thm_1b_table`](docs/nodes/BKLNW-v1.md#thm_1b_table) — cited *(above)* — *sources not traced*
@@ -1043,8 +1043,6 @@ rather than maintained.
 | [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) | cited | 2 | known, not all drawable |
 | [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) | computation | 2 | none |
 | [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) | cited | 2 | traced |
-| [`LeanCertTheta.v1.theta_rel_error_at_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_at_599) | computation | 2 | none |
-| [`LeanCertTheta.v1.theta_rel_error_below_599`](docs/nodes/LeanCertTheta-v1.md#theta_rel_error_below_599) | computation | 2 | none |
 | [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) | computation | 2 | none |
 | [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) | cited | 2 | known, not all drawable |
 | [`PlattZeroSum.v1.inv_ordinate_sum_le`](docs/nodes/PlattZeroSum-v1.md#inv_ordinate_sum_le) | cited | 2 | none |
