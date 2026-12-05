@@ -9,7 +9,7 @@ node:
   family: Buthe
   version: v5
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe's Lemma 3 with a corrected integral bound"
@@ -48,7 +48,10 @@ conclusions:
       of 1/u^2 over seven intervals of u = log t give at most 34.661, against G(e^16) = 34.933. The
       identity (6.17) comes from Mathlib's
       Chebyshev.primeCounting_eq_theta_div_log_add_integral.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47451789586'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
