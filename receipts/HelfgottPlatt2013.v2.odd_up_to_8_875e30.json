@@ -1,0 +1,31 @@
+{
+  "challenge": "HelfgottPlatt2013.v2.challenge_odd_up_to_8_875e30",
+  "conclusion": "HelfgottPlatt2013.v2.odd_up_to_8_875e30",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "6d29cd4ae1d71cc7c6b51dd87ae9f855e8ef9207"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T17:31:16Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47544823649"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/HelfgottPlatt2013.v2"
+  },
+  "statement": {
+    "HelfgottPlatt2013.v1.proth_ladders": "cb743261855328119518bc350546c464911b22af1157d6049478707a9904b93f",
+    "HelfgottPlatt2013.v2.odd_up_to_8_875e30": "c3e2d0c5aa237c69a315a735e163673a285ad27d901093ff3a4c8acee330f544",
+    "OliveiraESilva2014.v1.even_up_to_4e18": "e5728da5a26ab582bbf9818708868a140d2f511cbaab6db69c4f43826a8bb214"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

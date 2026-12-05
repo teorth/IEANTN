@@ -54,6 +54,8 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | verified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
+| [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | cited |
+| [`HelfgottPlatt2013.v2`](HelfgottPlatt2013-v2.md) | paper | 1 | verified |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | cited |
 | [`KLN.v1`](KLN-v1.md) | paper | 2 | cited |
 | [`Kadiri2005.v1`](Kadiri2005-v1.md) | paper | 1 | cited |
@@ -66,7 +68,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`MT.v2`](MT-v2.md) | paper | 1 | cited |
 | [`MTY.v1`](MTY-v1.md) | paper | 3 | cited |
 | [`OliveiraESilva2014.v1`](OliveiraESilva2014-v1.md) | computation | 1 | computation |
-| [`Patel2020.v1`](Patel2020-v1.md) | paper | 3 | cited |
+| [`Patel2020.v1`](Patel2020-v1.md) | paper | 3 | verified |
 | [`Platt2015.v1`](Platt2015-v1.md) | computation | 1 | computation |
 | [`Platt2017.v1`](Platt2017-v1.md) | computation | 1 | computation |
 | [`PlattTrudgian.v1`](PlattTrudgian-v1.md) | computation | 2 | cited |
@@ -86,6 +88,12 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RosserSchoenfeld1962.v6`](RosserSchoenfeld1962-v6.md) | paper | 1 | verified |
 | [`RosserSchoenfeld1962.v7`](RosserSchoenfeld1962-v7.md) | paper | 1 | verified |
 | [`RosserSchoenfeld1962.v8`](RosserSchoenfeld1962-v8.md) | paper | 1 | verified |
+| [`RosserSchoenfeld1962Lemma9.v1`](RosserSchoenfeld1962Lemma9-v1.md) | paper | 4 | verified |
+| [`RosserSchoenfeld1962MertensConstant.v1`](RosserSchoenfeld1962MertensConstant-v1.md) | pipeline | 5 | verified |
+| [`RosserSchoenfeld1962MertensLimit.v1`](RosserSchoenfeld1962MertensLimit-v1.md) | standard | 4 | verified |
+| [`RosserSchoenfeld1962PartialSummation.v1`](RosserSchoenfeld1962PartialSummation-v1.md) | pipeline | 3 | verified |
+| [`RosserSchoenfeld1962Theorem5.v1`](RosserSchoenfeld1962Theorem5-v1.md) | pipeline | 4 | verified |
+| [`RosserSchoenfeld1962Theorem5Finite.v1`](RosserSchoenfeld1962Theorem5Finite-v1.md) | pipeline | 4 | verified |
 | [`RosserYoheSchoenfeld.v1`](RosserYoheSchoenfeld-v1.md) | computation | 1 | computation |
 | [`Saouter1998.v1`](Saouter1998-v1.md) | paper | 2 | cited |
 | [`Saouter1998.v2`](Saouter1998-v2.md) | paper | 1 | verified |

@@ -258,7 +258,7 @@ def failing_run_id(rollup: list[dict]) -> str | None:
 
 
 def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6,
-          rounds: int = 8, pause: float = 25.0) -> int:
+          rounds: int = 8, pause: float = 25.0, serial: bool = False) -> int:
     """Update, re-check and merge each pull request in turn. Returns a process exit code.
 
     Without `--execute` nothing is merged and nothing is pushed: it reports what each pull
@@ -270,6 +270,16 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
     failed: list[int] = []
     merged: list[int] = []
     awaiting: list[int] = []
+
+    # Only when there is more than one: a single pull request cannot be batched with
+    # anything, and asking GitHub about it twice to discover that is two wasted calls.
+    if execute and not serial and len(numbers) > 1:
+        facts = {number: pull_request(shell, number) for number in numbers}
+        advice = batching_advice(shell, [number for number in numbers
+                                         if facts[number].get("state") == "OPEN"], facts)
+        if advice is not None:
+            print(advice)
+            return 1
 
     for number in numbers:
         facts = pull_request(shell, number)
@@ -398,6 +408,115 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
         if failed:
             print(f"did not merge: {failed}")
     return 1 if failed or awaiting else 0
+
+
+# ------------------------------------------------------------------------------------ batching
+
+
+def pairwise_conflicts(shell: Shell, numbers: list[int]) -> list[tuple[int, int, list[str]]]:
+    """Which pairs among `numbers` cannot be merged together. Needs no worktree.
+
+    `git merge-tree --write-tree` performs a full three-way merge inside the object database:
+    it writes no working-tree file and does not touch the index, so unlike `compose` this is
+    safe to run from the main checkout -- which is where `queue` lives. Exit status 1 means the
+    pair conflicts, and the output names the paths: an object id on the first line, then the
+    conflicted files, then a blank line and git's own commentary, which is not a path.
+
+    Pairs rather than one running merge, because the pair is the useful answer. A running merge
+    blames whichever branch happened to be second; the pair names both authors whose edits
+    actually collide, which is who has to be told.
+
+    Each head must already be fetched to a local `pr<n>` ref -- `fetch_heads` does that.
+    """
+    conflicts: list[tuple[int, int, list[str]]] = []
+    for index, left in enumerate(numbers):
+        for right in numbers[index + 1:]:
+            code, out, _ = shell.git("merge-tree", "--write-tree", "--name-only",
+                                     f"pr{left}", f"pr{right}")
+            if code == 0:
+                continue
+            paths: list[str] = []
+            for line in out.splitlines()[1:]:
+                if not line.strip():
+                    break
+                paths.append(line.strip())
+            conflicts.append((left, right, paths))
+    return conflicts
+
+
+def batching_advice(shell: Shell, numbers: list[int], facts: dict[int, dict]) -> str | None:
+    """The cheaper route, when the fork pull requests in a round compose. `None` when they do not.
+
+    `main` carries a ruleset with `strict_required_status_checks_policy`, so a pull request that
+    falls behind cannot be merged until its branch is updated -- and updating a *fork's* branch
+    starts a run that may sit at `action_required` until a maintainer approves it. Merging
+    serially puts every later pull request behind the one that just landed, so a round of n fork
+    pull requests costs up to n approvals, and each one is invalidated by the next merge.
+
+    That is not a scheduling detail, it is the whole cost of a merge round. #321 and #328 each
+    paid it four and three times over -- `git log` on the branch that finally carried them shows
+    one `Merge branch 'main' into ...` commit per wasted approval.
+
+    A branch in *this* repository is not gated at all, so when the pull requests compose,
+    carrying them on one branch costs one run and no approvals. This says so before the loop
+    spends the first one.
+
+    Whether GitHub re-gates a particular fork is not readable from here -- it depends on an
+    approved-contributor set the API does not expose, and it has gone both ways in this
+    repository -- so the wording claims a possible cost, not a certain one. The recommendation
+    does not depend on which way it goes: one run is cheaper than n even when none are gated.
+    """
+    forks = [number for number in numbers if facts.get(number, {}).get("isCrossRepository")]
+    if len(forks) < 2:
+        return None
+    fetched = fetch_heads(shell, forks)
+    if len(fetched) < 2:
+        return None
+
+    clashes = pairwise_conflicts(shell, fetched)
+    incompatible = {pair for left, right, _ in clashes for pair in ((left, right), (right, left))}
+
+    # Greedy, in the order given, rather than dropping both sides of every clash: #328 clashes
+    # only with #322, and throwing it out too would serialize a pull request that composes with
+    # everything else in the round. Greedy keeps the argument order meaningful -- the earlier
+    # pull request wins a clash -- so a maintainer who wants the other one batched reorders
+    # the arguments, instead of having to guess at a tie-break rule.
+    batch: list[int] = []
+    dropped: list[int] = []
+    for number in fetched:
+        if any((number, chosen) in incompatible for chosen in batch):
+            dropped.append(number)
+        else:
+            batch.append(number)
+    if len(batch) < 2:
+        return None
+
+    names = " ".join(str(number) for number in batch)
+    lines = [
+        f"These compose, and they are from forks: {batch}.",
+        "",
+        f"Merging them one at a time puts each later one behind the merge before it, and "
+        f"updating a fork's branch can start a run that waits for your approval -- it did for "
+        f"both #321 and #328. So this round may cost up to {len(batch)} approvals, each "
+        f"invalidated by the next merge. A branch in this repository is not gated, and carries "
+        f"all {len(batch)} for one run and no approvals:",
+        "",
+        "  git worktree add ../wt origin/main",
+        f"  python scripts/triage.py integrate --worktree ../wt --push "
+        f"--branch batch/{'-'.join(str(number) for number in batch)} {names}",
+        "",
+        "Then open one pull request from that branch and merge it with a merge commit, which "
+        "badges every one of them Merged. Pass --serial to queue them one at a time anyway.",
+    ]
+    for left, right, paths in clashes:
+        held_back = right if right in dropped else left
+        lines.append("")
+        lines.append(f"#{left} and #{right} do not compose"
+                     + (f", in {', '.join(paths)}" if paths else "")
+                     + f", so #{held_back} is not in that branch. One of them has to land "
+                     "first, and the conflict is in their content, not in a generated file: "
+                     "no tool resolves it.")
+    return "\n".join(lines)
 
 
 # ------------------------------------------------------------------------------------ worktree
@@ -638,6 +757,8 @@ def main(argv: list[str] | None = None) -> int:
     queued = sub.add_parser("queue", help="update, re-check and merge each in turn")
     queued.add_argument("numbers", nargs="+", type=int)
     queued.add_argument("--execute", action="store_true", help="actually merge")
+    queued.add_argument("--serial", action="store_true",
+                        help="merge one at a time even when they would batch")
 
     joined = sub.add_parser("integrate", help="merge several onto one branch")
     joined.add_argument("numbers", nargs="+", type=int)
@@ -654,7 +775,7 @@ def main(argv: list[str] | None = None) -> int:
     here = Shell(root)
 
     if args.command == "queue":
-        return queue(here, args.numbers, args.execute)
+        return queue(here, args.numbers, args.execute, serial=args.serial)
     if args.command == "receipt-pr":
         return receipt_pr(here, args.node, args.branch, args.create)
 

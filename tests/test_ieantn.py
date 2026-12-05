@@ -2968,6 +2968,63 @@ class TestHashPayloadCoverage(FixtureRepo):
         self.assertEqual(len(result["A.v1.main"]), 64)
 
 
+class TestFingerprintSourceChanges(FixtureRepo):
+    def test_changed_inputs_do_not_publish(self) -> None:
+        directory = self.write_node("A.v1", LITERATURE)
+        output = directory / "fingerprints.json"
+        output.write_text('{"A.v1.main": "old"}\n', encoding="utf-8")
+        legacy = self.root / "fingerprints.json"
+        legacy.write_text("{}", encoding="utf-8")
+        source = directory / "Conclusions.lean"
+        metadata = directory / "formalization.yaml"
+        vocabulary = self.root / "IEANTN" / "Vocabulary" / "Extra.lean"
+
+        def run_change(change):
+            def run(args, **kwargs):
+                change()
+                return ieantn.subprocess.CompletedProcess(args, 0, '{"A.v1.main": "True"}', "")
+            with unittest.mock.patch.object(ieantn.subprocess, "run", side_effect=run):
+                with contextlib.redirect_stdout(io.StringIO()) as log:
+                    self.assertFalse(ieantn.fingerprint(False))
+            self.assertIn("the tree changed while fingerprinting; rerun", log.getvalue())
+            self.assertEqual(output.read_text(encoding="utf-8"), '{"A.v1.main": "old"}\n')
+            self.assertEqual(legacy.read_text(encoding="utf-8"), "{}")
+
+        run_change(lambda: source.write_text("-- changed\n", encoding="utf-8"))
+        run_change(lambda: vocabulary.write_text("-- added\n", encoding="utf-8"))
+        run_change(vocabulary.unlink)
+        run_change(lambda: metadata.write_text(
+            metadata.read_text(encoding="utf-8") + "# changed\n", encoding="utf-8"))
+        # An editor may leave invalid YAML while Lean is running. The stale-input diagnostic
+        # must come before the publication path tries to parse that YAML again.
+        run_change(lambda: metadata.write_text("node: [\n", encoding="utf-8"))
+
+    def test_unrelated_changes_do_not_prevent_publication(self) -> None:
+        directory = self.write_node("A.v1", LITERATURE)
+
+        def run(args, **kwargs):
+            (self.root / ".lake").mkdir(exist_ok=True)
+            (self.root / ".lake" / "cache").write_text("cache", encoding="utf-8")
+            (self.root / "README.md").write_text("edited", encoding="utf-8")
+            return ieantn.subprocess.CompletedProcess(args, 0, '{"A.v1.main": "True"}', "")
+
+        with unittest.mock.patch.object(ieantn.subprocess, "run", side_effect=run):
+            self.assertTrue(ieantn.fingerprint(False))
+            path = directory / "fingerprints.json"
+            original = path.read_bytes()
+            self.assertEqual(json.loads(original), {
+                "A.v1.main": ieantn.hashlib.sha256(b"True").hexdigest()})
+            # The output itself is not stamped, and unchanged fingerprints are not rewritten.
+            with contextlib.redirect_stdout(io.StringIO()) as log:
+                self.assertTrue(ieantn.fingerprint(False))
+            self.assertIn("wrote 0 of 1 node fingerprint files", log.getvalue())
+            self.assertEqual(path.read_bytes(), original)
+            # Check-only does not acquire a new source-observation requirement.
+            with unittest.mock.patch.object(ieantn, "fingerprint_source_stamp",
+                                            side_effect=AssertionError("unexpected stamp")):
+                self.assertTrue(ieantn.fingerprint(True))
+
+
 class TestFingerprintSharding(FixtureRepo):
     """Fingerprints live one file per node, beside the yaml they describe.
 

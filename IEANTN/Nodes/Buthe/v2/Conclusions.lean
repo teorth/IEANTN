@@ -42,10 +42,10 @@ The paper proves both parts from the partial-summation identity it labels (6.17)
 
 which is the same species of argument as `Solutions/FKS2.v2/Stieltjes.lean`.
 
-Neither part is self-contained numerically. The two-sided estimate carries the constant `A` below
-through to its conclusion, and Büthe's use of it at `a = 1500` needs `A ≤ 0` there; the positivity
-clause is proved by taking `a = 10` in (6.17), using `π(10) − li(10) + (10 − θ(10))/log 10 > 0.1`.
-Both of those are finite checks and live on `ButheNumerics.v1`.
+The two-sided estimate contains the constant `A` defined below. Büthe takes `a = 1500` in
+the application to (1.9) and `a = 10` in (6.17) for the positivity clause. In the latter
+identity the constant enters as `−A(10)`. Its corrected sign is
+recorded in `ButheNumerics.v3.neg_lemma_3_constant_gt_at_10` (#260).
 
 ## Conventions
 
@@ -102,22 +102,16 @@ noncomputable def lemma_3_bounds : Prop :=
 /-- **Lemma 3, the positivity clause.** For every `T`, if `t − θ(t) > 0` throughout `[2, T]` then
 `li(t) − π(t) > 0` throughout `[2, T]`.
 
-Stated by Büthe as "Furthermore, the implication … holds", and it is the vehicle for Theorem 2's
-(1.10): his (1.7) gives `x − θ(x) > 0.05√x > 0` on `[1, 10¹⁹]`, and this converts that into
-`li(x) − π(x) > 0` on the same range — which is the new lower bound for the Skewes number that the
-paper advertises.
+In Büthe's dissertation, Corollary 5.3 (p. 81) cites (5.6) to establish `θ(x) < x` up to `10⁸`
+before applying this implication. In arXiv:1511.02032v2, (1.7) supplies the hypothesis on the
+whole interval. Taking `T = 10¹⁹` gives (1.10).
 
-The proof of Theorem 2 attributes (1.10) to "(1.7) and [14, Theorem 19]", where [14] is
-Rosser–Schoenfeld's *Approximate formulas for some functions of prime numbers*, Illinois J. Math.
-**6** (1962) — **not** the Rosser–Schoenfeld paper this network holds, which is *Sharper bounds*,
-Math. Comp. **29** (1975). Whether that citation is an alternative route or supplies a step inside
-this clause has not been determined here; what is certain is that this clause has exactly the shape
-(1.7) ⟹ (1.10) needs.
-
-Büthe's own proof of it takes `a = 10` in his identity (6.17), using
-`π(10) − li(10) + (10 − θ(10))/log 10 > 0.1` — that is `lemma3A 10 > 0.1`, a finite check stated on
-`ButheNumerics.v1`. So a solution proving this conclusion will need that as a hypothesis or will
-have to establish it. -/
+For the positivity clause itself, Büthe takes `a = 10` in (6.17). For `10 ≤ x ≤ T`,
+`li(x) − π(x)` is the sum of `(x − θ(x))/log x`, the integral of
+`(t − θ(t))/(t log²t)` from 10 to `x`, and `−A(10)`. The first term is positive by
+hypothesis, the integral is nonnegative, and `−A(10) > 0.1` is the corrected bound recorded in
+`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`. Büthe treats `[2, 10]` separately in the
+dissertation's proof of Lemma 5.3. -/
 def lemma_3_positivity : Prop :=
   ∀ T : ℝ, (∀ t : ℝ, 2 ≤ t → t ≤ T → 0 < t - Chebyshev.theta t) →
     ∀ t : ℝ, 2 ≤ t → t ≤ T → 0 < li t - primeCounting t
