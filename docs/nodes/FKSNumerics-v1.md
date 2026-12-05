@@ -45,7 +45,7 @@ def psi_classical_mid_range : Prop :=
 |---|---|
 | Lean name | `FKSNumerics.v1.psi_classical_mid_range` |
 | Challenge | `FKSNumerics.v1.challenge_psi_classical_mid_range` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSNumerics/v1/Conclusions.lean#L94) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSNumerics/v1/Conclusions.lean#L98) |
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -79,7 +79,7 @@ def psi_classical_above_e200000 : Prop :=
 |---|---|
 | Lean name | `FKSNumerics.v1.psi_classical_above_e200000` |
 | Challenge | `FKSNumerics.v1.challenge_psi_classical_above_e200000` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSNumerics/v1/Conclusions.lean#L110) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSNumerics/v1/Conclusions.lean#L114) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`KLN.v1.subconvexity_bound`](KLN-v1.md#subconvexity_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
