@@ -84,9 +84,9 @@ conclusions:
       computation itself can never be an edge, so `traced`. All of this is now of historical interest.
       The statement has since been proved in Lean by the same method: S. Mercuri and B. Mehta's
       kernel-checked verification of the Riemann hypothesis up to height 1895609 (smmercuri/zeta, tag
-      v1-1.8956e6), which counts the zeros and applies Turing's method, implies it, and the
-      maintainer's zeta-bridge (Garald1/RSBounds, built on his laptop on 16 November 2026 against that
-      tag's prebuilt release, standard axioms only) derives from it the Riemann hypothesis up to
+      v1-1.8956e6), which counts the zeros and applies Turing's method, implies it, and zeta-bridge
+      in Garald1/RSBounds (built on a laptop on 16 November 2026 against that tag's prebuilt release,
+      standard axioms only) derives from it the Riemann hypothesis up to
       1894438.5122, for a predicate that implies this node's at once. Their verification has since
       reached height 100000300 (tag v1-1e8, with its data on Zenodo). Neither is in the network yet:
       each would need the core's Lean and Mathlib, and a Comparator run is not yet practical at these
@@ -155,16 +155,16 @@ review:
   reviewers:
   - Harald Helfgott
   notes: >-
-    The maintainer and Claude have both read the paper (pp. 70-76); the account of its inputs on
-    rh_up_to was written from it and reviewed by the maintainer.
+    Harald Helfgott and Claude have both read the paper (pp. 70-76); the account of its inputs on
+    rh_up_to was written from it and reviewed by Harald Helfgott.
 
 limitations:
 - >-
   Rosser's 1970 observation is recorded as Rosser and Schoenfeld (1975) report it; it is not cited
   here at first hand.
 - >-
-  A direct Lean verification exists outside the network (Mercuri and Mehta's smmercuri/zeta, with the
-  maintainer's zeta-bridge in Garald1/RSBounds; see the rys-computation note) but is not yet a
+  A direct Lean verification exists outside the network (Mercuri and Mehta's smmercuri/zeta, with
+  zeta-bridge in Garald1/RSBounds; see the rys-computation note) but is not yet a
   justification here: it is on Lean v4.35.0 rather than the core's pin, and has had no Comparator
   run at this height.
 - >-
