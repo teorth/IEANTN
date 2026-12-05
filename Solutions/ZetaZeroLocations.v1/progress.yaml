@@ -1,0 +1,126 @@
+# Port plan for ZetaZeroLocations.v1, from Garald1/zeta-zero-locations.
+#
+# Best-practice file, not a schema CI enforces -- see docs/SOLUTIONS.md. `remaining_holes` lives
+# on the node's formalization.yaml and is derived by `ieantn.py progress --write`.
+
+solution: Solutions/ZetaZeroLocations.v1/
+state: awaiting-verification
+source: >-
+  Garald1/zeta-zero-locations @ cb923ae (main, 14 November 2026). It proves the three statements
+  of challenge/Zeros0to1000.lean on Lean v4.35.0-rc2 with Mathlib 0653561; Palomar's preflight of
+  the current 0-1000 proof (commit 4fe103c) passed, Lean kernel and NanoDa 0.4.17.
+
+targets:
+  - conclusion: located_0_1000
+    upstream: Zeros0to1000.located   # solution/Zeros0to1000Solution.lean
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary. zetaZeroesIn Set.univ (Set.Ioc 0 1000) is zerosBetween 0 1000 by
+      unfolding; zetaOrder s = 1 follows from analyticOrderAt riemannZeta s = 1 because zeta is
+      analytic away from 1 and 0 < Im s; ordinates_0_1000 is ordinates by rfl.
+  - conclusion: unique_0_1000
+    upstream: Zeros0to1000.unique
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary: s in zetaZeroes is riemannZeta s = 0 by definition.
+  - conclusion: count_0_1000
+    upstream: Zeros0to1000.count
+    upstream_state: proved
+    statement_match: Exact, through the set equality above.
+
+bridge: >-
+  Solution.lean only translates. On 30 November 2026 it was compiled at the core's pins against a
+  stand-in for Zeros0to1000Solution (the upstream challenge file: the same names, proofs sorry).
+  It builds; the three challenge theorems have exactly the challenge's types under pp.all; and the
+  translation lemmas use only propext, Classical.choice and Quot.sound.
+
+upstream_closure: >-
+  156 modules and 4.4 MB of Lean besides Mathlib: RHHeight100 (28 files, 2.2 MB), the vendored
+  Zeta23 (38), ZetaCert (53, including the certificate modules ZetaCert/Zeros0to1000/Z0..Z12, the
+  legs B3 and B1000U, and the Bernoulli, prime and root data checks), HardyTenZeros (12), RHHeight
+  (11), HardyFirstZero (6), ZetaLean (4), ZetaZeros (3), and the solution module itself.
+
+file_layout: >-
+  Not vendored. The solution requires the upstream repository at a full commit of a branch ported
+  to the core's Lean v4.34.0-rc2 and Mathlib 71a8058, as RosserSchoenfeld1962.v1 requires LeanCert.
+  The same commit can then serve v2 to v10, which use the same infrastructure; vendoring 4.4 MB per
+  range would not.
+
+port: >-
+  The pins are nine days apart: Mathlib 71a8058 is from 7 September 2026, and 0653561 (16
+  September) is the commit that moved Mathlib to Lean v4.35.0-rc2. Few changes are expected. Every
+  change is recorded on the branch, file by file, in PORTING-IEANTN.md.
+
+resources: >-
+  Too heavy for a 7 GB machine: the Bernoulli table check (ZetaCert/Bernoulli.lean, BernTable.lean)
+  needs about 10 GB, and earlier laptop Comparator runs of 0-1000 peaked near 7 GB. On a GitHub
+  runner, Palomar's preflight of 0-1000 took 3683 s to build and 1325 s for Comparator, which fits
+  verify.yml's 180 minutes.
+
+order:
+  - >-
+    Branch ieantn-pin of zeta-zero-locations from main. Set lean-toolchain (also in
+    vendor/zeta23), the mathlib rev in both lakefiles, and every package in both
+    lake-manifest.json files, to the core's pins exactly.
+  - >-
+    lake exe cache get, then lake build Zeros0to1000Solution with limited parallelism. Fix what
+    breaks, recording each change.
+  - >-
+    #print axioms Zeros0to1000.located, unique and count: only propext, Classical.choice and
+    Quot.sound.
+  - >-
+    Push the branch. Pin its full commit in this directory's lakefile.toml, run lake update, and
+    commit lake-manifest.json.
+  - >-
+    lake build here; the pre-check of docs/NODES.md step 4; ieantn.py progress
+    ZetaZeroLocations.v1 --write; node status awaiting-verification.
+  - >-
+    Local Comparator (scripts/verify-comparator.sh) if the machine allows; ieantn.py check; open
+    the pull request, referring to issue 214.
+
+risks:
+  - >-
+    The upstream requires Zeta23 by a path (vendor/zeta23). Lake should resolve it inside the
+    pinned checkout. If it does not, make Zeta23 a lean_lib of the main package on the branch.
+  - >-
+    NanoDa versions: Palomar ran the NanoDa bundled with the toolchain, and verify-comparator.sh
+    pins its own. The 0-1000 proof no longer uses zeta-lab's interval code, which overflowed the
+    stack of NanoDa 0.4.17.
+
+results:
+  port: >-
+    Branch ieantn-pin of Garald1/zeta-zero-locations, commit
+    8e8df5644675808aad3b41370fd1d46c8d9b56d3 (main cb923ae plus two commits). Pins: Lean
+    v4.34.0-rc2, Mathlib 71a80585 and the core's support packages, in both lakefiles and both
+    manifests. Mathlib 71a8058 is an ancestor of 0653561, so the port went nine days back. Six
+    proof files changed, nothing under challenge/ and no statement (PORTING-IEANTN.md, file by
+    file): Real.arctan_le_self and Real.self_le_arctan, absent from the pin, replaced by their
+    proofs from Real.le_tan and Real.tan_arctan (HardyFirstZero/Phase, ZetaCert/Window,
+    RHHeight/LegSupport); `convert ... using 1` on HasDerivAt given
+    `(config := { preTransparency := .instances })` to close instance-equality side goals
+    (RHHeight/GammaIncrement, HardyFirstZero/EulerMaclaurin); norm_num given
+    Nat.shiftRight_eq_div_pow (ZetaCert/Eval/SigmaSound). Only the closure of
+    Zeros0to1000Solution was ported; the other ranges were not built on the branch.
+  upstream_axioms: >-
+    #print axioms on the branch: Zeros0to1000.located, unique and count depend on propext,
+    Classical.choice and Quot.sound only.
+  lake: >-
+    lake update resolves vendor/zeta23 inside the pinned checkout (as a path dependency of
+    ZetaCert); no lean_lib workaround was needed. lake-manifest.json pins Mathlib and all eight
+    support packages exactly as the core does.
+  build: >-
+    30 November 2026, 12-core 32 GB laptop, clean build of the solution (Mathlib from the cache):
+    30 min 38 s wall, staged to bound memory (ZetaCert.BernTable alone, 61 s; the shared
+    dependencies in one lake build, 1355 s; leg and certificate chunks three at a time, 363 s;
+    Zeros0to1000Solution 19 s; Solution 29 s; a final lake build, 11 s). Largest single process
+    6.8 GB (BernTable); system memory in use peaked at 26.8 GB against a 9.1 GB baseline.
+  precheck: >-
+    docs/NODES.md step 4 on the three challenge theorems: the types are identical under pp.all,
+    and each depends on propext, Classical.choice and Quot.sound only. ieantn.py progress:
+    remaining_holes 0 on all three conclusions.
+  comparator: >-
+    30 November 2026, scripts/verify-comparator.sh ZetaZeroLocations.v1 on the same laptop, nothing
+    else heavy running, after the clean build above (so the solution build inside it was a no-op):
+    accepted. NanoDa (the script's pinned nanoda_lib 68d5ca9) and the Lean kernel both accept the
+    three theorems; "Your solution is okay!". Wall 26 min 27 s; largest process 7.0 GB; system
+    memory in use peaked at 14.5 GB against an 8.7 GB baseline. A local run, not a receipt.
