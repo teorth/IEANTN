@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962Theorem5.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962Theorem5.v1.challenge_lower_bound_from_theorem20",
+    "RosserSchoenfeld1962Theorem5.v1.challenge_upper_bound_from_theorem20",
+    "RosserSchoenfeld1962Theorem5.v1.challenge_bounds_from_lemma13",
+    "RosserSchoenfeld1962Theorem5.v1.challenge_theorem5_from_inputs"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

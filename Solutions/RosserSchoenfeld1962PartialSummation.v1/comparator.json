@@ -1,0 +1,15 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962PartialSummation.v1.challenge_equation_4_18",
+    "RosserSchoenfeld1962PartialSummation.v1.challenge_mertens_limit_from_integrable_error",
+    "RosserSchoenfeld1962PartialSummation.v1.challenge_equation_4_20_from_mertens_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

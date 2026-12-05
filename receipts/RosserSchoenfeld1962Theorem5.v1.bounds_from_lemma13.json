@@ -1,0 +1,29 @@
+{
+  "challenge": "RosserSchoenfeld1962Theorem5.v1.challenge_bounds_from_lemma13",
+  "conclusion": "RosserSchoenfeld1962Theorem5.v1.bounds_from_lemma13",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "6702a28872862b27222586e4210c2094ed15e2fe"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T17:30:56Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47544823649"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RosserSchoenfeld1962Theorem5.v1"
+  },
+  "statement": {
+    "RosserSchoenfeld1962Theorem5.v1.bounds_from_lemma13": "63b13616255026342ea6e84341b761e7988a151fd81e4e4de21b681a6e92a69d"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

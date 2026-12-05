@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962Lemma9.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962Lemma9.v1.challenge_lemma9_integrable",
+    "RosserSchoenfeld1962Lemma9.v1.challenge_lemma9",
+    "RosserSchoenfeld1962Lemma9.v1.challenge_psi_theta_tail_integrable",
+    "RosserSchoenfeld1962Lemma9.v1.challenge_psi_theta_tail_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
