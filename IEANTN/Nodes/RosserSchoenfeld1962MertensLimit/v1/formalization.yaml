@@ -4,12 +4,12 @@ node:
   family: RosserSchoenfeld1962MertensLimit
   version: v1
   kind: standard
-  status: awaiting-verification
+  status: active
 project:
   name: 'Rosser-Schoenfeld 1962: identification of the Mertens constant'
-  description: Mertens limits for the von Mangoldt and inclusive prime reciprocal sums, and identification
-    with the convergent series constant in (2.7). Reuses the Mathlib-only PNTMertens proof already present
-    in RosserSchoenfeld.v2. No RH, theta integrability, or numerical input.
+  description: Mertens limits for the von Mangoldt and inclusive prime reciprocal sums, and 
+    identification with the convergent series constant in (2.7). Reuses the Mathlib-only PNTMertens 
+    proof already present in RosserSchoenfeld.v2. No RH, theta integrability, or numerical input.
   authors:
   - Håkon Xue-Lønmo
   license: Apache-2.0
@@ -29,10 +29,13 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally; exact pp.all types match and the axiom audit reports
-      only propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed. Unconditional
-      proof using Mathlib; no unproved analytic or numerical premise.
-  designated: pending-verification
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: reciprocal_limit
   declaration: RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit
   challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_reciprocal_limit
@@ -41,10 +44,13 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally; exact pp.all types match and the axiom audit reports
-      only propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed. Unconditional
-      proof using Mathlib; no unproved analytic or numerical premise.
-  designated: pending-verification
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: constant_identification
   declaration: RosserSchoenfeld1962MertensLimit.v1.constant_identification
   challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_constant_identification
@@ -53,10 +59,13 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally; exact pp.all types match and the axiom audit reports
-      only propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed. Unconditional
-      proof using Mathlib; no unproved analytic or numerical premise.
-  designated: pending-verification
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. Unconditional proof using Mathlib; no unproved analytic or numerical premise.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: finite_upper_for_limit_constant
   declaration: RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant
   challenge: RosserSchoenfeld1962MertensLimit.v1.challenge_finite_upper_for_limit_constant
@@ -69,11 +78,14 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally; exact pp.all types match and the axiom audit reports
-      only propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed. This
-      implication explicitly imports the previously locally proved series lower bound and finite-range
-      comparison.
-  designated: pending-verification
+    note: The complete solution compiles locally; exact pp.all types match and the axiom audit 
+      reports only propext, Classical.choice and Quot.sound. No official Comparator receipt is 
+      claimed. This implication explicitly imports the previously locally proved series lower bound 
+      and finite-range comparison.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 sources:
 - title: Approximate formulas for some functions of prime numbers
   authors:
@@ -92,8 +104,8 @@ review:
   status: self-assessed
   reviewers:
   - Håkon Xue-Lønmo
-  notes: The inclusive prime sum and series constant are reused without redefining either. No independent
-    review or official verification is claimed.
+  notes: The inclusive prime sum and series constant are reused without redefining either. No 
+    independent review or official verification is claimed.
 limitations:
 - The quantitative estimates in Theorem 20 and Lemma 13 are not proved by these limits.
 - Local compilation and type/axiom audits do not replace official Comparator verification.
