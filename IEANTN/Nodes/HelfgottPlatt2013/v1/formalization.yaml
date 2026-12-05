@@ -1,0 +1,128 @@
+# Node metadata for `HelfgottPlatt2013.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: HelfgottPlatt2013.v1
+  family: HelfgottPlatt2013
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Numerical verification of the ternary Goldbach conjecture up to 8.875 x 10^30"
+  description: >-
+    Every odd integer between 7 and T = 8875694145621773516800000000000 is a sum of three primes,
+    from ladders of Proth primes over 492700 ranges of width 2^54 x 10^9 with no gap above
+    4 x 10^18, and the even Goldbach verification to 4 x 10^18 of Oliveira e Silva, Herzog and
+    Pardi. The ladder primes are certified by Proth's criterion, the paper's Theorem 2.3.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11Y11"]
+
+conclusions:
+  - id: proth_ladders
+    declaration: HelfgottPlatt2013.v1.proth_ladders
+    challenge: HelfgottPlatt2013.v1.challenge_proth_ladders
+    imports: []
+    imports_status: traced
+    justifications:
+      - id: helfgott-platt-computation
+        kind: numerical
+        source: helfgott-platt
+        locator: "Section 4, page 3 of arXiv:1305.3062v2"
+        note: >-
+          A computation, not a proof: the paper reports building a ladder in each of 492700 ranges
+          of width 2^54 x 10^9, about 40000 core hours, every rung a Proth number k 2^n + 1 proved
+          prime by the paper's Theorem 2.3, Proth's criterion. It rests on that program and on Theorem 2.3, neither of which is
+          a node. Proth's criterion, both directions, has a Lean proof in the Palomar entry
+          PALOMAR-2026-11-16-000012; no ladder is rechecked there or here.
+    designated: helfgott-platt-computation
+
+  - id: odd_up_to_8_875e30
+    declaration: HelfgottPlatt2013.v1.odd_up_to_8_875e30
+    challenge: HelfgottPlatt2013.v1.challenge_odd_up_to_8_875e30
+    imports:
+      - node: HelfgottPlatt2013.v1
+        conclusion: proth_ladders
+      - node: OliveiraESilva2014.v1
+        conclusion: even_up_to_4e18
+    imports_status: identified
+    justifications:
+      - id: helfgott-platt-paper
+        kind: literature
+        source: helfgott-platt
+        locator: "Theorem 4.1, page 4 of arXiv:1305.3062v2"
+        note: >-
+          The paper derives the range from the ladders and the even verification to 4 x 10^18 of
+          Oliveira e Silva, Herzog and Pardi, which is OliveiraESilva2014.v1.even_up_to_4e18, the
+          paper's own even input. Odd n up to 4 x 10^18 + 3 follow from the even input by
+          subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n minus the nearest rung
+          below it, or the rung before that when the difference is 2, is even and between 4 and
+          4 x 10^18. A Lean proof of this implication, with both inputs as hypotheses, is the
+          Palomar entry PALOMAR-2026-11-16-000012.
+      - id: proved-v2
+        kind: bridged
+        from: HelfgottPlatt2013.v2.odd_up_to_8_875e30
+        bridge: IEANTN/Bridges/HelfgottPlatt2013/V2ToV1.lean
+        note: >-
+          The same statement with the same imports, proved as HelfgottPlatt2013.v2. Not designated:
+          that node is still none-yet, and designating this bridge would replace the literature
+          citation with an unverified proof. Designate it once the receipt exists.
+    designated: helfgott-platt-paper
+
+sources:
+  - title: "Numerical verification of the ternary Goldbach conjecture up to 8.875e30"
+    authors: ["Harald A. Helfgott", "David J. Platt"]
+    type: "paper"
+    id: "arXiv:1305.3062"
+    location: "Experimental Mathematics 22 (2013); arXiv:1305.3062v2, Sections 2 to 4"
+    relationship: formalizes
+    note: >-
+      Statements follow the Palomar entry PALOMAR-2026-11-16-000012, whose Challenge was audited
+      against the arXiv text; the quotations in Conclusions.lean were checked against
+      arXiv:1305.3062v2 again for this node.
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-16-000012&version=1"
+    relationship: other
+    note: >-
+      The Palomar entry for this paper, by the same maintainer: Proth's criterion in both
+      directions, and Theorem 4.1 from the even verification to 4 x 10^18 and the range ladders,
+      both as hypotheses.
+  - id: "https://github.com/calr3/ternary-goldbach"
+    relationship: other
+    note: >-
+      An independent Lean formalization of ternary Goldbach with a kernel checked Proth prime
+      ladder, found by the Palomar entry's prior-art search.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Cowork"
+      role: >-
+        Transcribed the statements into the network's vocabulary and wrote this metadata under the
+        direction of the maintainer, from the audited Palomar entry for the same paper.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    Statements taken from the Palomar entry, whose Challenge was audited against the paper. The
+    readings of "within 2 x 10^18" and of the gap bound follow that audit and are named in the
+    docstring of proth_ladders.
+
+limitations:
+  - >-
+    The ladders are recorded on citation. Each range held about 4 x 10^9 candidate Proth
+    numbers; none is rechecked here.
+  - >-
+    The Proth form of the rungs is not part of proth_ladders; only primality, the gap bound and the
+    end points are, which is what Theorem 4.1 uses.
