@@ -19,6 +19,12 @@ name: Verify a solution
 # still worth having -- the *solution*, which is the large machine-generated artefact nobody reads,
 # is confined to the unprivileged job.
 #
+# The Comparator job's time limit is a dispatch input (`timeout`, default 180, ceiling 360).
+# Most nodes finish well inside the default; the `ZetaZeroLocations` ranges are the reason it is
+# adjustable at all -- (0, 1000] measured 67 minutes here, and the ranges above 4000 are projected
+# past 180. The approver sees the figure in the run summary before the gate, because approving a
+# six-hour run is a different commitment from approving a one-hour one.
+#
 # Several nodes may be dispatched together, and one approval then covers all of them. That is a
 # real widening of what an approval means -- the approver vouches for each listed branch's core
 # Lean, not one branch's -- so the `plan` job writes every node and branch into the run summary
@@ -42,6 +48,10 @@ on:
       branch:
         description: "Branch(es) to record receipts on -- one per node, in the same order"
         required: true
+      timeout:
+        description: "Minutes Comparator may run, per node. Default 180; GitHub's ceiling is 360."
+        required: false
+        default: "180"
 
 permissions:
   contents: read
@@ -62,12 +72,14 @@ jobs:
     timeout-minutes: 5
     outputs:
       targets: ${{ steps.parse.outputs.targets }}
+      timeout: ${{ steps.parse.outputs.timeout }}
     steps:
       - name: Parse and validate
         id: parse
         env:
           NODES: ${{ inputs.node }}
           BRANCHES: ${{ inputs.branch }}
+          TIMEOUT: ${{ inputs.timeout }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib, re, sys
@@ -93,12 +105,27 @@ jobs:
               if not BRANCH.match(branch) or ".." in branch:
                   sys.exit(f"`{branch}` is not a plain branch name")
 
+          # The time limit is validated here rather than interpolated straight into
+          # `timeout-minutes`, so that a malformed value fails in a five-minute job instead of
+          # after an approval. The floor is not cosmetic: a tiny limit would kill Comparator
+          # mid-proof and the failure would read like a rejected solution.
+          raw = (os.environ.get("TIMEOUT") or "180").strip()
+          if not re.fullmatch(r"[0-9]{1,3}", raw):
+              sys.exit(f"`{raw}` is not a number of minutes")
+          timeout = int(raw)
+          if not 10 <= timeout <= 360:
+              sys.exit(f"{timeout} minutes is outside 10..360. GitHub kills a hosted job at 360 "
+                       "regardless, so a larger number would only hide the kill.")
+
           targets = [{"node": n, "branch": b} for n, b in zip(nodes, branches)]
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
               handle.write("targets=" + json.dumps(targets) + "\n")
+              handle.write(f"timeout={timeout}\n")
 
           # Written before the gate, so whoever approves can see what they are approving.
-          lines = ["## Awaiting approval", "", "One approval releases every row below.", "",
+          lines = ["## Awaiting approval", "",
+                   f"One approval releases every row below. Comparator may run for {timeout} "
+                   "minutes per node.", "",
                    "| node | branch |", "|---|---|"]
           lines += [f"| `{item['node']}` | `{item['branch']}` |" for item in targets]
           pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(
@@ -140,7 +167,10 @@ jobs:
     # so it should not be self-serve, but neither should it need write access to request.
     permissions:
       contents: read
-    timeout-minutes: 180
+    # Set by the dispatch, defaulting to 180 and validated in `plan` -- not a literal, because the
+    # ZetaZeroLocations ranges above height 4000 do not fit in three hours and a flat 360 would
+    # also mean an ordinary wedged run burned six. `fromJSON` because a job output is a string.
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
