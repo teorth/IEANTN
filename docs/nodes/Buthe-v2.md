@@ -76,22 +76,16 @@ noncomputable def lemma_3_bounds : Prop :=
 **Lemma 3, the positivity clause.** For every `T`, if `t − θ(t) > 0` throughout `[2, T]` then
 `li(t) − π(t) > 0` throughout `[2, T]`.
 
-Stated by Büthe as "Furthermore, the implication … holds", and it is the vehicle for Theorem 2's
-(1.10): his (1.7) gives `x − θ(x) > 0.05√x > 0` on `[1, 10¹⁹]`, and this converts that into
-`li(x) − π(x) > 0` on the same range — which is the new lower bound for the Skewes number that the
-paper advertises.
+In Büthe's dissertation, Corollary 5.3 (p. 81) cites (5.6) to establish `θ(x) < x` up to `10⁸`
+before applying this implication. In arXiv:1511.02032v2, (1.7) supplies the hypothesis on the
+whole interval. Taking `T = 10¹⁹` gives (1.10).
 
-The proof of Theorem 2 attributes (1.10) to "(1.7) and [14, Theorem 19]", where [14] is
-Rosser–Schoenfeld's *Approximate formulas for some functions of prime numbers*, Illinois J. Math.
-**6** (1962) — **not** the Rosser–Schoenfeld paper this network holds, which is *Sharper bounds*,
-Math. Comp. **29** (1975). Whether that citation is an alternative route or supplies a step inside
-this clause has not been determined here; what is certain is that this clause has exactly the shape
-(1.7) ⟹ (1.10) needs.
-
-Büthe's own proof of it takes `a = 10` in his identity (6.17), using
-`π(10) − li(10) + (10 − θ(10))/log 10 > 0.1` — that is `lemma3A 10 > 0.1`, a finite check stated on
-`ButheNumerics.v1`. So a solution proving this conclusion will need that as a hypothesis or will
-have to establish it.
+For the positivity clause itself, Büthe takes `a = 10` in (6.17). For `10 ≤ x ≤ T`,
+`li(x) − π(x)` is the sum of `(x − θ(x))/log x`, the integral of
+`(t − θ(t))/(t log²t)` from 10 to `x`, and `−A(10)`. The first term is positive by
+hypothesis, the integral is nonnegative, and `−A(10) > 0.1` is the corrected bound recorded in
+`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`. Büthe treats `[2, 10]` separately in the
+dissertation's proof of Lemma 5.3.
 
 ```lean
 def lemma_3_positivity : Prop :=
@@ -103,7 +97,7 @@ def lemma_3_positivity : Prop :=
 |---|---|
 | Lean name | `Buthe.v2.lemma_3_positivity` |
 | Challenge | `Buthe.v2.challenge_lemma_3_positivity` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v2/Conclusions.lean#L121) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v2/Conclusions.lean#L115) |
 | Evidence | unjustified (`none-yet`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -111,7 +105,7 @@ def lemma_3_positivity : Prop :=
 
 **Justification `unjustified`** — **designated** — none-yet
 
-> No proof yet. Imports `none`, for the same reason as the estimate above. This is the lemma's "Furthermore" clause and it is the vehicle for Theorem 2's (1.10): Buthe's (1.7) gives x - theta(x) > 0.05 sqrt x > 0 on [1, 10^19], and this converts that into li(x) - pi(x) > 0 there, which is the new Skewes lower bound the paper advertises. Buthe proves it by taking a = 10 in (6.17), using pi(10) - li(10) + (10 - theta(10))/log 10 > 0.1 -- stated as ButheNumerics.v1.lemma_3_constant_gt_at_10, and needed as a hypothesis or established en route. The proof of Theorem 2 attributes (1.10) to "(1.7) and [14, Theorem 19]", where [14] is Rosser-Schoenfeld's Approximate formulas, Illinois J. Math. 6 (1962) -- NOT the Rosser-Schoenfeld paper this network holds, which is Sharper bounds, Math. Comp. 29 (1975). Whether that citation is an alternative route or a step inside this clause has not been determined here.
+> Büthe applies (6.17) at a = 10 in the proof of this clause. For 10 <= x <= T, x - theta(x) > 0 makes the endpoint term positive and the integral nonnegative. The constant enters as -A(10), whose corrected sign is recorded in ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 (#260). On p. 81 of his dissertation Büthe treats [2, 10] separately in the proof of Lemma 5.3. The Rosser-Schoenfeld citation appears in the ensuing application, Corollary 5.3, to establish the small-x theta hypothesis. See the note on Buthe.v1.theorem_2_li_gt_pi.
 
 ## Limitations
 
