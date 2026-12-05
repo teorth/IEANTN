@@ -85,7 +85,7 @@ LeanCert's `checkThetaRelErrorReal 599 (65/1000) 20`, as invoked by `PrimeNumber
 the bound that piece carries, `(log x)²/(8π√x)`, is proved from Büthe's Theorem 2(b), which is
 stated for `x > 599` strictly.
 
-The margin is thin by design: the required value is `(log 599)²/(8π√599) = 0.06648…`, so `0.065`
+The margin is thin by design: the required value is `(log 599)²/(8π√599) = 0.06649…`, so `0.065`
 clears it by `0.0015`. A consumer must not round this constant up. -/
 def theta_rel_error_at_599 : Prop :=
   Eθ 599 ≤ 0.065

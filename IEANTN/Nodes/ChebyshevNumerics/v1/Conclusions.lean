@@ -13,8 +13,9 @@ One conclusion, and it is a computation: `ψ(n) ≤ 1.11 n` for every integer `n
 ## Why this is a node rather than a lemma
 
 `Chebyshev.v1.psi_upper_clean` is `ψ(x) ≤ 1.11 x` for **all** `x > 0`. Its proof is a strong
-induction that steps from `x` to `x/6`, and the step closes only once `5 log x − 5 ≤ (37/10000) x`,
-which first holds around `x = 11723`. Everything below that has to be checked.
+induction that steps from `x` to `x/6`, and the step closes once `5 log x − 5 ≤ (37/10000) x`,
+which holds for every `x ≥ 11255`. Everything below that has to be checked; the check runs to
+`11723`, the range of PrimeNumberTheoremAnd's checker, which covers more than is needed.
 
 The check is not hard, it is just large: `ψ` is a step function, and the assertion is eleven
 thousand comparisons. PrimeNumberTheoremAnd does it with an `O(N)` incremental checker from
@@ -49,8 +50,9 @@ Stated over `ℕ` because that is what the computation ranges over — `ψ` is c
 consecutive integers, so the real-variable form follows from this one by monotonicity, and a
 consumer that wants it can do that step in Lean.
 
-`11723` is not a round number and not tuned here: it is where
-`1.11/6 + a + (5 log x − 5)/x ≤ 1.11` first holds, with `a = 0.921292…` Chebyshev's constant. The
+`11723` is not a round number and not tuned here: it is the range of PrimeNumberTheoremAnd's
+check. The induction needs less: `1.11/6 + a + (5 log x − 5)/x ≤ 1.11`, with `a = 0.921292…`
+Chebyshev's constant, holds for every `x ≥ 11228`, so the check covers it with room. The
 inequality is comfortable at every `n` in range — the true maximum of `ψ(n)/n` is `1.03883…`, at
 `n = 113` — so the `1.11` has room; what it does not have is a proof short enough to want inline. -/
 def psi_le_below_11723 : Prop :=
