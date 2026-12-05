@@ -4,12 +4,13 @@ node:
   family: RosserSchoenfeld1962Lemma9
   version: v1
   kind: paper
-  status: awaiting-verification
+  status: active
 project:
   name: 'Rosser-Schoenfeld 1962: Lemma 9 and the psi-theta tail'
-  description: Unconditional integrability and the original non-strict Lemma 9 power/log integral bound,
-    for real parameters 0 <= a < n and x > 1. Two explicit implications from the existing (3.36) bound
-    give integrability and the 2.85240/(sqrt(x) log(x)) majorant for the psi-theta part of (4.20).
+  description: Unconditional integrability and the original non-strict Lemma 9 power/log integral 
+    bound, for real parameters 0 <= a < n and x > 1. Two explicit implications from the existing 
+    (3.36) bound give integrability and the 2.85240/(sqrt(x) log(x)) majorant for the psi-theta part
+    of (4.20).
   authors:
   - Håkon Xue-Lønmo
   license: Apache-2.0
@@ -29,10 +30,14 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally, its exact pp.all type matches the generated challenge,
-      and the axiom audit reports only propext, Classical.choice and Quot.sound. No official Comparator
-      receipt is claimed. Unconditional scalar analysis, with integrability proved explicitly.
-  designated: pending-verification
+    note: The complete solution compiles locally, its exact pp.all type matches the generated 
+      challenge, and the axiom audit reports only propext, Classical.choice and Quot.sound. No 
+      official Comparator receipt is claimed. Unconditional scalar analysis, with integrability 
+      proved explicitly.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: lemma9
   declaration: RosserSchoenfeld1962Lemma9.v1.lemma9
   challenge: RosserSchoenfeld1962Lemma9.v1.challenge_lemma9
@@ -41,10 +46,14 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally, its exact pp.all type matches the generated challenge,
-      and the axiom audit reports only propext, Classical.choice and Quot.sound. No official Comparator
-      receipt is claimed. Unconditional scalar analysis, with integrability proved explicitly.
-  designated: pending-verification
+    note: The complete solution compiles locally, its exact pp.all type matches the generated 
+      challenge, and the axiom audit reports only propext, Classical.choice and Quot.sound. No 
+      official Comparator receipt is claimed. Unconditional scalar analysis, with integrability 
+      proved explicitly.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: psi_theta_tail_integrable
   declaration: RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_integrable
   challenge: RosserSchoenfeld1962Lemma9.v1.challenge_psi_theta_tail_integrable
@@ -55,11 +64,15 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally, its exact pp.all type matches the generated challenge,
-      and the axiom audit reports only propext, Classical.choice and Quot.sound. No official Comparator
-      receipt is claimed. This implication explicitly imports RosserSchoenfeld1962.v4.equation_3_36,
-      which has a canonical Comparator receipt. Its numerical proof is not rebuilt here.
-  designated: pending-verification
+    note: The complete solution compiles locally, its exact pp.all type matches the generated 
+      challenge, and the axiom audit reports only propext, Classical.choice and Quot.sound. No 
+      official Comparator receipt is claimed. This implication explicitly imports 
+      RosserSchoenfeld1962.v4.equation_3_36, which has a canonical Comparator receipt. Its numerical
+      proof is not rebuilt here.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 - id: psi_theta_tail_bound
   declaration: RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_bound
   challenge: RosserSchoenfeld1962Lemma9.v1.challenge_psi_theta_tail_bound
@@ -70,11 +83,15 @@ conclusions:
   justifications:
   - id: pending-verification
     kind: none-yet
-    note: The complete solution compiles locally, its exact pp.all type matches the generated challenge,
-      and the axiom audit reports only propext, Classical.choice and Quot.sound. No official Comparator
-      receipt is claimed. This implication explicitly imports RosserSchoenfeld1962.v4.equation_3_36,
-      which has a canonical Comparator receipt. Its numerical proof is not rebuilt here.
-  designated: pending-verification
+    note: The complete solution compiles locally, its exact pp.all type matches the generated 
+      challenge, and the axiom audit reports only propext, Classical.choice and Quot.sound. No 
+      official Comparator receipt is claimed. This implication explicitly imports 
+      RosserSchoenfeld1962.v4.equation_3_36, which has a canonical Comparator receipt. Its numerical
+      proof is not rebuilt here.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 sources:
 - title: Approximate formulas for some functions of prime numbers
   authors:
@@ -82,23 +99,24 @@ sources:
   - Lowell Schoenfeld
   type: paper
   id: https://doi.org/10.1215/ijm/1255631807
-  location: Illinois J. Math. 6 (1962), 64-94; Lemma 9, p. 85; equation (3.36), p. 71; Lemma 13 proof,
-    pp. 86-87
+  location: Illinois J. Math. 6 (1962), 64-94; Lemma 9, p. 85; equation (3.36), p. 71; Lemma 13 
+    proof, pp. 86-87
   relationship: formalizes
 automation:
   methods:
   - method: agent
     framework: Codex
-    role: Improper integration, reuse of the existing psi-theta bound, Lean proofs and local validation.
+    role: Improper integration, reuse of the existing psi-theta bound, Lean proofs and local 
+      validation.
 review:
   status: self-assessed
   reviewers:
   - Håkon Xue-Lønmo
-  notes: The scan of p. 85 confirms the non-strict relation. All domains and the declared (3.36) import
-    are explicit. No independent review or official verification is claimed.
+  notes: The scan of p. 85 confirms the non-strict relation. All domains and the declared (3.36) 
+    import are explicit. No independent review or official verification is claimed.
 limitations:
-- The psi-theta corollaries are conditional on the explicitly declared (3.36) conclusion, which has
+- The psi-theta corollaries are conditional on the explicitly declared (3.36) conclusion, which has 
   an existing canonical Comparator receipt.
-- Theorem 20, Lemmas 6, 8, 10-13, the theta boundary bounds and the remaining zero/numerical inputs
+- Theorem 20, Lemmas 6, 8, 10-13, the theta boundary bounds and the remaining zero/numerical inputs 
   are not established here.
 - Local compilation and type/axiom audits do not replace official Comparator verification.
