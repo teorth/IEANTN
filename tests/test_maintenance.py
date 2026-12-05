@@ -150,5 +150,193 @@ class TestTheCommittedSolutions(unittest.TestCase):
         self.assertTrue(checked, "no receipted solution found to check against")
 
 
+class TestAFailedListingIsNotAnEmptyOne(unittest.TestCase):
+    """The bug this suite exists to prevent a second time.
+
+    `open_pull_requests` used to funnel through `sh`, which discards stderr and returns `""` on
+    any failure, and then `json.loads` on `""` was caught and turned into `[]`. The scheduled job
+    lacked `pull-requests: read`, so every run since the pass was added printed "No mechanical
+    findings on any open pull request" having read none of them -- for fifteen pull requests, over
+    five days. Silence and success must not share a spelling.
+    """
+
+    def _with_gh(self, returncode: int, stdout: str, stderr: str = ""):
+        """`open_pull_requests` with `subprocess.run` replaced for the duration."""
+        class Result:
+            pass
+
+        result = Result()
+        result.returncode, result.stdout, result.stderr = returncode, stdout, stderr
+        original = maintenance.subprocess.run
+        maintenance.subprocess.run = lambda *a, **k: result
+        try:
+            return maintenance.open_pull_requests()
+        finally:
+            maintenance.subprocess.run = original
+
+    def test_a_refused_call_reports_the_error(self) -> None:
+        prs, error = self._with_gh(1, "", "gh: Resource not accessible by integration (HTTP 403)")
+        self.assertEqual(prs, [])
+        self.assertIsNotNone(error)
+        assert error is not None
+        self.assertIn("403", error, "the actual error must reach the report, not be swallowed")
+
+    def test_empty_output_is_an_error_not_an_empty_list(self) -> None:
+        """`gh` printing nothing is a failure; a repository with no pull requests prints `[]`."""
+        prs, error = self._with_gh(0, "")
+        self.assertEqual(prs, [])
+        self.assertIsNotNone(error)
+
+    def test_unparseable_output_is_an_error(self) -> None:
+        prs, error = self._with_gh(0, "not json at all")
+        self.assertEqual(prs, [])
+        self.assertIsNotNone(error)
+
+    def test_genuinely_no_pull_requests_is_not_an_error(self) -> None:
+        prs, error = self._with_gh(0, "[]")
+        self.assertEqual(prs, [])
+        self.assertIsNone(error, "an empty repository is not a broken token")
+
+    def test_a_real_listing_comes_back_parsed(self) -> None:
+        prs, error = self._with_gh(0, json.dumps([{"number": 7, "title": "t"}]))
+        self.assertIsNone(error)
+        self.assertEqual([p["number"] for p in prs], [7])
+
+
+class TestUnapprovedChecksAreVisible(unittest.TestCase):
+    """A fork's runs held in `action_required` show as no checks, not as pending ones.
+
+    Six pull requests were in this state at once and every one of them read, from the pull
+    request page, exactly like a repository without CI.
+    """
+
+    @staticmethod
+    def _pr(**overrides):
+        pr = {"number": 1, "statusCheckRollup": [], "isDraft": False,
+              "files": [{"path": "README.md"}]}
+        pr.update(overrides)
+        return pr
+
+    def _notes(self, pr, others=None):
+        """`review_notes` without the git fetch: only the pre-fetch findings are under test."""
+        original = maintenance.subprocess.run
+
+        class Failed:
+            returncode = 1
+
+        maintenance.subprocess.run = lambda *a, **k: Failed()
+        try:
+            return maintenance.review_notes(pr, others)
+        finally:
+            maintenance.subprocess.run = original
+
+    def test_no_check_runs_is_reported(self) -> None:
+        notes = self._notes(self._pr())
+        self.assertTrue(any("action_required" in n for n in notes), notes)
+
+    def test_a_draft_is_exempt(self) -> None:
+        notes = self._notes(self._pr(isDraft=True))
+        self.assertFalse(any("action_required" in n for n in notes), notes)
+
+    def test_a_pull_request_with_checks_is_quiet(self) -> None:
+        notes = self._notes(self._pr(statusCheckRollup=[{"conclusion": "SUCCESS"}]))
+        self.assertFalse(any("action_required" in n for n in notes), notes)
+
+
+class TestOverlappingPullRequests(unittest.TestCase):
+    def _notes(self, pr, others):
+        original = maintenance.subprocess.run
+
+        class Failed:
+            returncode = 1
+
+        maintenance.subprocess.run = lambda *a, **k: Failed()
+        try:
+            return maintenance.review_notes(pr, others)
+        finally:
+            maintenance.subprocess.run = original
+
+    @staticmethod
+    def _pr(number, *paths):
+        return {"number": number, "statusCheckRollup": [{"conclusion": "SUCCESS"}],
+                "isDraft": False, "files": [{"path": p} for p in paths]}
+
+    def test_a_shared_node_file_is_reported(self) -> None:
+        a = self._pr(1, "IEANTN/Nodes/Buthe/v1/formalization.yaml")
+        b = self._pr(2, "IEANTN/Nodes/Buthe/v1/formalization.yaml")
+        notes = self._notes(a, [a, b])
+        self.assertTrue(any("same file" in n and "#2" in n for n in notes), notes)
+
+    def test_the_append_only_registries_are_not_an_overlap(self) -> None:
+        """Every new node touches `Nodes.lean`; git merges the appends and `compose` agrees."""
+        for registry in sorted(maintenance.REGISTRIES):
+            a = self._pr(1, registry)
+            b = self._pr(2, registry)
+            with self.subTest(registry=registry):
+                self.assertEqual([n for n in self._notes(a, [a, b]) if "same file" in n], [])
+
+    def test_a_pull_request_does_not_overlap_itself(self) -> None:
+        a = self._pr(1, "IEANTN/Nodes/Buthe/v1/formalization.yaml")
+        self.assertEqual([n for n in self._notes(a, [a]) if "same file" in n], [])
+
+
+class TestComparatorCoverage(unittest.TestCase):
+    """`record_receipt` refuses a node whose `comparator.json` lists only some of its challenges.
+
+    So a solution missing one name passes every local check, costs the maintainer an approval and
+    a quarter of an hour of Comparator time, and only then fails. The module docstring has
+    promised this check since the pass was written; it was never implemented.
+    """
+
+    YAML = ("node:\n"
+            "  id: Demo.v1\n"
+            "  status: awaiting-verification\n"
+            "conclusions:\n"
+            "- id: first\n"
+            "  challenge: Demo.v1.challenge_first\n"
+            "- id: second\n"
+            "  challenge: Demo.v1.challenge_second\n")
+
+    def _notes(self, theorem_names):
+        """`review_notes` over a one-node pull request with a synthetic tree."""
+        pr = {"number": 9, "statusCheckRollup": [{"conclusion": "SUCCESS"}], "isDraft": False,
+              "files": [{"path": "IEANTN/Nodes/Demo/v1/formalization.yaml"}]}
+
+        def git_text(_ref, path):
+            if path.endswith("formalization.yaml"):
+                return self.YAML
+            if path.endswith("comparator.json"):
+                return json.dumps({"theorem_names": theorem_names})
+            return None
+
+        class Ok:
+            returncode = 0
+            stdout = ""
+
+        originals = (maintenance.git_text, maintenance.sh, maintenance.subprocess.run)
+        maintenance.git_text = git_text
+        maintenance.sh = lambda *a, **k: ""           # no solution directory, no receipt
+        maintenance.subprocess.run = lambda *a, **k: Ok()
+        try:
+            return maintenance.review_notes(pr)
+        finally:
+            maintenance.git_text, maintenance.sh, maintenance.subprocess.run = originals
+
+    def test_a_missing_challenge_is_reported(self) -> None:
+        notes = self._notes(["Demo.v1.challenge_first"])
+        self.assertTrue(any("does not name" in n and "challenge_second" in n for n in notes),
+                        notes)
+
+    def test_full_coverage_is_quiet(self) -> None:
+        notes = self._notes(["Demo.v1.challenge_first", "Demo.v1.challenge_second"])
+        self.assertEqual([n for n in notes if "comparator.json" in n], [], notes)
+
+    def test_a_name_that_is_not_a_challenge_is_reported(self) -> None:
+        notes = self._notes(["Demo.v1.challenge_first", "Demo.v1.challenge_second",
+                             "Demo.v1.challenge_typo"])
+        self.assertTrue(any("challenge_typo" in n and "not a challenge" in n for n in notes),
+                        notes)
+
+
 if __name__ == "__main__":
     unittest.main()
