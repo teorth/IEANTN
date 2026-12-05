@@ -147,6 +147,64 @@ def pull_request(shell: Shell, number: int) -> dict:
     return data if isinstance(data, dict) else {}
 
 
+def approval_state(shell: Shell, facts: dict) -> tuple[dict | None, int]:
+    """Runs held at the approval gate: the one on the current head, and how many are stale.
+
+    A fork's workflow run sits at `action_required` until a maintainer releases it, and
+    `gh pr checks` then reports **nothing at all** -- the same answer it gives while CI is
+    merely slow. The queue used to poll that for eight rounds and report "gave up", which reads
+    like a stuck pull request rather than one waiting on a person who was never told.
+
+    The stale count is the other half, and it cost a real approval. Serial merging puts every
+    other branch behind, so one pull request can be updated twice in a minute; `ci.yml` groups
+    on `${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: true`, and the
+    loser is cancelled. On #321 the survivor was the run on the *older* head, so approving the
+    run the Actions page offered first did nothing for the pull request. Only a run whose
+    `headSha` is the current head is worth a maintainer's click.
+    """
+    branch = str(facts.get("headRefName") or "")
+    head = str(facts.get("headRefOid") or "")
+    if not branch:
+        return None, 0
+    runs = _json(shell, "run", "list", "--branch", branch, "--limit", "10",
+                 "--json", "databaseId,status,conclusion,headSha,url")
+    if not isinstance(runs, list):
+        return None, 0
+    current, stale = None, 0
+    for run in runs:
+        if not isinstance(run, dict) or run.get("conclusion") != "action_required":
+            continue
+        if head and str(run.get("headSha") or "") == head:
+            current = current or run
+        else:
+            stale += 1
+    return current, stale
+
+
+def wait_for_run_on_head(shell: Shell, number: int, tries: int = 10, pause: float = 6.0) -> None:
+    """Block until a workflow run exists for the pull request's current head.
+
+    Called after `update-branch`, so the next round reads a run that belongs to the commit we
+    just created rather than to the one it replaced. Without it the loop can push a second
+    update while the first run is still being registered, and the concurrency group cancels one
+    of the two -- which is how a green run ends up attached to a commit that is no longer the
+    head.
+    """
+    facts = pull_request(shell, number)
+    head = str(facts.get("headRefOid") or "")
+    branch = str(facts.get("headRefName") or "")
+    if not head or not branch:
+        shell.sleep(pause)
+        return
+    for _ in range(tries):
+        runs = _json(shell, "run", "list", "--branch", branch, "--limit", "5",
+                     "--json", "headSha")
+        if isinstance(runs, list) and any(
+                isinstance(r, dict) and str(r.get("headSha") or "") == head for r in runs):
+            return
+        shell.sleep(pause)
+
+
 def settled(shell: Shell, number: int, tries: int = 30, pause: float = 10.0) -> str:
     """`mergeStateStatus`, once GitHub stops saying `UNKNOWN`.
 
@@ -211,6 +269,7 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
     held: list[int] = []
     failed: list[int] = []
     merged: list[int] = []
+    awaiting: list[int] = []
 
     for number in numbers:
         facts = pull_request(shell, number)
@@ -250,7 +309,7 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
                     failed.append(number)
                     break
                 print("  branch updated")
-                shell.sleep(pause)
+                wait_for_run_on_head(shell, number)
                 continue
             if state not in {"CLEAN", "BLOCKED"}:
                 print(f"  ABORT #{number}: unexpected state {state}")
@@ -261,6 +320,20 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
             checks = wait_for_checks(shell, number, rollup)
             rollup = pull_request(shell, number).get("statusCheckRollup") or []
             if checks == PENDING:
+                pending_run, stale = approval_state(shell, pull_request(shell, number))
+                if pending_run is not None:
+                    print(f"  WAITING #{number}: its checks will not start until a maintainer "
+                          "approves the run. Nothing here can do that.")
+                    print(f"    {pending_run.get('url')}")
+                    # `gh api` substitutes {owner}/{repo} itself, so this needs no slug.
+                    print("    gh api -X POST "
+                          "'repos/{owner}/{repo}/actions/runs/"
+                          f"{pending_run.get('databaseId')}/approve'")
+                    if stale:
+                        print(f"    ({stale} older run(s) on this branch are also waiting; "
+                              "approving those does nothing, they are on replaced commits)")
+                    awaiting.append(number)
+                    break
                 print("  no checks have started yet")
                 shell.sleep(pause)
                 continue
@@ -310,7 +383,8 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
             print(f"  merge refused: {err[:200]}")
             shell.sleep(pause)
 
-        if not done and number not in held and number not in failed:
+        settled_elsewhere = number in held or number in failed or number in awaiting
+        if not done and not settled_elsewhere:
             print(f"  GAVE UP on #{number} after {rounds} rounds")
             failed.append(number)
 
@@ -318,9 +392,12 @@ def queue(shell: Shell, numbers: list[int], execute: bool, rerun_budget: int = 6
         print(f"\nmerged: {merged or 'none'}")
         if held:
             print(f"held by policy: {held}")
+        if awaiting:
+            # Named separately because the remedy is a person, not a retry.
+            print(f"awaiting your approval, then re-run this: {awaiting}")
         if failed:
             print(f"did not merge: {failed}")
-    return 1 if failed else 0
+    return 1 if failed or awaiting else 0
 
 
 # ------------------------------------------------------------------------------------ worktree
