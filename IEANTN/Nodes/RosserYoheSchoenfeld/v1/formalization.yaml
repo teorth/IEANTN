@@ -146,9 +146,10 @@ automation:
     - Claude (Anthropic)
     framework: Claude Code
     role: >-
-      Drafted this node and its bridge from the maintainer's account of the historical verification,
-      and later traced the computation's inputs from the paper, under his direction. No proof of the conclusion is claimed; the bridge is a two-line Lean proof
-      checked by the core build.
+      Drafted this node and its bridge from Harald Helfgott's account of the historical
+      verification, and later traced the computation's inputs from the paper, under his direction. No
+      proof of the conclusion is claimed; the bridge is a two-line Lean proof checked by the core
+      build.
 
 review:
   status: self-assessed
