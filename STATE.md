@@ -15,9 +15,9 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 6 |
-| `lean-comparator` | 86 |
-| `literature` | 62 |
-| `none-yet` | 33 |
+| `lean-comparator` | 90 |
+| `literature` | 61 |
+| `none-yet` | 30 |
 | `numerical` | 35 |
 
 ## Nodes
@@ -205,16 +205,16 @@ adds the environment detail.
 | `ZeroCountOpen.v1` | active | `rvm_error_bound_open` | lean-comparator | 3 | #261 |
 | `ZeroCountOpen.v1` | active | `hasRvMBound` | lean-comparator | 3 | #261 |
 | `ZeroFreeHeight.v1` | active | `classical_region_descends` | lean-comparator-stale | 0 | #30 |
-| `ZetaHadamard.v1` | active | `logDeriv_partial_fractions` | literature | 0 | - |
+| `ZetaHadamard.v1` | active | `logDeriv_partial_fractions` | lean-comparator | 0 | - |
 | `ZetaLogDeriv.v1` | active | `logDeriv_functional_equation` | lean-comparator | 0 | #64 |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_two` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_three_halves` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_neg_one` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `deriv_logDeriv_neg_one` | numerical | 0 | - |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_laurent_alternating` | numerical | 0 | - |
-| `ZetaZeroLocations.v1` | awaiting-solution | `located_0_1000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v1` | awaiting-solution | `unique_0_1000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v1` | awaiting-solution | `count_0_1000` | none-yet | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `located_0_1000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `unique_0_1000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v1` | active | `count_0_1000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `located_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `unique_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v10` | awaiting-solution | `count_9000_10000` | none-yet | 0 | #214 |

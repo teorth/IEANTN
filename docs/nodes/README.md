@@ -97,10 +97,10 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
 | [`ZeroFreeHeight.v1`](ZeroFreeHeight-v1.md) | folklore | 1 | verified, stale |
-| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | cited |
+| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | verified |
 | [`ZetaLogDeriv.v1`](ZetaLogDeriv-v1.md) | standard | 1 | verified |
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
-| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | unjustified |
+| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | unjustified |
