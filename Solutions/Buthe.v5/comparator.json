@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Buthe.v5.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Buthe.v5.challenge_lemma_3_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
