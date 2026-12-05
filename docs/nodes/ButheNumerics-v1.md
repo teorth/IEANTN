@@ -53,7 +53,7 @@ noncomputable def lemma_3_constant_nonpos : Prop :=
 |---|---|
 | Lean name | `ButheNumerics.v1.lemma_3_constant_nonpos` |
 | Challenge | `ButheNumerics.v1.challenge_lemma_3_constant_nonpos` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L106) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L107) |
 | Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -96,7 +96,7 @@ noncomputable def li_minus_pi_below_1e7 : Prop :=
 |---|---|
 | Lean name | `ButheNumerics.v1.li_minus_pi_below_1e7` |
 | Challenge | `ButheNumerics.v1.challenge_li_minus_pi_below_1e7` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L121) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L122) |
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -146,7 +146,7 @@ noncomputable def lemma_3_constant_gt_at_10 : Prop :=
 |---|---|
 | Lean name | `ButheNumerics.v1.lemma_3_constant_gt_at_10` |
 | Challenge | `ButheNumerics.v1.challenge_lemma_3_constant_gt_at_10` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L155) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L156) |
 | Evidence | refuted (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -181,7 +181,7 @@ def eq_6_2 : Prop :=
 |---|---|
 | Lean name | `ButheNumerics.v1.eq_6_2` |
 | Challenge | `ButheNumerics.v1.challenge_eq_6_2` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L169) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L170) |
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -214,7 +214,7 @@ noncomputable def li_minus_riemann_pi_below_1e7 : Prop :=
 |---|---|
 | Lean name | `ButheNumerics.v1.li_minus_riemann_pi_below_1e7` |
 | Challenge | `ButheNumerics.v1.challenge_li_minus_riemann_pi_below_1e7` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L183) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ButheNumerics/v1/Conclusions.lean#L184) |
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |

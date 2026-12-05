@@ -111,20 +111,20 @@ def theta_asymp_ge_one_below_e30 : Prop :=
 | Lean name | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` |
 | Challenge | `FKS2Numerics.v1.challenge_theta_asymp_ge_one_below_e30` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2Numerics/v1/Conclusions.lean#L139) |
-| Evidence | computation (`numerical`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14), [`FKS2.v1.corollary_22`](FKS2-v1.md#corollary_22), [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
 
-**Justification `fks2-small-range-computation`** — **designated** — numerical, the proof of Corollary 14, where the minimum of epsilon_theta,asymp on [2, e^30] is recorded as roughly 2.6271 at x = 2
+**Justification `fks2-small-range-computation`** — numerical, the proof of Corollary 14, where the minimum of epsilon_theta,asymp on [2, e^30] is recorded as roughly 2.6271 at x = 2
 
 > What lets BKLNW's E_theta(x) <= 1 cover [2, e^30], the range below where FKS's bound starts. Weaker in kind than the other two claims on this node, and the difference is worth stating. table6_row2_floor and nu_asymp_e30_le are arithmetic that no amount of analysis will replace. This one quantifies over a continuum and is PROVABLE OUTRIGHT: writing u = sqrt(log x / R), the bound is A u^3 exp(-2u), which rises to its maximum at u = 3/2, so on any interval its minimum is at an endpoint and only the endpoint evaluation is numerical. It is carried as an assertion because that is how the paper carries it, and it is the first conclusion on this node that should be promoted to a proof. Found by porting, not by reading -- the second of the two missing imports of FKS2.v1.corollary_14.
 
-**Justification `proved-floor`** — bridged
+**Justification `proved-floor`** — **designated** — bridged
   
   Bridged from FKS2ThetaFloor.v1.theta_asymp_ge_one_below_e30 via `IEANTN/Bridges/FKS2Numerics/ThetaFloor.lean`.
 
-> The same statement, proved as FKS2ThetaFloor.v1. Not designated: that node is still none-yet, and designating this bridge would replace the numerical leaf with an unverified one. Designate it once the receipt exists.
+> The same statement, proved as FKS2ThetaFloor.v1 and now designated: that node holds a lean-comparator receipt from run 44987695107. The `numerical` justification is retained above as the spare, because it is what the paper actually did. Issue #314 asked for this promotion.
 
 ### `corollary_22_mid_range`
 
@@ -197,8 +197,8 @@ def corollary_23_mid_range : Prop :=
 
 Recorded by the node itself, not derived.
 
-- A finite computation asserted on the paper's authority. Nothing here is proved in Lean, and the check has not been re-run.
-- `theta_asymp_ge_one_below_e30` is not a finite check at all: it quantifies over [2, e^30] and is provable outright, only its endpoint evaluation being numerical. Asserting it is weaker than the node's other four claims deserve to be read as, and it should be promoted to a proof.
+- A finite computation asserted on the paper's authority. Apart from `theta_asymp_ge_one_below_e30` (next item), the designated justifications here are not proved in Lean, and the checks have not been re-run.
+- `theta_asymp_ge_one_below_e30` is not a finite check at all: it quantifies over [2, e^30] and is provable outright, only its endpoint evaluation being numerical. It has been promoted: its designated justification is the bridge from FKS2ThetaFloor.v1, which holds a lean-comparator receipt.
 - Only Table 6's row 2 is stated, because it is the only floor a stated FKS2.v1 conclusion consumes. The paper's other rows, and its Table 7, have their own; upstream states ten and twenty-five respectively.
 - Every conclusion here carries an explicit `IEANTN.margin n` factor, currently at n = 0. Since margin 0 = 1 they say exactly what they said without it: the factor marks a number whose provenance is a computation, so that loosening one later is a change of one numeral rather than a change of shape. A reader comparing these statements to the paper should read past the margin factor.
 - A floor, not a tail bound. It says nothing above e^6 and does not compose upward by monotonicity.
