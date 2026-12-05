@@ -24,8 +24,9 @@
 `|ψ(x) − x| ≤ ε · x` for all `e^b ≤ x ≤ e^b'`.
 
 Same reading as `BKLNW.v1.table8_psi_bound` / Corollary 8.1, over the same rows —
-`BKLNW.v1.table8` is the one copy of the data. `zip` with `tail` is consecutive entries
-and says nothing about the last row.
+`BKLNW.v1.table8` is the one copy of the data. `zip` with `tail` covers the 57 consecutive
+intervals up to `e^25000`; the last row's interval `[e^25000, e^26000]` is stated
+separately as `table8_last_row`.
 
 ```lean
 def table8_psi_bound : Prop :=
@@ -37,15 +38,48 @@ def table8_psi_bound : Prop :=
 |---|---|
 | Lean name | `BKLNWNumerics.v1.table8_psi_bound` |
 | Challenge | `BKLNWNumerics.v1.challenge_table8_psi_bound` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNWNumerics/v1/Conclusions.lean#L32) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNWNumerics/v1/Conclusions.lean#L33) |
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
-| Assumed by | [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above) |
+| Assumed by | [`BKLNW.v2.corollary_5_1`](BKLNW-v2.md#corollary_5_1), [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above) |
 
 **Justification `bklnw-table8`** — **designated** — numerical, Table 8, read as its Corollary 8.1 reads it
 
-> Same statement as BKLNW.v1.table8_psi_bound, over the same rows: this node imports BKLNW.v1.Tables rather than carrying a second copy of Table 8, so the two cannot drift apart. The tabulated ε(b) are the output of Buthe 2016 Theorem 2, Platt–Trudgian 2021 Theorem 1, and the algorithm of Buthe 2018 Theorem 1 (not an importable proposition). zip/tail is consecutive rows; the last row has no upper endpoint.
+> Same statement as BKLNW.v1.table8_psi_bound, over the same rows: this node imports BKLNW.v1.Tables rather than carrying a second copy of Table 8, so the two cannot drift apart. The tabulated ε(b) are the output of Buthe 2016 Theorem 2, Platt–Trudgian 2021 Theorem 1, and the algorithm of Buthe 2018 Theorem 1 (not an importable proposition). zip/tail covers the 57 consecutive intervals up to e^25000; the final row's interval [e^25000, e^26000] is stated separately as table8_last_row.
+
+### `table8_last_row`
+
+**Table 8, last row (`b = 25000`)**: `|ψ(x) − x| ≤ 7.57240 × 10⁻⁵⁰ · x` for all
+`e^25000 ≤ x ≤ e^26000`.
+
+In Broadbent–Kadiri–Lumley–Ng–Wilk Appendix B.1 (p. 26 of `arXiv:2002.11068v2`), the text
+above Table 8 specifies: *"Here `b'` is the entry following `b` in the table below. The result
+in the last row is valid in the interval `[e^25000, e^26000]`."* Since `table8_psi_bound` zips
+`BKLNW.v1.table8` with its tail, this final interval is stated separately so existing
+fingerprints remain unchanged. As in `table8_psi_bound` and `BKLNW.v1.thm_1b_table`,
+the paper's strict inequality `<` is transcribed as non-strict `≤` (the weaker, safe
+direction).
+
+```lean
+def table8_last_row : Prop :=
+  ∀ x : ℝ, Real.exp 25000 ≤ x → x ≤ Real.exp 26000 →
+    |Chebyshev.psi x - x| ≤ 7.57240e-50 * x
+```
+
+| | |
+|---|---|
+| Lean name | `BKLNWNumerics.v1.table8_last_row` |
+| Challenge | `BKLNWNumerics.v1.challenge_table8_last_row` |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNWNumerics/v1/Conclusions.lean#L47) |
+| Evidence | computation (`numerical`) |
+| Sources traced | traced |
+| Assumes | [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
+| Assumed by | [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above) |
+
+**Justification `bklnw-table8-last-row`** — **designated** — numerical, Appendix B.1, Table 8, last row (b = 25000)
+
+> Appendix B.1 (p. 26 of arXiv:2002.11068v2) states above Table 8: "Here b' is the entry following b in the table below. The result in the last row is valid in the interval [e^25000, e^26000]." Values for b in {2500, ..., 25000} are computed as in BKLNW Theorem 13 using the method of Platt-Trudgian (2021) and Wedeniwski's RH verification H₀ = 2,445,999,556,030 (matching the traced import convention of table8_psi_bound). Stated separately from table8_psi_bound so existing fingerprints remain unchanged.
 
 ### `theta_error_le_one`
 
@@ -62,7 +96,7 @@ def theta_error_le_one : Prop :=
 |---|---|
 | Lean name | `BKLNWNumerics.v1.theta_error_le_one` |
 | Challenge | `BKLNWNumerics.v1.challenge_theta_error_le_one` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNWNumerics/v1/Conclusions.lean#L39) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNWNumerics/v1/Conclusions.lean#L54) |
 | Evidence | computation (`numerical`) |
 | Sources traced | identified |
 | Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower) |
@@ -83,6 +117,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **manual** — Split the table-driven claims off BKLNW.v1 onto a computation node. Statements copied; no independent numerical verification.
+- **agent** (Gemini (Google)) — Verified the last-row interval [e^25000, e^26000] from the arXiv:2002.11068v2 LaTeX source (Appendix B.1, p. 26) and added table8_last_row without modifying existing conclusions, under human direction.
 
 ---
 

@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-106 node version(s), 223 conclusion(s).  2 state nothing yet.
+106 node version(s), 224 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 6 |
-| `lean-comparator` | 84 |
-| `literature` | 64 |
+| `lean-comparator` | 86 |
+| `literature` | 62 |
 | `none-yet` | 33 |
-| `numerical` | 34 |
+| `numerical` | 35 |
 
 ## Nodes
 
@@ -30,9 +30,10 @@ adds the environment detail.
 | `BKLNW.v1` | active | `table8_psi_bound_above` | literature | 2 | - |
 | `BKLNW.v1` | active | `theta_error_le_one` | literature | 1 | - |
 | `BKLNW.v1` | active | `thm_1b_table` | literature | 0 | - |
-| `BKLNW.v2` | awaiting-solution | `corollary_5_1` | literature | 1 | - |
-| `BKLNW.v2` | awaiting-solution | `table8_psi_bound_above` | literature | 1 | - |
+| `BKLNW.v2` | active | `corollary_5_1` | lean-comparator | 3 | - |
+| `BKLNW.v2` | active | `table8_psi_bound_above` | lean-comparator | 2 | - |
 | `BKLNWNumerics.v1` | stub | `table8_psi_bound` | numerical | 2 | - |
+| `BKLNWNumerics.v1` | stub | `table8_last_row` | numerical | 1 | - |
 | `BKLNWNumerics.v1` | stub | `theta_error_le_one` | numerical | 1 | - |
 | `Brown1967.v1` | stub | *(none yet)* | - | - | - |
 | `Buthe.v1` | active | `theorem_2_psi` | literature | 1 | - |
@@ -282,6 +283,7 @@ downstream.
 | `RosserSchoenfeld1962.v1.equation_3_35` | 7 |
 | `FKBJ.v1.rh_up_to` | 7 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
+| `PlattTrudgian2021.v1.theorem_1_numerical` | 5 |
 | `MT.v1.zero_free_region_sharpened` | 5 |
 | `Kadiri2005.v1.zero_free_region` | 5 |
 | `KLN.v1.subconvexity_bound` | 5 |
@@ -297,7 +299,6 @@ downstream.
 | `ZetaZeroes.v1.finite_zeroes_on_compact` | 3 |
 | `Richstein2001.v1.even_up_to_4e14` | 3 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 3 |
-| `PlattTrudgian2021.v1.theorem_1_numerical` | 3 |
 | `MT.v1.zero_free_region` | 3 |
 | `FKS2Numerics.v1.corollary_22_mid_range` | 3 |
 | `FKS2.v2.theorem_3` | 3 |
@@ -330,6 +331,7 @@ downstream.
 | `CH2.v2.proposition_2_4_lower` | 2 |
 | `Buthe2016.v1.theorem_2_theta` | 2 |
 | `Buthe.v1.theorem_2_psi` | 2 |
+| `BKLNWNumerics.v1.table8_psi_bound` | 2 |
 | `BKLNW.v1.thm_1b_table` | 2 |
 | `BKLNW.v1.table8_psi_bound_above` | 2 |
 | `ZetaZeroLocations.v9.located_8000_9000` | 1 |
@@ -374,7 +376,7 @@ downstream.
 | `Buthe.v2.lemma_3_positivity` | 1 |
 | `Buthe.v2.lemma_3_bounds` | 1 |
 | `Buthe.v1.theorem_2_theta` | 1 |
-| `BKLNWNumerics.v1.table8_psi_bound` | 1 |
+| `BKLNWNumerics.v1.table8_last_row` | 1 |
 
 ## Inactive nodes
 
