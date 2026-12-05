@@ -338,5 +338,45 @@ class TestComparatorCoverage(unittest.TestCase):
                         notes)
 
 
+class TestMergeStateIsReportedOnlyWhenItMeansSomething(unittest.TestCase):
+    """`BEHIND` is not a finding; `DIRTY` is.
+
+    `main` is not protected here, so a branch merges perfectly well while behind it, and every
+    open pull request is behind it almost always -- all fifteen were tagged `(BEHIND)` at once.
+    A label that appears on everything is read as decoration, which is exactly where `DIRTY`
+    was being filed.
+    """
+
+    def _notes(self, state):
+        pr = {"number": 4, "mergeStateStatus": state, "isDraft": False,
+              "statusCheckRollup": [{"conclusion": "SUCCESS"}],
+              "files": [{"path": "README.md"}]}
+        original = maintenance.subprocess.run
+
+        class Failed:
+            returncode = 1
+
+        maintenance.subprocess.run = lambda *a, **k: Failed()
+        try:
+            return maintenance.review_notes(pr)
+        finally:
+            maintenance.subprocess.run = original
+
+    def test_conflicts_are_a_finding(self) -> None:
+        self.assertTrue(any("conflicts with the base branch" in n for n in self._notes("DIRTY")),
+                        self._notes("DIRTY"))
+
+    def test_behind_is_not_a_finding(self) -> None:
+        self.assertEqual([n for n in self._notes("BEHIND") if "conflicts" in n], [])
+
+    def test_behind_and_clean_are_not_printed_beside_a_pull_request(self) -> None:
+        for state in ("BEHIND", "CLEAN", "UNKNOWN", None):
+            with self.subTest(state=state):
+                self.assertIn(state, maintenance.UNINFORMATIVE)
+
+    def test_dirty_is_printed_beside_a_pull_request(self) -> None:
+        self.assertNotIn("DIRTY", maintenance.UNINFORMATIVE)
+
+
 if __name__ == "__main__":
     unittest.main()

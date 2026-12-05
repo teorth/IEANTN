@@ -56,6 +56,13 @@ OWNED = ("IEANTN/Vocabulary/", ".github/", "scripts/verify-comparator.sh", "rece
 #: collided, so they are excluded from the overlapping-file check below.
 REGISTRIES = {"IEANTN/Nodes.lean", "IEANTN/Bridges.lean"}
 
+#: `mergeStateStatus` values that say nothing, and so are not printed beside a pull request.
+#: `BEHIND` is the one that matters: `main` is not a protected branch here, so a branch merges
+#: perfectly well while behind it, and every open pull request is behind it almost always. The
+#: report was tagging all fifteen `(BEHIND)`, which reads like a blocker and is not one -- noise
+#: that crowds out `DIRTY`, the value that really does mean a human has to intervene.
+UNINFORMATIVE = {"BEHIND", "CLEAN", "UNKNOWN", "HAS_HOOKS", None, ""}
+
 
 def sh(*args: str, check: bool = False) -> str:
     """A command's stdout, or `""`. Never raises on a non-zero exit unless asked."""
@@ -308,6 +315,14 @@ def review_notes(pr: dict, others: list[dict] | None = None) -> list[str]:
     paths = changed_paths(pr)
     notes: list[str] = []
 
+    # Conflicts against the base. This is a finding rather than a parenthetical: `DIRTY` is the
+    # one `mergeStateStatus` value that always needs a person, and while every pull request was
+    # being tagged `(BEHIND)` it would have been read as more of the same.
+    if pr.get("mergeStateStatus") == "DIRTY":
+        notes.append("conflicts with the base branch and cannot be merged as it stands -- it "
+                     "needs a rebase, or `python scripts/triage.py integrate` if it is one of a "
+                     "set meant to land together")
+
     # No check runs at all. On a fork from a new contributor GitHub holds the workflow runs in
     # `action_required` until a maintainer approves them, and the pull request then shows no
     # checks rather than a pending or failing one -- indistinguishable, from the pull request
@@ -502,8 +517,10 @@ def main() -> int:
     for pr in sorted(prs, key=lambda p: -p["number"]):
         notes = review_notes(pr, prs)
         state = pr.get("mergeStateStatus")
-        flags = [state] + (["draft"] if pr.get("isDraft") else [])
-        head = (f"- **#{pr['number']}** ({'/'.join(f for f in flags if f)}) "
+        flags = ([] if state in UNINFORMATIVE else [state]) \
+            + (["draft"] if pr.get("isDraft") else [])
+        label = f" ({'/'.join(f for f in flags if f)})" if any(flags) else ""
+        head = (f"- **#{pr['number']}**{label} "
                 f"by `{(pr.get('author') or {}).get('login')}` -- {pr.get('title')}")
         if notes:
             any_notes = True
