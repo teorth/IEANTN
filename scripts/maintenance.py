@@ -56,12 +56,39 @@ OWNED = ("IEANTN/Vocabulary/", ".github/", "scripts/verify-comparator.sh", "rece
 #: collided, so they are excluded from the overlapping-file check below.
 REGISTRIES = {"IEANTN/Nodes.lean", "IEANTN/Bridges.lean"}
 
-#: `mergeStateStatus` values that say nothing, and so are not printed beside a pull request.
-#: `BEHIND` is the one that matters: `main` is not a protected branch here, so a branch merges
-#: perfectly well while behind it, and every open pull request is behind it almost always. The
-#: report was tagging all fifteen `(BEHIND)`, which reads like a blocker and is not one -- noise
-#: that crowds out `DIRTY`, the value that really does mean a human has to intervene.
+#: `mergeStateStatus` values not printed beside an individual pull request, because they are
+#: true of nearly all of them and so discriminate between none of them.
+#:
+#: `BEHIND` is here for that reason and no other. #337 put it here with the wrong reason attached
+#: -- it claimed `main` is unprotected and that a branch therefore "merges perfectly well while
+#: behind it". That is false. The ruleset on the default branch sets
+#: `strict_required_status_checks_policy: true`, so a behind branch is **refused**: `gh pr merge`
+#: answers "the head branch is not up to date with the base branch", which is how the error was
+#: found. Suppressing the per-pull-request tag is still right, since every open pull request
+#: carries it within minutes of any merge and a universal flag crowds out `DIRTY`. What was wrong
+#: was leaving a reader of this file believing it does not matter, so `BEHIND` is now reported
+#: once, for the set, by `behind_note` below.
 UNINFORMATIVE = {"BEHIND", "CLEAN", "UNKNOWN", "HAS_HOOKS", None, ""}
+
+
+def behind_note(prs: list[dict]) -> str:
+    """One line about the branches that must be updated before they can merge, or `""`.
+
+    Said once rather than per pull request: the strict policy means this is the normal state of
+    an open pull request here, not a fault in any particular one, and `update-branch` fixes it
+    without a human reading anything.
+    """
+    behind = sorted(pr["number"] for pr in prs if pr.get("mergeStateStatus") == "BEHIND")
+    if not behind:
+        return ""
+    numbers = ", ".join(f"#{n}" for n in behind)
+    return (
+        f"{len(behind)} of these cannot merge until their branch is updated, because the default "
+        f"branch's ruleset requires the status checks to have run against current `main`: "
+        f"{numbers}. That is the normal state of an open pull request here rather than a fault in "
+        f"any of them -- `gh api -X PUT repos/teorth/IEANTN/pulls/<n>/update-branch` does it, and "
+        f"on a fork the re-run then needs a maintainer to approve it."
+    )
 
 
 def sh(*args: str, check: bool = False) -> str:
@@ -512,6 +539,10 @@ def main() -> int:
     if not prs:
         print("No open pull requests.\n")
         return 0
+
+    stale = behind_note(prs)
+    if stale:
+        print(f"{stale}\n")
 
     any_notes = False
     for pr in sorted(prs, key=lambda p: -p["number"]):
