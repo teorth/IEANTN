@@ -46,14 +46,18 @@ statement takes the larger of the two.
 At `599` there is no such room. The consumer is the `(599, e⁵⁸)` piece, which needs
 `Eθ(599) ≤ (log 599)² / (8π√599) = 0.06649…`, and `0.065` clears it by `0.0015`.
 
-## What would retire this node
+## What retires this node
 
-Unlike most `numerical` conclusions, both of these are within reach of the kernel. `θ(x)` below
-`599` is a sum of logarithms of the `108` primes under `599`, and the first conclusion has `0.126`
-of slack to absorb crude bounds on each. That is real work and not research. The second is one
-point and correspondingly tighter, so it is the harder of the two despite being smaller.
+Unlike most `numerical` conclusions, both of these are within reach of the kernel, and
+`Solutions/LeanCertTheta.v1` reaches it: the same LeanCert checker, at the same tolerances and the
+same Taylor depth, evaluated by `decide +kernel` instead of `native_decide`. About `34 s` for the
+range and `33 s` for the point, which answers the natural guess that the thinner margin at `599`
+would be the harder of the two — the checker certifies whatever tolerance it is asked for, so the
+margin costs nothing.
 
-Until someone does that, this is `numerical`: computed, not checked.
+So the justification recorded here is not the best available; it is what holds until that solution
+is verified. Until then the node is `awaiting-verification` and these two statements are
+`numerical`: computed, not checked.
 -/
 
 namespace LeanCertTheta.v1
@@ -81,7 +85,7 @@ LeanCert's `checkThetaRelErrorReal 599 (65/1000) 20`, as invoked by `PrimeNumber
 the bound that piece carries, `(log x)²/(8π√x)`, is proved from Büthe's Theorem 2(b), which is
 stated for `x > 599` strictly.
 
-The margin is thin by design: the required value is `(log 599)²/(8π√599) = 0.06648…`, so `0.065`
+The margin is thin by design: the required value is `(log 599)²/(8π√599) = 0.06649…`, so `0.065`
 clears it by `0.0015`. A consumer must not round this constant up. -/
 def theta_rel_error_at_599 : Prop :=
   Eθ 599 ≤ 0.065

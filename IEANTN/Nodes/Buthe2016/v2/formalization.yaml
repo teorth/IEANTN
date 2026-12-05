@@ -48,7 +48,7 @@ conclusions:
     note: >-
       `asserted`, and the choice of kind is the substance of this node. The constant, the shape and the
       range condition are the paper's; the threshold is not. No published restatement repairs it --
-      Johnston (arXiv:2109.02249, Theorem 1.1) gives the same bound for x >= 59 and so inherits the
+      Johnston (arXiv:2109.02249, Theorem 3.2) gives the same bound for x >= 59 and so inherits the
       defect -- so a `literature` justification would claim for a source something no source prints.
       What the threshold rests on: a direct check at every cell between consecutive primes. pi* is
       constant between prime powers and li is increasing, so the worst case on each cell is approached
@@ -79,13 +79,13 @@ sources:
     nothing directly about the step discontinuities that break the printed form, which is why the repair
     cannot be read off the proof either.
 
-- title: "Some observations on the Riemann hypothesis and primes in arithmetic progressions"
+- title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
   authors: ["Daniel R. Johnston"]
   type: "paper"
   id: "https://arxiv.org/abs/2109.02249"
   relationship: background
   note: >-
-    Theorem 1.1 restates the same bound for x >= 59, so it inherits the defect rather than repairing it.
+    Theorem 3.2 restates the same bound for x >= 59, so it inherits the defect rather than repairing it.
     Recorded because a reader looking for a published corrected threshold will find this first and should
     know it is not one.
 

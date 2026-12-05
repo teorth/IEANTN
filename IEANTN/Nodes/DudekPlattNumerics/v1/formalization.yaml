@@ -53,6 +53,10 @@ conclusions:
       R = 6.455, which the network does not hold. `traced` rather than `none` for exactly that reason --
       the input is known and written down but is not yet a node. If it becomes one, this conclusion
       gains an edge and may become derivable rather than asserted.
+      The printed m_a and M_a round toward the stronger bound: formulas (M) and (m) at a = 3223 and
+      x_a = exp(9656.8) give M_a = 3343.4840... and m_a = -3103.3337.... The stated constants still
+      follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with
+      a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and m_a ~ -3100.15 (issue #323).
   designated: dudek-platt-computation
 
 sources:

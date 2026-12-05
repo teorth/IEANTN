@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.LeanCertTheta.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LeanCertTheta.v1.challenge_theta_rel_error_below_599",
+    "LeanCertTheta.v1.challenge_theta_rel_error_at_599"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

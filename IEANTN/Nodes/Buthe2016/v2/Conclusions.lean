@@ -15,7 +15,7 @@ against a bound of `1.7914`. The mechanism is the same one that breaks `Buthe.v1
 — `π*` is a step function and `li` is not, so the gap peaks just below a prime, here `97`.
 
 **The repair is not published, and this node is `asserted` rather than `literature` for that
-reason.** Johnston (`arXiv:2109.02249`, Theorem 1.1) restates the same bound for `x ≥ 59` and so
+reason.** Johnston (`arXiv:2109.02249`, Theorem 3.2) restates the same bound for `x ≥ 59` and so
 inherits the defect. What is offered here is the smallest change that steps over the last failure
 window: the threshold moves from `59` to `97`. Everything else — the `T`-conditional shape, the
 range condition, the constant — is the paper's.

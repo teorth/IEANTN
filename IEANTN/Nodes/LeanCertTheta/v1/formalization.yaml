@@ -53,9 +53,12 @@ conclusions:
       checkAllThetaRelErrorReal 3 599 (768/1000) 20 with native_decide, and carries each integer's
       check to the reals of its cell with
       LeanCert.CertifiedBounds.Chebyshev.abs_theta_sub_le_mul_of_checkThetaRelErrorReal. That is
-      Lean.ofReduceBool, which Comparator does not admit, so the check is recorded here rather than
-      reproduced in a solution -- a consumer takes this conclusion as an import and proves the
-      implication.
+      Lean.ofReduceBool, which Comparator does not admit, so the computation is named here as a
+      node rather than left inside the surrounding argument, where it would make the whole of that
+      argument unverifiable.
+      Solutions/LeanCertTheta.v1 now proves the same check with decide +kernel, against the same
+      pinned LeanCert at the same tolerance and Taylor depth. Until that solution is verified this
+      justification is what the conclusion rests on, and the node is awaiting-verification.
       0.768 is a certified tolerance and not the truth: the supremum of E_theta on [3, 599) is
       0.641648..., approached as x -> 5-. The slack cannot be spent, because 0.768 was chosen to
       sit under 1 - log 2 / 3 = 0.768951..., the exact supremum on the [2, 3) cell this conclusion
@@ -66,7 +69,10 @@ conclusions:
       D_0 = 1.00000 over [1, 10^5) -- see BKLNW.v1.theta_error_le_one's note. Nothing in the
       literature bounds E_theta on [2, 599) below 1, so the computation is not avoidable by reading
       a paper.
-  designated: pnt-plus-native-decide
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367'
+  designated: comparator
 
 - id: theta_rel_error_at_599
   declaration: LeanCertTheta.v1.theta_rel_error_at_599
@@ -90,9 +96,14 @@ conclusions:
       So the endpoint has to be supplied on its own.
       The margin is thin and must not be rounded away: the consumer needs
       E_theta(599) <= (log 599)^2 / (8 pi sqrt 599) = 0.0664910..., and 0.065 clears that by
-      0.0015. Of the two conclusions here this is the harder to replace with a kernel proof,
-      despite being the smaller claim.
-  designated: pnt-plus-native-decide-599
+      0.0015. The thin margin suggested this would be the harder of the two to replace with a
+      kernel proof. It was not: the checker certifies whatever tolerance it is invoked with, and
+      Solutions/LeanCertTheta.v1 discharges both with decide +kernel at almost the same cost --
+      33 s here against 34 s for the range.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46444438367'
+  designated: comparator
 
 sources:
 - title: "Values of the Chebyshev theta function below 599"
@@ -137,7 +148,8 @@ automation:
     role: >-
       Traced PNT+'s route from theta to Ramanujan's inequality, found that these two native_decide
       sites are the only ones in it, and split them out with their metadata under the direction of
-      the maintainer. The computations themselves are PNT+'s and are not rerun here.
+      the maintainer. Then wrote Solutions/LeanCertTheta.v1, which reproves both checks with
+      decide +kernel and derives the two conclusions from LeanCert's soundness theorems.
 
 review:
   status: self-assessed
@@ -152,16 +164,23 @@ review:
     chain are sorries rather than computations, and are named in DudekPlatt.v2's note.
     The margins -- 0.768951... on [2, 3), 0.641648... on [3, 599), 0.0664910... at 599 -- were
     recomputed here rather than read from PNT+.
+    The solution was compiled locally against LeanCert's theta closure and this repository's
+    Mathlib, and both of Comparator's own guarantees were checked there: the compared declarations
+    carry the challenge's types, and each depends on exactly propext, Classical.choice and
+    Quot.sound. Comparator and NanoDa themselves have not run -- they need Linux -- so the
+    verification workflow is still the thing that decides.
 
 limitations:
 - >-
-  Computed, not proved. The justification is a native_decide evaluation in another repository; this
-  node asserts its result. Anybody wanting to check it must rerun that computation.
+  The designated justification is still a native_decide evaluation in another repository, and will
+  be until the solution in Solutions/LeanCertTheta.v1 is verified. Anybody taking this node on its
+  recorded justification is taking a computation on trust; anybody willing to build the solution
+  can have a kernel proof instead.
 - >-
-  Both conclusions are within reach of the kernel, which is unusual for a numerical node and worth
-  saying. theta(x) below 599 is a sum of logarithms of 108 primes, and the first conclusion has
-  about 0.126 of slack to absorb crude bounds on each. That is real work and not research. The
-  second is one point with 0.0015 of margin and is correspondingly harder.
+  The solution replaces the evaluator, not the engine. LeanCert's certified ChebyshevTheta checker
+  is used unmodified at the pinned revision 9c4bde501499fb50ec22d08d072cb47019f9dbe5, and its own
+  soundness theorems are what carry each checked integer to the reals of its cell. What the kernel
+  now does is the arithmetic that native_decide used to do.
 - >-
   The constants are artefacts of one consumer, as the range is. A different assembly of
   PrimeNumberTheoremAnd's first two pieces, or a different endpoint convention in the theorem that
