@@ -249,14 +249,32 @@ conclusions:
       and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6
       (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1
       is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the
-      same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node.
-      But it turns out not to be needed as an edge: Lemma 3's own "Furthermore" clause,
-      Buthe.v2.lemma_3_positivity, has exactly the shape (1.7) => (1.10) requires, and Buthe proves it
-      by taking a = 10 in (6.17). The inequality that step needs is ButheNumerics.v3.neg_lemma_3_constant_gt_at_10,
-      0.1 < li(10) - pi(10) - (10 - theta(10))/log 10; the version the paper prints,
-      ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). So the inputs are all
-      nodes and this is `identified`. Whether the Rosser-Schoenfeld citation is an alternative route or
-      a step inside that clause has not been determined here, and is worth settling.
+      same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The
+      1962 paper still has no node.
+
+      WHICH THEOREM OF IT, checked against the paper itself (#322). The proof of Corollary 5.3 in
+      Buthe's dissertation (p. 81) cites (5.6) on p. 78. Corollary 5.1 gives theta(x) < x from 10^8
+      through 10^19, and (5.6) supplies 0 < x <= 10^8, which together complete the hypothesis of the
+      positivity implication in Lemma 5.3. Buthe labels (5.6) [RS62, Theorem 19] -- but its constant
+      2.05282, its range and its upper bound theta(x) < x are Rosser and Schoenfeld (1962), p. 72,
+      Theorem 18, equation (4.5). Theorem 19 there is a lower bound on theta(x) over two intervals and
+      cannot serve. So the label is off by one theorem; the statement being used is (4.5). See Buthe's
+      dissertation at https://hdl.handle.net/20.500.11811/6448.
+
+      AND WHY IT IS NOT AN EDGE. In arXiv:1511.02032v2, (1.7) gives x - theta(x) > 0.05 sqrt(x) on
+      [1, 10^19], including the range below 10^7 checked directly on p. 15; applying the positivity
+      clause of Lemma 3 at T = 10^19 then gives (1.10) on [2, 10^19]. The citation to [14, Theorem 19]
+      on p. 17 is therefore redundant in this deduction, and RS1962 needs no node for this
+      conclusion's sake. The inequality that step does need is
+      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10, 0.1 < li(10) - pi(10) - (10 - theta(10))/log 10;
+      the version the paper prints, ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign
+      flipped and is refuted (#260). The Lean form of the route is the from-theta-lower-and-lemma-3
+      justification below.
+
+      SO `imports_status` HERE IS `identified`, not the `traced` the shared paragraph above argues
+      for: every input of *this* conclusion is a node. That paragraph is inherited from the Theorem 2
+      conclusions that rest directly on the zero tables, where a table is not a proposition and
+      `traced` is the honest value; the route to (1.10) does not touch them.
   - id: from-theta-lower-and-lemma-3
     kind: bridged
     from:
