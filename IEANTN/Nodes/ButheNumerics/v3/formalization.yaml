@@ -1,0 +1,95 @@
+# Node metadata for `ButheNumerics.v3`.  See docs/NODES.md.
+#
+# The corrected form of ButheNumerics.v1.lemma_3_constant_gt_at_10 (refuted, #260): the sign of
+# Buthe's Lemma 3 constant, flipped as his own (6.17) requires. A variant of v1, not a replacement.
+version: "v0.4"
+
+node:
+  id: ButheNumerics.v3
+  family: ButheNumerics
+  version: v3
+  kind: computation
+  status: active
+
+project:
+  name: "The corrected sign of the constant in Buthe's Lemma 3 at a = 10"
+  description: >-
+    0.1 < li(10) - pi(10) - (10 - theta(10)) / log 10, the inequality Buthe's positivity clause
+    actually needs. The printed version, ButheNumerics.v1.lemma_3_constant_gt_at_10, has the
+    constant's sign flipped and is false; it stays in v1, refuted, as the record of what the
+    paper claims.
+  authors: ["XBTDMT"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["XBTDMT"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: neg_lemma_3_constant_gt_at_10
+  issue: 260
+  declaration: ButheNumerics.v3.neg_lemma_3_constant_gt_at_10
+  challenge: ButheNumerics.v3.challenge_neg_lemma_3_constant_gt_at_10
+  imports: []
+  imports_status: none
+  justifications:
+  - id: point-computation
+    kind: numerical
+    locator: Proof of Lemma 3, the positivity clause, with the sign of A corrected as in #260
+    note: >-
+      pi(10) = 4; li(10) = 6.16559950478729793752 (the principal value); theta(10) = log 210 =
+      5.34710753071746868052; log 10 = 2.30258509299404568402. So li(10) - pi(10) -
+      (10 - theta(10))/log 10 = 0.14487398048869892902, which exceeds 0.1 by 0.0449. Computed
+      with mpmath at 30 digits; it agrees with the value in #260. A closed evaluation, so
+      housekeeping queues it for a Lean proof. Imports none: three evaluations at one point.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351516002'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), no. 312, 1991-2009; preprint arXiv:1511.02032v2; proof of Lemma 3"
+  relationship: adapts
+  note: >-
+    The paper prints pi(10) - li(10) + (10 - theta(10))/log 10 > 0.1, which is false. Its (6.17)
+    is correct and puts the constant in with the opposite sign, so the inequality its argument
+    uses is this one. See #260 and the refuted block on ButheNumerics.v1.lemma_3_constant_gt_at_10.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Drafted the node and the reroute, recomputed the constant independently at 30 digits, and
+      wrote the Lean proof in Solutions/ButheNumerics.v3.
+
+review:
+  status: self-assessed
+  reviewers: ["XBTDMT"]
+  notes: >-
+    The statement is the one stated in #260 as what the corrected argument needs, character for
+    character. Numerical until the verification workflow accepts the Lean proof in
+    Solutions/ButheNumerics.v3, which builds with `lake build` and passes `ieantn.py progress`
+    (no `sorryAx`; axioms propext, Classical.choice, Quot.sound).
+
+limitations:
+- >-
+  Numerical until a receipt exists. The Lean proof in Solutions/ButheNumerics.v3 writes
+  li(10) = (integral over (0, 2] of g) + Li(10), with g t = 1/log t - 1/(t - 1). On (0, 2],
+  away from t = 1, g is at least the quartic 1/2 - u/12 + u^2/24 - 19u^3/720 + u^4/100 in
+  u = t - 1, from the [3/2] Pade bound log(1 + u) <= u(30 + 21u + u^2)/(30 + 36u + 9u^2) for
+  u > -1, so the integral is at least 1 + 1/36 + 1/250 (true 1.04516). The midpoint rule on
+  [2, 5/2, 3, 4, 5, 6, 8, 10] gives Li(10) > 5.09797 (true 5.12044). With pi(10) = 4,
+  theta(10) = log 210 and logs bounded through powers of 2 and 3, the left side is at least
+  0.10878.
+- >-
+  No novelty is claimed. The constant and the choice a = 10 are Buthe's; the sign correction is #260's.

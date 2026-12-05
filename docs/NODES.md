@@ -133,9 +133,8 @@ node:
   family: Dusart2018
   version: v1
   kind: paper
-  status: stub          # template | stub | awaiting-solution | awaiting-verification |
-                        # active | deprecated | inactive.  `template` is a hard CI failure;
-                        # `inactive` also needs `inactive_reason:` -- see below.
+  status: stub          # see the table below. `template` is a hard CI failure;
+                        # `inactive` also needs `inactive_reason:`.
 
 project:
   name: "..."
@@ -175,8 +174,41 @@ sources:
     relationship: formalizes
 ```
 
+### `node.status`
+
+The field says **how far this node has got**, which is not the same question as how well its
+conclusions are justified — that is each conclusion's `justifications`. A node can be `active` on a
+citation and never acquire a solution; another can designate `literature` and still be
+`awaiting-verification` because a solution is sitting there unverified.
+
+| value | means |
+|---|---|
+| `template` | scaffolding, never committed. **A hard CI failure.** |
+| `stub` | the node exists to carry a citation so an edge can be drawn; it may state nothing yet. A legitimate resting state, not a defect. |
+| `awaiting-solution` | the conclusions are stated and nobody has written a solution. |
+| `awaiting-verification` | **a solution is present and holds no receipt.** |
+| `active` | nothing is outstanding: either no solution is intended, or the solution is verified. |
+| `deprecated` | superseded by a later version; set by `deprecate`, which records the successor. |
+| `inactive` | taken out of the build by `deactivate`, which also writes `inactive_reason`, `deactivated` and `status_before_deactivation`. `reactivate` undoes it. |
+
+**The one that gets mistaken is `awaiting-verification`.** It turns on whether a receipt exists,
+*not* on whether the node is otherwise justified. A node whose conclusions designate `literature`
+or `numerical` is still `awaiting-verification` once a solution is committed, because the solution
+is outstanding work and `status` is what says so. `Schoenfeld1976Numerics.v1` is the standing
+example: designated `literature`, solution present, `awaiting-verification`.
+
+Four pull requests in one week set `active` or `awaiting-solution` on a node with a complete,
+unverified solution, which is what prompted this table. If you are unsure, the rule is:
+`Solutions/<node>/` exists and `receipts/<node>.*.json` does not ⇒ `awaiting-verification`.
+
 Notes:
 
+- **Every justification needs a `note`, and CI fails without one.** It is where the reasoning
+  lives: why this `kind` and not another, what the source actually says, and — for a justification
+  that is not designated — why it is not. None of that is recoverable from `id`, `kind` and
+  `from`, and a reader who cannot recover it will guess. Every justification in the repository
+  carried one long before anything checked; the gate exists because a pull request nearly became
+  the first that did not, and passed every other check on the way.
 - `imports` is **per conclusion**, each entry naming another node's conclusion.
 - `imports_status` answers one question: *has anyone worked out what this rests on, and could all
   of it be drawn?*
@@ -461,7 +493,7 @@ Both hold ⇒ genuine restatement; the old version can eventually be deleted. On
 new conclusion is weaker, so downstream cannot migrate and the old version legitimately stays.
 Neither ⇒ the change is an amendment, and downstream nodes need human re-examination.
 
-A `bridged` justification names `from` and `bridge`:
+A `bridged` justification names `from` and `bridge`, and a `note` like every other:
 
 ```yaml
 justifications:
@@ -469,7 +501,16 @@ justifications:
     kind: bridged
     from: Lcm.v2.lcmUpto_not_highlyAbundant_of_primeGap
     bridge: IEANTN/Bridges/Lcm/V2ToV1.lean
+    note: >-
+      The same statement as v2's, with the prime-gap hypothesis discharged. Not designated:
+      v2 has no receipt yet, so designating this would replace a numerical ground with an
+      unverified one.
 ```
+
+The `note` is where a `bridged` justification says **why it is or is not designated**, which is the
+thing a reader cannot recover from the other three fields — and "not designated" does not mean "not
+verified". A bridge off a verified premise can still be undesignated because the conclusion holds a
+*direct* receipt, and a direct receipt outranks one reached through another node.
 
 Chains of `bridged` must terminate at a primitive justification. CI enforces this: without it two
 versions could each borrow their evidence from the other while neither is justified by anything.

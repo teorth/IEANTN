@@ -40,7 +40,9 @@ conclusions:
   - node: DudekPlatt.v3
     conclusion: criterion
   - node: DudekPlattNumerics.v2
-    conclusion: pi_two_sided_pnt
+    conclusion: pi_lower_pnt
+  - node: DudekPlattNumerics.v2
+    conclusion: pi_upper_pnt
   imports_status: identified
   justifications:
   - id: unjustified
@@ -75,7 +77,7 @@ conclusions:
       printed threshold.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/33282062445'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46359731920'
   designated: comparator
 
 sources:

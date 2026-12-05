@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | computation |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Harald Helfgott |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,14 +37,19 @@ def on_line_and_simple_0_10000 : Prop :=
 | Challenge | `ZetaZeroLocations.v11.challenge_on_line_and_simple_0_10000` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaZeroLocations/v11/Conclusions.lean#L30) |
 | Solution | [`Solutions/ZetaZeroLocations.v11`](https://github.com/teorth/IEANTN/tree/main/Solutions/ZetaZeroLocations.v11) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`ZetaZeroLocations.v11.on_line_and_simple_0_10000.json`](https://github.com/teorth/IEANTN/blob/main/receipts/ZetaZeroLocations.v11.on_line_and_simple_0_10000.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ZetaZeroLocations.v1.located_0_1000`](ZetaZeroLocations-v1.md#located_0_1000), [`ZetaZeroLocations.v2.located_1000_2000`](ZetaZeroLocations-v2.md#located_1000_2000), [`ZetaZeroLocations.v3.located_2000_3000`](ZetaZeroLocations-v3.md#located_2000_3000), [`ZetaZeroLocations.v4.located_3000_4000`](ZetaZeroLocations-v4.md#located_3000_4000), [`ZetaZeroLocations.v5.located_4000_5000`](ZetaZeroLocations-v5.md#located_4000_5000), [`ZetaZeroLocations.v6.located_5000_6000`](ZetaZeroLocations-v6.md#located_5000_6000), [`ZetaZeroLocations.v7.located_6000_7000`](ZetaZeroLocations-v7.md#located_6000_7000), [`ZetaZeroLocations.v8.located_7000_8000`](ZetaZeroLocations-v8.md#located_7000_8000), [`ZetaZeroLocations.v9.located_8000_9000`](ZetaZeroLocations-v9.md#located_8000_9000), [`ZetaZeroLocations.v10.located_9000_10000`](ZetaZeroLocations-v10.md#located_9000_10000) |
 | Assumed by | nothing yet |
 
-**Justification `from-ranges`** — **designated** — none-yet
+**Justification `from-ranges`** — none-yet
 
 > Solutions/ZetaZeroLocations.v11 proves it from the ten imported located conclusions (a zero with 0 < Im s <= 10000 lies in one of the ten ranges), awaiting the verification workflow. Locally it builds on the core pin, the challenge and solution pp.all types agree, and it uses only propext, Classical.choice and Quot.sound.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336541360
 
 ### `count_0_10000`
 
@@ -63,14 +68,19 @@ def count_0_10000 : Prop :=
 | Challenge | `ZetaZeroLocations.v11.challenge_count_0_10000` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaZeroLocations/v11/Conclusions.lean#L36) |
 | Solution | [`Solutions/ZetaZeroLocations.v11`](https://github.com/teorth/IEANTN/tree/main/Solutions/ZetaZeroLocations.v11) |
-| Evidence | unjustified (`none-yet`) |
+| Receipt | [`ZetaZeroLocations.v11.count_0_10000.json`](https://github.com/teorth/IEANTN/blob/main/receipts/ZetaZeroLocations.v11.count_0_10000.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ZetaZeroLocations.v1.count_0_1000`](ZetaZeroLocations-v1.md#count_0_1000), [`ZetaZeroLocations.v2.count_1000_2000`](ZetaZeroLocations-v2.md#count_1000_2000), [`ZetaZeroLocations.v3.count_2000_3000`](ZetaZeroLocations-v3.md#count_2000_3000), [`ZetaZeroLocations.v4.count_3000_4000`](ZetaZeroLocations-v4.md#count_3000_4000), [`ZetaZeroLocations.v5.count_4000_5000`](ZetaZeroLocations-v5.md#count_4000_5000), [`ZetaZeroLocations.v6.count_5000_6000`](ZetaZeroLocations-v6.md#count_5000_6000), [`ZetaZeroLocations.v7.count_6000_7000`](ZetaZeroLocations-v7.md#count_6000_7000), [`ZetaZeroLocations.v8.count_7000_8000`](ZetaZeroLocations-v8.md#count_7000_8000), [`ZetaZeroLocations.v9.count_8000_9000`](ZetaZeroLocations-v9.md#count_8000_9000), [`ZetaZeroLocations.v10.count_9000_10000`](ZetaZeroLocations-v10.md#count_9000_10000) |
 | Assumed by | nothing yet |
 
-**Justification `from-ranges`** — **designated** — none-yet
+**Justification `from-ranges`** — none-yet
 
 > Solutions/ZetaZeroLocations.v11 proves it from the ten imported counts: the ranges are disjoint, each is finite (its count is positive), and 649 + 868 + 952 + 1005 + 1046 + 1078 + 1105 + 1127 + 1148 + 1164 = 10142. Awaiting the verification workflow; local checks as for on_line_and_simple_0_10000.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46336541360
 
 ## Limitations
 

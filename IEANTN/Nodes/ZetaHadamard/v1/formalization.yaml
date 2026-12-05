@@ -65,8 +65,10 @@ conclusions:
       A LEAN SOLUTION IS NOT CHEAP. It would need the Hadamard factorisation of xi -- order-one
       entire function, Jensen's formula, the product over zeroes -- none of which Mathlib has. That
       is why the designated justification is the literature and not a receipt; see `limitations`.
-  designated: montgomery-vaughan
-
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47459177720'
+  designated: comparator
 sources:
 - title: "Multiplicative Number Theory I: Classical Theory"
   authors: ["Hugh L. Montgomery", "Robert C. Vaughan"]
@@ -76,8 +78,8 @@ sources:
   note: >-
     Cambridge Studies in Advanced Mathematics 97, Cambridge University Press, 2007.
     doi:10.1017/CBO9780511618314. Corollary 10.14 is the partial-fraction expansion of zeta'/zeta;
-    Theorem 10.13 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same
-    corollary for the same purpose in the proof of their Proposition B.7 (prop:titch96A).
+    Theorem 10.12 is the Hadamard product for xi it comes from. Chirre and Helfgott cite this same
+    corollary for the same purpose in the proof of their Proposition B.8 (prop:titch96A).
 - title: "Multiplicative Number Theory"
   authors: ["Harold Davenport"]
   type: "book"
@@ -93,7 +95,7 @@ sources:
   id: "CH2"
   relationship: background
   note: >-
-    arXiv:2512.15709. The consumer, not the source: its Proposition B.7 (prop:titch96A) applies the
+    arXiv:2512.15709. The consumer, not the source: its Proposition B.8 (prop:titch96A) applies the
     subtracted identity at s and at 3/2 + i t, which is why this node states the subtracted form.
 
 automation:
@@ -153,11 +155,13 @@ limitations:
   this node asserts it on that authority, plus the one line of algebra that turns their statement
   into the subtracted one. Nothing here has been through Comparator.
 - >-
-  A LEAN PROOF IS A REAL PROJECT, and that is the honest reason there is no solution. It needs the
-  Hadamard factorisation of xi: that xi is entire of order 1, which needs a growth bound; that the
-  zeroes satisfy sum 1/|rho|^2 < infinity, which needs Jensen's formula; and the product formula
-  itself. Mathlib has none of these for xi. It does now have the discreteness of the zero set
-  (Mathlib.NumberTheory.LSeries.ZetaZeros, 2026), which is a start and not much more.
+  A LEAN SOLUTION NOW EXISTS AND AWAITS VERIFICATION. Solutions/ZetaHadamard.v1 applies
+  WeilExplicitFormula.logDeriv_partial_fractions of Garald1/WeilExplicitFormula (pinned at a full
+  commit), which proves the paired expansion without the Hadamard factorisation of xi: the paired
+  sum over zeroes converges absolutely; xi'/xi minus that sum extends to an entire function G;
+  bounds on G at good heights, with the maximum modulus principle and Cauchy's estimate, give
+  G' = 0; and the pairing cancels the constant. Until Comparator has run, the designated
+  justification remains the literature.
 - >-
   ONE IDENTITY, AND ONLY IN SUBTRACTED FORM. A consumer who genuinely needs the unsubtracted
   expansion, with its constant and its symmetric ordering, gets nothing from this conclusion. That

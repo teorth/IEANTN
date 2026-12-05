@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | awaiting-verification |
+| Status | active |
 | Maintainers | Harald Helfgott |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,18 +37,23 @@ def psi_error_b23 : Prop :=
 | Challenge | `Schoenfeld1976Numerics.v1.challenge_psi_error_b23` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Schoenfeld1976Numerics/v1/Conclusions.lean#L41) |
 | Solution | [`Solutions/Schoenfeld1976Numerics.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Schoenfeld1976Numerics.v1) |
-| Evidence | cited (`literature`) |
+| Receipt | [`Schoenfeld1976Numerics.v1.psi_error_b23.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Schoenfeld1976Numerics.v1.psi_error_b23.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ZetaZeroLocations.v1.located_0_1000`](ZetaZeroLocations-v1.md#located_0_1000), [`ZetaZeroLocations.v1.unique_0_1000`](ZetaZeroLocations-v1.md#unique_0_1000), [`ZetaZeroLocations.v1.count_0_1000`](ZetaZeroLocations-v1.md#count_0_1000) |
 | Assumed by | nothing yet |
 
-**Justification `schoenfeld-table`** — **designated** — literature, Table on printed p. 358, row b = 23 (recalculation described on p. 353)
+**Justification `schoenfeld-table`** — literature, Table on printed p. 358, row b = 23 (recalculation described on p. 353)
 
 > Read from the rendered pages. On p. 353 Schoenfeld says he recalculated the table of Section 5 of Rosser-Schoenfeld (1975); the recalculated table is on p. 358, and its row b = 23 reads m = 4, delta = 2.11(-5), epsilon = 2.0171(-4). The proof of Theorem 7* on p. 357 shows how a row is used: for e^22 <= x < e^23 it applies the row b = 22 to get \|psi(x) - x\| < 2.9941e-4 x. The paper takes its zeros below its height D from Lehman's computation (pp. 352-353: D = 12030.00896, N(D) = 12555, for b >= 20); the paper's claim implies this conditional conclusion, whose imports are what the Lean proof uses.
 
 **Justification `lean-solution`** — none-yet
 
 > A complete Lean proof is in Solutions/Schoenfeld1976Numerics.v1, awaiting the verification workflow. It is the quartic-smoothing proof of RosserSchoenfeld.v2 (pull request #208), with the same m = 4 and delta = 0.0000211 as the table row, and with the explicit zeros taken up to height 1000 (649 zeros, from the imports) instead of 100 (29 zeros). Its kernel-checked scalar budget is 0.00020152574343131 < 0.00020171. Locally: the solution builds on the core's Lean v4.34.0-rc2 and Mathlib, the challenge and solution pp.all types agree, and the compared theorem uses only propext, Classical.choice and Quot.sound. The same proof passed an independent Comparator run on Lean 4.35.0 (RSBounds), which is not an IEANTN receipt.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46326771688
 
 ## Limitations
 

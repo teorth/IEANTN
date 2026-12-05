@@ -441,6 +441,48 @@ Non-designated bridges are exempt, and safely so: they carry no trust, so they c
 in a circular justification. A node may list a bridge in both directions between two versions —
 which is exactly what migration needs — provided each version designates something grounded.
 
+#### A bridge is for evidence that may diverge
+
+Everything above says what a bridge *is*. This says when one is worth writing, which is a separate
+question and the one contributors actually ask.
+
+> **Do not surface the internal deductive structure of a literature source, unless you expect the
+> justifications of the statements involved to evolve to something other than that source.**
+
+A bridge earns its place when the two conclusions' **evidence may come apart** — when one side
+might acquire a receipt, a better citation or a numerical justification independently of the other.
+That is what the bridges in the repository have in common:
+
+| bridge | why the evidence may diverge |
+|---|---|
+| `FKSRescaling.v1` → `FKS.v1` | one is a node with its own solution; the other cites the paper |
+| `Schoenfeld1976Numerics.v1` → `RosserSchoenfeld.v2` | two papers, two computations, two receipts |
+| `ZetaZeroLocations.v1` → `LowZeroes.v1` | a Lean-checked zero list against a computation over data the network does not hold |
+| `Platt2017.v1` → `Wedeniwski.v1` | a published computation standing in for an unpublished one |
+
+In each case the bridge records something a reader could not predict and that CI can keep honest as
+the two sides move independently.
+
+A deduction **inside one paper** is not like that. If `X.v1.b` follows from `X.v1.a` by the paper's
+own argument, the two will be justified together or not at all, and a bridge between them records a
+dependency nothing will ever exercise while the core build recompiles it on every push. Two reasons
+to decline it, both load-bearing:
+
+1. **The deduction already has a home.** Once the premise is justified by Lean, the consequence can
+   be proved *inside that same solution*, with whatever further imports it needs. `Bridges/` is for
+   implications between statements whose evidence is separate; a solution is for the mathematics of
+   one justification.
+2. **It is not interesting.** Two displays of one theorem in one paper having tightly interlinked
+   proofs is the normal condition of a paper, not a fact about the network. Recording it adds noise
+   to the graph and tells a reader nothing they did not already assume.
+
+This cuts against the instinct that recording more structure is always better. The test is not "is
+the implication true" — it usually is — but "will anything ever come of knowing it."
+
+Settled on issue #335, which proposed exactly such a bridge (Schoenfeld 1976's `(7.4)` from its
+`(7.2)`, both displays of his Theorem 11). The contributor's derivation was correct; the right home
+for it is a solution covering the Theorem 11 displays together.
+
 #### The two directions are different, and CI can decide the classification
 
 Restating `C_old` as `C_new` involves two implications, needed by different parties:
@@ -636,10 +678,11 @@ python scripts/ieantn.py deprecate        # mark a version for retirement
 `record-receipt` also exists and is deliberately not listed as something to run: it is called by
 the verification workflow, and a receipt you can write attests nothing.
 
-**Not yet built**, and tracked in [ROADMAP.md](ROADMAP.md): the reviewer report as a pull request
-comment rather than a job summary; a `/verify` comment trigger; and verification methods beyond
-Comparator. The `receipts/` ruleset is not pending but unavailable, and provenance replaced it --
-see above.
+The reviewer report is posted as a pull request comment by
+[`.github/workflows/review-report.yml`](../.github/workflows/review-report.yml) after CI succeeds.
+`diff` also keeps writing the job summary. **Not yet built**, and tracked in
+[ROADMAP.md](ROADMAP.md): a `/verify` comment trigger, and verification methods beyond Comparator.
+The `receipts/` ruleset is not pending but unavailable, and provenance replaced it -- see above.
 
 **The Comparator path is exercised end to end**: `Lcm.v1` carries a receipt written by the
 verification workflow, and `status` grades it against the current environment.

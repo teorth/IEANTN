@@ -125,4 +125,36 @@ belong in a `Tables.lean` here and this conclusion becomes one of several. -/
 def theta_error_le_one : Prop :=
   ∀ x : ℝ, 2 ≤ x → x ≤ Real.exp 30 → Eθ x ≤ 1
 
+/-- **Theorem 1b in the table form, from Table 15**: for every row `(b, M)` of `table15` with
+`b > 0`, and every `k`, `|θ(x) − x| ≤ M_k x / (log x)^k` for all `x > e^b` — written as the two
+one-sided bounds the paper writes.
+
+This is the table's own caption: for `k ∈ {1,…,5}`, `−m_k x/(log x)^k < θ(x) − x` for `x > X₀` and
+`θ(x) − x < M_k x/(log x)^k` for `x > X₁`, with `b = log X₀ = log X₁` the first column. The
+tabulated `m_k` and `M_k` coincide, so one vector per row carries both sides.
+
+Three places where the transcription had a choice, and what it did:
+
+* **The range is strict.** The caption says `x > X₀`, so this says `e^b < x`.
+  PrimeNumberTheoremAnd's version of the same table asserts `x ≥ exp b`, which includes an endpoint
+  the paper does not claim. Strictness costs no consumer anything — `pi_bound_3` applies it on
+  `[e⁵⁸, e¹¹⁶⁹)`, well inside `x > e⁴³`.
+* **The inequalities are not strict**, though the paper's are. That is the weaker direction and so
+  the safe one; a consumer wanting the strict form has to go back to the paper.
+* **`b > 0` is required**, excluding the `b = 0` first row. See `table15`'s docstring: the paper's
+  claim there is harmless, but in Lean `log 1 = 0` makes the bound junk at `x = 1` and the
+  statement false rather than vacuous. This is the same guard PNT+ uses.
+
+`M 0` is the paper's `M_1` and carries exponent `1`, so the exponent is `k + 1` throughout — the
+index shift is the price of `Fin 5`.
+
+What consumes this: the `(e⁵⁸, e¹¹⁶⁹)` piece of PrimeNumberTheoremAnd's six-piece bound on `Eθ`,
+which takes row `b = 43` at `k = 1`, i.e. `Eθ(x) ≤ 3.7979 · 10⁻⁵ / (log x)²`. That is far sharper
+than the Trudgian shape the piece is finally stated in, so the slack is in the assembly, not
+here. -/
+def thm_1b_table : Prop :=
+  ∀ p ∈ table15, 0 < p.1 → ∀ k : Fin 5, ∀ x : ℝ, Real.exp p.1 < x →
+    x * (1 - p.2 k / (Real.log x) ^ (k.val + 1)) ≤ Chebyshev.theta x ∧
+    Chebyshev.theta x ≤ x * (1 + p.2 k / (Real.log x) ^ (k.val + 1))
+
 end BKLNW.v1

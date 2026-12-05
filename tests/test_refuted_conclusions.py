@@ -94,17 +94,33 @@ class TestTheQueueAsksForRerouting(unittest.TestCase):
         self.printed = out.getvalue()
 
     def test_each_consumer_is_named(self) -> None:
-        self.assertIn("reroute   Buthe.v1.theorem_2_li_gt_pi  off refuted "
-                      "ButheNumerics.v1.lemma_3_constant_gt_at_10", self.printed)
+        """A consumer still importing a refuted conclusion is queued for rerouting."""
         self.assertIn("reroute   Buthe.v1.theorem_2_li_minus_pi  off refuted "
                       "Buthe.v2.lemma_3_bounds", self.printed)
 
+    def test_a_rerouted_consumer_leaves_the_queue(self) -> None:
+        """#260's consumer now imports the corrected version, so nothing is left to reroute."""
+        self.assertNotIn("reroute   Buthe.v1.theorem_2_li_gt_pi", self.printed)
+        imports = {(i["node"], i["conclusion"])
+                   for i in conclusion("Buthe.v1.theorem_2_li_gt_pi")["imports"]}
+        self.assertIn(("ButheNumerics.v3", "neg_lemma_3_constant_gt_at_10"), imports)
+        self.assertNotIn(("ButheNumerics.v1", "lemma_3_constant_gt_at_10"), imports)
+
     def test_a_corrected_version_is_asked_for_while_none_exists(self) -> None:
-        """Until one exists there is nowhere to send the consumers."""
+        """Until one exists there is nowhere to send the consumers; once one does, the ask goes."""
         for key in REFUTED:
             with self.subTest(conclusion=key):
-                self.assertIn(f"restate   {key}  (refuted, no corrected version yet)",
-                              self.printed)
+                ask = f"restate   {key}  (refuted, no corrected version yet)"
+                if conclusion(key)["refuted"].get("corrected"):
+                    self.assertNotIn(ask, self.printed)
+                else:
+                    self.assertIn(ask, self.printed)
+
+    def test_the_corrected_version_is_the_true_inequality(self) -> None:
+        """The forwarding address points at `-A(10) > 0.1`, the sign (6.17) gives."""
+        self.assertEqual(
+            conclusion("ButheNumerics.v1.lemma_3_constant_gt_at_10")["refuted"]["corrected"],
+            "ButheNumerics.v3.neg_lemma_3_constant_gt_at_10")
 
 
 class TestCheckRefusesAnIncoherentRefutation(unittest.TestCase):

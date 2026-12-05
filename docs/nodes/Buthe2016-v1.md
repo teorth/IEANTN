@@ -68,7 +68,7 @@ def theorem_2_theta : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, the theta estimate
 
@@ -94,7 +94,7 @@ def theorem_2_li_minus_riemann_pi : Prop :=
 | Lean name | `Buthe2016.v1.theorem_2_li_minus_riemann_pi` |
 | Challenge | `Buthe2016.v1.challenge_theorem_2_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L83) |
-| Evidence | cited (`literature`) |
+| Evidence | refuted (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |

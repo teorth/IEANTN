@@ -13,6 +13,7 @@ routine node-management tasks.
     python scripts/ieantn.py fingerprint --check     fail if any has moved
     python scripts/ieantn.py status                  the traffic light for every conclusion
     python scripts/ieantn.py diff --base origin/main what this branch degrades, and for whom
+    python scripts/ieantn.py diff --base "$BASE" --head "$SHA" --json review-report.json
     python scripts/ieantn.py housekeeping            the derived task queue
     python scripts/ieantn.py state                   refresh STATE.md (a view; CI commits it)
     python scripts/ieantn.py check-receipts          every receipt names a real verification run
@@ -728,6 +729,8 @@ def check_receipts(online: bool = True) -> bool:
     # url -> [(path, node, repository, run id)]; several receipts may share a run.
     citations: dict[str, list[tuple[pathlib.Path, str, str, str]]] = {}
     run_state: dict[str, tuple[str | None, str]] = {}
+    #: Runs the API would not give up, decided after the loop -- see where it is appended.
+    unreadable: list[tuple[pathlib.Path, str, str]] = []
     run_jobs: dict[str, tuple[list[str] | None, str]] = {}
     bound_by_job_name: set[str] = set()
 
@@ -769,16 +772,30 @@ def check_receipts(online: bool = True) -> bool:
         if not online:
             continue
         if run_id not in run_state:
-            finished = subprocess.run(
-                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}",
-                 "--jq", "[.conclusion, .path] | @tsv"],
-                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-            )
-            run_state[run_id] = (None if finished.returncode != 0 else finished.stdout.strip(),
-                                 finished.stderr.strip())
+            # `OSError` as well as a non-zero exit. Where `gh` is not installed at all,
+            # `subprocess.run` RAISES rather than returning a code, so the degrade-to-shape-only
+            # path below was never reached and this crashed with a traceback instead -- which is
+            # precisely the offline usability this pass is meant to keep.
+            try:
+                finished = subprocess.run(
+                    ["gh", "api", f"repos/{repository}/actions/runs/{run_id}",
+                     "--jq", "[.conclusion, .path] | @tsv"],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                )
+                run_state[run_id] = (
+                    None if finished.returncode != 0 else finished.stdout.strip(),
+                    finished.stderr.strip())
+            except OSError as error:
+                run_state[run_id] = (None, f"could not run `gh`: {error}")
         recorded, error = run_state[run_id]
         if recorded is None:
-            problems.add(rel(path), f"run {run_id} could not be read: {error}")
+            # Deferred, not reported yet. A run that cannot be read is a real fault when the API
+            # is otherwise answering -- a receipt citing a run that does not exist is exactly what
+            # this check is for. But when NOTHING can be read there is no network or no token, and
+            # failing then would make `check` unusable offline, which is the trade this pass is
+            # built to avoid. Which of the two it is cannot be known until every run has been
+            # tried, so the verdict waits until after the loop.
+            unreadable.append((path, run_id, error))
             continue
         parts = recorded.split("\t")
         conclusion, workflow = (parts + ["", ""])[:2]
@@ -795,17 +812,22 @@ def check_receipts(online: bool = True) -> bool:
         # parenthesised job name; those fall back to uniqueness, since re-running them is not
         # possible. Asked once per run, not once per receipt.
         if run_id not in run_jobs:
-            jobs = subprocess.run(
-                ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
-                 "--jq", ".jobs[].name"],
-                cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-            )
-            run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.split("\n"),
-                                jobs.stderr.strip())
+            # `OSError` too: where `gh` is absent, `subprocess.run` raises rather than
+            # returning a code, so the degrade path below was unreachable and this crashed.
+            try:
+                jobs = subprocess.run(
+                    ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
+                     "--jq", ".jobs[].name"],
+                    cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                )
+                run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.splitlines(),
+                                    jobs.stderr.strip())
+            except OSError as error:
+                run_jobs[run_id] = (None, f"could not run `gh`: {error}")
         names, jobs_error = run_jobs[run_id]
         if names is None:
-            problems.add(rel(path),
-                         f"run {run_id} jobs could not be read: {jobs_error}")
+            # Deferred like the run read above, and for the same reason.
+            unreadable.append((path, run_id, f"jobs: {jobs_error}"))
             continue
         if any("(" in name for name in names):
             bound_by_job_name.add(run_id)
@@ -821,12 +843,44 @@ def check_receipts(online: bool = True) -> bool:
     # the check above has already established the binding per node, and insisting on uniqueness as
     # well would reject a run that verified several nodes under one approval. Where they do not --
     # a run predating that convention -- uniqueness is all there is, so it still applies.
+    # Was the API answering at all? If some run was read, the ones that were not are genuine
+    # faults. If none was, there is no access and this pass degrades to what it can do offline.
+    reachable = any(recorded is not None for recorded, _ in run_state.values())
+    if not online:
+        # Asked for offline, so nothing was fetched and `unreadable` is empty -- but silence here
+        # would read as "provenance checked, all good", which is the one thing this must not say.
+        problems.warn(
+            "receipts",
+            f"offline: only the shape of each recorded run URL was checked across "
+            f"{len(citations)} cited run(s), not that any run exists, succeeded, or verified the "
+            "node claiming it. Drop `--offline`, or run `ieantn.py check-receipts`, to check the "
+            "binding.",
+        )
+    if unreadable and reachable:
+        for path, run_id, error in unreadable:
+            problems.add(rel(path), f"run {run_id} could not be read: {error}")
+    elif unreadable:
+        problems.warn(
+            "receipts",
+            f"no workflow run could be read ({len(unreadable)} tried; last error: "
+            f"{unreadable[-1][2] or 'none'}). Only the shape of each recorded URL was checked, "
+            "not that the run exists, succeeded, or verified the node claiming it. Run this with "
+            "`gh` authenticated -- CI does -- to check the binding.",
+        )
+
     for url, cited in citations.items():
         nodes = {node for _, node, _, _ in cited}
         if len(nodes) < 2:
             continue
         run_id = cited[0][3]
         if run_id in bound_by_job_name:
+            continue
+        if not reachable:
+            # Uniqueness is a provenance rule, and without the job names it cannot tell a
+            # legitimate multi-node run from a run URL copied into a fabricated receipt. The
+            # docstring's contract is that offline checks shape only, so it says what it does not
+            # know rather than guessing -- and the warning above has already said provenance went
+            # unchecked.
             continue
         for path, node_of, _, _ in cited:
             others = sorted(nodes - {node_of})
@@ -977,7 +1031,7 @@ def report_pr_followup(pr: int, branch: str) -> None:
 
 
 def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
-           pr: int | None = None) -> bool:
+           pr: int | None = None, timeout: int | None = None) -> bool:
     """Dispatch `verify.yml` and follow it, making the approval gate impossible to miss.
 
     This exists because `gh run watch` draws a run that has not started identically to one that is
@@ -999,6 +1053,10 @@ def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
     if dispatch:
         # Two guards before spending someone's approval. A dispatch that cannot succeed is not
         # free: the gate exists so that a human looks at the branch, and an hour of compute follows.
+        if timeout is not None and not 10 <= timeout <= 360:
+            print(f"error: --timeout {timeout} is outside 10..360 minutes. GitHub kills a hosted")
+            print("       job at 360 regardless, so a larger number would only hide the kill.")
+            return False
         sha = remote_branch_sha(branch)
         if sha is None:
             print(f"error: `origin` has no branch `{branch}`, so the workflow would fail at")
@@ -1048,13 +1106,20 @@ def verify(node: str, branch: str, dispatch: bool, precheck: bool = True,
                     print("       Re-run with --skip-precheck to dispatch anyway.")
                     return False
 
+        command = ["gh", "workflow", "run", "verify.yml",
+                   "-f", f"node={node}", "-f", f"branch={branch}"]
+        # Omitted rather than sent as 180, so that the workflow's own default is the one default.
+        if timeout is not None:
+            command += ["-f", f"timeout={timeout}"]
         started = subprocess.run(
-            ["gh", "workflow", "run", "verify.yml", "-f", f"node={node}", "-f", f"branch={branch}"],
-            cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+            command, cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if started.returncode != 0:
             print(f"dispatch failed: {started.stderr.strip()}")
             return False
         print(f"dispatched verify.yml for {node} on {branch}")
+        if timeout is not None:
+            print(f"  Comparator may run for {timeout} minutes; the approver sees that figure")
+            print("  in the run summary before the gate.")
         # `gh workflow run` returns the created run's URL. Looking up the latest run instead
         # can select another contributor's dispatch, or an old success before ours is listed.
         created = re.search(
@@ -1762,6 +1827,30 @@ def check_graph() -> bool:
                         f"conclusion `{cid}`, justification `{jid}`: kind `{kind}` is not one of "
                         + ", ".join(sorted(JUSTIFICATION_KINDS)),
                     )
+                # Every one of the 335 justifications on `main` carries a `note`, and nothing
+                # required it. #326 nearly became the first without: four fields, valid YAML, past
+                # every other gate here. That is also the case where the omission costs most --
+                # the note is where an *undesignated* justification says why it is undesignated,
+                # and without it the natural reading of "not designated" is "not verified". On
+                # #326 that reading would have been false, both nodes involved holding receipts.
+                #
+                # Presence, not quality: this cannot tell a five-word note from a useful one, and
+                # the `lean-comparator` notes are written by the verification workflow so they
+                # always pass. Presence is what was being lost silently.
+                #
+                # `lean-noncompliant` is exempt here because it has its own, more demanding
+                # version of this below -- it must say what stands between the proof and a
+                # receipt, and reporting both for one omission would say it twice.
+                if kind != NONCOMPLIANT_KIND and not str(justification.get("note") or "").strip():
+                    problems.add(
+                        where,
+                        f"conclusion `{cid}`, justification `{jid}`: needs a `note`. That is "
+                        "where the reasoning lives -- why this `kind` and not another, what the "
+                        "source actually says, and, for a justification that is not designated, "
+                        "why it is not. None of that is recoverable from `id`, `kind` and `from`, "
+                        "and a reader who cannot recover it will guess.",
+                    )
+
                 if kind == "lean-comparator":
                     key = f"{node_id}.{cid}"
                     receipt = load_receipt(key)
@@ -5161,7 +5250,21 @@ def acknowledged() -> dict[str, str]:
     return result
 
 
-def diff(base: str) -> bool:
+def _write_review_payload(
+    path: pathlib.Path, head_sha: str, errors: list[str], warnings: list[str], notes: list[str]
+) -> None:
+    """Write the artifact the review-comment workflow renders. The renderer lives beside this file."""
+    script_dir = str(pathlib.Path(__file__).resolve().parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    import review_report
+
+    payload = review_report.build_ci_payload(head_sha, errors, warnings, notes)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def diff(base: str, head_sha: str | None = None, report_json: str | None = None) -> bool:
     """Report what this branch degrades, and fail on the one class that must not be silent."""
     before, after = state_at(base), state_at(None)
     excused = acknowledged()
@@ -5341,6 +5444,11 @@ def diff(base: str) -> bool:
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write(report + "\n")
+
+    if report_json:
+        if not head_sha:
+            sys.exit("error: --json requires --head, the pull request head SHA")
+        _write_review_payload(pathlib.Path(report_json), head_sha, errors, warnings, notes)
 
     return not errors
 
@@ -6596,9 +6704,18 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     for name in (
         "check-closure", "check-graph", "check-pins", "check-receipts", "report", "housekeeping",
-        "status", "check"
+        "status"
     ):
         sub.add_parser(name)
+    everything = sub.add_parser("check", help="every network invariant")
+    # Checking receipt provenance costs one API call per cited run, which took `check` from a
+    # couple of seconds to about a minute. That is the right default -- it is the check that binds
+    # a receipt to a verification, and CI must run it -- but `check` is also the command a
+    # contributor runs repeatedly while iterating, so the network half can be skipped. Skipping it
+    # says so loudly rather than quietly passing.
+    everything.add_argument("--offline", action="store_true",
+                            help="skip the network half of the receipt check; it then confirms "
+                                 "only the shape of each recorded run URL, and says so")
     exported = sub.add_parser("export", help="write the versioned evidence graph as JSON")
     exported.add_argument("--include-inactive", action="store_true",
                           help="also include retained inactive nodes and their conclusions")
@@ -6625,6 +6742,9 @@ def main() -> int:
                               help="follow the latest run instead of dispatching a new one")
     verification.add_argument("--skip-precheck", action="store_true",
                               help="dispatch without first checking the solution is complete")
+    verification.add_argument("--timeout", type=int, metavar="MINUTES",
+                              help="minutes Comparator may run (default 180, ceiling 360); the "
+                                   "heavy ZetaZeroLocations ranges need more than the default")
     snapshot = sub.add_parser("state")
     snapshot.add_argument("--check", action="store_true", help="fail instead of rewriting")
     fresh = sub.add_parser("new-node")
@@ -6640,6 +6760,11 @@ def main() -> int:
     version.add_argument("family", help="e.g. Lcm")
     changed = sub.add_parser("diff")
     changed.add_argument("--base", default="origin/main")
+    changed.add_argument("--head", default=None, help="pull request head SHA recorded in --json")
+    changed.add_argument(
+        "--json", dest="report_json", default=None,
+        help="write the review-report payload for the comment workflow",
+    )
     solution = sub.add_parser("new-solution")
     solution.add_argument("node", help="e.g. Lcm.v1")
     written = sub.add_parser("record-receipt", help="verification workflow only")
@@ -6680,7 +6805,7 @@ def main() -> int:
     if args.command == "status":
         return 0 if status() else 1
     if args.command == "diff":
-        return 0 if diff(args.base) else 1
+        return 0 if diff(args.base, args.head, args.report_json) else 1
     if args.command == "new-solution":
         return 0 if new_solution(args.node) else 1
     if args.command == "record-receipt":
@@ -6702,7 +6827,8 @@ def main() -> int:
             if branch is None:
                 return 1
         return 0 if verify(args.node, branch, not args.watch_only,
-                           precheck=not args.skip_precheck, pr=args.pr) else 1
+                           precheck=not args.skip_precheck, pr=args.pr,
+                           timeout=args.timeout) else 1
     if args.command == "spinoff":
         return 0 if spinoff(args.conclusion, args.out, args.compile) else 1
     if args.command == "new-version":
@@ -6716,8 +6842,18 @@ def main() -> int:
     if args.command == "check":
         # The last three are views, not sources: CI regenerates them on `main`, so `check`
         # reports a stale one and does not fail on it. See DERIVED_NOTE.
+        # Receipts are checked ONLINE here. Offline, `check_receipts` can only confirm the shape of
+        # a recorded URL -- its own docstring says so -- and the rule that actually binds a receipt
+        # to a verification is the node appearing in one of the run's job names, which needs the
+        # network. Running it offline inside `check` made the two disagree: one run verified three
+        # nodes under one approval, exactly as `verify.yml` offers, `check-receipts` bound each by
+        # job name and passed, and `check` rejected the same receipts as a shared run. It degrades
+        # to shape-only with a warning where there is no network or no token, so a local run still
+        # works. Settled by the maintainer in favour of always checking the binding where it can be
+        # checked.
         return 0 if all(
-            [check_closure(), check_graph(), check_pins(), check_receipts(online=False),
+            [check_closure(), check_graph(), check_pins(),
+             check_receipts(online=not args.offline),
              gen_challenges(True), state(True, advisory=True), graph(True, advisory=True),
              pages(True, advisory=True)]
         ) else 1

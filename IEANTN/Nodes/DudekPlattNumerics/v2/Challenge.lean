@@ -3,7 +3,12 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
+import IEANTN.Nodes.BKLNW.v1.Conclusions
+import IEANTN.Nodes.Buthe2016.v1.Conclusions
 import IEANTN.Nodes.DudekPlattNumerics.v2.Conclusions
+import IEANTN.Nodes.FKS2.v1.Conclusions
+import IEANTN.Nodes.LeanCertTheta.v1.Conclusions
+import IEANTN.Nodes.PlattTrudgian.v1.Conclusions
 
 /-!
 # Challenge: `DudekPlattNumerics.v2`
@@ -16,5 +21,22 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem DudekPlattNumerics.v2.challenge_pi_two_sided_pnt : DudekPlattNumerics.v2.pi_two_sided_pnt := by
+theorem DudekPlattNumerics.v2.challenge_pi_lower_pnt
+    (leancerttheta_v1_theta_rel_error_below_599 : LeanCertTheta.v1.theta_rel_error_below_599)
+    (leancerttheta_v1_theta_rel_error_at_599 : LeanCertTheta.v1.theta_rel_error_at_599)
+    (buthe2016_v1_theorem_2_theta : Buthe2016.v1.theorem_2_theta)
+    (platttrudgian_v1_rh_up_to : PlattTrudgian.v1.rh_up_to)
+    (bklnw_v1_thm_1b_table : BKLNW.v1.thm_1b_table)
+    (fks2_v1_corollary_14 : FKS2.v1.corollary_14) :
+    DudekPlattNumerics.v2.pi_lower_pnt := by
+  sorry
+
+theorem DudekPlattNumerics.v2.challenge_pi_upper_pnt
+    (leancerttheta_v1_theta_rel_error_below_599 : LeanCertTheta.v1.theta_rel_error_below_599)
+    (leancerttheta_v1_theta_rel_error_at_599 : LeanCertTheta.v1.theta_rel_error_at_599)
+    (buthe2016_v1_theorem_2_theta : Buthe2016.v1.theorem_2_theta)
+    (platttrudgian_v1_rh_up_to : PlattTrudgian.v1.rh_up_to)
+    (bklnw_v1_thm_1b_table : BKLNW.v1.thm_1b_table)
+    (fks2_v1_corollary_14 : FKS2.v1.corollary_14) :
+    DudekPlattNumerics.v2.pi_upper_pnt := by
   sorry

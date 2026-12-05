@@ -52,7 +52,7 @@ noncomputable def sum_inv_ordinates_below_2e4 : Prop :=
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `ch2-platt-computation`** — **designated** — numerical, proof of Proposition 7.6 (`prop:vihuela`), the low-zero computation
+**Justification `ch2-platt-computation`** — **designated** — numerical, proof of Proposition 7.7 (`prop:vihuela`), the low-zero computation
 
 > Asserted on the authority of a computation, not of an argument. CH2 write "by a brief computation using the location of all rho with gamma = Im rho <= t_0 (furnished by D. Platt)", and give the value as 10.319317... The authority is therefore the computation together with Platt's zero data, which is what `numerical` records: re-establishing this means re-running something, not re-reading something. STATED AS A TWO-SIDED BRACKET rather than an equality. CH2 write "= 10.319317...", which asserts that the displayed digits are correct, so the value lies in [10.319317, 10.319318). An equality to the truncated decimal would be false, and a one-sided bound would discard half of what the source gives. A consumer needing one side takes it. Both bounds carry a `margin 0` site, so they say exactly what the paper says while marking the numbers as computationally provenanced -- see IEANTN.margin. Raising a margin later is then a change of one numeral rather than of shape. Imports `none`, and that is a real none: a fact about zeta with no network input.
 
@@ -92,27 +92,27 @@ noncomputable def no_zeroes_below_first_ordinate : Prop :=
 | Lean name | `LowZeroes.v1.no_zeroes_below_first_ordinate` |
 | Challenge | `LowZeroes.v1.challenge_no_zeroes_below_first_ordinate` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/LowZeroes/v1/Conclusions.lean#L97) |
-| Evidence | computation (`numerical`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `first-ordinate-computation`** — **designated** — numerical, the first nontrivial zero ordinate, as used throughout the explicit-formula literature
+**Justification `first-ordinate-computation`** — numerical, the first nontrivial zero ordinate, as used throughout the explicit-formula literature
 
-> Asserted as a numerical fact about zeta: there are no zeroes with 0 < Im rho < 14.134725. The digits are the standard truncation of the first nontrivial ordinate 14.1347251417..., stated on an open interval with a margin 0 site so that widening later is a one-numeral change. Stated as an empty zero set rather than as zetaN = 0: zetaN is a tsum, whose junk value for a non-summable family is 0, so the counting form would hold vacuously where the empty-set form does not, and a consumer would have to prove finiteness before it said anything. ZeroFreeHeight's module docstring and this node's limitations both name this as the input needed to push a classical region below exp(2/R). Imports none.
+> Asserted as a numerical fact about zeta: there are no zeroes with 0 < Im rho < 14.134725. The digits are the standard truncation of the first nontrivial ordinate 14.1347251417..., stated on an open interval with a margin 0 site so that widening later is a one-numeral change. Stated as an empty zero set rather than as zetaN = 0: zetaN is a tsum, whose junk value for a non-summable family is 0, so the counting form would hold vacuously where the empty-set form does not, and a consumer would have to prove finiteness before it said anything. ZeroFreeHeight's module docstring and this node's limitations both name this as the input needed to push a classical region below exp(2/R). Imports none. KEPT AS THE SPARE, not deleted: it is where the literature takes the fact from, and it is the only justification here that depends on no other node.
 
-**Justification `bridge-from-zero-locations`** — bridged
+**Justification `bridge-from-zero-locations`** — **designated** — bridged
   
   Bridged from ZetaZeroLocations.v1.located_0_1000 via `IEANTN/Bridges/ZetaZeroLocations/ToLowZeroes.lean`.
 
-> A spare, as Platt2017 is for Wedeniwski: the same fact on the evidence of the located zeros below height 1000. Every listed integer is at least 14134725141734693790457252 (checked by the kernel), so a zero with 0 < Im rho < 14.134725 would be more than 1e-7 from every listed ordinate. Not designated: it is only as good as ZetaZeroLocations.v1, which awaits its solution, and the designated justification records where the literature takes the fact from.
+> The same fact on the evidence of the located zeros below height 1000, and now DESIGNATED: ZetaZeroLocations.v1 holds a lean-comparator receipt from run 47461639780, so the chain is machine-checked end to end. Every listed integer is at least 14134725141734693790457252 (checked by the kernel on the list itself), so a zero with 0 < Im rho < 14.134725 would be more than 1e-7 from every listed ordinate; the bridge is in the core build and so recompiles on every push. This note previously read "Not designated: it is only as good as ZetaZeroLocations.v1, which awaits its solution" -- that premise is what changed, and #214 anticipated exactly this ("once v1 is ported that spare becomes the better justification"). What it outranks is a fact asserted on a computation over data the network does not hold.
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Asserted on a computation, not proved. Nothing here is checked by Lean, and anything downstream inherits that. Re-establishing it means re-running a computation over Platt's zero data.
-- THE UNDERLYING DATA IS NOT IN THE NETWORK. CH2 credit David Platt for the list of low zeroes; that list is not a node, and this conclusion cannot be checked against anything the repository holds. If more facts come to rest on the same data, a node for the data itself would be the right structure.
+- THE TWO CONCLUSIONS NO LONGER REST ON THE SAME KIND OF EVIDENCE, so a consumer must not read one for the other. The reciprocal-ordinate sum is asserted on a computation and not proved: nothing in Lean checks it, anything downstream inherits that, and re-establishing it means re-running a computation over Platt's zero data. The first-ordinate bound is no longer in that position -- it is designated to a kernel-checked bridge off ZetaZeroLocations.v1, which holds a lean-comparator receipt, and the computational assertion is kept as its spare.
+- THE UNDERLYING DATA IS NOT IN THE NETWORK, for the reciprocal-ordinate sum. CH2 credit David Platt for the list of low zeroes; that list is not a node, and that conclusion cannot be checked against anything the repository holds. If more facts come to rest on the same data, a node for the data itself would be the right structure. The first-ordinate bound is now the exception: the ordinates it is designated through are ZetaZeroLocations.v1's own table, which is in the network and in the core build.
 - TWO FACTS, both from low-lying zero data. Further reciprocal-power sums over low zeroes appear throughout the explicit-formula literature and belong here when a consumer needs them; a consumer wanting anything else will not find it yet.
 - The reciprocal-sum value is a truncation, so the bracket is 10^-6 wide. That is the precision CH2 print, not the precision of the computation, and a consumer needing more must go back to the data rather than to this node. The first-ordinate bound truncates the same way: it is a safe lower bound on the actual ordinate, not an equality.
 - No novelty is claimed. The computation is Chirre and Helfgott's, over Platt's data.

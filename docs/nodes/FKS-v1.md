@@ -130,6 +130,12 @@ def rescaled_A_exceeds_printed : Prop :=
 
 > Closed-form comparison of the two printed constants at R = 5.5666305. Imports none. This is the A-gap recorded on psi_bound_all_x: the rescaling overshoots 121.096, so the classical bound is not derivable from the all-x bound by converting R. The preprint's proof of Lemma 5.3 checks the other direction, 121.096 / R^{3/2} < 9.22022, which is the same inequality. Proved as IEANTN.Bridges.FKS.rescaled_A_exceeds_printed in IEANTN/Bridges/FKS/ClassicalToAllX.lean, from sqrt R > 2.3593705 and a norm_num product. The all-x bridge calls that theorem rather than repeating the arithmetic. The core lake build compiles the file. The designated kind stays numerical: there is no Comparator receipt, and the paper's own check is still the citation.
 
+**Justification `proved-rescaling`** — bridged
+  
+  Bridged from FKSRescaling.v1.rescaled_A_exceeds_printed via `IEANTN/Bridges/FKS/Rescaling.lean`.
+
+> The same statement, proved as FKSRescaling.v1. Not designated: that node is still none-yet, and designating this bridge would replace the numerical leaf with an unverified one. Designate it once the receipt exists.
+
 ### `rescaled_C_is_short_of_two`
 
 The matching gap in `C`: `0.8476836 · √R = 1.99999992… < 2`.
@@ -155,6 +161,12 @@ def rescaled_C_is_short_of_two : Prop :=
 **Justification `fks-rescaling-C`** — **designated** — numerical, Corollary 1.4 versus the printed C = 2
 
 > The companion gap in C. 0.8476836 * sqrt(R) is strictly less than 2, so the printed classical decay is a strengthening of the rescaling rather than a rounding of it. Proved as IEANTN.Bridges.FKS.rescaled_C_is_short_of_two in the same bridge file, from sqrt R < 2.3593708. The rescaling uses the strict inequality to compare the exponentials.
+
+**Justification `proved-rescaling`** — bridged
+  
+  Bridged from FKSRescaling.v1.rescaled_C_is_short_of_two via `IEANTN/Bridges/FKS/Rescaling.lean`.
+
+> The same statement, proved as FKSRescaling.v1. Not designated, for the same reason as on rescaled_A_exceeds_printed. Designate it once the receipt exists.
 
 ## Limitations
 

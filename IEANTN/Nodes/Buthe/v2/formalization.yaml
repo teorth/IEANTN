@@ -53,6 +53,7 @@ conclusions:
       not part of the lemma.
   designated: unjustified
   refuted:
+    corrected: Buthe.v3.lemma_3_bounds
     issue: 268
     counterexample: >-
       Take a = 3*10^6, b = 10^7 + 1000, c = 0, C = 1.95, x = 10^7. Every hypothesis holds, by

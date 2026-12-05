@@ -6,15 +6,20 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 
 | Node | Kind | Claims | Weakest evidence |
 |---|---|---:|---|
-| [`BKLNW.v1`](BKLNW-v1.md) | paper | 5 | cited |
-| [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | cited |
-| [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 2 | computation |
+| [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | cited |
+| [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | verified |
+| [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 3 | computation |
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 0 | — |
-| [`Buthe.v1`](Buthe-v1.md) | paper | 8 | cited |
+| [`Buthe.v1`](Buthe-v1.md) | paper | 8 | refuted |
 | [`Buthe.v2`](Buthe-v2.md) | pipeline | 2 | refuted |
-| [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | cited |
+| [`Buthe.v3`](Buthe-v3.md) | pipeline | 1 | unjustified |
+| [`Buthe.v4`](Buthe-v4.md) | paper | 1 | cited |
+| [`Buthe.v5`](Buthe-v5.md) | pipeline | 1 | verified |
+| [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
+| [`Buthe2016.v2`](Buthe2016-v2.md) | paper | 1 | asserted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
+| [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | verified |
 | [`CH2.v1`](CH2-v1.md) | paper | 4 | verified |
 | [`CH2.v2`](CH2-v2.md) | pipeline | 2 | verified, stale |
 | [`CH2.v3`](CH2-v3.md) | pipeline | 2 | verified |
@@ -22,13 +27,14 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ChebyshevNumerics.v1`](ChebyshevNumerics-v1.md) | computation | 1 | bridged |
 | [`ChebyshevNumerics.v2`](ChebyshevNumerics-v2.md) | standard | 1 | bridged |
 | [`ChengGraham2004.v1`](ChengGraham2004-v1.md) | paper | 0 | — |
+| [`ContourIntegration.v1`](ContourIntegration-v1.md) | standard | 1 | verified |
 | [`CotangentSeries.v1`](CotangentSeries-v1.md) | standard | 1 | verified |
 | [`DudekPlatt.v1`](DudekPlatt-v1.md) | paper | 2 | cited |
-| [`DudekPlatt.v2`](DudekPlatt-v2.md) | paper | 1 | verified, stale |
+| [`DudekPlatt.v2`](DudekPlatt-v2.md) | paper | 1 | verified |
 | [`DudekPlatt.v3`](DudekPlatt-v3.md) | pipeline | 1 | verified, stale |
 | [`DudekPlatt.v4`](DudekPlatt-v4.md) | paper | 1 | verified |
 | [`DudekPlattNumerics.v1`](DudekPlattNumerics-v1.md) | computation | 1 | computation |
-| [`DudekPlattNumerics.v2`](DudekPlattNumerics-v2.md) | computation | 1 | computation |
+| [`DudekPlattNumerics.v2`](DudekPlattNumerics-v2.md) | computation | 2 | computation |
 | [`DudekPlattNumerics.v3`](DudekPlattNumerics-v3.md) | computation | 1 | computation |
 | [`DudekPlattNumerics.v4`](DudekPlattNumerics-v4.md) | computation | 1 | verified |
 | [`Dusart2018.v1`](Dusart2018-v1.md) | paper | 1 | cited |
@@ -37,14 +43,15 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`FKS.v1`](FKS-v1.md) | paper | 4 | cited |
 | [`FKS.v2`](FKS-v2.md) | paper | 2 | bridged |
 | [`FKS.v3`](FKS-v3.md) | paper | 2 | verified |
-| [`FKS2.v1`](FKS2-v1.md) | paper | 4 | verified, stale |
+| [`FKS2.v1`](FKS2-v1.md) | paper | 4 | verified |
 | [`FKS2.v2`](FKS2-v2.md) | pipeline | 2 | verified, stale |
 | [`FKS2NuAsymp.v1`](FKS2NuAsymp-v1.md) | computation | 2 | verified |
 | [`FKS2Numerics.v1`](FKS2Numerics-v1.md) | computation | 5 | refuted |
 | [`FKS2PiFloor.v1`](FKS2PiFloor-v1.md) | computation | 1 | verified |
 | [`FKS2ThetaFloor.v1`](FKS2ThetaFloor-v1.md) | standard | 1 | verified |
 | [`FKSNumerics.v1`](FKSNumerics-v1.md) | computation | 2 | cited |
-| [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | unjustified |
+| [`FKSRescaling.v1`](FKSRescaling-v1.md) | computation | 2 | verified |
+| [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | verified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | cited |
@@ -53,6 +60,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`KadiriLumley.v1`](KadiriLumley-v1.md) | paper | 3 | cited |
 | [`Lcm.v1`](Lcm-v1.md) | paper | 1 | verified, stale |
 | [`Lcm.v2`](Lcm-v2.md) | pipeline | 1 | verified, stale |
+| [`LeanCertTheta.v1`](LeanCertTheta-v1.md) | computation | 2 | verified |
 | [`LowZeroes.v1`](LowZeroes-v1.md) | computation | 2 | computation |
 | [`MT.v1`](MT-v1.md) | paper | 2 | cited |
 | [`MT.v2`](MT-v2.md) | paper | 1 | cited |
@@ -78,19 +86,23 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RosserSchoenfeld1962.v6`](RosserSchoenfeld1962-v6.md) | paper | 1 | verified |
 | [`RosserSchoenfeld1962.v7`](RosserSchoenfeld1962-v7.md) | paper | 1 | verified |
 | [`RosserSchoenfeld1962.v8`](RosserSchoenfeld1962-v8.md) | paper | 1 | verified |
+| [`RosserYoheSchoenfeld.v1`](RosserYoheSchoenfeld-v1.md) | computation | 1 | computation |
+| [`Saouter1998.v1`](Saouter1998-v1.md) | paper | 2 | cited |
+| [`Saouter1998.v2`](Saouter1998-v2.md) | paper | 1 | verified |
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
-| [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | cited |
+| [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
+| [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | verified |
 | [`Wedeniwski.v1`](Wedeniwski-v1.md) | computation | 1 | asserted |
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
 | [`ZeroFreeHeight.v1`](ZeroFreeHeight-v1.md) | folklore | 1 | verified, stale |
-| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | cited |
+| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | verified |
 | [`ZetaLogDeriv.v1`](ZetaLogDeriv-v1.md) | standard | 1 | verified |
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
-| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | unjustified |
+| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | unjustified |
+| [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v3`](ZetaZeroLocations-v3.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v4`](ZetaZeroLocations-v4.md) | computation | 3 | unjustified |
@@ -108,5 +120,4 @@ Retired without a successor: out of the build and the graph, kept on disk. `pyth
 | Node | Why |
 |---|---|
 | `CH2.v4` | Not currently needed in the network. Built to supply CH2.v1's contour shift, but CH2.v1's solution uses PNT+'s own section 5 ladder machinery instead: it needs the lam < 0 branch and infinitely many trivial-zero poles, which this L-shaped, finitely-many-poles statement cannot express. Nothing imports it. Its verified receipt and solution are kept, in case a future consumer wants the statement. |
-| `ContourIntegration.v1` | Not currently needed in the network. A residue theorem for rectangles, stated once so several nodes could import it; its only consumer was CH2.v4, which is now inactive. Mathlib still lacks the statement, so this is the first thing to reactivate if a future node needs contour integration. |
 

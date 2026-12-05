@@ -39,13 +39,13 @@ def prime_in_interval_above_exp_59 : Prop :=
 | Challenge | `KadiriLumley.v1.challenge_prime_in_interval_above_exp_59` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L46) |
 | Evidence | cited (`literature`) |
-| Sources traced | undetermined |
-| Assumes | nothing recorded |
+| Sources traced | traced |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
 | Assumed by | [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley) |
 
 **Justification `kadiri-lumley-paper`** — **designated** — literature, Theorem 1.1 with Table 2, the row at log x_0 = 59
 
-> Asserted on the authority of the paper. Its own inputs -- a zero-density estimate, a zero-free region and a verification height -- are not traced, because the paper is not held here. The statement is transcribed from PrimeNumberTheoremAnd's `TMEEMT.KadiriLumley`, where the general theorem carries a `sorry` and Table 2 is transcribed in full; what is taken from that transcription here is the threshold and the constant Delta, both of which appear in the consequence rather than inside the method.
+> Asserted on the authority of the paper. The statement is transcribed from PrimeNumberTheoremAnd's `TMEEMT.KadiriLumley`, where the general theorem carries a `sorry` and Table 2 is transcribed in full; what is taken from that transcription here is the threshold and the constant Delta, both of which appear in the consequence rather than inside the method. Both agree with Table 2 of arXiv:1407.7902 (the preprint of Integers 14 (2014), A61), read for the trace below: Delta = 1 946 282 821. Imports, traced. Theorem 1.1 is Theorem 2.7 run with the constants of Theorem 3.2, whose five inputs are: (a) the Riemann hypothesis to H = 3.061e10, cited to Platt's thesis [15]; an edge to Platt2017.v1.rh_up_to, the published form of that computation, whose 3.0610046e10 covers H. (b) Sums over the zeros below T_0 = 1 132 491 (N_0 = 2 001 052, S_0 = 11.637732363), computed from Odlyzko's list of zeros; a data set, so not an edge. (c) The zero-free region with R_0 = 5.69693 for \|t\| >= 2, Kadiri [8, Theorem 1.1]; an edge to Kadiri2005.v1.zero_free_region, which is exactly ClassicalZeroFreeRegion 5.69693 2. (d) Rosser's bound on N(T) with a_1 = 0.137, a_2 = 0.443, a_3 = 1.588 [17, Theorem 19], the paper noting that Trudgian's [19, Corollary 1] serves as well; not a node, since ZeroCount.v1 restates Rosser in Chirre-Helfgott's weaker form (1/5) log t + 2, which does not meet these constants. (e) Kadiri's zero-density bound N(sigma, T) <= c_1 T + c_2 log T + c_3 for T >= H [10] (Acta Arith. 160 (2013)), Table 1, at sigma_0 = 0.93 for this row; not a node (KLN.v1.zero_density is the later Kadiri-Lumley-Ng estimate, of a different shape). Section 2 also uses Costa Pereira's psi - theta bounds [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality ([16] or Montgomery-Vaughan [13, Theorem 2]), Ramare-Saouter's explicit formula [16, Lemma 4] and Faber-Kadiri's preliminary estimates [4]; none is a node. Delta itself is the authors' computation (Section 3).
 
 ### `prime_in_interval_above_exp_60`
 
@@ -67,13 +67,13 @@ def prime_in_interval_above_exp_60 : Prop :=
 | Challenge | `KadiriLumley.v1.challenge_prime_in_interval_above_exp_60` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L55) |
 | Evidence | cited (`literature`) |
-| Sources traced | undetermined |
-| Assumes | nothing recorded |
+| Sources traced | traced |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
 | Assumed by | [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley) |
 
 **Justification `kadiri-lumley-paper-row60`** — **designated** — literature, Theorem 1.1 with Table 2, the row at log x_0 = 60
 
-> As for the row above, and from the same transcription. This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59) row is needed to reach it.
+> As for the row above, and from the same transcription; Delta = 1 966 196 911 agrees with Table 2. This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59) row is needed to reach it. Imports traced as for the exp(59) row, with the same two edges; this row also runs at sigma_0 = 0.93.
 
 ### `table_2`
 
@@ -100,12 +100,12 @@ def table_2 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L81) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
-| Assumes | nothing recorded |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
 | Assumed by | nothing yet |
 
 **Justification `kadiri-lumley-table-2`** — **designated** — literature, Theorem 1.1 with every row of Table 2
 
-> Read from arXiv:1407.7902, which is the preprint of Integers 14 (2014), A61. Theorem 1.1 says that each row gives a prime in (x(1 - 1/Δ), x) past that row's x₀. The table caption says x ≥ x₀. The theorem display says x > x₀. The closed form is stated, because that is the caption and it is what the two older conclusions already say. The opening threshold is 4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other columns are the method, not the claim.
+> Read from arXiv:1407.7902, which is the preprint of Integers 14 (2014), A61. Theorem 1.1 says that each row gives a prime in (x(1 - 1/Δ), x) past that row's x₀. The table caption says x ≥ x₀. The theorem display says x > x₀. The closed form is stated, because that is the caption and it is what the two older conclusions already say. The opening threshold is 4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other columns are the method, not the claim. All twenty Δ values were checked against the typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same two edges; the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which is not a node.
 
 ## Limitations
 

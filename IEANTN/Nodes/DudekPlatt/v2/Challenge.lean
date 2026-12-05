@@ -20,6 +20,7 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 
 theorem DudekPlatt.v2.challenge_ramanujan_inequality_3915
     (dudekplatt_v3_criterion : DudekPlatt.v3.criterion)
-    (dudekplattnumerics_v2_pi_two_sided_pnt : DudekPlattNumerics.v2.pi_two_sided_pnt) :
+    (dudekplattnumerics_v2_pi_lower_pnt : DudekPlattNumerics.v2.pi_lower_pnt)
+    (dudekplattnumerics_v2_pi_upper_pnt : DudekPlattNumerics.v2.pi_upper_pnt) :
     DudekPlatt.v2.ramanujan_inequality_3915 := by
   sorry

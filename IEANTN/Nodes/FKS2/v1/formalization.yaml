@@ -42,7 +42,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -72,7 +72,7 @@ conclusions:
       change.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/33265874834'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
   designated: comparator
   imports_status: identified
 - id: corollary_22
@@ -85,7 +85,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -123,7 +123,7 @@ conclusions:
       TO. The list previously named only theorem_3.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/33265874834'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
   designated: comparator
 - id: corollary_23
   declaration: FKS2.v1.corollary_23
@@ -135,7 +135,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -195,7 +195,7 @@ conclusions:
       benefit from that per-row work.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/33265874834'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
   designated: comparator
   imports_status: identified
 - id: corollary_26
@@ -208,7 +208,7 @@ conclusions:
     conclusion: corollary_5_1
   - node: BKLNW.v1
     conclusion: theta_error_le_one
-  - node: FKS2Numerics.v1
+  - node: FKS2NuAsymp.v1
     conclusion: nu_asymp_e30_le
   - node: FKS2Numerics.v1
     conclusion: theta_asymp_ge_one_below_e30
@@ -254,7 +254,7 @@ conclusions:
       is no longer needed and has been dropped.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/33265874834'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
   designated: comparator
 
   imports_status: identified

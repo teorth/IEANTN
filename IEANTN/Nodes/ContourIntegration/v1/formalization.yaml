@@ -9,7 +9,7 @@ node:
   family: ContourIntegration
   version: v1
   kind: standard
-  status: awaiting-solution
+  status: active
 
 project:
   name: "The residue theorem on a rectangle"
@@ -62,7 +62,10 @@ conclusions:
       (ResidueTheoremOnRectangleWithSimplePole'), already ported sorry-free to
       Solutions/CH2.v3/ResiduePort.lean, and is worth reading before starting -- but it is not
       general enough to be the whole proof, since this conclusion admits any isolated singularity.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46351519852'
+  designated: comparator
 
 sources:
 - title: "The residue theorem"

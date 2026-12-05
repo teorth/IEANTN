@@ -39,7 +39,7 @@ def even_up_to_4e14 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Goldbach.v1.odd_up_to_ramare_saouter`](Goldbach-v1.md#odd_up_to_ramare_saouter) |
+| Assumed by | [`Goldbach.v1.odd_up_to_ramare_saouter`](Goldbach-v1.md#odd_up_to_ramare_saouter), [`Saouter1998.v1.odd_up_to_1e20`](Saouter1998-v1.md#odd_up_to_1e20), [`Saouter1998.v2.odd_up_to_1e20`](Saouter1998-v2.md#odd_up_to_1e20) |
 
 **Justification `richstein-computation`** — **designated** — numerical, the paper's main result, stated in its title and abstract
 
