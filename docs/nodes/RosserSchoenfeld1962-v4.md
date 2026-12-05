@@ -76,7 +76,7 @@ def equation_3_36 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`RosserSchoenfeld1962.v1.equation_3_35`](RosserSchoenfeld1962-v1.md#equation_3_35) |
-| Assumed by | nothing yet |
+| Assumed by | [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_bound`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_bound), [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_integrable`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_integrable) |
 
 **Justification `rs1962-paper`** — literature, Theorem 13, equation (3.36), p. 71
 

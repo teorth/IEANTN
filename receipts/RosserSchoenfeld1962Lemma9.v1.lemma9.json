@@ -1,0 +1,29 @@
+{
+  "challenge": "RosserSchoenfeld1962Lemma9.v1.challenge_lemma9",
+  "conclusion": "RosserSchoenfeld1962Lemma9.v1.lemma9",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "6702a28872862b27222586e4210c2094ed15e2fe"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T17:29:27Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47544823649"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RosserSchoenfeld1962Lemma9.v1"
+  },
+  "statement": {
+    "RosserSchoenfeld1962Lemma9.v1.lemma9": "c1d9d80b2ad581714dbf9cb07bc669791ab45de066a310d47be02e73dea9cdea"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

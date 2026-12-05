@@ -1,0 +1,21 @@
+name = "solution_Patel2020_v1"
+defaultTargets = ["Patel", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Patel"
+globs = ["Patel.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

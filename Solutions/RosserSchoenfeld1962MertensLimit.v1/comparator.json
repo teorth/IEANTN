@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962MertensLimit.v1.challenge_von_mangoldt_limit",
+    "RosserSchoenfeld1962MertensLimit.v1.challenge_reciprocal_limit",
+    "RosserSchoenfeld1962MertensLimit.v1.challenge_constant_identification",
+    "RosserSchoenfeld1962MertensLimit.v1.challenge_finite_upper_for_limit_constant"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

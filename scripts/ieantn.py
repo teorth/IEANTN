@@ -2363,6 +2363,20 @@ def fingerprints_by_node(current: dict[str, str]) -> dict[pathlib.Path, dict[str
     return split
 
 
+def fingerprint_source_stamp() -> dict[pathlib.Path, str]:
+    """Observe the local inputs to the hash tool, not its outputs or Lake's cache.
+
+    This detects persistent source changes, not edits restored between observations or
+    changes after the final comparison. It is not a snapshot of the Lean environment.
+    """
+    paths = [ROOT / name for name in (
+        "IEANTN.lean", "Tools/Hash.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"
+    ) if (ROOT / name).is_file()]
+    paths += sorted((ROOT / "IEANTN").rglob("*.lean"))
+    paths += [directory / "formalization.yaml" for directory in node_dirs()]
+    return {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+
+
 def fingerprint(check_only: bool) -> bool:
     """Maintain each node's `fingerprints.json`.
 
@@ -2375,10 +2389,24 @@ def fingerprint(check_only: bool) -> bool:
     every pair, since the file was sorted by name and both sides wrote into it. Sharded, two
     branches collide only when they touch the same node, which is a collision worth having.
     """
+    before: dict[pathlib.Path, str] = {}
+    if not check_only:
+        try:
+            before = fingerprint_source_stamp()
+        except OSError as exc:
+            print(f"error: could not read fingerprint inputs: {exc}; rerun")
+            return False
     current = compute_fingerprints()
     recorded = recorded_fingerprints()
 
     if not check_only:
+        try:
+            changed = before != fingerprint_source_stamp()
+        except OSError:
+            changed = True
+        if changed:
+            print("error: the tree changed while fingerprinting; rerun")
+            return False
         split = fingerprints_by_node(current)
         written = 0
         for directory, digests in sorted(split.items()):

@@ -1,0 +1,7 @@
+{
+  "RosserSchoenfeld1962MertensConstant.v1.correction_summable": "0edf97b28377f4d0fbeac4b90cc07e9354d50c190615b24fc0fcb4c28c4b5932",
+  "RosserSchoenfeld1962MertensConstant.v1.euler_lower_bound": "6c2fc722434379057bdc3f981561dd7316ff251863a4c558ba927cf0cd96a1eb",
+  "RosserSchoenfeld1962MertensConstant.v1.lower_bound_from_series_identity": "ab4b241b34d55c0a6815466895b0ca8b163b257168718f829f0f2aaf413e513c",
+  "RosserSchoenfeld1962MertensConstant.v1.series_constant_gt": "9993b51e0eb631ce9718d1c57e61b50ddccdc4013fdcd2cc0a8362ac0b0a49de",
+  "RosserSchoenfeld1962MertensConstant.v1.series_truncation_lower": "e90a6d8b1619c1fb49ae75bb9b0880b7f7832d890787a7c83909f65be0dc4095"
+}
