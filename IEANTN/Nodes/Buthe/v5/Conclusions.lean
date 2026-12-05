@@ -17,7 +17,9 @@ The paper gets its `5` from (6.14),
 
 which is false as printed: at `a = 12`, `x = 10⁷` the left side is `35.4002` and the right side
 `31.8965`. At that point the constant has to be at least `7.32`. With `8` the bound holds on the
-whole range, and the lemma follows by the paper's own argument.
+whole range, and the lemma follows by the paper's own argument. The slip in that proof, the
+display printing `Θ(16/α²)` where the sentence that gets (6.14) from it uses `16/α ≤ 1`, is
+recorded on `Buthe.v3`.
 
 `8` weakens both bounds, so this is weaker than `Buthe.v3.lemma_3_bounds`. That statement is not
 known to be false, but the paper's argument does not prove it.

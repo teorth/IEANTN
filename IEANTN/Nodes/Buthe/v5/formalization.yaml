@@ -64,7 +64,8 @@ sources:
     Lemma 3 with two changes. The A term has the sign that (6.17) gives, as in Buthe.v3, and the
     constant 5 is 8. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not
     compared. At a = 12, x = 10^7 the integral in (6.14) is 35.4002 and the printed bound is 31.8965.
-    The proof of (6.14) has Theta(16/alpha^2) where its own estimate gives Theta(16/alpha).
+    The proof of (6.14) has Theta(16/alpha^2) where its own estimate gives Theta(16/alpha). The
+    analysis of that slip, including where the printed 5 comes from, is on Buthe.v3.
 
 related_formalizations:
 - id: "https://github.com/teorth/IEANTN"

@@ -23,7 +23,8 @@ project:
     printed, with a counterexample; this node states the lemma the proof gives. It imports nothing --
     every input arrives as a hypothesis -- so a Lean proof is its whole justification. The paper's own
     route to it does not work: its integral bound (6.14) is false as printed for x below about
-    1.92 * 10^14. See the note on the conclusion.
+    1.92 * 10^14. The repair is Buthe.v5, with 1 + 8/log x in place of 1 + 5/log x. See the note
+    on the conclusion.
   authors: ["Terence Tao"]
   license: "Apache-2.0"
   responsible_maintainers: ["Terence Tao"]
@@ -53,9 +54,19 @@ conclusions:
       At a = 12 and x = 10^7 the left side is 35.4002 and the right side 31.8965. With a = 12 it fails
       for every x from 10^7 to about 1.924 * 10^14, and with Buthe's own a = 1500 up to about
       1.782 * 10^14.
-      The slip is a lost power of alpha in the proof of (6.14). The remainder after (6.15) is at most
+      The slip is a lost power of alpha in the proof of (6.14), and the display and the sentence that
+      gets (6.14) from it contradict each other. The display prints Theta(16/alpha^2); the sentence
+      uses 16/alpha <= 1 for alpha >= log(10^7). The remainder after (6.15) is at most
       24 * 4/(3 alpha^3) = 32/alpha^3, which relative to 2/alpha^2 is 16/alpha, not the printed
       16/alpha^2. The next term of the expansion, 24/alpha^2, already exceeds the printed error.
+      The printed 5 is that wrong power at the bottom of the range. With Theta(16/alpha^2),
+      1 + 4/alpha + 16/alpha^2 = 1 + (4 + 16/alpha)/alpha, and 4 + 16/alpha = 4.9927 at
+      alpha = log(10^7) = 16.1181, so 5 is that quantity rounded up. With the correct 16/alpha the
+      same step gives 4 + 16 = 20. Checked with the closed form Ei(u/2)/2 - e^{u/2}/u, the ratio of
+      the integral to the bound with 20, at a = 12, is 0.6489 at 10^7 and 0.7597 at 10^19, and it
+      rose at every step of a 20000-point log grid between them. The integrand is positive, so a
+      larger a only shrinks the integral. The repair is Buthe.v5, which replaces 1 + 5/log x by
+      1 + 8/log x and nothing else, and has a lean-comparator receipt since #338.
       This does not refute the conclusion, and no counterexample is known. (6.14) is only needed when
       (t - theta(t))/sqrt t stays near C or c over most of [a, x], which is not expected in the range where
       it fails. But ruling that out takes information about theta that is not among the hypotheses, so

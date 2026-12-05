@@ -42,10 +42,25 @@ The paper bounds `I` with its (6.14),
 `∫ₐˣ dt/(√t log² t) ≤ (2√x/log² x)(1 + 5/log x)` for `a ≥ 12`, `x ≥ 10⁷`.
 
 At `a = 12`, `x = 10⁷` the left side is `35.4002` and the right side `31.8965`. With `a = 12` it
-fails for every `x` from `10⁷` to about `1.924 · 10¹⁴`. The proof loses a power of `α`: the
-remainder after (6.15) is `16/α` relative to the main term, not `16/α²`. So the paper's route does
-not prove the lemma below. This is not a counterexample to it either; see the note in
-`formalization.yaml`.
+fails for every `x` from `10⁷` to about `1.924 · 10¹⁴`.
+
+The display and the sentence that gets (6.14) from it contradict each other. The display prints
+
+`∫_α^{α+i∞} e^{u/2}/u² du = -2 e^{α/2}/α² (1 + 4/α + Θ(16/α²))`,
+
+and that sentence uses `16/α ≤ 1` for `α ≥ log(10⁷)`. The estimate gives `Θ(16/α)`, not
+`Θ(16/α²)`: the remainder after (6.15) is at most `32/α³`, which is `16/α` relative to `2/α²`.
+
+The printed `5` is the wrong power evaluated at the bottom of the range. With `Θ(16/α²)`,
+`1 + 4/α + 16/α² = 1 + (4 + 16/α)/α`, and `4 + 16/α = 4.9927` at `α = log(10⁷) = 16.1181`, so `5`
+is that quantity rounded up. With the correct `16/α` the same step gives `4 + 16 = 20`. Checked
+with the closed form, `1 + 20/log x` stays above the integral for `a = 12` out to `10¹⁹` (the
+ratio is `0.7597` there, and it rose on a log-spaced grid from `10⁷`); a larger `a` only shrinks
+the integral.
+
+So the paper's route does not prove the lemma below. This is not a counterexample to it either;
+see the note in `formalization.yaml`. The repair is `Buthe.v5`: `1 + 8/log x` in place of
+`1 + 5/log x`, nothing else changed, with a `lean-comparator` receipt since #338.
 
 ## What this costs the paper's own use of it
 
