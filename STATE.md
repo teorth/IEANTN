@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 2 |
-| `bridged` | 7 |
+| `bridged` | 9 |
 | `lean-comparator` | 93 |
 | `literature` | 61 |
 | `none-yet` | 30 |
-| `numerical` | 34 |
+| `numerical` | 32 |
 
 ## Nodes
 
@@ -98,8 +98,8 @@ adds the environment detail.
 | `FKBJ.v1` | active | `rh_up_to` | numerical | 0 | - |
 | `FKS.v1` | active | `psi_bound_all_x` | literature | 3 | - |
 | `FKS.v1` | active | `psi_classical_bound` | literature | 3 | - |
-| `FKS.v1` | active | `rescaled_A_exceeds_printed` | numerical | 0 | - |
-| `FKS.v1` | active | `rescaled_C_is_short_of_two` | numerical | 0 | - |
+| `FKS.v1` | active | `rescaled_A_exceeds_printed` | bridged | 0 | - |
+| `FKS.v1` | active | `rescaled_C_is_short_of_two` | bridged | 0 | - |
 | `FKS.v2` | awaiting-solution | `psi_bound_all_x` | bridged | 3 | - |
 | `FKS.v2` | awaiting-solution | `psi_classical_bound` | bridged | 3 | - |
 | `FKS.v3` | active | `psi_bound_all_x` | lean-comparator | 3 | #52 |
