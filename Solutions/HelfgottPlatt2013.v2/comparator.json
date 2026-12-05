@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HelfgottPlatt2013.v2.challenge_odd_up_to_8_875e30"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
