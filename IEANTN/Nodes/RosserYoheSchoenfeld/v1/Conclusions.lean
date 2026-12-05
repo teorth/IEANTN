@@ -37,11 +37,16 @@ zero at height `1894438.29779…` and the `3 502 501`st at `1894438.63746…` (t
 `1894439`). So the Riemann hypothesis up to `1894439` is a claim about one zero more than Rosser,
 Yohe and Schoenfeld verified.
 
-The statement is meant to be verified in Lean directly as well; that is expected to be within reach
-of a powerful desktop machine. On today's evidence it holds, since every modern verification reaches
-far beyond this height; the bridge `IEANTN/Bridges/Platt/P2015ToRosserYoheSchoenfeld.lean` records
-that in Lean, as a spare justification. The designated justification stays the historical one,
-because this node exists to record what the 1970s papers relied on.
+The statement has also been proved in Lean, outside the network. S. Mercuri and B. Mehta's
+kernel-checked verification of the Riemann hypothesis up to height `1895609` (`smmercuri/zeta`,
+tag `v1-1.8956e6`) implies it, and `zeta-bridge` in `Garald1/RSBounds` derives from it the
+Riemann hypothesis up to `1894438.5122`, for a predicate that implies this one at once. Bringing
+that into the network would need the core's Lean and Mathlib versions, and a Comparator run is not
+yet practical at this height. On today's evidence the statement holds in any case, since every
+modern verification reaches far beyond this height; the bridge
+`IEANTN/Bridges/Platt/P2015ToRosserYoheSchoenfeld.lean` records that in Lean, as a spare
+justification. The designated justification stays the historical one, because this node exists to
+record what the 1970s papers relied on.
 -/
 
 namespace RosserYoheSchoenfeld.v1
