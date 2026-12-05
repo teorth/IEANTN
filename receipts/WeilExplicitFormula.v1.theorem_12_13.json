@@ -1,0 +1,43 @@
+{
+  "challenge": "WeilExplicitFormula.v1.challenge_theorem_12_13",
+  "conclusion": "WeilExplicitFormula.v1.theorem_12_13",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b96eb3e85fb58cb52474044e4e22fd95a9399e32"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T03:15:38Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47470409333"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [
+      {
+        "name": "RiemannStieltjes",
+        "rev": "8a936560784ebf946f6ab98c7f23d27a6cf39fd6",
+        "url": "https://github.com/Garald1/RiemannStieltjes.git"
+      },
+      {
+        "name": "WeilExplicitFormula",
+        "rev": "73bf461039578a0a089164c99fd8445e8d28b24e",
+        "url": "https://github.com/Garald1/WeilExplicitFormula.git"
+      }
+    ],
+    "project": "Solutions/WeilExplicitFormula.v1"
+  },
+  "statement": {
+    "ContourIntegration.v1.residue_theorem_rectangle": "fcd38860a089f74da5961ce2e48555bd40433f866240ccdf21d4fe1c8db60559",
+    "WeilExplicitFormula.v1.theorem_12_13": "3b469ad96b2554df503b21b55e843dcff4c768a38d004abff7aa965940fbe542",
+    "ZetaGoodHeights.v1.lemma_12_2": "d3e3e47dd5157d16727a854d62a26becc35352d6514566784d267c5b6e24b584",
+    "ZetaGoodHeights.v1.theorem_10_13": "93e75beae3eb340ddf61dd6b9b81834247fa36a3fba62d71f28ba925c5786e1c"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
