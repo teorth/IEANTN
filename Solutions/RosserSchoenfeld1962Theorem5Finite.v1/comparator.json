@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962Theorem5Finite.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962Theorem5Finite.v1.challenge_upper_main_strictMonoOn",
+    "RosserSchoenfeld1962Theorem5Finite.v1.challenge_endpoint_reduction",
+    "RosserSchoenfeld1962Theorem5Finite.v1.challenge_numerical_upper_bound",
+    "RosserSchoenfeld1962Theorem5Finite.v1.challenge_upper_bound_from_constant_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

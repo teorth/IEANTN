@@ -1,0 +1,10 @@
+name = "solution_RosserSchoenfeld1962MertensLimit_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "PNTMertens", "PrimePower", "CorrectionSummability"]
