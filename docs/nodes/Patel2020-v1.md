@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | active |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -41,14 +41,20 @@ def zeta_one_bound : Prop :=
 | Lean name | `Patel2020.v1.zeta_one_bound` |
 | Challenge | `Patel2020.v1.challenge_zeta_one_bound` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Patel2020/v1/Conclusions.lean#L42) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/Patel2020.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Patel2020.v1) |
+| Receipt | [`Patel2020.v1.zeta_one_bound.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Patel2020.v1.zeta_one_bound.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `patel-zeta`** — **designated** — literature, Theorem maintheorem
+**Justification `patel-zeta`** — literature, Theorem maintheorem
 
 > Read from arXiv:2009.00769, mainbound.tex, Theorem maintheorem. For t >= 3, \|zeta(1+it)\| <= min(log t, (1/2) log t + 1.93, (1/5) log t + 44.02). Asserted on the paper's authority. The proof uses exponential-sum estimates, including the corrected Cheng-Graham lemmas stated beside it; those are separate conclusions rather than hidden hypotheses.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575
 
 ### `cheng_graham_lemma_2`
 
@@ -76,14 +82,20 @@ def cheng_graham_lemma_2 : Prop :=
 | Lean name | `Patel2020.v1.cheng_graham_lemma_2` |
 | Challenge | `Patel2020.v1.challenge_cheng_graham_lemma_2` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Patel2020/v1/Conclusions.lean#L55) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/Patel2020.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Patel2020.v1) |
+| Receipt | [`Patel2020.v1.cheng_graham_lemma_2.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Patel2020.v1.cheng_graham_lemma_2.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `patel-lemma-2`** — **designated** — literature, Section 2, the corrected form of Cheng-Graham Lemma 2
+**Justification `patel-lemma-2`** — literature, Section 2, the corrected form of Cheng-Graham Lemma 2
 
 > Read from the same source. If f is continuously differentiable on (a, b], f' is monotonic, and the distance from f' to the integers is at least 1/U, then the exponential sum over integers n in (a, b] is at most (2/pi) U. The preprint attributes the shape to Kuzmin-Landau and records that 2/pi is best possible (Landau). Asserted on Patel's authority, not on Cheng-Graham's, because the lemma being corrected is the erroneous one.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575
 
 ### `cheng_graham_lemma_3`
 
@@ -113,14 +125,20 @@ def cheng_graham_lemma_3 : Prop :=
 | Lean name | `Patel2020.v1.cheng_graham_lemma_3` |
 | Challenge | `Patel2020.v1.challenge_cheng_graham_lemma_3` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Patel2020/v1/Conclusions.lean#L72) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/Patel2020.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Patel2020.v1) |
+| Receipt | [`Patel2020.v1.cheng_graham_lemma_3.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Patel2020.v1.cheng_graham_lemma_3.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `patel-lemma-3`** — **designated** — literature, Section 2, the corrected form of Cheng-Graham Lemma 3
+**Justification `patel-lemma-3`** — literature, Section 2, the corrected form of Cheng-Graham Lemma 3
 
 > Read from the same source. Under 1/W <= \|f''\| <= 1/V on [N+1, N+L], with V < W and W > 1, the exponential sum is at most 2 (L/V + 2) (2 sqrt(W/pi) + 1). Patel records that the leading term of the incorrect lemma is off by a factor of sqrt(2). The Platt-Trudgian sharpening printed immediately afterwards is a different bound and is not this conclusion.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575
 
 ## Limitations
 

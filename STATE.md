@@ -15,8 +15,8 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 10 |
-| `lean-comparator` | 93 |
-| `literature` | 61 |
+| `lean-comparator` | 96 |
+| `literature` | 58 |
 | `none-yet` | 30 |
 | `numerical` | 31 |
 
@@ -151,9 +151,9 @@ adds the environment detail.
 | `MTY.v1` | stub | `korobov_vinogradov_region` | literature | 0 | - |
 | `MTY.v1` | stub | `intermediate_zero_free_region` | literature | 0 | - |
 | `OliveiraESilva2014.v1` | active | `even_up_to_4e18` | numerical | 0 | - |
-| `Patel2020.v1` | stub | `zeta_one_bound` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_2` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_3` | literature | 0 | - |
+| `Patel2020.v1` | active | `zeta_one_bound` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_2` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_3` | lean-comparator | 0 | - |
 | `Platt2015.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Platt2017.v1` | stub | `rh_up_to` | numerical | 1 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to` | literature | 0 | - |
