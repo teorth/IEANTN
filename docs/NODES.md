@@ -203,6 +203,12 @@ unverified solution, which is what prompted this table. If you are unsure, the r
 
 Notes:
 
+- **Every justification needs a `note`, and CI fails without one.** It is where the reasoning
+  lives: why this `kind` and not another, what the source actually says, and — for a justification
+  that is not designated — why it is not. None of that is recoverable from `id`, `kind` and
+  `from`, and a reader who cannot recover it will guess. Every justification in the repository
+  carried one long before anything checked; the gate exists because a pull request nearly became
+  the first that did not, and passed every other check on the way.
 - `imports` is **per conclusion**, each entry naming another node's conclusion.
 - `imports_status` answers one question: *has anyone worked out what this rests on, and could all
   of it be drawn?*
@@ -487,7 +493,7 @@ Both hold ⇒ genuine restatement; the old version can eventually be deleted. On
 new conclusion is weaker, so downstream cannot migrate and the old version legitimately stays.
 Neither ⇒ the change is an amendment, and downstream nodes need human re-examination.
 
-A `bridged` justification names `from` and `bridge`:
+A `bridged` justification names `from` and `bridge`, and a `note` like every other:
 
 ```yaml
 justifications:
@@ -495,7 +501,16 @@ justifications:
     kind: bridged
     from: Lcm.v2.lcmUpto_not_highlyAbundant_of_primeGap
     bridge: IEANTN/Bridges/Lcm/V2ToV1.lean
+    note: >-
+      The same statement as v2's, with the prime-gap hypothesis discharged. Not designated:
+      v2 has no receipt yet, so designating this would replace a numerical ground with an
+      unverified one.
 ```
+
+The `note` is where a `bridged` justification says **why it is or is not designated**, which is the
+thing a reader cannot recover from the other three fields — and "not designated" does not mean "not
+verified". A bridge off a verified premise can still be undesignated because the conclusion holds a
+*direct* receipt, and a direct receipt outranks one reached through another node.
 
 Chains of `bridged` must terminate at a primitive justification. CI enforces this: without it two
 versions could each borrow their evidence from the other while neither is justified by anything.

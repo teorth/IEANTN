@@ -79,17 +79,23 @@ conclusions:
       empty-set form does not, and a consumer would have to prove finiteness before it said
       anything. ZeroFreeHeight's module docstring and this node's limitations both name
       this as the input needed to push a classical region below exp(2/R). Imports none.
+      KEPT AS THE SPARE, not deleted: it is where the literature takes the fact from, and it is
+      the only justification here that depends on no other node.
   - id: bridge-from-zero-locations
     kind: bridged
     from: ZetaZeroLocations.v1.located_0_1000
     bridge: IEANTN/Bridges/ZetaZeroLocations/ToLowZeroes.lean
     note: >-
-      A spare, as Platt2017 is for Wedeniwski: the same fact on the evidence of the located zeros
-      below height 1000. Every listed integer is at least 14134725141734693790457252 (checked by
-      the kernel), so a zero with 0 < Im rho < 14.134725 would be more than 1e-7 from every listed
-      ordinate. Not designated: it is only as good as ZetaZeroLocations.v1, which awaits its
-      solution, and the designated justification records where the literature takes the fact from.
-  designated: first-ordinate-computation
+      The same fact on the evidence of the located zeros below height 1000, and now DESIGNATED:
+      ZetaZeroLocations.v1 holds a lean-comparator receipt from run 47461639780, so the chain is
+      machine-checked end to end. Every listed integer is at least 14134725141734693790457252
+      (checked by the kernel on the list itself), so a zero with 0 < Im rho < 14.134725 would be
+      more than 1e-7 from every listed ordinate; the bridge is in the core build and so recompiles
+      on every push. This note previously read "Not designated: it is only as good as
+      ZetaZeroLocations.v1, which awaits its solution" -- that premise is what changed, and #214
+      anticipated exactly this ("once v1 is ported that spare becomes the better justification").
+      What it outranks is a fact asserted on a computation over data the network does not hold.
+  designated: bridge-from-zero-locations
 
 sources:
 - title: "Optimal bounds for sums of non-negative arithmetic functions"
@@ -133,12 +139,19 @@ review:
 
 limitations:
 - >-
-  Asserted on a computation, not proved. Nothing here is checked by Lean, and anything downstream
-  inherits that. Re-establishing it means re-running a computation over Platt's zero data.
+  THE TWO CONCLUSIONS NO LONGER REST ON THE SAME KIND OF EVIDENCE, so a consumer must not read one
+  for the other. The reciprocal-ordinate sum is asserted on a computation and not proved: nothing
+  in Lean checks it, anything downstream inherits that, and re-establishing it means re-running a
+  computation over Platt's zero data. The first-ordinate bound is no longer in that position -- it
+  is designated to a kernel-checked bridge off ZetaZeroLocations.v1, which holds a lean-comparator
+  receipt, and the computational assertion is kept as its spare.
 - >-
-  THE UNDERLYING DATA IS NOT IN THE NETWORK. CH2 credit David Platt for the list of low zeroes; that
-  list is not a node, and this conclusion cannot be checked against anything the repository holds. If
-  more facts come to rest on the same data, a node for the data itself would be the right structure.
+  THE UNDERLYING DATA IS NOT IN THE NETWORK, for the reciprocal-ordinate sum. CH2 credit David
+  Platt for the list of low zeroes; that list is not a node, and that conclusion cannot be checked
+  against anything the repository holds. If more facts come to rest on the same data, a node for
+  the data itself would be the right structure. The first-ordinate bound is now the exception: the
+  ordinates it is designated through are ZetaZeroLocations.v1's own table, which is in the network
+  and in the core build.
 - >-
   TWO FACTS, both from low-lying zero data. Further reciprocal-power sums over low zeroes appear
   throughout the explicit-formula literature and belong here when a consumer needs them; a consumer
