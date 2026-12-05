@@ -7,13 +7,14 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | Node | Kind | Claims | Weakest evidence |
 |---|---|---:|---|
 | [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | cited |
-| [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | cited |
-| [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 2 | computation |
+| [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | verified |
+| [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 3 | computation |
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 0 | — |
 | [`Buthe.v1`](Buthe-v1.md) | paper | 8 | refuted |
 | [`Buthe.v2`](Buthe-v2.md) | pipeline | 2 | refuted |
 | [`Buthe.v3`](Buthe-v3.md) | pipeline | 1 | unjustified |
 | [`Buthe.v4`](Buthe-v4.md) | paper | 1 | cited |
+| [`Buthe.v5`](Buthe-v5.md) | pipeline | 1 | verified |
 | [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
 | [`Buthe2016.v2`](Buthe2016-v2.md) | paper | 1 | asserted |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
@@ -59,7 +60,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`KadiriLumley.v1`](KadiriLumley-v1.md) | paper | 3 | cited |
 | [`Lcm.v1`](Lcm-v1.md) | paper | 1 | verified, stale |
 | [`Lcm.v2`](Lcm-v2.md) | pipeline | 1 | verified, stale |
-| [`LeanCertTheta.v1`](LeanCertTheta-v1.md) | computation | 2 | computation |
+| [`LeanCertTheta.v1`](LeanCertTheta-v1.md) | computation | 2 | verified |
 | [`LowZeroes.v1`](LowZeroes-v1.md) | computation | 2 | computation |
 | [`MT.v1`](MT-v1.md) | paper | 2 | cited |
 | [`MT.v2`](MT-v2.md) | paper | 1 | cited |
@@ -96,10 +97,10 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
 | [`ZeroFreeHeight.v1`](ZeroFreeHeight-v1.md) | folklore | 1 | verified, stale |
-| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | cited |
+| [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | verified |
 | [`ZetaLogDeriv.v1`](ZetaLogDeriv-v1.md) | standard | 1 | verified |
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
-| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | unjustified |
+| [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | unjustified |

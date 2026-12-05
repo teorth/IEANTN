@@ -1,0 +1,35 @@
+{
+  "challenge": "ZetaZeroLocations.v1.challenge_located_0_1000",
+  "conclusion": "ZetaZeroLocations.v1.located_0_1000",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b91fe372dd9cb2b890186e92c987c2838865d325"
+  },
+  "run": {
+    "recorded_at": "2026-12-05T02:52:43Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/47461639780"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [
+      {
+        "name": "ZetaCert",
+        "rev": "8e8df5644675808aad3b41370fd1d46c8d9b56d3",
+        "url": "https://github.com/Garald1/zeta-zero-locations.git"
+      }
+    ],
+    "project": "Solutions/ZetaZeroLocations.v1"
+  },
+  "statement": {
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

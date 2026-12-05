@@ -202,6 +202,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ matrix.target.branch }}
+          # Full history, because the push below may have to rebase this receipt onto a sibling
+          # leg's. A depth-1 checkout has no merge base to rebase against.
+          fetch-depth: 0
       - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596 # v1
         with:
           build: true
@@ -260,4 +263,32 @@ jobs:
           git add receipts/ IEANTN/Nodes/
           git diff --cached --quiet && { echo "nothing to record"; exit 0; }
           git commit -m "Record verification receipt for $NODE"
-          git push origin HEAD:"refs/heads/$BRANCH"
+          # One branch can carry several nodes -- #290 carries two -- and `plan` rejects a
+          # repeated node but not a repeated branch. Those legs check out the same commit, build
+          # for minutes, and then push to the same ref, so the loser of the race was rejected
+          # non-fast-forward and its receipt was lost *after* Comparator had already proved it:
+          # the most expensive way available to lose a verification. Two dispatches against one
+          # branch race the same way, and sit in different concurrency groups, so serialising the
+          # matrix would not have been enough either.
+          #
+          # Rebasing is safe here rather than merely convenient. A receipt commit touches
+          # `receipts/<node>.<conclusion>.json` and that node's own `formalization.yaml`, so two
+          # nodes' commits are disjoint by construction and there is nothing to conflict over. A
+          # conflict therefore means something unexpected is on the branch, and the right response
+          # is to stop rather than to resolve it.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:"refs/heads/$BRANCH"; then
+              exit 0
+            fi
+            echo "push rejected on attempt $attempt; rebasing onto $BRANCH as it now stands"
+            git fetch origin "refs/heads/$BRANCH" || true
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "the receipt for $NODE could not be rebased onto $BRANCH." >&2
+              echo "Something other than a sibling receipt is on that branch; not forcing." >&2
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "could not push the receipt for $NODE after 5 attempts." >&2
+          exit 1

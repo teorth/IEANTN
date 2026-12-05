@@ -25,6 +25,11 @@ theorem BKLNWNumerics.v1.challenge_table8_psi_bound
     BKLNWNumerics.v1.table8_psi_bound := by
   sorry
 
+theorem BKLNWNumerics.v1.challenge_table8_last_row
+    (platttrudgian2021_v1_theorem_1_numerical : PlattTrudgian2021.v1.theorem_1_numerical) :
+    BKLNWNumerics.v1.table8_last_row := by
+  sorry
+
 theorem BKLNWNumerics.v1.challenge_theta_error_le_one
     (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower) :
     BKLNWNumerics.v1.theta_error_le_one := by
