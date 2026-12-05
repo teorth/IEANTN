@@ -676,9 +676,9 @@ A line is one claim, indented under whatever assumes it.
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
   - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
 
-- [`FKS.v1.rescaled_A_exceeds_printed`](docs/nodes/FKS-v1.md#rescaled_A_exceeds_printed) — computation
+- [`FKS.v1.rescaled_A_exceeds_printed`](docs/nodes/FKS-v1.md#rescaled_A_exceeds_printed) — bridged
 
-- [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) — computation
+- [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) — bridged
 
 - [`FKS.v2.psi_bound_all_x`](docs/nodes/FKS-v2.md#psi_bound_all_x) — bridged — *sources known, not all drawable*
   - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — cited
@@ -1146,8 +1146,8 @@ rather than maintained.
 | [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) | cited | 0 | known, not all drawable |
 | [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) | cited | 0 | traced |
 | [`FKS.v1.psi_bound_all_x`](docs/nodes/FKS-v1.md#psi_bound_all_x) | cited | 0 | known, not all drawable |
-| [`FKS.v1.rescaled_A_exceeds_printed`](docs/nodes/FKS-v1.md#rescaled_A_exceeds_printed) | computation | 0 | none |
-| [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) | computation | 0 | none |
+| [`FKS.v1.rescaled_A_exceeds_printed`](docs/nodes/FKS-v1.md#rescaled_A_exceeds_printed) | bridged | 0 | none |
+| [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) | bridged | 0 | none |
 | [`FKS.v2.psi_bound_all_x`](docs/nodes/FKS-v2.md#psi_bound_all_x) | bridged | 0 | known, not all drawable |
 | [`FKS.v2.psi_classical_bound`](docs/nodes/FKS-v2.md#psi_classical_bound) | bridged | 0 | known, not all drawable |
 | [`FKS2Numerics.v1.nu_asymp_e30_le`](docs/nodes/FKS2Numerics-v1.md#nu_asymp_e30_le) | refuted | 0 | none |
