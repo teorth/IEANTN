@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-106 node version(s), 224 conclusion(s).  2 state nothing yet.
+108 node version(s), 227 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
@@ -15,7 +15,7 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 2 |
 | `bridged` | 7 |
-| `lean-comparator` | 90 |
+| `lean-comparator` | 93 |
 | `literature` | 61 |
 | `none-yet` | 30 |
 | `numerical` | 34 |
@@ -199,12 +199,15 @@ adds the environment detail.
 | `TruncatedPerron.v1` | active | `perron_general` | lean-comparator | 0 | #254 |
 | `TruncatedPerron.v1` | active | `perron_psi` | lean-comparator | 0 | #254 |
 | `Wedeniwski.v1` | stub | `rh_up_to` | asserted | 0 | - |
+| `WeilExplicitFormula.v1` | active | `theorem_12_13` | lean-comparator | 3 | - |
 | `ZeroCount.v1` | stub | `rvm_error_bound` | literature | 0 | #64 |
 | `ZeroCount.v1` | stub | `rvm_error_small` | literature | 0 | #64 |
 | `ZeroCountOpen.v1` | active | `ioc_bound_to_ioo` | lean-comparator | 2 | #261 |
 | `ZeroCountOpen.v1` | active | `rvm_error_bound_open` | lean-comparator | 3 | #261 |
 | `ZeroCountOpen.v1` | active | `hasRvMBound` | lean-comparator | 3 | #261 |
 | `ZeroFreeHeight.v1` | active | `classical_region_descends` | lean-comparator-stale | 0 | #30 |
+| `ZetaGoodHeights.v1` | active | `theorem_10_13` | lean-comparator | 0 | - |
+| `ZetaGoodHeights.v1` | active | `lemma_12_2` | lean-comparator | 1 | - |
 | `ZetaHadamard.v1` | active | `logDeriv_partial_fractions` | lean-comparator | 0 | - |
 | `ZetaLogDeriv.v1` | active | `logDeriv_functional_equation` | lean-comparator | 0 | #64 |
 | `ZetaLogDerivValues.v1` | stub | `logDeriv_two` | numerical | 0 | - |
@@ -297,6 +300,7 @@ downstream.
 | `BKLNW.v1.corollary_5_1` | 4 |
 | `ZetaZeroes.v1.zeroes_off_axis_in_strip` | 3 |
 | `ZetaZeroes.v1.finite_zeroes_on_compact` | 3 |
+| `ZetaLogDeriv.v1.logDeriv_functional_equation` | 3 |
 | `Richstein2001.v1.even_up_to_4e14` | 3 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 3 |
 | `MT.v1.zero_free_region` | 3 |
@@ -310,7 +314,6 @@ downstream.
 | `ZetaLogDerivValues.v1.logDeriv_three_halves` | 2 |
 | `ZetaLogDerivValues.v1.logDeriv_neg_one` | 2 |
 | `ZetaLogDerivValues.v1.logDeriv_laurent_alternating` | 2 |
-| `ZetaLogDeriv.v1.logDeriv_functional_equation` | 2 |
 | `ZetaHadamard.v1.logDeriv_partial_fractions` | 2 |
 | `ZeroCount.v1.rvm_error_small` | 2 |
 | `Saouter1998.v1.prime_ladder` | 2 |
@@ -353,6 +356,8 @@ downstream.
 | `ZetaZeroLocations.v10.located_9000_10000` | 1 |
 | `ZetaZeroLocations.v10.count_9000_10000` | 1 |
 | `ZetaZeroLocations.v1.unique_0_1000` | 1 |
+| `ZetaGoodHeights.v1.theorem_10_13` | 1 |
+| `ZetaGoodHeights.v1.lemma_12_2` | 1 |
 | `Wedeniwski.v1.rh_up_to` | 1 |
 | `Trudgian2011.v1.integral_S_bound` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
@@ -367,6 +372,7 @@ downstream.
 | `DudekPlattNumerics.v2.pi_upper_pnt` | 1 |
 | `DudekPlattNumerics.v2.pi_lower_pnt` | 1 |
 | `DudekPlattNumerics.v1.pi_two_sided_paper` | 1 |
+| `ContourIntegration.v1.residue_theorem_rectangle` | 1 |
 | `ChebyshevNumerics.v1.psi_le_below_11723` | 1 |
 | `CH2.v1.corollary_1_2_psi` | 1 |
 | `CH2.v1.corollary_1_2_lambda_sum` | 1 |

@@ -1827,6 +1827,30 @@ def check_graph() -> bool:
                         f"conclusion `{cid}`, justification `{jid}`: kind `{kind}` is not one of "
                         + ", ".join(sorted(JUSTIFICATION_KINDS)),
                     )
+                # Every one of the 335 justifications on `main` carries a `note`, and nothing
+                # required it. #326 nearly became the first without: four fields, valid YAML, past
+                # every other gate here. That is also the case where the omission costs most --
+                # the note is where an *undesignated* justification says why it is undesignated,
+                # and without it the natural reading of "not designated" is "not verified". On
+                # #326 that reading would have been false, both nodes involved holding receipts.
+                #
+                # Presence, not quality: this cannot tell a five-word note from a useful one, and
+                # the `lean-comparator` notes are written by the verification workflow so they
+                # always pass. Presence is what was being lost silently.
+                #
+                # `lean-noncompliant` is exempt here because it has its own, more demanding
+                # version of this below -- it must say what stands between the proof and a
+                # receipt, and reporting both for one omission would say it twice.
+                if kind != NONCOMPLIANT_KIND and not str(justification.get("note") or "").strip():
+                    problems.add(
+                        where,
+                        f"conclusion `{cid}`, justification `{jid}`: needs a `note`. That is "
+                        "where the reasoning lives -- why this `kind` and not another, what the "
+                        "source actually says, and, for a justification that is not designated, "
+                        "why it is not. None of that is recoverable from `id`, `kind` and `from`, "
+                        "and a reader who cannot recover it will guess.",
+                    )
+
                 if kind == "lean-comparator":
                     key = f"{node_id}.{cid}"
                     receipt = load_receipt(key)

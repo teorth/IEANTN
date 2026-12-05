@@ -94,9 +94,11 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Trudgian2011.v1`](Trudgian2011-v1.md) | paper | 1 | cited |
 | [`TruncatedPerron.v1`](TruncatedPerron-v1.md) | standard | 3 | verified |
 | [`Wedeniwski.v1`](Wedeniwski-v1.md) | computation | 1 | asserted |
+| [`WeilExplicitFormula.v1`](WeilExplicitFormula-v1.md) | standard | 1 | verified |
 | [`ZeroCount.v1`](ZeroCount-v1.md) | paper | 2 | cited |
 | [`ZeroCountOpen.v1`](ZeroCountOpen-v1.md) | folklore | 3 | verified |
 | [`ZeroFreeHeight.v1`](ZeroFreeHeight-v1.md) | folklore | 1 | verified, stale |
+| [`ZetaGoodHeights.v1`](ZetaGoodHeights-v1.md) | standard | 2 | verified |
 | [`ZetaHadamard.v1`](ZetaHadamard-v1.md) | standard | 1 | verified |
 | [`ZetaLogDeriv.v1`](ZetaLogDeriv-v1.md) | standard | 1 | verified |
 | [`ZetaLogDerivValues.v1`](ZetaLogDerivValues-v1.md) | computation | 5 | computation |
