@@ -10,7 +10,7 @@ node:
   family: HelfgottPlatt2013
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The odd Goldbach range to 8.875 x 10^30 from the Helfgott and Platt ladders"
@@ -52,7 +52,10 @@ conclusions:
       below n - 4 exists, since the first rung is at most i W + 2 x 10^18 and the last is above
       (i + 1) W - 2 x 10^18. Then n - p is even and lies in [4, 4 x 10^18 + 2], inside the even
       range. The covering lemma is an induction on the ladder.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
 
 sources:
 - title: "Numerical verification of the ternary Goldbach conjecture up to 8.875e30"
