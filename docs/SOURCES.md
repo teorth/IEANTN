@@ -12,6 +12,15 @@ follow, where a filename is one machine's convenience. When a paper is held in b
 and published form, name both identifiers — the two are not always the same paper, and the
 `Kadiri2005.v1` row below is the standing proof of it.
 
+> **Never infer the file from the node name — read the row.** A filename's year is the paper's
+> *publication* year, and a node family's name is not. The two Büthe papers invert:
+> `Buthe.v1` is `Buthe2018-bounding-psi.pdf` (arXiv:1511.02032), while `Buthe2016-pi-under-partial-RH.pdf`
+> (arXiv:1410.7015) belongs to `Buthe2016.v1`. Reaching for the file whose name matched the node
+> opened the wrong paper, and the giveaway was slow rather than immediate: it does not contain
+> `(1.7)`, `(1.9)`, `(1.10)`, `(6.14)` or `(6.17)`, the equation numbers every `Buthe.v*` docstring
+> cites — which reads like a version mismatch long before it reads like the wrong paper. The same
+> inversion applies to `source/<name>/`, which mirrors the PDF names.
+
 **Why this exists.** Tracing what a result assumes needs the paper, not a citation. Twice already a
 secondary source has been wrong in a way only the paper settled: FKS2 and FKS both misattribute
 Mossinghoff–Trudgian's title, and BKLNW's own proof contradicts its displayed statement. A node's
