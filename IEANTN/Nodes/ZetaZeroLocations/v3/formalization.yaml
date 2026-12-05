@@ -6,15 +6,17 @@ node:
   family: ZetaZeroLocations
   version: v3
   kind: computation
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "The zeros of the Riemann zeta function with 2000 < Im s <= 3000"
   description: >-
     Every zero of the Riemann zeta function with 2000 < Im s <= 3000 is simple, lies on the critical
     line, and has its ordinate within 10^-20 of m/10^24 for one of 952 listed integers m; each
-    listed m has exactly one zero near it; and there are exactly 952 such zeros. A Lean proof with
-    kernel-evaluated certificates exists in Garald1/zeta-zero-locations and is not yet integrated.
+    listed m has exactly one zero near it; and there are exactly 952 such zeros. The solution in
+    Solutions/ZetaZeroLocations.v3 is the Lean proof of Garald1/zeta-zero-locations, with
+    kernel-evaluated certificates, pinned at 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2 on its branch
+    ieantn-pin (ported to the core's Lean and Mathlib). It awaits verification.
   authors: ["Harald Helfgott"]
   license: "Apache-2.0"
   responsible_maintainers: ["Harald Helfgott"]
@@ -39,8 +41,10 @@ conclusions:
         note: >-
           The statement `located` of challenge/Zeros2000to3000.lean in Garald1/zeta-zero-locations,
           in the network's vocabulary, as for ZetaZeroLocations.v1. Proved there on Lean
-          v4.35.0-rc2 with Mathlib 06535612 and not yet integrated here (it would have to be ported
-          to the core's pin and given a solution under Solutions/ZetaZeroLocations.v3).
+          v4.35.0-rc2 with Mathlib 06535612. The solution is in Solutions/ZetaZeroLocations.v3,
+          pinning zeta-zero-locations at 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2 on branch
+          ieantn-pin, which ports the proof to the core's Lean v4.34.0-rc2 and Mathlib 71a80585.
+          It awaits verification.
     designated: integration-pending
 
   - id: unique_2000_3000
@@ -54,7 +58,8 @@ conclusions:
         kind: none-yet
         note: >-
           The statement `unique` of challenge/Zeros2000to3000.lean in Garald1/zeta-zero-locations,
-          with `s ∈ zetaZeroes` for `riemannZeta s = 0`. Proved there and not yet integrated.
+          with `s ∈ zetaZeroes` for `riemannZeta s = 0`. Proved there; the solution in
+          Solutions/ZetaZeroLocations.v3 awaits verification, as for located_2000_3000.
     designated: integration-pending
 
   - id: count_2000_3000
@@ -69,7 +74,8 @@ conclusions:
         note: >-
           The statement `count` of challenge/Zeros2000to3000.lean in Garald1/zeta-zero-locations,
           with zetaZeroesIn Set.univ (Set.Ioc 2000 3000) for zerosBetween 2000 3000 (equal sets).
-          Proved there by the argument principle and not yet integrated.
+          Proved there by the argument principle; the solution in
+          Solutions/ZetaZeroLocations.v3 awaits verification, as for located_2000_3000.
     designated: integration-pending
 
 sources:
@@ -98,5 +104,5 @@ review:
   reviewers: ["Harald Helfgott"]
 
 limitations:
-  - "No Lean solution is integrated here yet."
+  - "The Lean solution in Solutions/ZetaZeroLocations.v3 awaits verification: there is no receipt yet."
   - "No novelty is claimed."
