@@ -8,7 +8,7 @@ node:
   family: BKLNW
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "BKLNW pipeline: Corollary 5.1 and the Table 8 tail"
@@ -50,7 +50,10 @@ conclusions:
       PlattTrudgian2021.v1.theorem_1_numerical (row X = 2000,
       ε₀ = 8.35e-10 < 1.93378e-8, valid for all y ≥ e^2000) on (e^25000, ∞),
       closing Corollary 2.1 (θ(y) ≤ (1 + 1.93378e-8) y for all y > 0) without gaps.
-  designated: bklnw-paper
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47457552688'
+  designated: comparator
   imports_status: identified
 - id: table8_psi_bound_above
   declaration: BKLNW.v2.table8_psi_bound_above
@@ -71,7 +74,10 @@ conclusions:
       with non-increasing ε) together with BKLNWNumerics.v1.table8_last_row
       (the final row b = 25000, valid on [e^25000, e^26000] per Appendix B.1),
       retaining all 58 rows of BKLNW.v1.table8 unchanged.
-  designated: from-table8
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47457552688'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev function theta(x)"
