@@ -1,0 +1,19 @@
+name = "solution_ZetaZeroLocations_v10"
+defaultTargets = ["Solution"]
+
+# The proof: Garald1/zeta-zero-locations on its `ieantn-pin` branch, ported to the core's Lean
+# and Mathlib, pinned to a full commit. Only the solution depends on it; the core remains
+# Mathlib-only.
+[[require]]
+name = "ZetaCert"
+git = "https://github.com/Garald1/zeta-zero-locations.git"
+rev = "607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2"
+
+# Lake visits later requirements first: inherit IEANTN's Mathlib and support-package pins.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
