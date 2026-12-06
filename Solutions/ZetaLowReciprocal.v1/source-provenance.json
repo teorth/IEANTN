@@ -1,0 +1,23 @@
+{
+  "verified_data": {
+    "file": "IEANTN/Nodes/ZetaZeroLocations/v1/Tables.lean",
+    "canonical_commit": "354ab6c5bbce81f201a2d3ca0fee194c23ce266c",
+    "sha256": "eaec0ec5986f4ee63a091b6ae606cc477dabe617a0fe1a74f10a5677edc08f70",
+    "entries": 649,
+    "new_zero_data": false
+  },
+  "helper_reuse": [
+    {
+      "declaration": "LowZeroReciprocal.sum_get",
+      "source_declaration": "RSFiniteMass.sum_get",
+      "source_file": "Solutions/RosserSchoenfeld1962FiniteK.v1/Finite.lean",
+      "source_sha256": "9dda48b1ca0a85f774e1f79dc9b8035d89dab03bfe7000c474b6dcc8e8751415",
+      "adaptation": "Self-contained finite-list sum identity, copied with a different namespace; no solution import."
+    }
+  ],
+  "new_modules": [
+    "HeadArithmetic.lean",
+    "HeadBound.lean",
+    "Solution.lean"
+  ]
+}

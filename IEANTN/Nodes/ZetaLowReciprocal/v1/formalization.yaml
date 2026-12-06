@@ -1,0 +1,79 @@
+version: v0.4
+node:
+  id: ZetaLowReciprocal.v1
+  family: ZetaLowReciprocal
+  version: v1
+  kind: standard
+  status: awaiting-verification
+project:
+  name: A strict reciprocal-zero sum below height 1000
+  description: Proves summability and the actual multiplicity-weighted reciprocal-ordinate
+    sum < 2.03, using the verified 649 height-1000 ordinate intervals and one short
+    integer arithmetic check.
+  authors:
+  - Håkon Xue-Lønmo
+  license: Apache-2.0
+  responsible_maintainers:
+  - Håkon Xue-Lønmo
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11M26
+  - 11N05
+conclusions:
+- id: reciprocal_sum_lt
+  declaration: ZetaLowReciprocal.v1.reciprocal_sum_lt
+  challenge: ZetaLowReciprocal.v1.challenge_reciprocal_sum_lt
+  imports:
+  - node: ZetaZeroLocations.v1
+    conclusion: located_0_1000
+  - node: ZetaZeroLocations.v1
+    conclusion: unique_0_1000
+  imports_status: identified
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Complete local proof supplied; the only two mathematical inputs already
+      have official Comparator receipts. This new conclusion awaits official verification.
+  designated: pending-verification
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors:
+  - J. Barkley Rosser
+  - Lowell Schoenfeld
+  type: paper
+  id: https://doi.org/10.1215/ijm/1255631807
+  location: Explicit zero-sum estimates, Lemma 6 and the proof of Theorem 5
+  relationship: background
+  note: A new sufficient finite-head estimate for the local quartic-smoothing route,
+    not a claim that the paper states this specific height-1000 bound.
+- title: IEANTN verified zeta-zero locations through height 1000
+  authors:
+  - Harald Helfgott
+  type: other
+  id: https://github.com/teorth/IEANTN/blob/354ab6c5bbce81f201a2d3ca0fee194c23ce266c/IEANTN/Nodes/ZetaZeroLocations/v1/Tables.lean
+  location: ordinates_0_1000; located_0_1000 and unique_0_1000
+  relationship: adapts
+  note: Reuses the exact existing 649-entry table and its canonical verified location/uniqueness
+    statements. No zero-location certificate is generated.
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Integer reciprocal enclosures, injective transfer from actual zeros to verified
+      list entries, summability and local validation.
+review:
+  status: self-assessed
+  reviewers:
+  - Håkon Xue-Lønmo
+  notes: The finite index injection proves finiteness without a separate zero-count
+    assumption. The actual multiplicity weight is retained and equals one by the imported
+    location theorem. No unproved mathematical leaf remains in the proof closure;
+    official verification of this node is pending.
+limitations:
+- This bound is only through height 1000; it does not discharge the cited height-20000
+  PlattZeroSum or LowZeroes conclusion.
+- The sharper finite-head coefficient must be propagated through the existing psi
+  and Theorem 5 estimates for further domain gains.
+- Local compilation and exact-type/axiom audits are not official Comparator verification.
