@@ -93,11 +93,6 @@ class TestTheQueueAsksForRerouting(unittest.TestCase):
             ieantn.housekeeping()
         self.printed = out.getvalue()
 
-    def test_each_consumer_is_named(self) -> None:
-        """A consumer still importing a refuted conclusion is queued for rerouting."""
-        self.assertIn("reroute   Buthe.v1.theorem_2_li_minus_pi  off refuted "
-                      "Buthe.v2.lemma_3_bounds", self.printed)
-
     def test_a_rerouted_consumer_leaves_the_queue(self) -> None:
         """#260's consumer now imports the corrected version, so nothing is left to reroute."""
         self.assertNotIn("reroute   Buthe.v1.theorem_2_li_gt_pi", self.printed)
@@ -105,6 +100,17 @@ class TestTheQueueAsksForRerouting(unittest.TestCase):
                    for i in conclusion("Buthe.v1.theorem_2_li_gt_pi")["imports"]}
         self.assertIn(("ButheNumerics.v3", "neg_lemma_3_constant_gt_at_10"), imports)
         self.assertNotIn(("ButheNumerics.v1", "lemma_3_constant_gt_at_10"), imports)
+
+    def test_the_consumer_of_268_and_283_leaves_the_queue(self) -> None:
+        """(1.9) now imports the corrected (1.6) and the corrected Lemma 3. Queueing a consumer
+        that still imports a refuted conclusion is tested on fixtures in `test_ieantn`."""
+        self.assertNotIn("reroute   Buthe.v1.theorem_2_li_minus_pi", self.printed)
+        imports = {(i["node"], i["conclusion"])
+                   for i in conclusion("Buthe.v1.theorem_2_li_minus_pi")["imports"]}
+        self.assertIn(("Buthe.v4", "theorem_2_theta"), imports)
+        self.assertIn(("Buthe.v3", "lemma_3_bounds"), imports)
+        self.assertNotIn(("Buthe.v1", "theorem_2_theta"), imports)
+        self.assertNotIn(("Buthe.v2", "lemma_3_bounds"), imports)
 
     def test_a_corrected_version_is_asked_for_while_none_exists(self) -> None:
         """Until one exists there is nowhere to send the consumers; once one does, the ask goes."""

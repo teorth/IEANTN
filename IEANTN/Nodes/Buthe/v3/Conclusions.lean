@@ -66,8 +66,8 @@ see the note in `formalization.yaml`. The repair is `Buthe.v5`: `1 + 8/log x` in
 
 Büthe applies Lemma 3 at `a = 1500` with `C = 1.95` to get (1.9) on `[10⁷, 10¹⁹]`, checking
 `x ≤ 10⁷` directly. With the sign corrected the derivation acquires `+|A(1500)| log x / √x`, and
-`A(1500) = −3.635606`, so (1.9) as printed no longer follows at the bottom of that range:
-`|A| log x/√x` exceeds the room the constants leave until about `x = 2.96 · 10⁷`. The printed (1.9)
+`A(1500) = −3.635606`, so (1.9) as printed no longer follows from `C = 1.95` at all, and with
+`Buthe.v4`'s `1.94` only from about `x = 2.96 · 10⁷`. The printed (1.9)
 still looks comfortably true — `1.7299` actual against `2.2671` claimed at `x = 10⁷` — but the
 route to it has a gap on `(10⁷, 2.96 · 10⁷)` that the paper's direct check does not cover, and
 bounding the integral by its true value instead of by (6.14) widens the gap to about

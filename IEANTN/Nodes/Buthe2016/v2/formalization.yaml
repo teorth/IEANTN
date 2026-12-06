@@ -37,7 +37,6 @@ classification:
 
 conclusions:
 - id: theorem_2_li_minus_riemann_pi
-  issue: 284
   declaration: Buthe2016.v2.theorem_2_li_minus_riemann_pi
   challenge: Buthe2016.v2.challenge_theorem_2_li_minus_riemann_pi
   imports: []

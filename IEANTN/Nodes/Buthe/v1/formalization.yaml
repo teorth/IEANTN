@@ -168,15 +168,13 @@ conclusions:
   imports:
   - node: FKBJ.v1
     conclusion: rh_up_to
-  - node: Buthe.v1
+  - node: Buthe.v4
     conclusion: theorem_2_theta
   - node: ButheNumerics.v1
-    conclusion: lemma_3_constant_nonpos
-  - node: ButheNumerics.v1
     conclusion: li_minus_pi_below_1e7
-  - node: Buthe.v2
+  - node: Buthe.v3
     conclusion: lemma_3_bounds
-  imports_status: identified
+  imports_status: traced
   justifications:
   - id: buthe-paper
     kind: literature
@@ -200,15 +198,32 @@ conclusions:
 
       DERIVATION, read from the paper's own proof. This equation is NOT computed: "Choosing a = 1,500
       in Lemma 3 and using (1.6) gives (1.9) for 10^7 <= x <= 10^19 and the remaining values have again
-      been checked directly." Its inputs are therefore (1.6), which supplies C = 1.95; the paper's
-      Lemma 3, which is analysis and has no node yet; ButheNumerics.v1.lemma_3_constant_nonpos, the sign
-      of the additive constant A that Lemma 3 carries and (1.9) as printed does not; and
+      been checked directly." The paper's inputs are therefore (1.6), which supplies C = 1.95; its
+      Lemma 3, recorded as printed in Buthe.v2.lemma_3_bounds; ButheNumerics.v1.lemma_3_constant_nonpos,
+      which disposes of the additive constant A under the printed sign; and
       ButheNumerics.v1.li_minus_pi_below_1e7, the range the paper checks directly. The arithmetic
-      corroborates the reading: Lemma 3 bounds (li x - pi x)/(sqrt x / log x) by
+      corroborates the reading: Lemma 3 as printed bounds (li x - pi x)/(sqrt x / log x) by
       (x - theta x)/sqrt x + (2C/log x)(1 + 5/log x) + A log x / sqrt x, and with C = 1.95 the middle
-      term is 3.9/log x + 19.5/(log x)^2 exactly, since 3.9 = 2C and 19.5 = 10C. Now `identified`: Lemma 3 is
-      Buthe.v2.lemma_3_bounds, so every input to this equation is a node and the arrows tell the whole
-      story. What remains is to PROVE it -- this conclusion is asserted, but it no longer has to be.
+      term is 3.9/log x + 19.5/(log x)^2 exactly, since 3.9 = 2C and 19.5 = 10C.
+
+      REROUTED off two refuted inputs. (1.6) as printed is Buthe.v1.theorem_2_theta, refuted in #283;
+      the import is now Buthe.v4.theorem_2_theta, x - theta(x) <= 1.94 sqrt x for 1427 < x <= 10^19,
+      which covers [1500, 10^19]. Lemma 3 as printed is Buthe.v2.lemma_3_bounds, refuted in #268; the
+      import is now Buthe.v3.lemma_3_bounds, with the - A log x / sqrt x that (6.17) gives. With
+      C = 1.94 the bound is 1.94 + 3.88/log x + 19.4/(log x)^2 + |A(1500)| log x / sqrt x. That leaves
+      0.01 + 0.02/log x + 0.1/(log x)^2 of room below (1.9), and A(1500) = -3.635606 fits in it from
+      about x = 2.9573 * 10^7. ButheNumerics.v1.lemma_3_constant_nonpos, A(1500) <= 0, points the
+      wrong way once the sign is corrected and is no longer imported. Two inputs are not nodes yet, so
+      this conclusion is `traced`: a lower bound on A(1500), and a direct check of (1.9) from 10^7,
+      where ButheNumerics.v1.li_minus_pi_below_1e7 stops, up to the crossover that bound gives. With
+      A(1500) >= -3.64 the crossover is about 2.966 * 10^7, so the check is on (10^7, 2.966 * 10^7].
+      The lower hypothesis c of Lemma 3 needs no edge: the upper conjunct does not involve it, and
+      Mathlib's theta x <= log 4 * x supplies one.
+
+      Buthe.v3 rather than Buthe.v5, though Buthe.v5 is proved and Buthe.v3 is not. Buthe.v5's
+      1 + 8/log x makes the middle term 3.88/log x + 31.04/(log x)^2, and with C = 1.94 that route
+      reaches (1.9) as printed only from about x = 2.144 * 10^14. So this conclusion now rests on an
+      open lemma instead of a false one; the paper's route to Buthe.v3 fails at (6.14), see its note.
   designated: buthe-paper
 - id: theorem_2_li_gt_pi
   declaration: Buthe.v1.theorem_2_li_gt_pi
@@ -348,6 +363,13 @@ automation:
     role: >-
       Transcribed four parts of Theorem 2 from the preprint into the network's vocabulary and wrote this
       metadata, under the direction of the maintainer. No proof is claimed.
+  - method: agent
+    models:
+    - Claude Opus 5.5 (Anthropic)
+    framework: Wizard
+    role: >-
+      Rerouted theorem_2_li_minus_pi onto Buthe.v4 and Buthe.v3 and computed the crossovers recorded in
+      its note. No proof is claimed.
 review:
   status: self-assessed
   reviewers:
