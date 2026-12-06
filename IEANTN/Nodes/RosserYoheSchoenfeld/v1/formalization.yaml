@@ -37,20 +37,61 @@ conclusions:
   declaration: RosserYoheSchoenfeld.v1.rh_up_to
   challenge: RosserYoheSchoenfeld.v1.challenge_rh_up_to
   imports: []
-  imports_status: undetermined
+  imports_status: traced
   justifications:
   - id: rys-computation
     kind: numerical
     source: RosserYoheSchoenfeld1968
     locator: >-
-      the zero computation the paper reports (the first 3 500 000 zeros), extended to the first
-      3 502 500 zeros as stated by Rosser and Schoenfeld (1975)
+      Section 2 (the method and the zero count) and Sections 3 to 7 (the evaluation of f, its error
+      bounds, and the checks): the first 3 500 000 zeros, extended to the first 3 502 500 zeros as
+      stated by Rosser and Schoenfeld (1975)
     note: >-
       A computation described and stood behind in a paper, so `numerical`. It was implemented with
       extreme care; see the paper. It covers the statement exactly: Rosser and Schoenfeld (1975) take
       A = 1894438.51224... with F(A) = 3 502 500, where F(T) = (T/2pi) log(T/2pi) - T/2pi + 7/8, and use
       N(A) = F(A); the node's height 1894438.5122 is A rounded down. The integer 1894439 was avoided on
       purpose: the LMFDB lists the 3 502 501st zero at 1894438.63746..., below it.
+      What it rests on, traced at first hand from the paper (pp. 70-76). The strategy (Section 2) is
+      Turing's, the one later verifications also follow. The function f is Hardy's Z function,
+      rescaled: the displayed formula (*) is the Riemann-Siegel formula for Z(t) at t = 2 pi tau, with
+      2 pi kappa_0(tau) the first terms of theta(t). Since f is real, sign changes at the separation
+      points G_0 < G_1 < ... < G_J give at least J zeros on the critical line between heights 2 pi G_0
+      and 2 pi G_J; Gram blocks and the authors' modified Gram's law (now known as Rosser's rule) only
+      steer the search for them. That no zero was missed is Turing's argument: N(T), the number of
+      zeros with 0 < Im(s) < T, has a precise formula, so precise in fact that it allows us to certify
+      that there are no zeros in that range besides the ones we find on the critical line. While this
+      is not true in a naive sense (which would hold if N(T) had error < 1/2, which would become error
+      0 after rounding), the integral over an interval of the (rather small) remainder term of N(T) can
+      be bounded well ("a result of Littlewood, based on the argument principle"), so an undercount
+      would contradict that bound after a short stretch. The paper's form is an upper bound
+      N(2 pi G_J) <= nu_J + 1 + K_0, where nu_J counts the zeros found, with K_0
+      computed to be 0 from the next r = 14 separation points; since zeros off the line come in pairs,
+      N(2 pi G_J) - nu_J is even and at most 1, so it is 0. The evaluation (Sections 3 and 4): their own
+      version of the Riemann-Siegel formula with an explicit bound on the remainder; the coefficients of
+      the correction terms computed to high precision, with the tails bounded by Cauchy's integral
+      formula and Laplace's method; rounding errors bounded by Wilkinson's analysis of floating-point
+      arithmetic, the machine's arithmetic being read off the engineers' microflow diagrams. The sign of
+      f was determined in all but four of over 5 000 000 evaluations, and those four were settled at
+      nearby points or by other means. The checks (Sections 5 to 7): a second program recomputed f at
+      every G_j and confirmed the signs, their alternation and the order of the G_j; spot checks,
+      including six methods at the last separation point of each run and, below the 2 000 000th zero, an
+      Euler-Maclaurin evaluation independent of the Riemann-Siegel formula at one or more separation
+      points per run; a comparison with Haselgrove's tables; and, after a fault in the operating system
+      was found, a rerun of the check program from the start to Gram point 3 316 000, which found one
+      wrong value of f that had gone unnoticed. Details were to appear in Technical Summary Reports of
+      the Mathematics Research Center (footnote, p. 70). None of these inputs is a node, and the
+      computation itself can never be an edge, so `traced`. All of this is now of historical interest.
+      The statement has since been proved in Lean by the same method: S. Mercuri and B. Mehta's
+      kernel-checked verification of the Riemann hypothesis up to height 1895609 (smmercuri/zeta, tag
+      v1-1.8956e6), which counts the zeros and applies Turing's method, implies it, and zeta-bridge
+      in Garald1/RSBounds (built on a laptop on 16 November 2026 against that tag's prebuilt release,
+      standard axioms only) derives from it the Riemann hypothesis up to
+      1894438.5122, for a predicate that implies this node's at once. Their verification has since
+      reached height 100000300 (tag v1-1e8, with its data on Zenodo). Neither is in the network yet:
+      each would need the core's Lean and Mathlib, and a Comparator run is not yet practical at these
+      heights. The network's own Lean verification of zeros, ZetaZeroLocations, reaches height 10 000.
+      The paper reports 3 500 000 zeros; the extension to 3 502 500 is not in it.
   - id: bridge-from-platt2015
     kind: bridged
     from: Platt2015.v1.rh_up_to
@@ -75,7 +116,7 @@ sources:
   note: >-
     The verification of the Riemann hypothesis for the first 3 500 000 zeros. Presented at the IFIP
     Congress, Edinburgh, 1968; the proceedings appeared in 1969. Cited in the same form as in
-    Schoenfeld1976.v1.
+    Schoenfeld1976.v1. Read at first hand (pp. 70-76) for the inputs traced on rh_up_to.
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x)"
   authors:
   - J. Barkley Rosser
@@ -105,24 +146,27 @@ automation:
     - Claude (Anthropic)
     framework: Claude Code
     role: >-
-      Drafted this node and its bridge from the maintainer's account of the historical verification,
-      under his direction. No proof of the conclusion is claimed; the bridge is a two-line Lean proof
-      checked by the core build.
+      Drafted this node and its bridge from Harald Helfgott's account of the historical
+      verification, and later traced the computation's inputs from the paper, under his direction. No
+      proof of the conclusion is claimed; the bridge is a two-line Lean proof checked by the core
+      build.
 
 review:
   status: self-assessed
   reviewers:
   - Harald Helfgott
+  notes: >-
+    Harald Helfgott and Claude have both read the paper (pp. 70-76); the account of its inputs on
+    rh_up_to was written from it and reviewed by Harald Helfgott.
 
 limitations:
 - >-
   Rosser's 1970 observation is recorded as Rosser and Schoenfeld (1975) report it; it is not cited
   here at first hand.
 - >-
-  Imports undetermined: what the 1968 computation rests on (its error analysis for the Riemann-Siegel
-  formula and its counting argument) has not been traced.
-- >-
-  A direct verification in Lean is expected to be feasible on a powerful desktop machine but has not
-  been done.
+  A direct Lean verification exists outside the network (Mercuri and Mehta's smmercuri/zeta, with
+  zeta-bridge in Garald1/RSBounds; see the rys-computation note) but is not yet a
+  justification here: it is on Lean v4.35.0 rather than the core's pin, and has had no Comparator
+  run at this height.
 - >-
   No novelty is claimed.
