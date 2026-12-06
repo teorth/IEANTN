@@ -225,6 +225,23 @@ conclusions:
       tabulated values depend on. Several are already nodes, so this is worth doing, but saying the inputs
       are known would overstate it.
   designated: bklnw-paper-table-15
+  refuted:
+    issue: 369
+    counterexample: >-
+      Row `b = log 1e10`, `k = 0` claims `x (1 - 3.7787e-4 / log x) <= theta(x)` for `x > 1e10`. Take
+      x = 11467849446.999, just below the prime p = 11467849447. Then theta(x) = theta(p) - log p =
+      11467662364.529178 and log x = 23.1628133, so x (1 - 3.7787e-4 / log x) = 11467662364.530973,
+      which exceeds theta(x) by 0.0018. The same holds on all of (11467849446.99721, 11467849447).
+    note: >-
+      Faithful to the paper and false in the paper, by rounding. As x approaches p from below,
+      (x - theta(x)) log x / x tends to 3.77870006e-4. The paper's Table 13 prints this supremum as
+      D_1(1e10, 2e10) = 3.77870e-4, and Table 15 shortens it to 3.7787e-4, which is too small;
+      3.7788e-4 would hold there. theta(p-) is a sum of log q over every prime q < p in quad precision.
+      The other rows with e^b < 1.6e11, and the other four values in this row, hold at both one-sided
+      limits of every prime in range up to 1.6e11. The only other failure is in row
+      `b = log 19035709163`, just below e^b = 19035709163 (a prime), which is outside that row's range.
+      The one consumer, DudekPlattNumerics.v2, uses row `b = 43`, which this does not touch, but it
+      takes the whole table as a hypothesis.
 sources:
 - title: "Sharper bounds for the Chebyshev function theta(x)"
   authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
