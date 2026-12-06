@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZetaLowReciprocal.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZetaLowReciprocal.v1.challenge_reciprocal_sum_lt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
