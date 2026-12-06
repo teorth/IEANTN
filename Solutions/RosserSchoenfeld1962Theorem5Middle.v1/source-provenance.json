@@ -1,0 +1,209 @@
+{
+  "modules": [
+    {
+      "module": "ConstantAnalysis",
+      "file": "ConstantAnalysis.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962MertensConstant.v1/ConstantAnalysis.lean",
+      "sha256": "c1956512fab30e45abfbd1b84f6b1ebc42a54ad52fdcb812dc48d6725c09f258",
+      "previously_compiled": true
+    },
+    {
+      "module": "ConstantLogBounds",
+      "file": "ConstantLogBounds.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962MertensConstant.v1/ConstantLogBounds.lean",
+      "sha256": "318bb3026caaac3e48d40c56822024bdbc014c3b61da319b0bc092395e3545fe",
+      "previously_compiled": true
+    },
+    {
+      "module": "ConstantPrimeTable",
+      "file": "ConstantPrimeTable.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962MertensConstant.v1/ConstantPrimeTable.lean",
+      "sha256": "1d97ed2f2bfff3272647d8198b38ad78e9045977f4b7a2f97cecbf262040301c",
+      "previously_compiled": true
+    },
+    {
+      "module": "ConstantNumerics",
+      "file": "ConstantNumerics.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962MertensConstant.v1/ConstantNumerics.lean",
+      "sha256": "5a26a3cf57861367369e91d3aee88dcc489d19bf189c0277c31f43beeceb9f6f",
+      "previously_compiled": true
+    },
+    {
+      "module": "InverseNumerics",
+      "file": "InverseNumerics.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962Theorem5LowerFinite.v1/InverseNumerics.lean",
+      "sha256": "11adfa674026c4a6044e243d5e469f053b74941b81724b8fea7d69b29585b12e",
+      "previously_compiled": true
+    },
+    {
+      "module": "SharpConstant",
+      "file": "SharpConstant.lean",
+      "copied_from": ".cache/rs-middle-finite/project/SharpConstant.lean",
+      "sha256": "18e3145388ed6c5087401d4efc35ba7376a901c0b41b5b0d020b65ec3354fcd1",
+      "previously_compiled": false
+    },
+    {
+      "module": "Elementary",
+      "file": "Elementary.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962Theorem5LowerFinite.v1/Elementary.lean",
+      "sha256": "de9fd214ecedfe4935fd02299df6e05513d272296d896f0d8da8204a6dde7e98",
+      "previously_compiled": true
+    },
+    {
+      "module": "Accumulator",
+      "file": "Accumulator.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Accumulator.lean",
+      "sha256": "55eb357c0526527afd9ef353c2880a45d593fc71f0cbeb3f228e5e7e5bb6a426",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks01",
+      "file": "Blocks01.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks01.lean",
+      "sha256": "e8bcaf760d3a9b4ac51d92d17d6392609ea96c3016560358c93e225a9a2fd13b",
+      "previously_compiled": false
+    },
+    {
+      "module": "LogBounds",
+      "file": "LogBounds.lean",
+      "copied_from": "Solutions/RosserSchoenfeld1962Theorem5LowerFinite.v1/LogBounds.lean",
+      "sha256": "ec66132ff80435416d7a6403b67857816510778ec0a8f15aa951b906d5af7eea",
+      "previously_compiled": true
+    },
+    {
+      "module": "MiddleAnalysis",
+      "file": "MiddleAnalysis.lean",
+      "copied_from": ".cache/rs-middle-finite/project/MiddleAnalysis.lean",
+      "sha256": "bb5f47889aad9c02d5cb5950501af07f8443bcd30ec156aa321a2e186395a077",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints01",
+      "file": "Endpoints01.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints01.lean",
+      "sha256": "6e55a81590ab877ea9db11c4d3fad787896f750a1950c8ffbd38e73078e5d907",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints02",
+      "file": "Endpoints02.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints02.lean",
+      "sha256": "d2ceae8cb0df4715a479f2bcb0ed12de6029432e88249a01cc015e3f97bf005d",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints03",
+      "file": "Endpoints03.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints03.lean",
+      "sha256": "8e8c7c2288a3947f5019a425b58cc2ebbb6bbb3423441d915a9248aefc98f209",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks02",
+      "file": "Blocks02.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks02.lean",
+      "sha256": "db4e56508a2b84c22368416017472aa395c1c8ed4a67b8e5795c340dcaaf4d5a",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints04",
+      "file": "Endpoints04.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints04.lean",
+      "sha256": "e84127c9144e8737ebf5b7c66ddb966ba9458d8c37456ee517407be0febd7994",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks03",
+      "file": "Blocks03.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks03.lean",
+      "sha256": "9bb6088726db12b36954c9680f27ef848377133535171992c662a9f4d579dcae",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks04",
+      "file": "Blocks04.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks04.lean",
+      "sha256": "653dd2b61bb1414f953ddd0a8e9a559c4e73752eecc937a08a24a2fe18ad6074",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks05",
+      "file": "Blocks05.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks05.lean",
+      "sha256": "8f3fe0a27d316adbd65ee251da8a9202ab316148632c79fc3a34bff1d87dd8b3",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints05",
+      "file": "Endpoints05.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints05.lean",
+      "sha256": "6eb7794f3566e6bdfe1328c817e932ff7bd1cacc97ee7bdcf23b8e59b45894fb",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks06",
+      "file": "Blocks06.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks06.lean",
+      "sha256": "959a0abba9455f20d32972efeeab399521b21d6c1214eab1f046f31ae4fe88c5",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks07",
+      "file": "Blocks07.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks07.lean",
+      "sha256": "35e4596b6721d9e7d4ab8f1f665542e236f5acefa2abdb9e93cf03d578203e1e",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks08",
+      "file": "Blocks08.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks08.lean",
+      "sha256": "49149c2639c6cee935eb500a3ebcf40e6a7df18bfac2360449e587df5cdf20fe",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks09",
+      "file": "Blocks09.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks09.lean",
+      "sha256": "258dc11dbd30e02cffccb6f5bb08d66dae92c0dd774e2eb7f87b6779c1f0303c",
+      "previously_compiled": false
+    },
+    {
+      "module": "Blocks10",
+      "file": "Blocks10.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Blocks10.lean",
+      "sha256": "7d6939b12b2d686ed201b40f2ae62e16bdbac5ee9d4f515853a6808136b919f0",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints06",
+      "file": "Endpoints06.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints06.lean",
+      "sha256": "1c1928fe36e3e27cb20c7f8e2667b717fd5d7c552773f83f114cb7ff058ee0e4",
+      "previously_compiled": false
+    },
+    {
+      "module": "Endpoints07",
+      "file": "Endpoints07.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Endpoints07.lean",
+      "sha256": "2c550c92821752bd04b9d2a1a7a6bca45f7fc10a7a7a222313f9e33b73b6e96c",
+      "previously_compiled": false
+    },
+    {
+      "module": "MiddleAssembly",
+      "file": "MiddleAssembly.lean",
+      "copied_from": ".cache/rs-middle-finite/project/MiddleAssembly.lean",
+      "sha256": "adad727651b0d6ded81be19afa7444dc7aea8761158515ea5c6fb7ce34f7b050",
+      "previously_compiled": false
+    },
+    {
+      "module": "Solution",
+      "file": "Solution.lean",
+      "copied_from": ".cache/rs-middle-finite/project/Solution.lean",
+      "sha256": "747f97fc5962e862746970d8630b2a67fba1119fe9ccbe62764f7c26641d4f7b",
+      "previously_compiled": false
+    }
+  ],
+  "core_pins_unchanged": true,
+  "originals_modified": false
+}
