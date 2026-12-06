@@ -1,7 +1,4 @@
 # Node metadata for `Brown1967.v1`.  See docs/NODES.md.
-#
-# A stub: the paper is in scope and cited, and no claim has been transcribed from it yet.
-# `conclusions` is deliberately empty -- see the module docstring in Conclusions.lean.
 version: "v0.4"
 
 node:
@@ -9,16 +6,17 @@ node:
   family: Brown1967
   version: v1
   kind: paper
-  status: stub
+  status: active
 project:
   name: 'Brown: the aliasing error in the sampling theorem'
   description: >-
-    The aliasing bound Platt2017 uses as its Theorem 4.4. States nothing yet: the result worth stating
-    is Brown's own Theorem 1, which is stronger than the form Platt uses, and encoding it correctly needs
-    Fourier vocabulary the network does not otherwise have and a symmetric limit rather than a tsum. Both
-    obstacles are recorded in the Lean file.
+    The aliasing bound Platt2017 uses as its Theorem 4.4. States Brown's own Theorem 1, which is stronger
+    than the form Platt uses: for any absolutely integrable F, the sampling series of its inverse transform
+    misses f(t) by at most (1/pi) times the integral of |F| beyond the band. The series is encoded as the
+    limit of its symmetric partial sums, which is how Brown's Lemma 2 defines and evaluates it.
   authors:
   - Terence Tao
+  - mrmario2202
   license: Apache-2.0
   responsible_maintainers:
   - Terence Tao
@@ -31,21 +29,58 @@ classification:
   msc2020:
   - 94A20
   - 42A38
-conclusions: []
+conclusions:
+- id: theorem_1
+  declaration: Brown1967.v1.theorem_1
+  challenge: Brown1967.v1.challenge_theorem_1
+  issue: 373
+  imports: []
+  imports_status: none
+  justifications:
+  - id: brown-paper
+    kind: literature
+    source: Brown1967
+    locator: Theorem 1 (p. 79), with Lemma 2 (pp. 77-78) for the convergence of the series; Erratum,
+      J. Math. Anal. Appl. 21 (1968), 699
+    note: >-
+      Read at first hand from the paper (pp. 75-84) and the erratum. Theorem 1: if F is complex-valued
+      and measurable on the line with integral of |F| finite, and f(t) = (1/2pi) integral of F(omega)
+      e^{i t omega}, then |f(t) - sum over n of f(n/2W) g(t - n/2W)| <= (1/pi) integral over |omega| > 2piW
+      of |F(omega)|, with g(t) = sin(2piWt)/(2piWt) (eq. (2)) and W > 0. The proof is complete in the paper:
+      Lemma 1 is the Fourier series of the 4piW-periodic extension (e^{it omega})_p of e^{it omega} from
+      (-2piW, 2piW]; Lemma 2 shows by dominated convergence that the symmetric partial sums of the sampling
+      series converge, for every real t, to (1/2pi) integral of (e^{it omega})_p F(omega), the uniform bound
+      on the partial sums of that Fourier series being left to the reader (it is the standard uniform
+      boundedness of Fourier partial sums of a function of bounded variation); the bound then follows from
+      |(e^{it omega})_p| <= 1. The conclusion states the series as that symmetric limit, asserting that
+      it exists and obeys (10); writing a tsum over Z would assert a summability Brown does not prove and,
+      tsum of a non-summable family being 0, would be a different claim. The erratum deletes the last
+      sentence of p. 78 (L^1 on [-2piW, 2piW] does not imply L^2), adds square integrability on
+      [-2piW, 2piW] to Lemma 3's hypotheses, and notes that Theorem 1's proof 'may be simplified somewhat
+      by employing Lemma 2 directly', giving the opening display that way; the rest of the proof is
+      unaltered. Since the corrected Lemma 3 needs an L^2 hypothesis Theorem 1 does not make, that route
+      through Lemma 2 is the one that stands (our inference, not the erratum's words). Theorem 1's statement
+      and single hypothesis stand as printed. Brown's Note on p. 81 shows the constant 1/pi cannot be reduced, so
+      the statement is sharp rather than vacuous. Weiss's form (eq. (5), Platt2017's Theorem 4.4) is the
+      case F(omega) = F*(-omega), as Brown remarks at the end of the proof. imports_status is none because
+      the theorem has no external inputs: it is a self-contained piece of real analysis whose hypotheses a
+      consumer supplies.
+  designated: brown-paper
 sources:
 - title: On the error in reconstructing a non-bandlimited function by means of the bandpass sampling
     theorem
   authors:
   - J. L. Brown, Jr.
   type: paper
-  id: J. Math. Anal. Appl. 18 (1967), 75-84
+  id: https://doi.org/10.1016/0022-247X(67)90183-7
   location: Journal of Mathematical Analysis and Applications 18 (1967), 75-84
   relationship: formalizes
   note: >-
     Held and read. Brown states the result Platt uses as 'Weiss's theorem', citing P. Weiss, An estimate
     of the error arising from misapplication of the sampling theorem, Amer. Math. Soc. Notices 10 (1963),
     351, Abstract No. 601-54 -- an abstract with no proof. Brown's own Theorem 1 is stronger and is proved
-    here.
+    in the paper. The erratum, J. Math. Anal. Appl. 21 (1968), 699 (doi:10.1016/0022-247X(68)90271-0), corrects
+    Lemma 3 and the opening of Theorem 1's proof, not Theorem 1's statement; it is held and read too.
 automation:
   methods:
   - method: agent
@@ -53,22 +88,37 @@ automation:
     - Claude Opus 5 (Anthropic)
     framework: Claude Code
     role: >-
-      Transcribed from the source paper and recorded what it rests on, under the direction of the maintainer.
-      No proof is claimed.
+      Created this node to record a load-bearing paper, and recorded how its main result relates to Platt's
+      Theorem 4.4, under the direction of the maintainer.
+  - method: agent
+    models:
+    - Claude Opus 5.5 (Anthropic)
+    framework: Claude Code
+    role: >-
+      Transcribed Theorem 1 from the paper and its erratum, read at first hand, into Lean, and wrote the
+      justification note, at the request of mrmario2202. No proof is claimed.
 review:
   status: self-assessed
   reviewers:
   - Terence Tao
   notes: >-
     The identification of Platt's Theorem 4.4 with Brown's equation (5) was checked hypothesis by hypothesis
-    and constant by constant, including the Fourier convention conversion. What has not been checked is
-    the Weiss abstract itself, which is not held.
+    and constant by constant, including the Fourier convention conversion. Theorem 1 was transcribed from
+    the scanned paper (p. 79) and checked against the erratum, which leaves it unchanged. What has not been
+    checked is the Weiss abstract itself, which is not held. The transcription of Theorem 1 has not yet
+    been reviewed by anyone but its author.
 limitations:
 - >-
-  States nothing. The obstacles are recorded in the Lean file: Fourier vocabulary the network does not
-  otherwise use, and a sum that is a symmetric limit rather than a tsum -- writing `sum' n : ℤ` would
-  assert something Brown does not prove and, since tsum of a non-summable family is 0, would become a
-  different and probably false claim rather than a vacuous one.
+  The conclusion rests on the cited paper; it is not proved in Lean here. A proof is within reach of
+  Mathlib (Fourier series of a periodic exponential, uniform boundedness of its partial sums, dominated
+  convergence), but none has been written.
+- >-
+  Platt2017 does not yet import this conclusion; its Theorem 4.4 is still named in prose there. Drawing
+  that edge needs a statement of Weiss's form, or a bridge from Theorem 1 to it, and a new Platt2017
+  version, and is left as follow-up.
+- >-
+  Theorem 2, the bandpass form, is not stated: it needs a Hilbert transform nothing else here uses, and
+  nothing consumes it.
 - >-
   The attributed original, Weiss's 1963 Notices abstract, is not held and contains no proof.
 - >-
