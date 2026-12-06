@@ -316,7 +316,7 @@ graph LR
   style NPrimesBetweenCubes_2e_v1 stroke-dasharray: 8 4;
   style NRamareSaouter2003_2e_v1 stroke-dasharray: 8 4;
   style NRosserSchoenfeld_2e_v1 stroke-dasharray: 2 3;
-  style NRosserYoheSchoenfeld_2e_v1 stroke-dasharray: 2 3;
+  style NRosserYoheSchoenfeld_2e_v1 stroke-dasharray: 8 4;
   style NSaouter1998_2e_v1 stroke-dasharray: 8 4;
   style NSchoenfeld1976_2e_v1 stroke-dasharray: 8 4;
   style NTrudgian2011_2e_v1 stroke-dasharray: 2 3;
@@ -1009,7 +1009,7 @@ A line is one claim, indented under whatever assumes it.
 
 - [`RosserSchoenfeld1962Theorem5Finite.v1.upper_main_strictMonoOn`](docs/nodes/RosserSchoenfeld1962Theorem5Finite-v1.md#upper_main_strictMonoOn) — verified
 
-- [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) — computation — *sources not traced*
+- [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) — computation — *sources known, not all drawable*
 
 - [`Saouter1998.v1.odd_up_to_1e20`](docs/nodes/Saouter1998-v1.md#odd_up_to_1e20) — cited
   - [`Saouter1998.v1.prime_ladder`](docs/nodes/Saouter1998-v1.md#prime_ladder) — computation — *sources known, not all drawable*
@@ -1241,7 +1241,7 @@ rather than maintained.
 | [`PlattTrudgian2021.v1.theorem_1_classical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_classical) | cited | 0 | traced |
 | [`PrimesBetweenCubes.v1.prime_between_successive_cubes`](docs/nodes/PrimesBetweenCubes-v1.md#prime_between_successive_cubes) | cited | 0 | known, not all drawable |
 | [`RosserSchoenfeld.v1.zero_free_region`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region) | cited | 0 | **not yet traced** |
-| [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) | computation | 0 | **not yet traced** |
+| [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) | computation | 0 | known, not all drawable |
 | [`Saouter1998.v1.odd_up_to_1e20`](docs/nodes/Saouter1998-v1.md#odd_up_to_1e20) | cited | 0 | traced |
 | [`Schoenfeld1976.v1.psi_log_5_5a`](docs/nodes/Schoenfeld1976-v1.md#psi_log_5_5a) | cited | 0 | known, not all drawable |
 | [`Schoenfeld1976.v1.psi_log_lower_5_5b`](docs/nodes/Schoenfeld1976-v1.md#psi_log_lower_5_5b) | cited | 0 | known, not all drawable |
