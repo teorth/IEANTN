@@ -1,0 +1,86 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962Theorem5Middle.v1
+  family: RosserSchoenfeld1962Theorem5Middle
+  version: v1
+  kind: standard
+  status: awaiting-verification
+project:
+  name: The finite middle interval for Rosser-Schoenfeld Theorem 5
+  description: Proves B < .2617 from the existing table through 680, then both original
+    strict inequalities on 681 <= x <= 10^5 through 123 monotone intervals and a proved
+    integer accumulator. No Theorem 20 or analytic zero estimates are assumed.
+  authors:
+  - Håkon Xue-Lønmo
+  license: Apache-2.0
+  responsible_maintainers:
+  - Håkon Xue-Lønmo
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+conclusions:
+- id: series_constant_lt
+  declaration: RosserSchoenfeld1962Theorem5Middle.v1.series_constant_lt
+  challenge: RosserSchoenfeld1962Theorem5Middle.v1.challenge_series_constant_lt
+  imports:
+  - node: RosserSchoenfeld1962MertensConstant.v1
+    conclusion: correction_summable
+  imports_status: identified
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Complete local proof supplied. All mathematical inputs have proofs; official
+      Comparator verification remains pending.
+  designated: pending-verification
+- id: middle_band
+  declaration: RosserSchoenfeld1962Theorem5Middle.v1.middle_band
+  challenge: RosserSchoenfeld1962Theorem5Middle.v1.challenge_middle_band
+  imports:
+  - node: RosserSchoenfeld1962MertensConstant.v1
+    conclusion: series_constant_gt
+  - node: RosserSchoenfeld1962Theorem5Middle.v1
+    conclusion: series_constant_lt
+  imports_status: identified
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: Complete local proof supplied. All mathematical inputs have proofs; official
+      Comparator verification remains pending.
+  designated: pending-verification
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors:
+  - J. Barkley Rosser
+  - Lowell Schoenfeld
+  type: paper
+  id: https://doi.org/10.1215/ijm/1255631807
+  location: Equation (2.7), p. 65; Theorem 5, equations (3.17)-(3.18), p. 70
+  relationship: adapts
+  note: Keeps both original strict inequalities and common constant on the closed
+    finite interval [681,10^5]. This direct finite argument replaces Theorem 20 on
+    that interval.
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Reused the prime-product and logarithm proofs; proved a square-root primality
+      checker and integer accumulator; generated rational interval candidates and
+      checked all arithmetic in the Lean kernel.
+review:
+  status: self-assessed
+  reviewers:
+  - Håkon Xue-Lønmo
+  notes: Both endpoints and strict inequalities are explicit. The only external mathematical
+    inputs are the officially verified correction-series summability and constant
+    lower bound. The finite checker and all numeric comparisons have Lean proofs;
+    official Comparator verification remains pending.
+limitations:
+- The interval conclusion covers only 681 <= x <= 10^5; full Theorem 20, Lemma 13
+  and the infinite tail of Theorem 5 are not claimed.
+- The same existing seriesConstant is used; its identification with the historical
+  limit is a separate officially verified result.
+- Candidate generation is untrusted; the solution checks its integer totals, logarithms,
+  strict margins and interval coverage in Lean.
+- Local compilation and type/axiom audits are not an official Comparator receipt.
