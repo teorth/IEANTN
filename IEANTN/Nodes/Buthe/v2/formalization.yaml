@@ -90,16 +90,13 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      No proof yet. Imports `none`, for the same reason as the estimate above. This is the lemma's
-      "Furthermore" clause and it is the vehicle for Theorem 2's (1.10): Buthe's (1.7) gives
-      x - theta(x) > 0.05 sqrt x > 0 on [1, 10^19], and this converts that into li(x) - pi(x) > 0 there,
-      which is the new Skewes lower bound the paper advertises. Buthe proves it by taking a = 10 in
-      (6.17), using pi(10) - li(10) + (10 - theta(10))/log 10 > 0.1 -- stated as
-      ButheNumerics.v1.lemma_3_constant_gt_at_10, and needed as a hypothesis or established en route.
-      The proof of Theorem 2 attributes (1.10) to "(1.7) and [14, Theorem 19]", where [14] is
-      Rosser-Schoenfeld's Approximate formulas, Illinois J. Math. 6 (1962) -- NOT the Rosser-Schoenfeld
-      paper this network holds, which is Sharper bounds, Math. Comp. 29 (1975). Whether that citation is
-      an alternative route or a step inside this clause has not been determined here.
+      Büthe applies (6.17) at a = 10 in the proof of this clause. For 10 <= x <= T,
+      x - theta(x) > 0 makes the endpoint term positive and the integral nonnegative.
+      The constant enters as -A(10), whose corrected sign is recorded in
+      ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 (#260). On p. 81 of his dissertation
+      Büthe treats [2, 10] separately in the proof of Lemma 5.3. The Rosser-Schoenfeld
+      citation appears in the ensuing application, Corollary 5.3, to establish the
+      small-x theta hypothesis. See the note on Buthe.v1.theorem_2_li_gt_pi.
   designated: unjustified
 
 sources:

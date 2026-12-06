@@ -6,7 +6,7 @@ node:
   family: Patel2020
   version: v1
   kind: paper
-  status: stub
+  status: active
 
 project:
   name: "Patel: an explicit bound for |zeta(1+it)|, and the corrected Cheng-Graham lemmas"
@@ -41,7 +41,10 @@ conclusions:
       |zeta(1+it)| <= min(log t, (1/2) log t + 1.93, (1/5) log t + 44.02). Asserted on the paper's
       authority. The proof uses exponential-sum estimates, including the corrected Cheng-Graham
       lemmas stated beside it; those are separate conclusions rather than hidden hypotheses.
-  designated: patel-zeta
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575'
+  designated: comparator
 - id: cheng_graham_lemma_2
   declaration: Patel2020.v1.cheng_graham_lemma_2
   challenge: Patel2020.v1.challenge_cheng_graham_lemma_2
@@ -58,7 +61,10 @@ conclusions:
       integers n in (a, b] is at most (2/pi) U. The preprint attributes the shape to Kuzmin-Landau
       and records that 2/pi is best possible (Landau). Asserted on Patel's authority, not on
       Cheng-Graham's, because the lemma being corrected is the erroneous one.
-  designated: patel-lemma-2
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575'
+  designated: comparator
 - id: cheng_graham_lemma_3
   declaration: Patel2020.v1.cheng_graham_lemma_3
   challenge: Patel2020.v1.challenge_cheng_graham_lemma_3
@@ -74,7 +80,10 @@ conclusions:
       the exponential sum is at most 2 (L/V + 2) (2 sqrt(W/pi) + 1). Patel records that the
       leading term of the incorrect lemma is off by a factor of sqrt(2). The Platt-Trudgian
       sharpening printed immediately afterwards is a different bound and is not this conclusion.
-  designated: patel-lemma-3
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47543439575'
+  designated: comparator
 
 sources:
 - title: "An explicit upper bound for |zeta(1+it)|"

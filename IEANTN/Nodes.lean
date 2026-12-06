@@ -58,6 +58,8 @@ import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
+import IEANTN.Nodes.HelfgottPlatt2013.v1.Challenge
+import IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge
 import IEANTN.Nodes.Hiary2016.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
@@ -93,6 +95,12 @@ import IEANTN.Nodes.RosserSchoenfeld1962.v5.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v6.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v7.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v8.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962Lemma9.v1.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962MertensConstant.v1.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962Theorem5.v1.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962Theorem5Finite.v1.Challenge
 import IEANTN.Nodes.RosserYoheSchoenfeld.v1.Challenge
 import IEANTN.Nodes.Saouter1998.v1.Challenge
 import IEANTN.Nodes.Saouter1998.v2.Challenge

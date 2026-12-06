@@ -7,16 +7,16 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-108 node version(s), 227 conclusion(s).  2 state nothing yet.
+116 node version(s), 254 conclusion(s).  2 state nothing yet.
 
 ## Evidence
 
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 2 |
-| `bridged` | 9 |
-| `lean-comparator` | 93 |
-| `literature` | 61 |
+| `bridged` | 10 |
+| `lean-comparator` | 121 |
+| `literature` | 59 |
 | `none-yet` | 30 |
 | `numerical` | 32 |
 
@@ -114,7 +114,7 @@ adds the environment detail.
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_gt` | lean-comparator | 0 | #273 |
 | `FKS2Numerics.v1` | stub | `table6_row2_floor` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `nu_asymp_e30_le` | refuted | 0 | - |
-| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | numerical | 0 | - |
+| `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | bridged | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_22_mid_range` | numerical | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_23_mid_range` | numerical | 0 | - |
 | `FKS2PiFloor.v1` | active | `table6_row2_floor` | lean-comparator | 0 | #258 |
@@ -131,6 +131,9 @@ adds the environment detail.
 | `Goldbach.v1` | active | `odd_up_to_ramare_saouter` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_1_1325e26` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_kadiri_lumley` | lean-comparator | 4 | - |
+| `HelfgottPlatt2013.v1` | stub | `proth_ladders` | numerical | 0 | - |
+| `HelfgottPlatt2013.v1` | stub | `odd_up_to_8_875e30` | literature | 2 | - |
+| `HelfgottPlatt2013.v2` | active | `odd_up_to_8_875e30` | lean-comparator | 2 | - |
 | `Hiary2016.v1` | stub | `zeta_half_line_bound` | literature | 0 | - |
 | `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
@@ -151,9 +154,9 @@ adds the environment detail.
 | `MTY.v1` | stub | `korobov_vinogradov_region` | literature | 0 | - |
 | `MTY.v1` | stub | `intermediate_zero_free_region` | literature | 0 | - |
 | `OliveiraESilva2014.v1` | active | `even_up_to_4e18` | numerical | 0 | - |
-| `Patel2020.v1` | stub | `zeta_one_bound` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_2` | literature | 0 | - |
-| `Patel2020.v1` | stub | `cheng_graham_lemma_3` | literature | 0 | - |
+| `Patel2020.v1` | active | `zeta_one_bound` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_2` | lean-comparator | 0 | - |
+| `Patel2020.v1` | active | `cheng_graham_lemma_3` | lean-comparator | 0 | - |
 | `Platt2015.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Platt2017.v1` | stub | `rh_up_to` | numerical | 1 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to` | literature | 0 | - |
@@ -181,6 +184,30 @@ adds the environment detail.
 | `RosserSchoenfeld1962.v6` | active | `theorem_25` | lean-comparator | 1 | - |
 | `RosserSchoenfeld1962.v7` | active | `equation_3_9` | lean-comparator | 0 | - |
 | `RosserSchoenfeld1962.v8` | active | `equation_3_19` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Lemma9.v1` | active | `lemma9_integrable` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Lemma9.v1` | active | `lemma9` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Lemma9.v1` | active | `psi_theta_tail_integrable` | lean-comparator | 1 | - |
+| `RosserSchoenfeld1962Lemma9.v1` | active | `psi_theta_tail_bound` | lean-comparator | 1 | - |
+| `RosserSchoenfeld1962MertensConstant.v1` | active | `correction_summable` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensConstant.v1` | active | `euler_lower_bound` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensConstant.v1` | active | `series_truncation_lower` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensConstant.v1` | active | `series_constant_gt` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensConstant.v1` | active | `lower_bound_from_series_identity` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensLimit.v1` | active | `von_mangoldt_limit` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensLimit.v1` | active | `reciprocal_limit` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensLimit.v1` | active | `constant_identification` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962MertensLimit.v1` | active | `finite_upper_for_limit_constant` | lean-comparator | 2 | - |
+| `RosserSchoenfeld1962PartialSummation.v1` | active | `equation_4_18` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962PartialSummation.v1` | active | `mertens_limit_from_integrable_error` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962PartialSummation.v1` | active | `equation_4_20_from_mertens_limit` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5.v1` | active | `lower_bound_from_theorem20` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5.v1` | active | `upper_bound_from_theorem20` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5.v1` | active | `bounds_from_lemma13` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5.v1` | active | `theorem5_from_inputs` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5Finite.v1` | active | `upper_main_strictMonoOn` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5Finite.v1` | active | `endpoint_reduction` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5Finite.v1` | active | `numerical_upper_bound` | lean-comparator | 0 | - |
+| `RosserSchoenfeld1962Theorem5Finite.v1` | active | `upper_bound_from_constant_lower` | lean-comparator | 0 | - |
 | `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Saouter1998.v1` | stub | `prime_ladder` | numerical | 0 | - |
 | `Saouter1998.v1` | stub | `odd_up_to_1e20` | literature | 2 | - |
@@ -292,6 +319,7 @@ downstream.
 | `KLN.v1.subconvexity_bound` | 5 |
 | `ZeroCount.v1.rvm_error_bound` | 4 |
 | `Platt2017.v1.rh_up_to` | 4 |
+| `OliveiraESilva2014.v1.even_up_to_4e18` | 4 |
 | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` | 4 |
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.proposition_13` | 4 |
@@ -317,12 +345,13 @@ downstream.
 | `ZetaHadamard.v1.logDeriv_partial_fractions` | 2 |
 | `ZeroCount.v1.rvm_error_small` | 2 |
 | `Saouter1998.v1.prime_ladder` | 2 |
+| `RosserSchoenfeld1962.v4.equation_3_36` | 2 |
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
-| `OliveiraESilva2014.v1.even_up_to_4e18` | 2 |
 | `LeanCertTheta.v1.theta_rel_error_below_599` | 2 |
 | `LeanCertTheta.v1.theta_rel_error_at_599` | 2 |
 | `KLN.v1.zero_density` | 2 |
+| `HelfgottPlatt2013.v1.proth_ladders` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 2 |
 | `FKSNumerics.v1.psi_classical_above_e200000` | 2 |
@@ -360,6 +389,8 @@ downstream.
 | `ZetaGoodHeights.v1.lemma_12_2` | 1 |
 | `Wedeniwski.v1.rh_up_to` | 1 |
 | `Trudgian2011.v1.integral_S_bound` | 1 |
+| `RosserSchoenfeld1962Theorem5Finite.v1.upper_bound_from_constant_lower` | 1 |
+| `RosserSchoenfeld1962MertensConstant.v1.series_constant_gt` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
 | `Platt2015.v1.rh_up_to` | 1 |
 | `MTY.v1.korobov_vinogradov_region` | 1 |

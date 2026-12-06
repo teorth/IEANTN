@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  # A merge queue runs its candidate merge on a temporary `gh-readonly-queue/...` branch and
+  # emits `merge_group`, NOT `pull_request`. A required check that does not run on this event
+  # never reports for a queued pull request, and the queue waits for it until the status-check
+  # timeout and then ejects the pull request. So this line has to exist BEFORE a queue is
+  # enabled, and it is inert until one is: with no queue, no `merge_group` event is ever sent.
+  merge_group:
   workflow_dispatch:
 
 permissions:
@@ -11,7 +17,12 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never cancel a merge-queue run. Two updates to one branch a minute apart should still
+  # cancel the older run -- that is what this is for, and #321 showed the cost of getting it
+  # wrong -- but a cancelled `merge_group` run reports no status, and a queue entry whose
+  # check never reports is ejected from the queue. Cancelling there would turn a transient
+  # race into a pull request that silently leaves the queue.
+  cancel-in-progress: ${{ github.event_name != 'merge_group' }}
 
 jobs:
   # The core build: Vocabulary, node Conclusions, and generated Challenges.

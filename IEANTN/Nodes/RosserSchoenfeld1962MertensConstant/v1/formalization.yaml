@@ -1,0 +1,134 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962MertensConstant.v1
+  family: RosserSchoenfeld1962MertensConstant
+  version: v1
+  kind: pipeline
+  status: active
+project:
+  name: 'Rosser-Schoenfeld 1962: a lower bound for the Mertens series constant'
+  description: >-
+    Absolute convergence and an elementary truncation estimate for the prime correction
+    series in (2.7), a sharper harmonic lower bound for Euler's constant, and the numerical
+    bound 0.2612 < gamma + sum_p (log(1-1/p)+1/p). Primes beyond 680 are handled by an
+    analytic odd-integer tail bound. The finite logarithmic sum is reduced to one rational
+    prime product. Identification with a separately chosen reciprocal-limit B remains
+    an explicit equality premise.
+  authors: [Håkon Xue-Lønmo]
+  license: Apache-2.0
+  responsible_maintainers: [Håkon Xue-Lønmo]
+classification:
+  arxiv: [math.NT]
+  msc2020: ['11N05']
+conclusions:
+- id: correction_summable
+  declaration: RosserSchoenfeld1962MertensConstant.v1.correction_summable
+  challenge: RosserSchoenfeld1962MertensConstant.v1.challenge_correction_summable
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional comparison with the convergent square reciprocal series. The complete
+      solution compiles locally; exact pp.all types agree and the axiom audit reports only
+      propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: euler_lower_bound
+  declaration: RosserSchoenfeld1962MertensConstant.v1.euler_lower_bound
+  challenge: RosserSchoenfeld1962MertensConstant.v1.challenge_euler_lower_bound
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional harmonic approximation H_n-log(n)-1/(2n) <= gamma for n >= 1,
+      using monotonicity and Mathlib's harmonic limit. The complete solution compiles
+      locally and passes exact-type and standard-axiom audits. No official receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: series_truncation_lower
+  declaration: RosserSchoenfeld1962MertensConstant.v1.series_truncation_lower
+  challenge: RosserSchoenfeld1962MertensConstant.v1.challenge_series_truncation_lower
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional bound at any even cutoff 2*M with M >= 2. The odd-prime tail is bounded
+      by a telescoping odd-integer series; summability is proved in the solution.
+      The complete solution compiles locally and passes exact-type and standard-axiom
+      audits. No official Comparator receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: series_constant_gt
+  declaration: RosserSchoenfeld1962MertensConstant.v1.series_constant_gt
+  challenge: RosserSchoenfeld1962MertensConstant.v1.challenge_series_constant_gt
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Numerical lower bound for the convergent series definition in (2.7). Uses H_100,
+      the inclusive prime set through 680, a single finite prime product, two scalar log
+      enclosures, and exact integer/rational checks. The complete solution compiles locally
+      and passes exact-type and standard-axiom audits. No official receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: lower_bound_from_series_identity
+  declaration: RosserSchoenfeld1962MertensConstant.v1.lower_bound_from_series_identity
+  challenge: RosserSchoenfeld1962MertensConstant.v1.challenge_lower_bound_from_series_identity
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      The series identity B = seriesConstant is an explicit premise inside the quantified
+      pipeline statement, not an imported unproved fact. No identity with the reciprocal
+      limit is asserted. The complete solution compiles locally and passes exact-type
+      and standard-axiom audits; no official receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors: [J. Barkley Rosser, Lowell Schoenfeld]
+  type: paper
+  id: 'https://doi.org/10.1215/ijm/1255631807'
+  location: 'Illinois J. Math. 6 (1962), 64-94; equation (2.7), p. 65; Theorem 5 (3.18), p. 70'
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Elementary analysis, finite-product compression, Lean proofs and local validation.
+review:
+  status: self-assessed
+  reviewers: [Håkon Xue-Lønmo]
+  notes: >-
+    The series convention matches (2.7), with zero terms at nonprimes. Convergence is
+    proved explicitly. No independent review or official verification is claimed.
+limitations:
+- >-
+  Equality of this series definition with the prime-reciprocal limit used in (4.20) is
+  not proved. Consumers with a separately chosen B must supply that identification.
+- >-
+  Theorem 20 and Lemma 13 still require proofs for this same B. The lower bound does
+  not discharge their analytic or historical numerical inputs.
+- Only Mathlib and kernel-checked arithmetic are used; no added axioms or external numerical 
+  library.
+- Local compilation and type/axiom audits are not an official Comparator receipt.

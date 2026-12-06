@@ -1,0 +1,118 @@
+version: v0.4
+node:
+  id: RosserSchoenfeld1962Theorem5Finite.v1
+  family: RosserSchoenfeld1962Theorem5Finite
+  version: v1
+  kind: pipeline
+  status: active
+project:
+  name: 'Rosser-Schoenfeld 1962: the small upper range of Theorem 5'
+  description: >-
+    Monotonicity and a general reduction to prime endpoints, followed by a small numerical
+    bound on 286 <= x < 681 using the explicit rational constant 0.2612. Applying this to
+    the historical Theorem 5 requires the explicit lower bound 0.2612 <= B. The same B
+    appears in the premise and conclusion. Only Mathlib and kernel-checked arithmetic
+    are used; no external numerical library or additional axiom is required.
+  authors: [Håkon Xue-Lønmo]
+  license: Apache-2.0
+  responsible_maintainers: [Håkon Xue-Lønmo]
+classification:
+  arxiv: [math.NT]
+  msc2020: ['11N05']
+conclusions:
+- id: upper_main_strictMonoOn
+  declaration: RosserSchoenfeld1962Theorem5Finite.v1.upper_main_strictMonoOn
+  challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_upper_main_strictMonoOn
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional elementary monotonicity on x >= 3. The solution compiles locally;
+      exact pp.all challenge/solution types agree and the axiom audit reports only
+      propext, Classical.choice and Quot.sound. No official Comparator receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: endpoint_reduction
+  declaration: RosserSchoenfeld1962Theorem5Finite.v1.endpoint_reduction
+  challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_endpoint_reduction
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      General reduction for integer endpoints a >= 3 and b. Its finite endpoint hypotheses
+      occur inside the quantified statement. The solution compiles locally and passes
+      exact-type and standard-axiom audits. No official Comparator receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: numerical_upper_bound
+  declaration: RosserSchoenfeld1962Theorem5Finite.v1.numerical_upper_bound
+  challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_numerical_upper_bound
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      Unconditional bound with the rational 653/2500, locally compiled and checked against
+      the exact challenge type, with only propext, Classical.choice and Quot.sound.
+      There are 63 endpoints: 286 and the 62 primes from 293 through 677. A finite prime
+      table, integer rounding bounds and seven-term Mathlib log expansions are rechecked
+      by the Lean kernel. The generator is not a trusted input. No official Comparator
+      receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+- id: upper_bound_from_constant_lower
+  declaration: RosserSchoenfeld1962Theorem5Finite.v1.upper_bound_from_constant_lower
+  challenge: RosserSchoenfeld1962Theorem5Finite.v1.challenge_upper_bound_from_constant_lower
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pending-verification
+    kind: none-yet
+    note: >-
+      The small upper range for the shared real B, conditional on the explicit bound
+      653/2500 <= B. The numerical constant is not an axiom defining B. The solution
+      compiles locally and passes exact-type and standard-axiom audits; no official
+      Comparator receipt is claimed.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/47544823649'
+  designated: comparator
+sources:
+- title: Approximate formulas for some functions of prime numbers
+  authors: [J. Barkley Rosser, Lowell Schoenfeld]
+  type: paper
+  id: 'https://doi.org/10.1215/ijm/1255631807'
+  location: 'Illinois J. Math. 6 (1962), 64-94; Theorem 5 (3.18), p. 70; proof, p. 87'
+  relationship: formalizes
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    role: Elementary Lean proofs, small exact-rational candidate generation and local validation.
+review:
+  status: self-assessed
+  reviewers: [Håkon Xue-Lønmo]
+  notes: >-
+    The strict inequality and inclusive prime convention match the earlier reductions.
+    The cutoff 681 is their elementary refinement of the paper's split at 16000.
+    No independent review or official verification is claimed.
+limitations:
+- >-
+  The lower bound 0.2612 <= B is not proved. Instantiating B with the Meissel-Mertens
+  constant still requires its definition and a certified lower bound for that definition.
+- Theorem 20, Lemma 13 and the remaining ranges of Theorem 5 are not proved here.
+- >-
+  The earlier Theorem 5 module supplies only its inclusive sum definition; none of its
+  conclusions is an assumption. Existing completed proofs remain unchanged.
+- Local compilation and type/axiom audits are not an official Comparator receipt.

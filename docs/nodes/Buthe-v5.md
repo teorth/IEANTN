@@ -15,7 +15,7 @@
 ## The source
 
 - **An analytic method for bounding psi(x)** — Jan Buthe. Math. Comp. 87 (2018), no. 312, 1991-2009, Lemma 3 and equations (6.14), (6.17)  
-  _Lemma 3 with two changes. The A term has the sign that (6.17) gives, as in Buthe.v3, and the constant 5 is 8. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not compared. At a = 12, x = 10^7 the integral in (6.14) is 35.4002 and the printed bound is 31.8965. The proof of (6.14) has Theta(16/alpha^2) where its own estimate gives Theta(16/alpha)._
+  _Lemma 3 with two changes. The A term has the sign that (6.17) gives, as in Buthe.v3, and the constant 5 is 8. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not compared. At a = 12, x = 10^7 the integral in (6.14) is 35.4002 and the printed bound is 31.8965. The proof of (6.14) has Theta(16/alpha^2) where its own estimate gives Theta(16/alpha). The analysis of that slip, including where the printed 5 comes from, is on Buthe.v3._
 
 ## Conclusions
 
@@ -52,7 +52,7 @@ noncomputable def lemma_3_bounds : Prop :=
 |---|---|
 | Lean name | `Buthe.v5.lemma_3_bounds` |
 | Challenge | `Buthe.v5.challenge_lemma_3_bounds` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v5/Conclusions.lean#L44) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v5/Conclusions.lean#L46) |
 | Solution | [`Solutions/Buthe.v5`](https://github.com/teorth/IEANTN/tree/main/Solutions/Buthe.v5) |
 | Receipt | [`Buthe.v5.lemma_3_bounds.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Buthe.v5.lemma_3_bounds.json) |
 | Evidence | verified (`lean-comparator`) |
