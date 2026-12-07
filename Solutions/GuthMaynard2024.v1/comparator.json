@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.GuthMaynard2024.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GuthMaynard2024.v1.challenge_hollow_gram_decomposition",
+    "GuthMaynard2024.v1.challenge_lemma_4_2_centered_cubic_gram",
+    "GuthMaynard2024.v1.challenge_continuous_gallagher_sobolev",
+    "GuthMaynard2024.v1.challenge_zero_density_30_13_crossover"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
