@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
 import IEANTN.Nodes.Dusart2018.v1.Conclusions
+import IEANTN.Nodes.MT.v1.Conclusions
 
 /-!
 # Challenge: `Dusart2018.v1`
@@ -16,5 +17,7 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem Dusart2018.v1.challenge_proposition_5_4 : Dusart2018.v1.proposition_5_4 := by
+theorem Dusart2018.v1.challenge_proposition_5_4
+    (mt_v1_zero_free_region : MT.v1.zero_free_region) :
+    Dusart2018.v1.proposition_5_4 := by
   sorry
