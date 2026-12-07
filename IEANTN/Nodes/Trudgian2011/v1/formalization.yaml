@@ -32,7 +32,7 @@ conclusions:
   declaration: Trudgian2011.v1.integral_S_bound
   challenge: Trudgian2011.v1.challenge_integral_S_bound
   imports: []
-  imports_status: undetermined
+  imports_status: traced
   justifications:
   - id: trudgian-paper
     kind: literature
@@ -47,7 +47,33 @@ conclusions:
       t_1 > 2 pi 10^12. S is the Vocabulary's zetaS. The papers extend S to the ordinates of zeroes by
       a right limit and zetaS does not; that is harmless for this conclusion and only for this kind of
       conclusion, because the exceptional t form a measure-zero set and the statement integrates over
-      t. Imports are undetermined -- what Theorem 2.2 itself rests on has not been traced.
+      t.
+      What it rests on, traced at first hand from the arXiv version (0903.1885v3, Section 2, whose
+      numbering agrees with the published Theorem 2.2). Theorem 2.2 is the general Theorem 2.12 at
+      c = 11/10, d = 3/4, K = 2.53, theta = 1/4, and Theorem 2.12 is assembled from Lemmas 2.4, 2.7
+      and 2.11. Its inputs: (i) Lemma 2.4, the identity pi integral S = Re integral of log zeta along
+      horizontal half-lines, which is Lehman (Proc. LMS 1970) Lemma 1, by Littlewood's lemma; (ii) Lemma
+      2.5, |zeta(1/2 + it)| <= 2.53 t^{1/4} for t >= 128 pi, deferred to Lehman's corrections of
+      Titchmarsh's explicit Riemann-Siegel error -- the one explicit bound on zeta on the critical line
+      the constants depend on (the paper's footnote adds that a computational check shows it for all
+      t > 1); (iii) Lemma 2.6, Phragmen-Lindelof convexity, cited to Rademacher's Topics in Analytic
+      Number Theory, pp. 66-67; (iv) Lemma 2.9, an explicit Stirling bound for Gamma'/Gamma, Lehman's
+      Lemma 8; (v) Lemma 2.10, Booker's Lemma 4.4 (Experimental Math. 15 (2006)), proved there for d = 1
+      and extended to 1/2 < d <= 1 with the remark that the adaptation 'is straightforward' and no proof
+      -- the one step of the argument the paper does not prove or cite in the form used, and the form
+      used is d = 3/4; (vi) the Hadamard product for zeta, cited to Davenport, logarithmically
+      differentiated; (vii) a numerical evaluation of the constants: integrals of log zeta(sigma) over
+      half-lines and intervals starting at 11/10 and 5/4, zeta(11/10) and zeta'/zeta(5/4), plus error terms
+      bounded in prose (delta = 2e-6, epsilon' <= 1e-4, mu = 3e-6), with no description of how the
+      integrals were computed or rounded. Recomputed for this trace with mpmath at 30 digits from the
+      displayed formula for pi a and 2 pi b: a = 2.066574..., b = 0.0584561..., which the theorem
+      rounds up to 2.067 and 0.059, agreeing with the paper's a = 2.0666, b = 0.0585; the same script
+      at Lehman's parameters c = 5/4, d = 1 gives 1.6084 and 0.09132 against the paper's 1.61 and 0.0914.
+      None of these inputs is an edge, so `traced`. Two could become one: (vi) is the species of
+      ZetaHadamard.v1.logDeriv_partial_fractions, though Trudgian also uses the product itself, not
+      only its logarithmic derivative; and (ii) is a critical-line bound of the kind Hiary2016.v1
+      states, but Theorem 2.2's constants rest on Lehman's 2.53 t^{1/4} specifically, so Hiary's
+      sharper bound would give a different (a, b) through Theorem 2.12, not this statement.
   designated: trudgian-paper
 sources:
 - title: Improvements to Turing's method
@@ -68,13 +94,21 @@ automation:
     role: >-
       Transcribed from the source paper and recorded what it rests on, under the direction of the maintainer.
       No proof is claimed.
+  - method: agent
+    models:
+    - Claude Opus 5.5 (Anthropic)
+    framework: Claude Code
+    role: >-
+      Traced what Theorem 2.2 rests on from the paper's arXiv source, and recomputed its constants from
+      the paper's own formula with mpmath, at the request of mrmario2202. No proof is claimed.
 review:
   status: self-assessed
   reviewers:
   - Terence Tao
   notes: >-
     The statement was read from the rendered page and cross-checked against Platt2017's restatement of
-    it, which agrees exactly.
+    it, which agrees exactly. The account of its inputs on integral_S_bound was written from the arXiv
+    LaTeX source (0903.1885v3) and has been reviewed by no one but its author.
 limitations:
 - >-
   The conclusion rests on the cited paper; it is not proved in Lean here.
@@ -83,6 +117,9 @@ limitations:
   ordinates of zeroes. Harmless here because the statement integrates over t; not harmless for any conclusion
   that would evaluate S at a point.
 - >-
-  Imports undetermined. What Turing's method itself rests on has not been traced.
+  Imports traced, not drawn: Lehman 1970 (Lemmas 1 and 8 and the critical-line bound), Booker 2006's
+  Lemma 4.4 in a form extended without proof, Phragmen-Lindelof, the Hadamard product, and an
+  unrecorded numerical evaluation. None is a node. The trace was made from the arXiv version, not the
+  published one.
 - >-
   No novelty is claimed. The result is Trudgian's.
