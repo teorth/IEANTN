@@ -1,0 +1,144 @@
+# Node metadata for `GuthMaynard2024.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: GuthMaynard2024.v1
+  family: GuthMaynard2024
+  version: v1
+  kind: paper
+  status: active
+
+project:
+  name: "Guth-Maynard (2024): operator-Gram, continuous Sobolev, and 30/13 zero-density crossover"
+  description: >-
+    Unconditional Lean 4 formalization of core algebraic and harmonic-analysis steps in Guth and
+    Maynard's large-value and zero-density work (arXiv:2405.20552), wired directly to
+    IEANTN.zetaN': (1) exact dyadic hollow-Gram phase-difference decomposition, (2) Lemma 4.2
+    centered cubic hollow-Gram inequality proved in unit-vector operator form without Hermitian
+    eigendecomposition, (3) 1D continuous Gallagher-Sobolev inequality on 1-separated frequency
+    sets, and (4) the Theorem 1.2 crossover at sigma = 7/10 combining Ingham (1940) and
+    Guth-Maynard's sharp 15/(5 sigma + 3) bound into the uniform 30/13 exponent on zetaN'. All
+    four conclusions carry unconditional 0-sorryAx proofs in Solutions/GuthMaynard2024.v1.
+  authors: ["Dmitriy Shultsev"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Dmitriy Shultsev"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11M06", "11N05"]
+
+conclusions:
+- id: hollow_gram_decomposition
+  declaration: GuthMaynard2024.v1.hollow_gram_decomposition
+  challenge: GuthMaynard2024.v1.challenge_hollow_gram_decomposition
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorryAx Lean proof is in Solutions/GuthMaynard2024.v1, awaiting a Comparator
+      receipt. Unconditional algebraic expansion of the dyadic Dirichlet square sum over
+      Ioc N (2 * N).
+  designated: unjustified
+
+- id: lemma_4_2_centered_cubic_gram
+  declaration: GuthMaynard2024.v1.lemma_4_2_centered_cubic_gram
+  challenge: GuthMaynard2024.v1.challenge_lemma_4_2_centered_cubic_gram
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorryAx Lean proof is in Solutions/GuthMaynard2024.v1, awaiting a Comparator
+      receipt. Proves Lemma 4.2 of arXiv:2405.20552 in unit-vector operator form via Cauchy-Schwarz
+      on the hollow Gram operator without appealing to finite-dimensional Hermitian spectral
+      decomposition.
+  designated: unjustified
+
+- id: continuous_gallagher_sobolev
+  declaration: GuthMaynard2024.v1.continuous_gallagher_sobolev
+  challenge: GuthMaynard2024.v1.challenge_continuous_gallagher_sobolev
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorryAx Lean proof is in Solutions/GuthMaynard2024.v1, awaiting a Comparator
+      receipt. Proves the 1D continuous Gallagher-Sobolev bound on 1-separated W_0 subset [0, 4D]
+      via the Fundamental Theorem of Calculus on pairwise disjoint right-hand unit intervals.
+  designated: unjustified
+
+- id: zero_density_30_13_crossover
+  declaration: GuthMaynard2024.v1.zero_density_30_13_crossover
+  challenge: GuthMaynard2024.v1.challenge_zero_density_30_13_crossover
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorryAx Lean proof is in Solutions/GuthMaynard2024.v1, awaiting a Comparator
+      receipt. Deduces the uniform 30/13 zero-density bound on IEANTN.zetaN' across [1/2, 1) from
+      Ingham's 3(1 - sigma)/(2 - sigma) bound and Guth-Maynard's 15(1 - sigma)/(5 sigma + 3) bound.
+  designated: unjustified
+
+sources:
+- title: "New large value estimates for Dirichlet polynomials"
+  authors: ["Larry Guth", "James Maynard"]
+  type: "paper"
+  id: "arXiv:2405.20552"
+  location: "arXiv:2405.20552, May 2024 (Section 2 and Section 4, Lemma 4.2)"
+  relationship: formalizes
+  note: >-
+    Source for Theorem 1.2 (the 15/(5 sigma + 3) and 30/13 zero-density estimates) and Section 4
+    Lemma 4.2 (centered cubic hollow-Gram reduction of dyadic Dirichlet polynomial large values).
+
+- title: "On the estimation of N(sigma, T)"
+  authors: ["A. E. Ingham"]
+  type: "paper"
+  id: "doi:10.1093/qmath/os-11.1.201"
+  location: "Quart. J. Math. Oxford Ser. 11 (1940), 201-210"
+  relationship: formalizes
+  note: >-
+    Source for the low-sigma zero-density bound 3(1 - sigma)/(2 - sigma) combined with
+    Guth-Maynard's bound at sigma = 7/10 in zero_density_30_13_crossover.
+
+related_formalizations:
+- id: "https://github.com/Viking78Bot/guth-maynard-zero-density-lean4"
+  relationship: builds-on
+  note: >-
+    Companion 30-layer Lean 4 reduction and 0-sorryAx step-proof repository from which these four
+    self-contained results are extracted and adapted onto IEANTN.zetaN'.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Assisted in authoring and kernel-checking the Lean 4 statements and 0-sorryAx tactic proofs
+      against IEANTN's Vocabulary and Mathlib pin under author direction.
+
+review:
+  status: self-assessed
+  reviewers: ["Dmitriy Shultsev"]
+  notes: >-
+    Statements checked against arXiv:2405.20552 (Theorem 1.2 and Lemma 4.2) and IEANTN.Vocabulary
+    conventions (zetaN' counts zeros in (sigma, 1) x (0, T) with multiplicity). All four proofs in
+    Solutions/GuthMaynard2024.v1 avoid native_decide and custom axioms.
+
+limitations:
+- >-
+  zero_density_30_13_crossover proves the algebraic crossover implication from Ingham's and
+  Guth-Maynard's asymptotic zero-density bounds on zetaN', rather than the full large-values
+  subdivision proof of Theorem 1.1 itself.
+- >-
+  The zero-density bounds in zero_density_30_13_crossover are asymptotic ("for every epsilon > 0,
+  there exists C > 0"), whereas hollow_gram_decomposition, lemma_4_2_centered_cubic_gram, and
+  continuous_gallagher_sobolev are completely explicit for all finite N, D, and W.
