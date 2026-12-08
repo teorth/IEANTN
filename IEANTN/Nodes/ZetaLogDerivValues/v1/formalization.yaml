@@ -52,6 +52,10 @@ conclusions:
           and vonMangoldt_nonneg; only the value at the base point has to be imported.
           Imports `none`, and that is a real none: a bare numerical claim about a Mathlib constant.
     designated: computed
+    progress:
+      solution: Solutions/ZetaLogDerivValues.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: logDeriv_three_halves
     declaration: ZetaLogDerivValues.v1.logDeriv_three_halves
@@ -70,6 +74,10 @@ conclusions:
           sigma_0 = 1/2 that lem:hardin needs; prop:titch96A uses the same value.
           Imports `none`.
     designated: computed
+    progress:
+      solution: Solutions/ZetaLogDerivValues.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: logDeriv_neg_one
     declaration: ZetaLogDerivValues.v1.logDeriv_neg_one
@@ -89,6 +97,10 @@ conclusions:
           zeta(-1) = -1/12 is non-zero, so zeta'/zeta is analytic here and this is not a junk value.
           Imports `none`.
     designated: computed
+    progress:
+      solution: Solutions/ZetaLogDerivValues.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: deriv_logDeriv_neg_one
     declaration: ZetaLogDerivValues.v1.deriv_logDeriv_neg_one
@@ -112,6 +124,10 @@ conclusions:
           the transcription error this conclusion is most exposed to.
           Imports `none`.
     designated: computed
+    progress:
+      solution: Solutions/ZetaLogDerivValues.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: logDeriv_laurent_alternating
     declaration: ZetaLogDerivValues.v1.logDeriv_laurent_alternating
@@ -143,6 +159,10 @@ conclusions:
           multiplicative factor could not weaken it.
           Imports `none`.
     designated: ch2-kalmynin
+    progress:
+      solution: Solutions/ZetaLogDerivValues.v1/
+      state: in-progress
+      remaining_holes: 3
 
 sources:
   - title: "Optimal bounds for sums of non-negative arithmetic functions"
