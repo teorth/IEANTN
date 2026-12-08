@@ -1,0 +1,25 @@
+name = "solution_ZetaLogDerivValues_v1"
+defaultTargets = ["Solution"]
+
+# LeanCert certifies the prime-log brackets (`LogTableP*.lean`) in kernel-trust mode. Pinned at the
+# revision `Solutions/FKS2PiFloor.v1` and `Solutions/LeanCertTheta.v1` already use.
+[[require]]
+name = "leancert"
+git = "https://github.com/alerad/leancert.git"
+rev = "9c4bde501499fb50ec22d08d072cb47019f9dbe5"
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+# `logDeriv_two`: generated tables (`scripts/gen_logtable.py`, `scripts/gen_partial.py`) and the
+# hand-written analytic part (`Two.lean`).
+[[lean_lib]]
+name = "ZetaTwo"
+roots = ["LogTableDefs", "LogTableP0", "LogTableP1", "LogTableP2", "LogTableP3", "LogTableP4",
+         "LogTableP5", "LogTableP6", "LogTableP7", "LogTable", "Partial", "Two"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

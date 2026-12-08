@@ -1,0 +1,17 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZetaLogDerivValues.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZetaLogDerivValues.v1.challenge_logDeriv_two",
+    "ZetaLogDerivValues.v1.challenge_logDeriv_three_halves",
+    "ZetaLogDerivValues.v1.challenge_logDeriv_neg_one",
+    "ZetaLogDerivValues.v1.challenge_deriv_logDeriv_neg_one",
+    "ZetaLogDerivValues.v1.challenge_logDeriv_laurent_alternating"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
