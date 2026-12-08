@@ -28,34 +28,6 @@ noncomputable def highRowEnvelopeBudgetS10 : ℕ → ℝ
   | 58 => 0.03530 | 59 => 0.02142 | 60 => 0.01300 | 150 => 0.00002
   | _ => 0
 
-/-- LEAF: pages 8 and 9 Lemma 2.6, displays 2.50 to 2.58, for rows 58, 59, 60 and 150 of Table 2
-on page 13: the zeros with ordinate at most H = 3.061e10 contribute at most
-(B0 + B1 + B2) X^(-1/2), with B0 = S02 of display 2.51 from N0 = 2001052, B1 = S12 of display
-2.54 with the Rosser upper count at T1, and B2 of display 2.58 from S2 of display 2.41, using
-Theorem 2.4 a, b and c with H = 3.061e10 and the bounds 2.25 and 2.28. Uncertified mpmath
-envelope 0.0352884, 0.0214084, 0.0129878 and 3.8e-22. Class HARD. -/
-theorem endpoint_low_height_envelope_high_S10 {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hhigh : 58 ≤ r.logIndex)
-    (s : Finset {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1}) :
-    ∑ ρ ∈ s.filter (fun ρ => |ρ.1.im| ≤ 30610000000),
-        zeroSummand r.m r.deltaQ r.uQ (rowEndpointX r) ρ ≤ highRowEnvelopeBudgetS10 r.logIndex := by
-  -- No route from the imports of this file. The budget is absolute, so the sum needs a zero
-  -- count: by the pointwise display 2.28 the smallest ordinates alone reach the order of the
-  -- budget, and the gamma decay that makes the band converge is only usable with the count
-  -- of zeros to 3.061e10. That count with Rosser's error is RosserCountBound and the height
-  -- datum is VerifiedHeight 30610000000, both in ZeroInputs259, consumed by
-  -- ZeroBounds259.lemma2_6_positive; that closure carries five open published input leaves
-  -- (published_verified_height, published_low_zero_data, published_zero_free_region,
-  -- published_zero_count, published_zero_density), so the one import exception cannot be used.
-  -- The neighbourhood result zero_window_count of PNTPort/ZetaZeros/Count.lean has an
-  -- existential constant and windows of length 4/5, so summing it over 3.8e10 windows gives
-  -- C H log H, too weak for this budget. The sibling route display 2.20 at the same endpoint
-  -- has the same missing input; both are OPEN, not refuted: at the row endpoint the
-  -- uncertified envelope 0.0352884, 0.0214084, 0.0129878 and 3.8e-22 stays below the budget on
-  -- every row, and above the display 2.20 values 0.00968638, 0.00587643, 0.00356505, 1.0e-22
-  -- as an envelope must be.
-  sorry
-
 /-- Exact integral of the polynomial weight from 0 to a, by the binomial expansion of
 (1 - t)^m; the page 9 weight (4 t (1 - t))^m of display 3.1. -/
 private theorem weight_integral_zero_to_S10e (m : ℕ) (a : ℝ) :
@@ -344,54 +316,6 @@ theorem endpoint_budget_numeric_env_high_S10 {r : PrintedRow} (hr : r ∈ tableT
       (by decide +kernel) (by decide +kernel)
       (by simp [highRowEnvelopeBudgetS10]; norm_num) (by decide +kernel)
 
-/-- Assembly: the exact statement of table_endpoint_budget_high from the envelope leaf, the
-numeric leaf, and the split assemblies of steps tablehighb and tablehighc for the zeros above H. -/
-theorem table_endpoint_budget_high_env_split_S10 {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hhigh : 58 ≤ r.logIndex) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  have hL0 : 0 ≤ highRowEnvelopeBudgetS10 r.logIndex := by
-    simpa using endpoint_low_height_envelope_high_S10 hr hhigh ∅
-  have hZ : zeroError r.m r.deltaQ r.uQ (rowEndpointX r) ≤
-      highRowEnvelopeBudgetS10 r.logIndex + 1 / 100000 + 1 / 100000 := by
-    unfold zeroError
-    refine tsum_le_of_sum_le' (by linarith) (fun s => ?_)
-    rw [← Finset.sum_filter_add_sum_filter_not s (fun ρ => |ρ.1.im| ≤ 30610000000)]
-    rw [← Finset.sum_filter_add_sum_filter_not (s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000))
-      (fun ρ => |ρ.1.im| ≤ 3000000000000)]
-    rw [Finset.filter_filter]
-    have h1 := endpoint_low_height_envelope_high_S10 hr hhigh s
-    have h2 := endpoint_mid_height_zero_sum_high_split_S10 hr hhigh s
-    have h3 := endpoint_top_height_zero_tail_high_split_S10 hr hhigh
-      (s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000))
-    linarith
-  have hs := table_small_steps r hr
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    have h2 : (0 : ℝ) < ((1 / 10 ^ 12 : ℚ) : ℝ) := by norm_num
-    linarith
-  have hX : 0 < rowEndpointX r := by
-    unfold rowEndpointX
-    have := Real.exp_pos (r.uQ : ℝ)
-    have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-    have hth : 0 < r.threshold := by
-      unfold PrintedRow.threshold
-      split_ifs
-      · norm_num [evenBase]
-      · exact Real.exp_pos _
-    positivity
-  have hE : 0 < Real.exp (r.uQ : ℝ) - 1 := by
-    have := Real.add_one_lt_exp hu.ne'
-    linarith
-  have hP : 0 < (Real.exp r.uQ - 1) * rowEndpointX r := mul_pos hE hX
-  refine (endpoint_budget_numeric_env_high_S10 hr hhigh).trans_le ?_
-  apply mul_le_mul_of_nonneg_left _ hP.le
-  linarith
-
 #print axioms endpoint_budget_numeric_env_high_S10
-#print axioms table_endpoint_budget_high_env_split_S10
 
 end LeanLab.KadiriLumley2014.Task92

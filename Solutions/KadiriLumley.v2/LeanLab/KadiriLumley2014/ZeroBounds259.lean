@@ -1683,18 +1683,4 @@ noncomputable def rosserZeroEnvelope (m : ℕ) (δ u X T1 σ c1 c2 c3 : ℝ) : �
     C4 * zeroS5 X m c1 c2 c3 * X ^ (-1 / (5.69693 * Real.log 30610000000)) +
     C4 * zeroS4 m c1 c2 c3 * X ^ (-1 + 1 / (5.69693 * Real.log 30610000000))
 
-/-- LEAF. Pages 8 and 9 Lemma 2.6. CONDITIONAL ON the actual published zero inputs
-and the positive bounds of Lemma 2.5. The Rosser upper count replaces N of T1 in the positive envelope. -/
-theorem lemma2_6_positive {m : ℕ} {δ u X T1 σ c1 c2 c3 : ℝ}
-    (hm : 2 ≤ m) (hδ : 0 < δ) (hδ1 : δ ≤ 0.0001) (hu : 0 < u) (hu1 : u ≤ 0.0001)
-    (hδu : δ = m * u) (hX : 10 < X) (hT0 : 1132491 ≤ T1) (hTH : T1 ≤ 30610000000)
-    (hσ : 3 / 5 < σ) (hσ1 : σ < 1)
-    (hRH : VerifiedHeight 30610000000) (hLow : LowZeroData 1132491 2001052 11.637732363)
-    (hZF : ZeroFreeRegion 5.69693) (hCount : RosserCountBound)
-    (hDensity : DensityBound σ c1 c2 c3) (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2)
-    (hlog : Real.log X < 5.69693 * m * (Real.log 30610000000) ^ 2)
-    (hS : Lemma25Bounds m T1 X σ c1 c2 c3) :
-    zeroError m δ u X ≤ rosserZeroEnvelope m δ u X T1 σ c1 c2 c3 := by
-  sorry
-
 end LeanLab.KadiriLumley2014.Task259

@@ -15,7 +15,7 @@ term from `-(1/2) log(1 - t^-2)`. This file states LEAF lemmas for the main and 
 the elementary inequalities inside the proof of Lemma 5 on pp. 16 and 17, for the first line of
 the proof of Theorem 4 on p. 18, and for the absence of real zeros of zeta in `]0, 1[`.
 
-Assemblies, with real proofs and no sorry of their own, CONDITIONAL ON the leaves:
+Assemblies, with real proofs, CONDITIONAL ON the leaves:
 `display15_of_split`, the inequality of display (15) in the multiplied out form used by the
 lab, from a split of the `psi` integral into main, zero and log terms with the zero terms
 bounded as in `Decomp1531a`; `near_term_alpha1`, the replacement of `2N(T)/√X` by

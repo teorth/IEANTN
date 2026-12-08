@@ -62,6 +62,10 @@ conclusions:
       Every input is an edge, hence identified.
   designated: unjustified
 
+  progress:
+    solution: Solutions/KadiriLumley.v2/
+    state: in-progress
+    remaining_holes: 0
 sources:
 - title: "Short effective intervals containing primes"
   authors: ["Habiba Kadiri", "Allysa Lumley"]

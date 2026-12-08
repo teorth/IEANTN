@@ -22,3 +22,7 @@ port_changes:
   - LeanLab/Compat/ZetaFE.lean proves logDeriv_riemannZeta_one_sub, missing from this Mathlib.
   - The lab's copy of linear_combination prime is dropped for Mathlib's own.
   - Several convert steps on HasDerivAt are replaced by congr_deriv, where this Mathlib leaves instance goals.
+  - >-
+    The 49 lab leaves left unproved in the ported modules, outside the closure of the compared theorem,
+    are removed together with the 71 declarations that rest on them and the #print axioms and example
+    commands that name them, so no file of the solution contains an unproved declaration.

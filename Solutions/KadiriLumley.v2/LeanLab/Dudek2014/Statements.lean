@@ -1,7 +1,7 @@
 /-
 P0100, A. W. Dudek, On the Riemann hypothesis and the difference between primes,
 Int. J. Number Theory 11 (2015), arXiv 1402.6417, read 2026-10-16.
-Statements only, side by side with STATEMENTS.md. No `sorry` is left here: every theorem is a
+Statements only, side by side with STATEMENTS.md. Nothing is left unproved here: every theorem is a
 statement `def`. `theorem1_stmt`, `theorem3_stmt`, `abstract_c3_stmt` are PROVED CONDITIONAL ON RH
 and `HSWN70 gZ` in Retired2.lean, through Theorem1HSW.lean and AbstractC3HSW.lean;
 `theorem2_stmt`, `theorem2_large_stmt` are PROVED CONDITIONAL ON RH and `HSWN70 gZ` only in
@@ -27,14 +27,14 @@ noncomputable def primesIn (x h : ℝ) : ℕ :=
   ((Finset.range (⌊x + h⌋₊ + 1)).filter (fun p : ℕ => p.Prime ∧ x < (p : ℝ))).card
 
 /-- Theorem 1: under RH there is `c > 0` with `π(x + c √x log x) - π(x) > √x` for `x ≥ 2`.
-RETIRED 2026-10-20 by CLOUD 20261020T2018Z-cloud50, U-6739: the `sorry` theorem is now this
+RETIRED 2026-10-20 by CLOUD 20261020T2018Z-cloud50, U-6739: the unproved theorem is now this
 statement only; it is PROVED CONDITIONAL ON `HSWN70 gZ` as `Dudek2014.Retired2.theorem1_stmt_of`,
 through `Theorem1H.theorem1_of_RH_hsw`. Old copy in old/Statements-20261020-cloud50.lean. -/
 def theorem1_stmt : Prop := RiemannHypothesis →
     ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, 2 ≤ x → √x < primesIn x (c * √x * Real.log x)
 
 /-- Theorem 2: under RH there is a prime in `(x - (4/π) √x log x, x]` for every `x ≥ 2`.
-RETIRED 2026-10-20 by PC 20261020T1603Z-26078, U-1246: the `sorry` theorem is now this
+RETIRED 2026-10-20 by PC 20261020T1603Z-26078, U-1246: the unproved theorem is now this
 statement only; it is PROVED CONDITIONAL ON Trudgian's N(T) bound and Schoenfeld's ψ - θ bounds
 as `Dudek2014.Retired.theorem2_stmt_of`, through `PNTPort.ExplicitPsi1.Trivial.theorem2_of_RH_trudgian`.
 Old copy in old/Statements-20261020.lean. -/

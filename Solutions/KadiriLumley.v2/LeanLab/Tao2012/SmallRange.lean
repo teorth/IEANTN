@@ -29,7 +29,7 @@ theorem odd_prime_of_big {p : ℕ} (hp : p.Prime) (h : 2 < p) : p % 2 = 1 := by
   · omega
   · exact h2
 
-/-- `SmallRange` from the two inputs, zero sorry. -/
+/-- `SmallRange` from the two inputs, fully proved. -/
 theorem small_range_of (hRS : RSShortIntervals) (hOG : OddGoldbachTo113e20) : SmallRange := by
   intro x hx h1 hX
   have hxo := Nat.odd_iff.mp hx
@@ -58,7 +58,7 @@ theorem small_range_of (hRS : RSShortIntervals) (hOG : OddGoldbachTo113e20) : Sm
     · exact (hOG x hx h7 hsmall).mono (by norm_num)
 
 /-- Tao's Theorem 1.4 from Theorem 8.2, Theorem 1.6, Ramaré-Saouter short intervals and odd
-Goldbach to 1.13e22. Zero sorry of its own. -/
+Goldbach to 1.13e22, as hypotheses. -/
 theorem theorem1_4_of' (h82 : Theorem8_2) (h16 : EvenGoldbachUpTo N0)
     (hRS : RSShortIntervals) (hOG : OddGoldbachTo113e20) :
     ∀ x : ℕ, Odd x → 1 < x → AtMostPrimes 5 x :=

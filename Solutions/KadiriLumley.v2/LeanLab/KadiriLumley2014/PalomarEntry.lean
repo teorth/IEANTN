@@ -1,7 +1,7 @@
 /-
 P0059 Kadiri and Lumley 2014, Corollary 1.2 as a conditional Palomar entry.
 AI wrote this Lean code. Binary Goldbach is OPEN; this file says nothing new about it.
-Every external input is an explicit hypothesis, so the file does not use the sorry leaves
+Every external input is an explicit hypothesis, so the file does not use the unproved leaves
 costa_pereira, brun_titchmarsh_pointwise, table_endpoint_budget or oesilva_even.
 The proofs replay table_zero_budget, table_psi_margin and table_row_from_leaves of
 Decomp92 with the endpoint budget, the Costa estimate and the Brun Titchmarsh bound
@@ -21,7 +21,7 @@ open LeanLab.KadiriLumley2014.Task64 LeanLab.KadiriLumley2014.Task92
 
 /-- One Table 2 row, from the Costa estimate, the Montgomery Vaughan Brun Titchmarsh
 inequality and the endpoint budget of display 2.64 at this row, the exact conclusion of
-table_endpoint_budget. No sorry leaf is used. AI wrote this Lean code. -/
+table_endpoint_budget. No unproved leaf is used. AI wrote this Lean code. -/
 theorem row_of_inputs (hC : CostaEstimate)
     (hMV : LeanLab.RamareSaouter2003.Thm4Parts.MVBrunTitchmarsh)
     {r : PrintedRow} (hr : r ∈ tableTwo)

@@ -19,15 +19,6 @@ namespace LeanLab.HelfgottMajor.ZetaFirstZero1123
 open Complex
 open scoped ComplexConjugate
 
-/-- LEAF: book Part I, section 3.7.3.3, page 86, the first non-trivial zero of zeta has
-imaginary part 14.13472..., cited to Gra03 and Edw74 section 6.1, restricted to the quarter
-1/2 at most Re s below 1 and Im s at least 0, which by `zeta_first_zero_split` is all that is
-needed. The real segment Im s = 0 is included. Stated with the weaker constant 14.13.
-Class MEDIUM: a finite certified computation of zeta on a rectangle of height 14.13. -/
-theorem zeta_first_zero_quadrant {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 ≤ ρ.re)
-    (h1 : ρ.re < 1) (him : 0 ≤ ρ.im) : (14.13 : ℝ) < ρ.im := by
-  sorry
-
 /-- Zeros of zeta are closed under conjugation. Proved from Mathlib `riemannZeta_conj`. -/
 theorem zeta_zero_conj {ρ : ℂ} (hz : riemannZeta ρ = 0) : riemannZeta (conj ρ) = 0 := by
   rw [riemannZeta_conj, hz, map_zero]
@@ -48,30 +39,5 @@ theorem zeta_zero_one_sub {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 0 < ρ.re) 
     exact lt_irrefl _ h1
   rw [riemannZeta_one_sub hs hs', hz, mul_zero]
 
-/-- The right half of the strip, either sign of Im, from the quadrant LEAF by conjugation. -/
-theorem zeta_zero_right_half {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 ≤ ρ.re)
-    (h1 : ρ.re < 1) : (14.13 : ℝ) < |ρ.im| := by
-  rcases le_or_gt 0 ρ.im with h | h
-  · rw [abs_of_nonneg h]
-    exact zeta_first_zero_quadrant hz h0 h1 h
-  · have hc := zeta_first_zero_quadrant (zeta_zero_conj hz) (by rwa [conj_re])
-      (by rwa [conj_re]) (by rw [conj_im]; linarith)
-    rw [conj_im] at hc
-    rw [abs_of_neg h]
-    exact hc
-
-/-- ASSEMBLY. Exactly the statement of `BookZeroSplit1122.zeta_first_zero`, PROVED from the
-quadrant LEAF by the two symmetries. CONDITIONAL ON `zeta_first_zero_quadrant`. -/
-theorem zeta_first_zero_split {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 0 < ρ.re)
-    (h1 : ρ.re < 1) : (14.13 : ℝ) < |ρ.im| := by
-  rcases le_or_gt (1 / 2) ρ.re with h | h
-  · exact zeta_zero_right_half hz h h1
-  · have hz' := zeta_zero_one_sub hz h0 h1
-    have hr := zeta_zero_right_half hz' (by rw [sub_re, one_re]; linarith)
-      (by rw [sub_re, one_re]; linarith)
-    rw [sub_im, one_im, zero_sub, abs_neg] at hr
-    exact hr
-
-example : type_of% @zeta_first_zero_split = type_of% @BookZeroSplit1122.zeta_first_zero := rfl
 
 end LeanLab.HelfgottMajor.ZetaFirstZero1123

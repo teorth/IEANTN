@@ -11,11 +11,4 @@ import LeanLab.RamareSaouter2003.Decomp290a
 namespace LeanLab.KadiriLumley2014.MVInput
 open LeanLab.RamareSaouter2003.Thm4Parts
 
-/-- LEAF: page 3 equations 2.6 and 2.7, the cited Montgomery and Vaughan 1973 Theorem 2: for real
-`x > 0` and `y > 1` fewer than `2 y / log y` primes lie in `]x, x + y]`. The same statement as
-the LEAF `RamareSaouter2003.Decomp290a.brun_titchmarsh`; the two should be merged into one shared
-leaf. Class HARD, cited wall: the large sieve with the sharp constant. -/
-theorem mv_brun_titchmarsh : MVBrunTitchmarsh := by
-  exact LeanLab.RamareSaouter2003.Decomp290a.brun_titchmarsh
-
 end LeanLab.KadiriLumley2014.MVInput

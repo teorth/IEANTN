@@ -525,69 +525,9 @@ theorem endpoint_budget_numeric_proved_S1k {r : PrintedRow} (hr : r ∈ tableTwo
   · exact endpoint_budget_numeric_row57_S1k _ rfl
   all_goals (exfalso; norm_num at hlow)
 
-/-- Assembly: the exact statement of table_endpoint_budget_low, with the numeric leaf now PROVED.
-CONDITIONAL ON the HARD leaves endpoint_low_height_zero_sum and endpoint_high_height_zero_tail. -/
-theorem table_endpoint_budget_low_numeric_closed_S1k {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hlow : r.logIndex ≤ 57) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  have hL0 : 0 ≤ lowZeroBudget r.logIndex := by
-    simpa using endpoint_low_height_zero_sum hr hlow ∅
-  have hH0 : 0 ≤ highZeroBudget r.logIndex := by
-    simpa using endpoint_high_height_zero_tail hr hlow ∅
-  have hZ : zeroError r.m r.deltaQ r.uQ (rowEndpointX r) ≤
-      lowZeroBudget r.logIndex + highZeroBudget r.logIndex := by
-    unfold zeroError
-    refine tsum_le_of_sum_le' (by linarith) (fun s => ?_)
-    rw [← Finset.sum_filter_add_sum_filter_not s (fun ρ => |ρ.1.im| ≤ 30610000000)]
-    exact add_le_add (endpoint_low_height_zero_sum hr hlow s)
-      (endpoint_high_height_zero_tail hr hlow s)
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    have h2 : (0 : ℝ) < ((1 / 10 ^ 12 : ℚ) : ℝ) := by norm_num
-    linarith
-  have hth : 0 < r.threshold := by
-    unfold PrintedRow.threshold
-    split_ifs
-    · norm_num [evenBase]
-    · exact Real.exp_pos _
-  have hX : 0 < rowEndpointX r := by
-    unfold rowEndpointX
-    have := Real.exp_pos (r.uQ : ℝ)
-    positivity
-  have hE : 0 < Real.exp (r.uQ : ℝ) - 1 := by
-    have := Real.add_one_lt_exp hu.ne'
-    linarith
-  have hP : 0 < (Real.exp r.uQ - 1) * rowEndpointX r := mul_pos hE hX
-  refine (endpoint_budget_numeric_proved_S1k hr hlow).trans_le ?_
-  apply mul_le_mul_of_nonneg_left _ hP.le
-  linarith
-
-/-- Assembly: the exact statement of Task92.table_endpoint_budget of Decomp92.lean, page 9
-display 2.64 and page 13 Table 2, for all twenty rows, with every numeric leaf PROVED.
-CONDITIONAL ON the HARD zero sum leaves endpoint_low_height_zero_sum,
-endpoint_high_height_zero_tail, endpoint_low_height_envelope_high_S10,
-verified_height_three_e12_S10, endpoint_mid_power_tail_S10 and endpoint_top_power_tail_S10. -/
-theorem table_endpoint_budget_numeric_closed_S1k {r : PrintedRow} (hr : r ∈ tableTwo) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  by_cases h : r.logIndex ≤ 57
-  · exact table_endpoint_budget_low_numeric_closed_S1k hr h
-  · exact table_endpoint_budget_high_numeric_closed_S10f hr (by omega)
-
 #print axioms numeric_low_of_row_S1k
 #print axioms log_evenBase_bounds_S1k
 #print axioms numeric_row0_of_facts_S1k
 #print axioms endpoint_budget_numeric_proved_S1k
-#print axioms table_endpoint_budget_low_numeric_closed_S1k
-#print axioms table_endpoint_budget_numeric_closed_S1k
 
 end LeanLab.KadiriLumley2014.Task92

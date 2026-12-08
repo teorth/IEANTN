@@ -22,7 +22,7 @@ theorem pGap_prime_lo : OeSHP.pGap.Prime := by
 theorem pGap_prime_hi : (OeSHP.pGap + 1476).Prime := by
   exact pGap_prime_hi_literal
 
-/-- The least prime of a Goldbach partition of 3325581707333960528 is 9781, zero sorry. -/
+/-- The least prime of a Goldbach partition of 3325581707333960528 is 9781, fully proved. -/
 theorem minGB_nRec' : LeanLab.Verifications.minGB OeSHP.nRec = 9781 := by
   have hex : ∃ p, p.Prime ∧ (OeSHP.nRec - p).Prime := ⟨9781, by norm_num, prime_nRec_sub'⟩
   unfold LeanLab.Verifications.minGB

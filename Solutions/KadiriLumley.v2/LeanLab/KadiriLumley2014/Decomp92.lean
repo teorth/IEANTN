@@ -209,13 +209,6 @@ theorem normalized_domain {δ u a x : ℝ}
   · field_simp
 
 
-/-- LEAF. Page 3 Lemma 2.1, equation 2.9. Cited external input:
-N. Costa Pereira, Estimates for the Chebyshev Function psi minus theta,
-Math. Comp. 44, 1985, Theorem 5. Wired S59 burst-20261122: now proved from
-CostaSplit.costa_pereira_of_leaf, CONDITIONAL ON its LEAF, Dusart 2010 Theorem 5.2 row eta_2 0.05. -/
-theorem costa_pereira : CostaEstimate :=
-  CostaSplit.costa_pereira_of_leaf
-
 /-- LEAF. Page 3 equation 2.6. Integrating a pointwise theta bound over
 the two endpoint intervals gives its weighted tail bound. -/
 theorem tail_bound_of_pointwise (m : ℕ) {δ u X a C : ℝ}
@@ -248,31 +241,6 @@ theorem tail_bound_of_pointwise (m : ℕ) {δ u X a C : ℝ}
     _ ≤ C * (∫ t in (0 : ℝ)..a, weight m t) + C * (∫ t in (1 - a)..1, weight m t) :=
       add_le_add hleft hright
     _ = _ := by ring
-
-/-- LEAF. Page 3 equation 2.6 with the enlarged logarithm of equation 2.7.
-Cited external input: Montgomery and Vaughan, The Large Sieve,
-Mathematika 20, 1973, Theorem 2. Wired S59 burst-20261122: now proved from
-BrunTitchmarshMV, CONDITIONAL ON the LEAF MVInput.mv_brun_titchmarsh, the lab's MVBrunTitchmarsh. -/
-theorem brun_titchmarsh_pointwise {δ u X t : ℝ}
-    (hδ : 0 ≤ δ) (hδ1 : δ ≤ 0.0001) (hu : 0 < u) (hu1 : u ≤ 0.0001)
-    (hX : Real.exp 38 ≤ X) (hgap : 1 < X * (Real.exp u - 1))
-    (ht : t ∈ Icc (0 : ℝ) 1) :
-    Chebyshev.theta (Real.exp u * (X * (1 + δ * t))) -
-      Chebyshev.theta (X * (1 + δ * t)) ≤ tailCoefficient δ u X := by
-  exact BrunTitchmarshMV.brun_titchmarsh_pointwise_of_MV MVInput.mv_brun_titchmarsh
-    hδ hδ1 hu hu1 hX hgap ht
-
-/-- LEAF. Page 3 equations 2.6 and 2.7. Cited external input:
-Montgomery and Vaughan, The Large Sieve, Mathematika 20, 1973, Theorem 2;
-also Ramare and Saouter 2003 page 16. The weighted step is now derived.
-CONDITIONAL ON brun_titchmarsh_pointwise. -/
-theorem brun_titchmarsh_tail {m : ℕ} (_hm : 2 ≤ m) {δ u X a : ℝ}
-    (hδ : 0 ≤ δ) (hδ1 : δ ≤ 0.0001) (hu : 0 < u) (hu1 : u ≤ 0.0001)
-    (hX : Real.exp 38 ≤ X) (hgap : 1 < X * (Real.exp u - 1))
-    (ha : 0 ≤ a) (ha2 : a ≤ 1 / 2) :
-    tailThetaIntegral m δ u X a ≤ tailCoefficient δ u X * tailMass m a := by
-  exact tail_bound_of_pointwise m hδ ((Real.exp_pos 38).le.trans hX) ha ha2
-    (fun t ht => brun_titchmarsh_pointwise hδ hδ1 hu hu1 hX hgap ht)
 
 /-- LEAF. Page 4 Lemma 2.2 and equations 2.16 to 2.19.
 The polynomial-smoothed explicit formula, its absolute zero sum and remainder.
@@ -427,22 +395,6 @@ theorem zero_budget_of_endpoint {m : ℕ} (hm : 0 < m) {δ u a b Y X : ℝ}
 noncomputable def rowEndpointX (r : PrintedRow) : ℝ :=
   r.threshold / (Real.exp r.uQ * (1 + (r.deltaQ : ℝ)))
 
-/-- LEAF, OPEN. Page 9 Theorem 2.7 equation 2.64 and page 13 Table 2, at the least
-admissible X of each row and the upper end aQ + 1/10000 of the printed a interval.
-This is the finite per-row numerical zero budget left after the monotone reduction
-zero_budget_of_endpoint. Its analytic sources are Lemmas 2.5 and 2.6 and Theorem 3.2,
-with Platt 2011, Kadiri 2005 and 2013 and Rosser 1941. An uncertified mpmath probe
-that sums the zeros up to height 3.061e10 on the critical line with the smooth
-Riemann von Mangoldt density gives positive margins on all rows, see
-research/burst-20261112/KadiriLumley2014-table_zero_budget.md. This leaf remains unproved. -/
-theorem table_endpoint_budget {r : PrintedRow} (hr : r ∈ tableTwo) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  sorry
-
 /-- Page 2 equation 2.1. The row endpoint is admissible and lies below every
 normalized X allowed by table_zero_budget. AI wrote this Lean code, burst3 2026-11-12. -/
 theorem rowEndpointX_domain {r : PrintedRow} (hr : r ∈ tableTwo) {a X : ℝ}
@@ -497,123 +449,5 @@ theorem rowEndpointX_domain {r : PrintedRow} (hr : r ∈ tableTwo) {a X : ℝ}
     have hE : 1 / (10 : ℝ) ^ 12 ≤ Real.exp r.uQ - 1 := hu.trans huE
     have hprod := mul_le_mul hlow hE (by norm_num) (by positivity)
     nlinarith
-
-/-- LEAF. Page 9 equation 2.64 and page 13 Table 2.
-This is the remaining zero-sum and numerical budget after the explicit formula.
-Its analytic sources are Lemmas 2.5 and 2.6 and Theorem 3.2, including
-Platt 2011, Kadiri 2005 and 2013 and Rosser 1941. This leaf remains unproved. -/
-theorem table_zero_budget {r : PrintedRow} (hr : r ∈ tableTwo) {a X : ℝ}
-    (ha : a ∈ Icc (r.aQ : ℝ) ((r.aQ : ℝ) + 1 / 10000))
-    (hD : (r.gapDenom : ℝ) = 1 / intervalFraction r.deltaQ r.uQ a)
-    (hX : Real.exp 38 ≤ X)
-    (hx : r.threshold < Real.exp r.uQ * (X * (1 + (r.deltaQ : ℝ) * (1 - a)))) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt X +
-      tailCoefficient r.deltaQ r.uQ X * tailMass r.m a /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * X) <
-      (Real.exp r.uQ - 1) * X *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ X) := by
-  obtain ⟨hY38, hYX, hgap⟩ := rowEndpointX_domain hr ha hX hx
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    norm_num at h
-    linarith
-  have hrpar := (tableTwo_rounding_arithmetic r hr).1
-  have haQ : (0 : ℝ) ≤ r.aQ := by exact_mod_cast hrpar.2.2.2.1
-  have hbQ : (r.aQ : ℝ) + 1 / 10000 ≤ 1 / 2 := by
-    have hb := (Rat.cast_le (K := ℝ)).mpr hrpar.2.2.2.2.1
-    push_cast at hb
-    norm_num at hb ⊢
-    exact hb
-  have hm : 0 < r.m := by have := (tableTwo_parameters r hr).1; omega
-  exact zero_budget_of_endpoint hm hδ hu (haQ.trans ha.1) ha.2 hbQ hY38 hYX hgap
-    (table_endpoint_budget hr)
-
-/-- LEAF. Page 3 equation 2.14, page 9 Theorem 2.7 equation 2.64 and
-page 13 Table 2. This is the remaining psi lower estimate and numerical margin,
-with the exact a selected inside its printed rounding interval.
-Its analytic sources are Lemma 2.2, Lemmas 2.5 and 2.6 and Theorem 3.2.
-External inputs include Platt 2011, Kadiri 2005 and 2013 and Rosser 1941.
-This implication is CONDITIONAL ON smoothed_explicit_lower and table_zero_budget. -/
-theorem table_psi_margin {r : PrintedRow} (hr : r ∈ tableTwo) {a X : ℝ}
-    (ha : a ∈ Icc (r.aQ : ℝ) ((r.aQ : ℝ) + 1 / 10000))
-    (hD : (r.gapDenom : ℝ) = 1 / intervalFraction r.deltaQ r.uQ a)
-    (hX : Real.exp 38 ≤ X)
-    (hx : r.threshold < Real.exp r.uQ * (X * (1 + (r.deltaQ : ℝ) * (1 - a)))) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt X +
-      tailCoefficient r.deltaQ r.uQ X * tailMass r.m a /
-        (∫ t in (0 : ℝ)..1, weight r.m t) < psiAverage r.m r.deltaQ r.uQ X  := by
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hδ1 : (r.deltaQ : ℝ) ≤ 0.0001 := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.1
-    norm_num at h ⊢
-    exact h
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    norm_num at h
-    linarith
-  have hu1 : (r.uQ : ℝ) ≤ 0.0001 := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.2
-    norm_num at h ⊢
-    exact h
-  have hl := (smoothed_explicit_lower (tableTwo_parameters r hr).1 hδ hδ1 hu hu1 hX).2
-  have hb := table_zero_budget hr ha hD hX hx
-  linarith
-
-/-- Table 2 assembled from the analytic leaves and the proved rounding and
-smoothing lemmas. CONDITIONAL ON the four unproved analytic leaves above. -/
-theorem table_row_from_leaves {r : PrintedRow} (hr : r ∈ tableTwo) :
-    KLRow r.threshold r.gapDenom := by
-  intro x hx
-  obtain ⟨a, ha, hD⟩ := tableTwo_rounding_consistent hr
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hδ1 : (r.deltaQ : ℝ) ≤ 0.0001 := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.1
-    norm_num at h ⊢
-    exact h
-  have hu : 1 / (10 : ℝ) ^ 12 ≤ r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    norm_num at h ⊢
-    exact h
-  have hu1 : (r.uQ : ℝ) ≤ 0.0001 := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.2
-    norm_num at h ⊢
-    exact h
-  have hu0 : (0 : ℝ) < r.uQ := by linarith
-  have hrpar := (tableTwo_rounding_arithmetic r hr).1
-  have haQ : (0 : ℝ) ≤ r.aQ := by exact_mod_cast hrpar.2.2.2.1
-  have hbQ : (r.aQ : ℝ) + 1 / 10000 ≤ 1 / 2 := by
-    have hb := (Rat.cast_le (K := ℝ)).mpr hrpar.2.2.2.2.1
-    push_cast at hb
-    norm_num at hb ⊢
-    exact hb
-  have ha0 : 0 ≤ a := haQ.trans ha.1
-  have ha2 : a ≤ 1 / 2 := ha.2.trans hbQ
-  have hxbase : (4 * 10 ^ 18 : ℝ) < x :=
-    lt_of_le_of_lt (by
-      have h := tableTwo_threshold_ge_base hr
-      norm_num [evenBase] at h ⊢
-      exact h) hx
-  let X : ℝ := x / (Real.exp r.uQ * (1 + (r.deltaQ : ℝ) * (1 - a)))
-  obtain ⟨hX0, hX38, hgap, htop⟩ := normalized_domain hδ.le hδ1 hu hu1 ha0 ha2 hxbase
-  change 0 < X at hX0
-  change Real.exp 38 ≤ X at hX38
-  change 1 < X * (Real.exp r.uQ - 1) at hgap
-  change Real.exp r.uQ * (X * (1 + (r.deltaQ : ℝ) * (1 - a))) = x at htop
-  have htail := brun_titchmarsh_tail (tableTwo_parameters r hr).1 hδ.le hδ1 hu0 hu1
-    hX38 hgap ha0 ha2
-  have hmargin := table_psi_margin hr ha hD hX38 (by rwa [htop])
-  have hpos := central_positive_of_psi_margin costa_pereira r.m hδ.le hδ1 hu0.le hu1
-    hX38 ha0 ha2 htail hmargin
-  obtain ⟨p, hp, hlo, hhi⟩ := prime_of_smoothing hδ hu0.le hX0 ha0 ha2 hpos
-  have hB : 1 + (r.deltaQ : ℝ) * (1 - a) ≠ 0 := by
-    have : 0 ≤ (r.deltaQ : ℝ) * (1 - a) := mul_nonneg hδ.le (by linarith)
-    positivity
-  have hlow := lower_endpoint_identity (X := X) hB hD
-  rw [htop] at hlow hhi
-  exact ⟨p, hp, by rwa [hlow], hhi⟩
 
 end LeanLab.KadiriLumley2014.Task92

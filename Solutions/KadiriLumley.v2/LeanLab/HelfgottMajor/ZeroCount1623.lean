@@ -85,22 +85,6 @@ noncomputable def bookMain (q : ℕ) (T : ℝ) : ℝ :=
 /-- The error function of book page 431, display 16.21. -/
 noncomputable def bookError (q : ℕ) (T : ℝ) : ℝ := 0.15 * Real.log ((q : ℝ) * T) + 3.389
 
-/-- CITED. Book chapter 16, pages 431 and 432, proof of Lemma 16.9, with error display 16.21:
-N of T and chi equals T over 2 pi times log of qT over 2 pi e, up to the error g of T.
-The book cites this as display 3.95, Part I page 86, found 2026-11-26 in copies/Helfgott-book-PartI.txt
-line 3512: Trudgian 2015, Theorem 1, improving McCurley 1984, Theorem 2.1, for chi primitive and
-non-trivial and T at least 1, and by the first zeta zero at height 14.13 also for chi trivial.
-N of T and chi there counts zeros with real part in 0 to 1 and imaginary part in 0 to T, half
-at the end heights, with multiplicity, exactly bookCount. Accepted by the design queue,
-lean-autoformalization 20261126T0803Z, as a published input and a named hypothesis of the
-conditional HelfgottMajor entry; its split tree under SPLIT_book_zero_count is no prover unit.
-The range T at least 1 is the range y at least 1 of Lemma 16.9.
-Numerics for q equal to 1 and 5 are in the HelfgottMajor progress note of U-1623.
--/
-theorem book_zero_count (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) {T : ℝ} (hT : 1 ≤ T) :
-    |bookCount χ T - bookMain q T| ≤ bookError q T := by
-  sorry
-
 /-! ### Conjugate symmetry. Proved, no input. -/
 
 lemma conj_chi (χ : DirichletCharacter ℂ q) (a : ZMod q) : conj (χ a) = χ⁻¹ a := by
@@ -294,71 +278,6 @@ lemma sum_eq_of_strip_eq (χ : DirichletCharacter ℂ q) {s t : ℝ}
   ext ρ
   simp [h]
 
-/-- The two sided closed count. Weight one at every zero, including height T.
-CONDITIONAL ON `book_zero_count`, applied to chi and its inverse just above height T. -/
-theorem zero_count_two_sided (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) {T : ℝ}
-    (hT : 1 ≤ T) :
-    |(∑ ρ ∈ (stripZeros_finite χ T).toFinset, (mult χ ρ : ℝ)) - 2 * bookMain q T| ≤
-      2 * bookError q T := by
-  have hχi : χ⁻¹.IsPrimitive := by
-    simpa only [DirichletCharacter.IsPrimitive, DirichletCharacter.conductor_inv] using hχ
-  have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne q
-  obtain ⟨ε, hε, hgap⟩ := exists_gap χ T
-  set N := ∑ ρ ∈ (stripZeros_finite χ T).toFinset, (mult χ ρ : ℝ) with hN
-  have hev : ∀ᶠ t in 𝓝[>] T, |N - 2 * bookMain q t| ≤ 2 * bookError q t := by
-    have hmem : Ioo T (T + ε) ∈ 𝓝[>] T := Ioo_mem_nhdsGT (by linarith)
-    filter_upwards [hmem] with t ht
-    have ht1 : 1 ≤ t := hT.trans ht.1.le
-    have he := hgap t ht.1 ht.2
-    have hnot : ∀ ρ ∈ stripZeros χ t, |ρ.im| ≠ t := by
-      intro ρ hρ h
-      rw [he] at hρ
-      have := hρ.2.2.2
-      linarith [ht.1]
-    have hs := two_sided_split χ (by linarith) hnot
-    have hNt : N = bookCount χ t + bookCount χ⁻¹ t := by
-      rw [hN, ← sum_eq_of_strip_eq χ he, hs]
-    have h1 := abs_le.mp (book_zero_count χ hχ ht1)
-    have h2 := abs_le.mp (book_zero_count χ⁻¹ hχi ht1)
-    rw [hNt, abs_le]
-    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
-  have hcont1 : ContinuousAt (fun t ↦ bookMain q t) T := by
-    unfold bookMain
-    have hne : (q : ℝ) * T / (2 * Real.pi * Real.exp 1) ≠ 0 :=
-      div_ne_zero (mul_ne_zero hq0 (by linarith)) (by positivity)
-    exact ContinuousAt.mul (by fun_prop) (ContinuousAt.log (by fun_prop) hne)
-  have hcont2 : ContinuousAt (fun t ↦ bookError q t) T := by
-    unfold bookError
-    have hne : (q : ℝ) * T ≠ 0 := mul_ne_zero hq0 (by linarith)
-    exact ContinuousAt.add (ContinuousAt.mul (by fun_prop) (ContinuousAt.log (by fun_prop) hne))
-      (by fun_prop)
-  have hL : Tendsto (fun t ↦ |N - 2 * bookMain q t|) (𝓝[>] T) (𝓝 |N - 2 * bookMain q T|) :=
-    ((continuousAt_const.sub (continuousAt_const.mul hcont1)).abs).tendsto.mono_left
-      nhdsWithin_le_nhds
-  have hR : Tendsto (fun t ↦ 2 * bookError q t) (𝓝[>] T) (𝓝 (2 * bookError q T)) :=
-    (continuousAt_const.mul hcont2).tendsto.mono_left nhdsWithin_le_nhds
-  exact le_of_tendsto_of_tendsto hL hR hev
-
-/-- arXiv 1305.2897v4 pages 37 and 38, displays 4.25 and 4.26, with T over pi main term.
-The count is two sided, so q equal to 1 and T equal to 100 gives 58 against 56.25.
-CONDITIONAL ON `book_zero_count`. -/
-theorem arxiv_zero_count (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) {T : ℝ}
-    (hT : 1 ≤ T) :
-    |(∑ ρ ∈ (stripZeros_finite χ T).toFinset, (mult χ ρ : ℝ)) -
-      T / Real.pi * Real.log ((q : ℝ) * T / (2 * Real.pi * Real.exp 1))| ≤
-        0.5 * Real.log ((q : ℝ) * T) + 17.7 := by
-  have h := zero_count_two_sided χ hχ hT
-  have hq : (1 : ℝ) ≤ q := by exact_mod_cast NeZero.pos q
-  have hl : 0 ≤ Real.log ((q : ℝ) * T) := Real.log_nonneg (by nlinarith)
-  have he : 2 * bookMain q T =
-      T / Real.pi * Real.log ((q : ℝ) * T / (2 * Real.pi * Real.exp 1)) := by
-    unfold bookMain
-    ring
-  rw [he] at h
-  refine h.trans ?_
-  unfold bookError
-  linarith
-
 /-! ### The subtype sums used by the older leaves. Proved from the leaf. -/
 
 /-- The index type of the sums over zeros in the sealed Helfgott files. -/
@@ -408,75 +327,6 @@ lemma log_two_pi_e_ge : (2.8294 : ℝ) ≤ Real.log (2 * Real.pi * Real.exp 1) :
 /-- The multiplicity below height 1, and zero above. -/
 noncomputable def lowTerm (χ : DirichletCharacter ℂ q) (z : ℂ) : ℝ :=
   if |z.im| ≤ 1 then (mult χ z : ℝ) else 0
-
-/-- Page 39 of the arXiv version, the N of 1 paragraph. CONDITIONAL ON `book_zero_count`.
-The indicator cuts the sum at height 1, so the height T of the index plays no part. -/
-theorem very_low_count (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) (T : ℝ) (hT : 1 ≤ T) :
-    (∑' ρ : ZeroIdx χ T, Set.indicator {ρ : ZeroIdx χ T | |ρ.val.im| ≤ 1}
-        (fun ρ => (mult χ ρ.val : ℝ)) ρ) ≤ 0.819 * Real.log q + 16.8 := by
-  have hpt : ∀ ρ : ZeroIdx χ T, Set.indicator {ρ : ZeroIdx χ T | |ρ.val.im| ≤ 1}
-      (fun ρ => (mult χ ρ.val : ℝ)) ρ = lowTerm χ ρ.val := by
-    intro ρ
-    by_cases h : |ρ.val.im| ≤ 1 <;> simp [Set.indicator, lowTerm, h]
-  have hsub : (stripZeros_finite χ 1).toFinset ⊆ (stripZeros_finite χ T).toFinset := by
-    intro ρ hρ
-    have hρ' := (stripZeros_finite χ 1).mem_toFinset.mp hρ
-    exact (stripZeros_finite χ T).mem_toFinset.mpr
-      ⟨hρ'.1, hρ'.2.1, hρ'.2.2.1, hρ'.2.2.2.trans hT⟩
-  have hzero : ∀ ρ ∈ (stripZeros_finite χ T).toFinset,
-      ρ ∉ (stripZeros_finite χ 1).toFinset → lowTerm χ ρ = 0 := by
-    intro ρ hT' hn
-    have hρ' := (stripZeros_finite χ T).mem_toFinset.mp hT'
-    have hh : ¬ |ρ.im| ≤ 1 := fun h => hn
-      ((stripZeros_finite χ 1).mem_toFinset.mpr ⟨hρ'.1, hρ'.2.1, hρ'.2.2.1, h⟩)
-    simp [lowTerm, hh]
-  have hsame : (∑ ρ ∈ (stripZeros_finite χ 1).toFinset, lowTerm χ ρ) =
-      ∑ ρ ∈ (stripZeros_finite χ 1).toFinset, (mult χ ρ : ℝ) := by
-    apply Finset.sum_congr rfl
-    intro ρ hρ
-    unfold lowTerm
-    rw [ite_eq_left ((stripZeros_finite χ 1).mem_toFinset.mp hρ).2.2.2]
-  have hreduce : (∑' ρ : ZeroIdx χ T, Set.indicator {ρ : ZeroIdx χ T | |ρ.val.im| ≤ 1}
-      (fun ρ => (mult χ ρ.val : ℝ)) ρ) =
-      ∑ ρ ∈ (stripZeros_finite χ 1).toFinset, (mult χ ρ : ℝ) :=
-    (tsum_congr hpt).trans ((tsum_zeroIdx χ T (lowTerm χ)).trans
-      ((Finset.sum_subset hsub hzero).symm.trans hsame))
-  rw [hreduce]
-  have h := (abs_le.mp (arxiv_zero_count χ hχ (le_refl (1 : ℝ)))).2
-  have hq : (1 : ℝ) ≤ q := by exact_mod_cast NeZero.pos q
-  have hq0 : (q : ℝ) ≠ 0 := (by linarith : (0 : ℝ) < q).ne'
-  have hlq : 0 ≤ Real.log q := Real.log_nonneg hq
-  simp only [mul_one] at h
-  rw [Real.log_div hq0 (by positivity)] at h
-  have hl := log_two_pi_e_ge
-  have hpi := Real.pi_gt_d4
-  have hpi2 := Real.pi_lt_d4
-  have hip : (1 : ℝ) / Real.pi ≤ 0.319 := by
-    rw [div_le_iff₀ Real.pi_pos]; nlinarith
-  have hip2 : (0.3183 : ℝ) ≤ 1 / Real.pi := by
-    rw [le_div_iff₀ Real.pi_pos]; nlinarith
-  have hA : 1 / Real.pi * Real.log q ≤ 0.319 * Real.log q :=
-    mul_le_mul_of_nonneg_right hip hlq
-  have hB : 0.3183 * (2.8294 : ℝ) ≤ 1 / Real.pi * Real.log (2 * Real.pi * Real.exp 1) :=
-    mul_le_mul hip2 hl (by norm_num) (by positivity)
-  have hexp : 1 / Real.pi * (Real.log q - Real.log (2 * Real.pi * Real.exp 1)) =
-      1 / Real.pi * Real.log q - 1 / Real.pi * Real.log (2 * Real.pi * Real.exp 1) := by ring
-  rw [hexp] at h
-  have hnum : (0.9 : ℝ) ≤ 0.3183 * 2.8294 := by norm_num
-  linarith
-
-/-- Page 38 of the arXiv version, the upper side of display 4.26 as a sum over the index type.
-CONDITIONAL ON `book_zero_count`. -/
-theorem strip_count (χ : DirichletCharacter ℂ q) (hχ : χ.IsPrimitive) (T : ℝ) (hT : 1 ≤ T) :
-    (∑' ρ : ZeroIdx χ T, (mult χ ρ.val : ℝ)) ≤
-      T / Real.pi * Real.log ((q : ℝ) * T / (2 * Real.pi * Real.exp 1)) +
-        0.5 * Real.log ((q : ℝ) * T) + 17.7 := by
-  have e : (∑' ρ : ZeroIdx χ T, (mult χ ρ.val : ℝ)) =
-      ∑ ρ ∈ (stripZeros_finite χ T).toFinset, (mult χ ρ : ℝ) :=
-    tsum_zeroIdx χ T (fun z => (mult χ z : ℝ))
-  rw [e]
-  have h := (abs_le.mp (arxiv_zero_count χ hχ hT)).2
-  linarith
 
 /-- Instance of the hypotheses. The modulus 1 character is primitive and height 1 is allowed. -/
 example : (1 : DirichletCharacter ℂ 1).IsPrimitive ∧ (1 : ℝ) ≤ 1 :=

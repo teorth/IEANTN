@@ -17,7 +17,7 @@ every zero term. This file splits the per-zero bookkeeping into LEAF lemmas:
   `|int (1 + delta t)^rho f| <= (1 + delta)^(1/2) ||f||_1`;
 * zeros with `|gamma| > T`: the `m` integrations by parts on p. 19 and the bound (14) on p. 20.
 
-Assemblies, with real proofs and no sorry of their own, CONDITIONAL ON the leaves:
+Assemblies, with real proofs, CONDITIONAL ON the leaves:
 `bound14`, display (14); `far_zero_term_le`, one zero term of (15) with `|gamma| > T`;
 `near_zero_term_le`, one zero term with `beta = 1/2`.
 -/

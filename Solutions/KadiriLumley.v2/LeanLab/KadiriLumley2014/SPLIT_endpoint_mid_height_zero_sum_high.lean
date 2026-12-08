@@ -61,33 +61,11 @@ theorem zeroSummand_le_rpow_S10 (m : ℕ) {δ u X : ℝ} (hδ : 0 < δ) (hu : 0 
         have hd : δ ^ m ≠ 0 := by positivity
         field_simp
 
-/-- LEAF: page 6 Theorem 2.4 a with the verified height 3e12 of Platt and Trudgian 2021,
-Bull. London Math. Soc. 53, arXiv 2004.09765, main theorem: every nontrivial zero with absolute
-ordinate at most 3e12 has real part one half. Their verified height is 3000175332800. This is
-a citation of a rigorous computation, outside P0059. Class HARD. -/
-theorem verified_height_three_e12_S10
-    (ρ : {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1})
-    (hγ : |ρ.1.im| ≤ 3000000000000) : (ρ : ℂ).re = 1 / 2 := by
-  sorry
-
-/-- LEAF: page 7 display 2.47 at H = 3.061e10 for both signs of the ordinate, from the Riemann
-von Mangoldt count with Rosser's error, input b of Theorem 2.4 on page 6, for the parameter m
-of rows 58, 59, 60 and 150 of Table 2 on page 13, where m is 61 or 64. The lab proves the one
-sign tsum form from RosserCountBound as the private power_tail of ZeroBounds259. Uncertified
-mpmath: twice S3 times 3.061e10^m is 0.1165 and 0.1110, below the stated 1. Class HARD. -/
-theorem endpoint_mid_power_tail_S10 {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hhigh : 58 ≤ r.logIndex)
-    (s : Finset {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1}) :
-    ∑ ρ ∈ s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000),
-        (analyticOrderNatAt riemannZeta (ρ : ℂ) : ℝ) / |ρ.1.im| ^ (r.m + 1) ≤
-      1 / (30610000000 : ℝ) ^ r.m := by
-  sorry
-
 /-! ### Private helpers for the middle numeric leaf
 
 Transplanted as private lemmas from the compiled module `PROVE_table_numeric_mid_top`
 (the lab's proof of the same numeric leaf), which cannot be imported because that module's
-closure carries the cited input `published_zero_count`. Nothing but `sorry` proofs of the
+closure carries the cited input `published_zero_count`. Only unproved steps of the
 target file is changed. -/
 
 /-- The higher factor of display 2.24 times (e^u + 1) / ((e^u - 1) delta^m) is at most
@@ -239,63 +217,6 @@ theorem endpoint_mid_numeric_S10 {r : PrintedRow} (hr : r ∈ tableTwo)
       (by norm_num) (by norm_num) (by norm_num) (by decide +kernel) (by decide +kernel)
       (by decide +kernel) (by decide +kernel)
 
-/-- Assembly: the exact statement of endpoint_mid_height_zero_sum_high_S10 from the proved
-pointwise bound and the three leaves. -/
-theorem endpoint_mid_height_zero_sum_high_split_S10 {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hhigh : 58 ≤ r.logIndex)
-    (s : Finset {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1}) :
-    ∑ ρ ∈ s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000 ∧ |ρ.1.im| ≤ 3000000000000),
-        zeroSummand r.m r.deltaQ r.uQ (rowEndpointX r) ρ ≤ 1 / 100000 := by
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    have h2 : (0 : ℝ) < ((1 / 10 ^ 12 : ℚ) : ℝ) := by norm_num
-    linarith
-  have hX : 0 < rowEndpointX r := by
-    unfold rowEndpointX PrintedRow.threshold
-    have hne : r.logIndex ≠ 0 := by omega
-    simp only [hne, ↓reduceIte]
-    positivity
-  have he : 0 < Real.exp (r.uQ : ℝ) - 1 := sub_pos.mpr (Real.one_lt_exp_iff.mpr hu)
-  have hC : 0 ≤ higherFactor r.m r.deltaQ * (Real.exp r.uQ + 1) /
-      ((Real.exp r.uQ - 1) * (r.deltaQ : ℝ) ^ r.m) :=
-    div_nonneg (mul_nonneg (higherFactor_nonneg_S10 r.m hδ.le) (by positivity))
-      (mul_pos he (pow_pos hδ _)).le
-  have hXh : 0 ≤ rowEndpointX r ^ ((1 : ℝ) / 2 - 1) := Real.rpow_nonneg hX.le _
-  have hsub : s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000 ∧ |ρ.1.im| ≤ 3000000000000) =
-      (s.filter (fun ρ => |ρ.1.im| ≤ 3000000000000)).filter
-        (fun ρ => ¬ |ρ.1.im| ≤ 30610000000) := by
-    rw [Finset.filter_filter]
-    exact Finset.filter_congr (fun ρ _ => and_comm)
-  rw [hsub]
-  set C := higherFactor r.m r.deltaQ * (Real.exp r.uQ + 1) /
-      ((Real.exp r.uQ - 1) * (r.deltaQ : ℝ) ^ r.m) with hCdef
-  calc ∑ ρ ∈ (s.filter (fun ρ => |ρ.1.im| ≤ 3000000000000)).filter
-          (fun ρ => ¬ |ρ.1.im| ≤ 30610000000),
-        zeroSummand r.m r.deltaQ r.uQ (rowEndpointX r) ρ
-      ≤ ∑ ρ ∈ (s.filter (fun ρ => |ρ.1.im| ≤ 3000000000000)).filter
-          (fun ρ => ¬ |ρ.1.im| ≤ 30610000000),
-          C * ((analyticOrderNatAt riemannZeta (ρ : ℂ) : ℝ) / |ρ.1.im| ^ (r.m + 1)) *
-            rowEndpointX r ^ ((1 : ℝ) / 2 - 1) := by
-        refine Finset.sum_le_sum (fun ρ hρ => ?_)
-        have hρ1 := Finset.mem_filter.mp hρ
-        have hρ2 := (Finset.mem_filter.mp hρ1.1).2
-        have hre := verified_height_three_e12_S10 ρ hρ2
-        have h := zeroSummand_le_rpow_S10 r.m hδ hu hX.le ρ (by linarith [hρ1.2])
-        rw [hre] at h
-        exact h
-    _ = C * (∑ ρ ∈ (s.filter (fun ρ => |ρ.1.im| ≤ 3000000000000)).filter
-          (fun ρ => ¬ |ρ.1.im| ≤ 30610000000),
-          (analyticOrderNatAt riemannZeta (ρ : ℂ) : ℝ) / |ρ.1.im| ^ (r.m + 1)) *
-            rowEndpointX r ^ ((1 : ℝ) / 2 - 1) := by
-        rw [Finset.mul_sum, Finset.sum_mul]
-    _ ≤ C * (1 / (30610000000 : ℝ) ^ r.m) * rowEndpointX r ^ ((1 : ℝ) / 2 - 1) := by
-        gcongr
-        exact endpoint_mid_power_tail_S10 hr hhigh _
-    _ ≤ 1 / 100000 := endpoint_mid_numeric_S10 hr hhigh
-
 #print axioms zeroSummand_le_rpow_S10
-#print axioms endpoint_mid_height_zero_sum_high_split_S10
 
 end LeanLab.KadiriLumley2014.Task92

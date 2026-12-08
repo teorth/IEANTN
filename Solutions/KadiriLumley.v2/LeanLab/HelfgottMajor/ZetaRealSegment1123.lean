@@ -236,54 +236,6 @@ theorem zeta_ne_zero_of_real {σ : ℝ} (h0 : 0 < σ) (h1 : σ < 1) : riemannZet
   have h0' := ofReal_eq_zero.mp hval
   linarith
 
-/-- LEAF: book Part I, section 3.7.3.3, page 86, the first non-trivial zero of zeta has
-imaginary part 14.13472..., cited to Gra03 and Edw74 section 6.1, on the OPEN quarter
-1/2 at most Re s below 1 and Im s above 0. With `zeta_ne_zero_of_real` and the two symmetries
-of `ZetaFirstZero1123` it gives the whole leaf `BookZeroSplit1122.zeta_first_zero`.
-Stated with the weaker constant 14.13. Class MEDIUM: a finite certified computation of zeta
-on a rectangle of height 14.13. -/
-theorem zeta_first_zero_open_quadrant {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 ≤ ρ.re)
-    (h1 : ρ.re < 1) (him : 0 < ρ.im) : (14.13 : ℝ) < ρ.im := by
-  sorry
 
-/-- The quarter LEAF of `ZetaFirstZero1123`, PROVED from the open quarter LEAF and the real
-segment `zeta_ne_zero_of_real`. CONDITIONAL ON `zeta_first_zero_open_quadrant`. -/
-theorem zeta_first_zero_quadrant_split {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 1 / 2 ≤ ρ.re)
-    (h1 : ρ.re < 1) (him : 0 ≤ ρ.im) : (14.13 : ℝ) < ρ.im := by
-  rcases eq_or_lt_of_le him with h | h
-  · exfalso
-    have hρ : ρ = (ρ.re : ℂ) := by
-      apply Complex.ext <;> simp [← h]
-    rw [hρ] at hz
-    exact zeta_ne_zero_of_real (by linarith) h1 hz
-  · exact zeta_first_zero_open_quadrant hz h0 h1 h
-
-example : type_of% @zeta_first_zero_quadrant_split =
-    type_of% @ZetaFirstZero1123.zeta_first_zero_quadrant := rfl
-
-/-- Exactly the statement of `BookZeroSplit1122.zeta_first_zero`, PROVED from
-`zeta_first_zero_open_quadrant` by the real segment and the proved symmetries
-`ZetaFirstZero1123.zeta_zero_conj` and `ZetaFirstZero1123.zeta_zero_one_sub`.
-CONDITIONAL ON `zeta_first_zero_open_quadrant` alone. -/
-theorem zeta_first_zero_honest {ρ : ℂ} (hz : riemannZeta ρ = 0) (h0 : 0 < ρ.re)
-    (h1 : ρ.re < 1) : (14.13 : ℝ) < |ρ.im| := by
-  have right : ∀ {w : ℂ}, riemannZeta w = 0 → 1 / 2 ≤ w.re → w.re < 1 → (14.13 : ℝ) < |w.im| := by
-    intro w hw hw0 hw1
-    rcases le_or_gt 0 w.im with h | h
-    · rw [abs_of_nonneg h]
-      exact zeta_first_zero_quadrant_split hw hw0 hw1 h
-    · have hc := zeta_first_zero_quadrant_split (ZetaFirstZero1123.zeta_zero_conj hw)
-        (by rwa [conj_re]) (by rwa [conj_re]) (by rw [conj_im]; linarith)
-      rw [conj_im] at hc
-      rw [abs_of_neg h]
-      exact hc
-  rcases le_or_gt (1 / 2) ρ.re with h | h
-  · exact right hz h h1
-  · have hr := right (ZetaFirstZero1123.zeta_zero_one_sub hz h0 h1)
-      (by rw [sub_re, one_re]; linarith) (by rw [sub_re, one_re]; linarith)
-    rw [sub_im, one_im, zero_sub, abs_neg] at hr
-    exact hr
-
-example : type_of% @zeta_first_zero_honest = type_of% @BookZeroSplit1122.zeta_first_zero := rfl
 
 end LeanLab.HelfgottMajor.ZetaRealSegment1123

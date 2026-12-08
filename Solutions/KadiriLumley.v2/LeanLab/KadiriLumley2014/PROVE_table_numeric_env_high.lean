@@ -306,62 +306,11 @@ theorem endpoint_budget_numeric_env_high_S10_proved {r : PrintedRow} (hr : r ∈
       (by decide +kernel) (by decide +kernel)
       (by simp [highRowEnvelopeBudgetS10]; norm_num) (by decide +kernel)
 
-/-- Assembly: the exact statement of table_endpoint_budget_high, now resting only on the HARD
-envelope leaf endpoint_low_height_envelope_high_S10 and the leaves of steps tablehighb and
-tablehighc, with the proof of step tablehighd repeated and its numeric leaf replaced by the
-proved form above. CONDITIONAL ON those leaves. -/
-theorem table_endpoint_budget_high_numeric_closed_S10e {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hhigh : 58 ≤ r.logIndex) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  have hL0 : 0 ≤ highRowEnvelopeBudgetS10 r.logIndex := by
-    simpa using endpoint_low_height_envelope_high_S10 hr hhigh ∅
-  have hZ : zeroError r.m r.deltaQ r.uQ (rowEndpointX r) ≤
-      highRowEnvelopeBudgetS10 r.logIndex + 1 / 100000 + 1 / 100000 := by
-    unfold zeroError
-    refine tsum_le_of_sum_le' (by linarith) (fun s => ?_)
-    rw [← Finset.sum_filter_add_sum_filter_not s (fun ρ => |ρ.1.im| ≤ 30610000000)]
-    rw [← Finset.sum_filter_add_sum_filter_not (s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000))
-      (fun ρ => |ρ.1.im| ≤ 3000000000000)]
-    rw [Finset.filter_filter]
-    have h1 := endpoint_low_height_envelope_high_S10 hr hhigh s
-    have h2 := endpoint_mid_height_zero_sum_high_split_S10 hr hhigh s
-    have h3 := endpoint_top_height_zero_tail_high_split_S10 hr hhigh
-      (s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000))
-    linarith
-  have hs := table_small_steps r hr
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    have h2 : (0 : ℝ) < ((1 / 10 ^ 12 : ℚ) : ℝ) := by norm_num
-    linarith
-  have hX : 0 < rowEndpointX r := by
-    unfold rowEndpointX
-    have := Real.exp_pos (r.uQ : ℝ)
-    have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-    have hth : 0 < r.threshold := by
-      unfold PrintedRow.threshold
-      split_ifs
-      · norm_num [evenBase]
-      · exact Real.exp_pos _
-    positivity
-  have hE : 0 < Real.exp (r.uQ : ℝ) - 1 := by
-    have := Real.add_one_lt_exp hu.ne'
-    linarith
-  have hP : 0 < (Real.exp r.uQ - 1) * rowEndpointX r := mul_pos hE hX
-  refine (endpoint_budget_numeric_env_high_S10_proved hr hhigh).trans_le ?_
-  apply mul_le_mul_of_nonneg_left _ hP.le
-  linarith
-
-
 #print axioms weight_integral_zero_to_S10e
 #print axioms tail_ratio_le_of_rat_S10e
 #print axioms budget_generic_S10e
 #print axioms budget_from_facts_S10e
 #print axioms numeric_of_row_S10e
 #print axioms endpoint_budget_numeric_env_high_S10_proved
-#print axioms table_endpoint_budget_high_numeric_closed_S10e
 
 end LeanLab.KadiriLumley2014.Task92

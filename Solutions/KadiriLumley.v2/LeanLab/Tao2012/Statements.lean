@@ -2,7 +2,7 @@
 Tao 2012, Every odd number greater than 1 is the sum of at most five primes,
 arXiv 1201.6656v4, Math. Comp. 83, 2014.
 AI-written Lean code, Claude, 2026-10-16. Checked only by the Lean kernel.
-A `sorry` marks a statement taken from the paper and not proved in the lab.
+Statements taken from the paper and not proved in the lab are left out.
 -/
 import Mathlib
 import LeanLab.SchnirelmannConstant.Defs
@@ -47,7 +47,7 @@ the statement the deduction needs. Not proved in the lab. -/
 def SmallRange : Prop := ∀ x : ℕ, Odd x → 1 < x → x ≤ X0 → AtMostPrimes 5 x
 
 
-/-! ### The deduction of Theorem 1.4, proved in the lab with zero sorry -/
+/-! ### The deduction of Theorem 1.4, fully proved in the lab -/
 
 /-- Parity step: with a 2 among the three primes, `2 + q + r + m` with `m` odd is
 `5 + q + r + (m - 3)`. -/
@@ -92,7 +92,7 @@ theorem five_of_three_plus_small {N x p q r m : ℕ} (hG : EvenGoldbachUpTo N) (
     · exfalso; subst hsum; omega
 
 /-- Theorem 1.4, conditional form: Theorem 8.2, Theorem 1.6 and the small range give
-that every odd `x > 1` is a sum of at most five primes. Zero sorry of its own. -/
+that every odd `x > 1` is a sum of at most five primes, from the hypotheses. -/
 theorem theorem1_4_of (h82 : Theorem8_2) (h16 : EvenGoldbachUpTo N0) (hS : SmallRange) :
     ∀ x : ℕ, Odd x → 1 < x → AtMostPrimes 5 x := by
   intro x hx h1

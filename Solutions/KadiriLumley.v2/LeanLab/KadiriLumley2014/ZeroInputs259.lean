@@ -55,25 +55,4 @@ def RosserCountBound : Prop :=
 def DensityBound (σ c1 c2 c3 : ℝ) : Prop :=
   ∀ T : ℝ, 30610000000 ≤ T → densityCount σ T ≤ c1 * T + c2 * Real.log T + c3
 
-/-- LEAF. Page 11 Theorem 3.2 part a. Cited Platt 2011 finite-height RH verification. -/
-theorem published_verified_height : VerifiedHeight 30610000000 := by
-  sorry
-
-/-- LEAF. Page 11 Theorem 3.2 part b. Cited computation using Odlyzko's zero list. -/
-theorem published_low_zero_data : LowZeroData 1132491 2001052 11.637732363 := by
-  sorry
-
-/-- LEAF. Page 11 Theorem 3.2 part c. Cited Kadiri 2005 Theorem 1.1. -/
-theorem published_zero_free_region : ZeroFreeRegion 5.69693 := by
-  sorry
-
-/-- LEAF. Page 11 Theorem 3.2 part d. Cited Rosser 1941 Theorem 19. -/
-theorem published_zero_count : RosserCountBound := by
-  sorry
-
-/-- LEAF. Page 11 Theorem 3.2 part e and Table 1. Cited Kadiri 2013. -/
-theorem published_zero_density {r : ℕ × ℚ × ℚ × ℚ} (hr : r ∈ densityTable) :
-    DensityBound ((r.1 : ℝ) / 100) r.2.1 r.2.2.1 r.2.2.2 := by
-  sorry
-
 end LeanLab.KadiriLumley2014.Task259

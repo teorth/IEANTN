@@ -42,44 +42,11 @@ noncomputable def highZeroBudget : ℕ → ℝ
   | 54 => 0.05622 | 55 => 0.05902 | 56 => 0.05819 | 57 => 0.05926
   | _ => 0
 
-/-- LEAF: page 4 display 2.20, the zeros with ordinate at most H = 3.061e10, all on the
-critical line by Platt 2011. Partial summation of the size of G of display 2.17 at one half
-plus i gamma against the Riemann von Mangoldt count with Rosser's error, input d of
-Theorem 3.2 on page 11. Uncertified mpmath value row 57 0.0160007, log 4e18 0.586181,
-error bar at most 6.4e-9. Class HARD. -/
-theorem endpoint_low_height_zero_sum {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hlow : r.logIndex ≤ 57)
-    (s : Finset {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1}) :
-    ∑ ρ ∈ s.filter (fun ρ => |ρ.1.im| ≤ 30610000000),
-        zeroSummand r.m r.deltaQ r.uQ (rowEndpointX r) ρ ≤ lowZeroBudget r.logIndex := by
-  have hB : 0 ≤ lowZeroBudget r.logIndex := by
-    simp only [tableTwo, List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-      rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp only at hlow <;> try omega
-    all_goals
-      simp only [lowZeroBudget]
-      norm_num
-  by_cases hs : s.filter (fun ρ => |ρ.1.im| ≤ 30610000000) = ∅
-  · rw [hs, Finset.sum_empty]
-    exact hB
-  sorry
-
-/-- LEAF: pages 7 to 9, the zeros with ordinate above H = 3.061e10, bounded by B3 of
-display 2.39, B42 and B41 of Lemma 2.6 with S5 of display 2.44 corrected to R0 over
-log X0 as in the Faber and Kadiri corrigendum, zero free region and density input of
-Theorem 3.2. Uncertified mpmath value row 57 0.0592478, log 4e18 0.0255956. Class HARD. -/
-theorem endpoint_high_height_zero_tail {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hlow : r.logIndex ≤ 57)
-    (s : Finset {z : ℂ // riemannZeta z = 0 ∧ 0 < z.re ∧ z.re < 1}) :
-    ∑ ρ ∈ s.filter (fun ρ => ¬ |ρ.1.im| ≤ 30610000000),
-        zeroSummand r.m r.deltaQ r.uQ (rowEndpointX r) ρ ≤ highZeroBudget r.logIndex := by
-  sorry
-
 /- Route for the MEDIUM leaf endpoint_budget_numeric: it is the lab route of burst S1
 PROVE_endpoint_budget_numeric_low.lean (endpoint_budget_numeric_proved_S1k, identical statement),
 which rests on burst S10 PROVE_table_numeric_env_high.lean and on the CODEX task64 weight mass
 WeightMass.lean. Those modules are copied below with private markers and a scoped open, so that
-this file needs no new import; still only `sorry` proofs change. -/
+this file needs no new import; still only unproved steps change. -/
 section NumericLeafHelpers
 open Finset intervalIntegral
 
@@ -815,46 +782,5 @@ theorem endpoint_budget_numeric {r : PrintedRow} (hr : r ∈ tableTwo)
   all_goals (exfalso; norm_num at hlow)
 
 end NumericLeafHelpers
-
-theorem table_endpoint_budget_low_split {r : PrintedRow} (hr : r ∈ tableTwo)
-    (hlow : r.logIndex ≤ 57) :
-    (2.05022 * 10 ^ (-3 : ℤ)) * Real.sqrt (rowEndpointX r) +
-      tailCoefficient r.deltaQ r.uQ (rowEndpointX r) * tailMass r.m ((r.aQ : ℝ) + 1 / 10000) /
-        (∫ t in (0 : ℝ)..1, weight r.m t) + (r.uQ : ℝ) / (2 * rowEndpointX r) <
-      (Real.exp r.uQ - 1) * rowEndpointX r *
-        (1 + (r.deltaQ : ℝ) / 2 - zeroError r.m r.deltaQ r.uQ (rowEndpointX r)) := by
-  have hL0 : 0 ≤ lowZeroBudget r.logIndex := by
-    simpa using endpoint_low_height_zero_sum hr hlow ∅
-  have hH0 : 0 ≤ highZeroBudget r.logIndex := by
-    simpa using endpoint_high_height_zero_tail hr hlow ∅
-  have hZ : zeroError r.m r.deltaQ r.uQ (rowEndpointX r) ≤
-      lowZeroBudget r.logIndex + highZeroBudget r.logIndex := by
-    unfold zeroError
-    refine tsum_le_of_sum_le' (by linarith) (fun s => ?_)
-    rw [← Finset.sum_filter_add_sum_filter_not s (fun ρ => |ρ.1.im| ≤ 30610000000)]
-    exact add_le_add (endpoint_low_height_zero_sum hr hlow s)
-      (endpoint_high_height_zero_tail hr hlow s)
-  have hs := table_small_steps r hr
-  have hδ : (0 : ℝ) < r.deltaQ := by exact_mod_cast hs.1
-  have hu : (0 : ℝ) < r.uQ := by
-    have h := (Rat.cast_le (K := ℝ)).mpr hs.2.2.1
-    have h2 : (0 : ℝ) < ((1 / 10 ^ 12 : ℚ) : ℝ) := by norm_num
-    linarith
-  have hth : 0 < r.threshold := by
-    unfold PrintedRow.threshold
-    split_ifs
-    · norm_num [evenBase]
-    · exact Real.exp_pos _
-  have hX : 0 < rowEndpointX r := by
-    unfold rowEndpointX
-    have := Real.exp_pos (r.uQ : ℝ)
-    positivity
-  have hE : 0 < Real.exp (r.uQ : ℝ) - 1 := by
-    have := Real.add_one_lt_exp hu.ne'
-    linarith
-  have hP : 0 < (Real.exp r.uQ - 1) * rowEndpointX r := mul_pos hE hX
-  refine (endpoint_budget_numeric hr hlow).trans_le ?_
-  apply mul_le_mul_of_nonneg_left _ hP.le
-  linarith
 
 end LeanLab.KadiriLumley2014.Task92

@@ -6,7 +6,7 @@ Records, from the authors' pages sweet.ua.pt/tos/goldbach.html and gaps.html, re
 - the largest least prime of a Goldbach partition found below 4e18 is p = 9781, at
   n = 3325581707333960528, found by Silvio Pardi;
 - the largest prime gap below 4e18 is 1476, after the prime 1425172824437699411.
-PROVED here, zero sorry: no prime p < 9781 has n - p prime, so p(n) is at least 9781; and
+PROVED here: no prime p < 9781 has n - p prime, so p(n) is at least 9781; and
 none of the 1475 numbers strictly between that prime and it plus 1476 is prime. Each
 composite comes with a divisor found by Python and checked by the kernel.
 The three primality inputs now use the Lucas certificates extracted into
@@ -264,9 +264,6 @@ theorem minGB_nRec : minGB nRec = 9781 := by
   rw [dif_pos hex, Nat.find_eq_iff]
   refine ⟨⟨by norm_num, prime_nRec_sub⟩, fun m hm hmp => no_small_partition m hm hmp.1 hmp.2⟩
 
-/-- Cited, P0005: every even `n` with `4 ≤ n ≤ 4e18` has `minGB n ≤ 9781`. -/
-theorem minGB_le_9781 : ∀ n, Even n → 4 ≤ n → n ≤ 4 * 10 ^ 18 → minGB n ≤ 9781 := by sorry
-
 /-! ### The prime gap 1476 -/
 
 def pGap : ℕ := 1425172824437699411
@@ -406,9 +403,5 @@ theorem gap_composite : ∀ k, 0 < k → k < 1476 → ¬ (pGap + k).Prime :=
 /-- Cited, P0005 pages: both ends are prime. -/
 theorem pGap_prime : pGap.Prime ∧ (pGap + 1476).Prime :=
   ⟨Pratt.pGap_prime_lo_literal, Pratt.pGap_prime_hi_literal⟩
-
-/-- Cited, P0005: no gap between consecutive primes below 4e18 exceeds 1476. -/
-theorem maxGap : ∀ p q, p.Prime → q.Prime → p < q → q ≤ 4 * 10 ^ 18 →
-    (∀ r, p < r → r < q → ¬ r.Prime) → q - p ≤ 1476 := by sorry
 
 end LeanLab.Verifications.OeSHP

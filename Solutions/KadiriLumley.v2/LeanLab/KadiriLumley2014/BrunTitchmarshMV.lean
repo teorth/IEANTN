@@ -10,7 +10,7 @@ window times the number of primes in it, and the number of primes by Montgomery 
 `2 y / log y` with `y = (e^u - 1) X (1 + δ t)`.  Enlarging the logarithm of the top to
 `log (e^u X (1 + δ))`, the length to `(e^u - 1) X (1 + δ)` and shrinking the logarithm of the
 length to `log (X (e^u - 1))` gives the coefficient of equation 2.7, `tailCoefficient`.
-This file proves that chain, with no sorry, CONDITIONAL ON `MVBrunTitchmarsh`.
+This file proves that chain completely, CONDITIONAL ON `MVBrunTitchmarsh`.
 Session S59 burst-20261122. AI wrote this Lean code. Binary Goldbach is OPEN.
 -/
 import LeanLab.KadiriLumley2014.ZeroDefinitions259

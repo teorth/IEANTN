@@ -22,9 +22,6 @@ namespace LeanLab.KadiriLumley2014.CostaSplit
 open Real Chebyshev
 open LeanLab.KadiriLumley2014.Task64 (CostaEstimate)
 
-/-- LEAF: Dusart 2010, arXiv 1002.0442, Theorem 5.2, the row k = 2, eta_2 = 0.05, x_2 = 122568683: |theta x - x| < 0.05 x / log^2 x. Cited input; the same Theorem 5.2 whose row eta 0.01 the lab already cites as Common.DusartThm52k2. Class HARD, cited wall. -/
-theorem dusart_theta_k2_005 (t : ℝ) (ht : 122568683 ≤ t) : |Chebyshev.theta t - t| < 0.05 * t / Real.log t ^ 2 := by sorry
-
 /-- `23^12 ≤ e^38`. -/
 lemma exp38_ge : (23 : ℝ) ^ 12 ≤ Real.exp 38 := by
   have he : Real.exp 38 = Real.exp 1 ^ 38 := by
@@ -161,8 +158,5 @@ theorem costa_of_dusart
     rw [hs] at hth hsq ⊢
     rw [hz] at hpz hlz2 ⊢
     linarith
-
-/-- Costa Pereira Theorem 5, CONDITIONAL ON the single LEAF `dusart_theta_k2_005`. -/
-theorem costa_pereira_of_leaf : CostaEstimate := costa_of_dusart dusart_theta_k2_005
 
 end LeanLab.KadiriLumley2014.CostaSplit

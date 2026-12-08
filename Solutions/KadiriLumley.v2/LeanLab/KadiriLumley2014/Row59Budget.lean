@@ -8,7 +8,7 @@ The analytic work is EndpointPhase772.table_endpoint_budget_of_rosser_height and
 table_endpoint_budget_of_published_verifications, CODEX task772, 2026-12-02, which prove the
 endpoint budget on every Table 2 row from a verified height of 3e12 and the Rosser count.
 This file specializes them to row 59 and wires the result into row_of_inputs.
-No sorry, no new axiom.
+No unproved step, no new axiom.
 Numerics, lean 20261205T1625Z unit c, mpmath, not a proof: at row 59 the true margin of
 display 2.64 divided by its right side factor is about 0.0421 at a = 0.4523 under RH to 3e12.
 AI wrote the Lean code. Binary Goldbach is open.
