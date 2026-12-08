@@ -55,7 +55,7 @@ conclusions:
     progress:
       solution: Solutions/ZetaLogDerivValues.v1/
       state: in-progress
-      remaining_holes: 4
+      remaining_holes: 3
 
   - id: logDeriv_three_halves
     declaration: ZetaLogDerivValues.v1.logDeriv_three_halves
@@ -77,7 +77,7 @@ conclusions:
     progress:
       solution: Solutions/ZetaLogDerivValues.v1/
       state: in-progress
-      remaining_holes: 4
+      remaining_holes: 3
 
   - id: logDeriv_neg_one
     declaration: ZetaLogDerivValues.v1.logDeriv_neg_one
@@ -100,7 +100,7 @@ conclusions:
     progress:
       solution: Solutions/ZetaLogDerivValues.v1/
       state: in-progress
-      remaining_holes: 4
+      remaining_holes: 3
 
   - id: deriv_logDeriv_neg_one
     declaration: ZetaLogDerivValues.v1.deriv_logDeriv_neg_one
@@ -127,7 +127,7 @@ conclusions:
     progress:
       solution: Solutions/ZetaLogDerivValues.v1/
       state: in-progress
-      remaining_holes: 4
+      remaining_holes: 3
 
   - id: logDeriv_laurent_alternating
     declaration: ZetaLogDerivValues.v1.logDeriv_laurent_alternating
@@ -162,7 +162,7 @@ conclusions:
     progress:
       solution: Solutions/ZetaLogDerivValues.v1/
       state: in-progress
-      remaining_holes: 4
+      remaining_holes: 3
 
 sources:
   - title: "Optimal bounds for sums of non-negative arithmetic functions"

@@ -5,6 +5,7 @@ Authors: Bassem Abi-Farah
 -/
 import IEANTN.Nodes.ZetaLogDerivValues.v1.Conclusions
 import Two
+import ThreeHalves
 
 /-!
 # Solution: `ZetaLogDerivValues.v1`
@@ -22,8 +23,8 @@ under `progress`, and leave the justification alone -- an incomplete solution ju
 theorem ZetaLogDerivValues.v1.challenge_logDeriv_two : ZetaLogDerivValues.v1.logDeriv_two :=
   ZetaLogDerivValues.v1.Two.logDeriv_two
 
-theorem ZetaLogDerivValues.v1.challenge_logDeriv_three_halves : ZetaLogDerivValues.v1.logDeriv_three_halves := by
-  sorry
+theorem ZetaLogDerivValues.v1.challenge_logDeriv_three_halves : ZetaLogDerivValues.v1.logDeriv_three_halves :=
+  ZetaLogDerivValues.v1.ThreeHalves.logDeriv_three_halves
 
 theorem ZetaLogDerivValues.v1.challenge_logDeriv_neg_one : ZetaLogDerivValues.v1.logDeriv_neg_one := by
   sorry

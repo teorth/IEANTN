@@ -13,12 +13,14 @@ rev = "9c4bde501499fb50ec22d08d072cb47019f9dbe5"
 name = "IEANTN"
 path = "../.."
 
-# `logDeriv_two`: generated tables (`scripts/gen_logtable.py`, `scripts/gen_partial.py`) and the
-# hand-written analytic part (`Two.lean`).
+# `logDeriv_two` and `logDeriv_three_halves`: generated tables (`scripts/gen_logtable.py`,
+# `scripts/gen_partial.py`, `scripts/gen_partial_th.py`) and the hand-written analytic parts
+# (`Two.lean`, `ConvexTail.lean`, `ThreeHalves.lean`).
 [[lean_lib]]
-name = "ZetaTwo"
+name = "ZetaValues"
 roots = ["LogTableDefs", "LogTableP0", "LogTableP1", "LogTableP2", "LogTableP3", "LogTableP4",
-         "LogTableP5", "LogTableP6", "LogTableP7", "LogTable", "Partial", "Two"]
+         "LogTableP5", "LogTableP6", "LogTableP7", "LogTable", "Partial", "Two",
+         "ConvexTail", "PartialTH", "ThreeHalves"]
 
 [[lean_lib]]
 name = "Solution"
