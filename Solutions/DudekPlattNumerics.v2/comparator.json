@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.DudekPlattNumerics.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DudekPlattNumerics.v2.challenge_pi_lower_pnt",
+    "DudekPlattNumerics.v2.challenge_pi_upper_pnt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
