@@ -1,0 +1,77 @@
+# Node metadata for `MontgomeryVaughan1973.v1`.  See docs/NODES.md.
+#
+# A stub carrying the Brun-Titchmarsh inequality of Montgomery and Vaughan's Theorem 2 so that
+# KadiriLumley.v2 can draw an edge to it.
+version: "v0.4"
+
+node:
+  id: MontgomeryVaughan1973.v1
+  family: MontgomeryVaughan1973
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Montgomery and Vaughan 1973: the Brun-Titchmarsh inequality with constant 2"
+  description: >-
+    Theorem 2 of The large sieve: for real x > 0 and y > 1 there are fewer than 2y / log y primes
+    in (x, x + y].
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11N35"]
+
+conclusions:
+- id: theorem_2
+  declaration: MontgomeryVaughan1973.v1.theorem_2
+  challenge: MontgomeryVaughan1973.v1.challenge_theorem_2
+  imports: []
+  imports_status: none
+  justifications:
+  - id: montgomery-vaughan-paper
+    kind: literature
+    source: montgomery-vaughan-1973
+    locator: Theorem 2
+    note: >-
+      Asserted on the authority of the paper, which derives it from its large sieve inequality
+      with weights; it has no numerical or literature input that could be an edge, so
+      imports_status is none. Kadiri and Lumley cite it as [13, Theorem 2] on page 3 of
+      arXiv:1407.7902v1, for display (2.6). The form stated, x > 0, y > 1 and a strict bound
+      2y / log y on pi(x + y) - pi(x), is the one the maintainer's earlier work cites; the 1973
+      article itself was not re-read for this node, and no page within it is claimed.
+  designated: montgomery-vaughan-paper
+
+sources:
+- title: "The large sieve"
+  authors: ["Hugh L. Montgomery", "Robert C. Vaughan"]
+  type: "paper"
+  id: "https://doi.org/10.1112/S0025579300004708"
+  location: "Mathematika 20 (1973), 119-134, Theorem 2"
+  relationship: formalizes
+  note: >-
+    DOI and pages confirmed against Crossref. Quoted by Kadiri and Lumley as [13].
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the statement and this metadata under the direction of the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    Statement not yet checked against the 1973 article.
+
+limitations:
+- >-
+  One theorem of the paper, and not checked against the article itself; see the justification
+  note.
