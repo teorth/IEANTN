@@ -72,7 +72,7 @@ conclusions:
         from: HelfgottPlatt2013.v2.odd_up_to_8_875e30
         bridge: IEANTN/Bridges/HelfgottPlatt2013/V2ToV1.lean
         note: >-
-          The v2 proof takes the Proth ladders and the even Goldbach bound of Oliveira e Silva,
+          The v2 proof takes the prime ladders and the even Goldbach bound of Oliveira e Silva,
           Herzog and Pardi to 4 x 10^18 as hypotheses.
     designated: proved-v2
 
