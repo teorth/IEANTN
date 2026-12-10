@@ -72,10 +72,9 @@ conclusions:
         from: HelfgottPlatt2013.v2.odd_up_to_8_875e30
         bridge: IEANTN/Bridges/HelfgottPlatt2013/V2ToV1.lean
         note: >-
-          The same statement with the same imports, proved as HelfgottPlatt2013.v2. Not designated:
-          that node is still none-yet, and designating this bridge would replace the literature
-          citation with an unverified proof. Designate it once the receipt exists.
-    designated: helfgott-platt-paper
+          The v2 proof takes the prime ladders and the even Goldbach bound of Oliveira e Silva,
+          Herzog and Pardi to 4 x 10^18 as hypotheses.
+    designated: proved-v2
 
 sources:
   - title: "Numerical verification of the ternary Goldbach conjecture up to 8.875e30"
