@@ -35,6 +35,7 @@ import IEANTN.Nodes.DudekPlatt.v1.Challenge
 import IEANTN.Nodes.DudekPlatt.v2.Challenge
 import IEANTN.Nodes.DudekPlatt.v3.Challenge
 import IEANTN.Nodes.DudekPlatt.v4.Challenge
+import IEANTN.Nodes.DudekPlatt.v5.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v1.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v2.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v3.Challenge
