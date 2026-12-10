@@ -1,0 +1,96 @@
+# Node metadata for `Trudgian2016.v1`.  See docs/NODES.md.
+#
+# Trudgian (2016) Theorem 1 (theta bound, R = 6.455) -- Dudek-Platt's Lemma 2.2, stated as an
+# importable literature node mirroring MT.v2.corollary_1 (R = 6.315).
+version: "v0.4"
+
+node:
+  id: Trudgian2016.v1
+  family: Trudgian2016
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Trudgian (2016): updating the error term in the prime number theorem"
+  description: >-
+    Trudgian (2016) Theorem 1 (theta bound): |theta(x) - x| <= x sqrt(8/(17 pi)) X^(1/2) exp(-X),
+    X = sqrt(log x / 6.455), for all x >= 149. This is Dudek and Platt's Lemma 2.2 (the R = 6.455
+    input behind DudekPlattNumerics.v1 and Issue #63 Route A) and the exact counterpart of
+    MT.v2.corollary_1 (which applies the same conversion recipe with Mossinghoff-Trudgian's
+    sharper zero-free region to get R = 6.315).
+  authors: ["Rahim Iqbal (AI-assisted)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: theorem_1_theta
+  declaration: Trudgian2016.v1.theorem_1_theta
+  challenge: Trudgian2016.v1.challenge_theorem_1_theta
+  imports:
+  - node: Kadiri2005.v1
+    conclusion: zero_free_region
+  - node: Platt2015.v1
+    conclusion: rh_up_to
+  imports_status: traced
+  justifications:
+  - id: trudgian-2016-paper
+    kind: literature
+    source: Trudgian2016
+    locator: "Theorem 1 (theta bound; arXiv:1401.2689v2)"
+    note: >-
+      Asserted on the authority of Trudgian (2016), Ramanujan J. 39 (2016), no. 2, 225-234
+      (arXiv:1401.2689), Theorem 1: for x >= 149, |theta(x) - x| <= x sqrt(8/(17 pi)) X^(1/2)
+      exp(-X) with X = sqrt(log x / 6.455). This is also quoted verbatim as Lemma 2.2 in Dudek and
+      Platt (2015) and reused in Mossinghoff-Trudgian (2015) Section 7 Corollary 1 (MT.v2).
+      Imports: Trudgian's derivation uses Kadiri's classical zero-free region (Kadiri2005.v1,
+      R_0 = 5.69693) and Platt's RH verification height H = 3.061e10 (Platt2015.v1), together with
+      explicit small-x theta estimates and a contour-integration conversion from zero-free regions
+      to theta(x) that are not yet all network nodes; hence `imports_status: traced`.
+  designated: trudgian-2016-paper
+
+sources:
+- title: "Updating the error term in the prime number theorem"
+  authors: ["Timothy S. Trudgian"]
+  type: "paper"
+  id: "https://doi.org/10.1007/s11139-014-9656-6"
+  location: "Ramanujan J. 39 (2016), no. 2, 225-234 (arXiv:1401.2689)"
+  relationship: formalizes
+  note: >-
+    Theorem 1 states |theta(x) - x| <= x epsilon_0(x) for x >= 149 and |psi(x) - x| <= x epsilon_0(x)
+    for x >= 23, with epsilon_0(x) = sqrt(8/(17 pi)) X^(1/2) exp(-X), X = sqrt(log x / 6.455).
+    This node states the theta half consumed by Dudek-Platt (2015) Lemma 2.2.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google DeepMind)"]
+    framework: "Antigravity"
+    role: >-
+      Directed by Rahim Iqbal (@abdulrahimiqbal): stated Trudgian (2016) Theorem 1 (theta bound,
+      R = 6.455) in the network's HasClassicalBound/E_theta vocabulary, mirroring MT.v2.corollary_1,
+      so that Issue #63 Route A can import R = 6.455 as an explicit graph edge.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked against arXiv:1401.2689 and Dudek-Platt (2015) Lemma 2.2, and against HasClassicalBound
+    (A = sqrt(8/(17 pi)), B = 1/4, C = 1, R = 1291/200 = 6.455, x_0 = 149); pending human
+    pull-request review.
+
+limitations:
+- >-
+  Asserted on the paper's authority; not proved in Lean here. Like MT.v2.corollary_1, the
+  zero-free-region-to-theta contour-integration argument is not formalized in this network.
+- >-
+  Only the theta half (x >= 149) of Theorem 1 is stated here; the psi half (x >= 23) can be added
+  as a separate version if a downstream node needs it.
+- >-
+  No novelty is claimed. The result is Trudgian's.

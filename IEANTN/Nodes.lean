@@ -35,10 +35,12 @@ import IEANTN.Nodes.DudekPlatt.v1.Challenge
 import IEANTN.Nodes.DudekPlatt.v2.Challenge
 import IEANTN.Nodes.DudekPlatt.v3.Challenge
 import IEANTN.Nodes.DudekPlatt.v4.Challenge
+import IEANTN.Nodes.DudekPlatt.v6.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v1.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v2.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v3.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v4.Challenge
+import IEANTN.Nodes.DudekPlattNumerics.v5.Challenge
 import IEANTN.Nodes.Dusart2018.v1.Challenge
 import IEANTN.Nodes.Erdos392.v1.Challenge
 import IEANTN.Nodes.FKBJ.v1.Challenge
@@ -107,6 +109,7 @@ import IEANTN.Nodes.Saouter1998.v2.Challenge
 import IEANTN.Nodes.Schoenfeld1976.v1.Challenge
 import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Challenge
 import IEANTN.Nodes.Trudgian2011.v1.Challenge
+import IEANTN.Nodes.Trudgian2016.v1.Challenge
 import IEANTN.Nodes.TruncatedPerron.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
 import IEANTN.Nodes.WeilExplicitFormula.v1.Challenge

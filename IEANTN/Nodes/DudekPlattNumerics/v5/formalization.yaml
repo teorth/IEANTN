@@ -1,0 +1,145 @@
+# Node metadata for `DudekPlattNumerics.v5`.  See docs/NODES.md.
+#
+# Two sharpened two-sided pi estimates formalized in Lean for Issue #63:
+# (1) Route A (R = 6.455, x_a = exp(9656.8), m = -3101, M = 3341) from Trudgian2016.v1.theorem_1_theta;
+# (2) Route B1 (R = 6.315, x_a = exp(9392), m = -3014.55, M = 3254.65) from MT.v2.corollary_1.
+# `awaiting-verification`: complete zero-sorry solution at Solutions/DudekPlattNumerics.v5.
+version: "v0.4"
+
+node:
+  id: DudekPlattNumerics.v5
+  family: DudekPlattNumerics
+  version: v5
+  kind: computation
+  status: awaiting-verification
+
+project:
+  name: "Sharpened explicit pi estimates for Dudek-Platt Route A (R = 6.455) and Route B (R = 6.315)"
+  description: >-
+    Two explicit two-sided bounds on pi(x) around the fifth partial sum of li's asymptotic
+    expansion, both proved in Lean by Solutions/DudekPlattNumerics.v5 via native Abel partial
+    summation, five finite integrations by parts from t = 2, an elementary early-range bound on
+    [2, x^(99/100)], and exact-rational monotonicity certificates for f_R on [x^(99/100), x].
+    First, at Dudek-Platt's own R = 6.455 (Trudgian2016.v1.theorem_1_theta) and x_a = exp(9656.8),
+    m = -3101 and M = 3341, strictly strengthening DudekPlattNumerics.v1.pi_two_sided_paper and
+    settling Route A of Issue #63 affirmatively. Second, at R = 6.315 (MT.v2.corollary_1) and
+    x_a = exp(9392), m = -3014.55 and M = 3254.65, tightening DudekPlattNumerics.v4's exp(9400)
+    by 8 log-units to reach exp(9393) under the repaired criterion.
+  authors: ["Rahim Iqbal (AI-assisted)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: pi_two_sided_route_a
+  issue: 63
+  declaration: DudekPlattNumerics.v5.pi_two_sided_route_a
+  challenge: DudekPlattNumerics.v5.challenge_pi_two_sided_route_a
+  imports:
+  - node: Trudgian2016.v1
+    conclusion: theorem_1_theta
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlattNumerics.v5, awaiting Comparator
+      verification. It is free of sorryAx, uses no native_decide, depends only on
+      [propext, Classical.choice, Quot.sound], and matches the generated challenge type under
+      `set_option pp.all true`. The justification stays `none-yet` until the verification workflow
+      records a receipt.
+
+      At Dudek-Platt's own R = 6.455 = 1291/200 and own x_a = exp(9656.8),
+      f_{6.455}(9656.8) = 3219.8122... < 3220 and f_{6.455}(0.99 * 9656.8) = 3707.7925... < 3750.
+      Splitting the error integral at x^(99/100) gives whole-range integral normalized bound < 1/2,
+      720 I_7 normalized < 1/10, and 2A normalized < 1/1000, yielding clean integer bounds
+      m_a = -3101 and M_a = 3341 for all x > exp(9656.8). This strictly implies
+      DudekPlattNumerics.v1.pi_two_sided_paper (-3103.33 / 3343.48) via
+      IEANTN/Bridges/DudekPlattNumerics/V5ToV1.lean.
+  designated: unjustified
+- id: pi_two_sided_footnote_9392
+  issue: 63
+  declaration: DudekPlattNumerics.v5.pi_two_sided_footnote_9392
+  challenge: DudekPlattNumerics.v5.challenge_pi_two_sided_footnote_9392
+  imports:
+  - node: MT.v2
+    conclusion: corollary_1
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlattNumerics.v5, awaiting Comparator
+      verification. It is free of sorryAx, uses no native_decide, depends only on
+      [propext, Classical.choice, Quot.sound], and matches the generated challenge type under
+      `set_option pp.all true`. The justification stays `none-yet` until the verification workflow
+      records a receipt.
+
+      At R = 6.315 = 1263/200 (MT.v2.corollary_1) and x_a = exp(9392),
+      f_{6.315}(9392) = 3134.0286... < 3134.1 and f_{6.315}(0.99 * 9392) = 3606.9555... < 3620.
+      Splitting at x^(99/100) gives whole-range integral normalized bound < 42/100, 720 I_7
+      normalized < 95/1000, and 2A normalized < 1/1000, yielding m_a = -3014.55 = -60291/20 and
+      M_a = 3254.65 = 65093/20 for all x > exp(9392).
+  designated: unjustified
+
+sources:
+- title: "On solving a curious inequality of Ramanujan"
+  authors: ["Adrian W. Dudek", "David J. Platt"]
+  type: "paper"
+  id: "https://doi.org/10.1080/10586458.2014.990118"
+  location: "Exp. Math. 24 (2015), no. 3, 289-294"
+  relationship: adapts
+  note: >-
+    Adapts Section 2's partial-summation method with whole-range split-integral certification at
+    both the paper's main-text R = 6.455 (x_a = exp(9656.8), tightened a <= 3220) and footnote 1's
+    R = 6.315 (tightened x_a = exp(9392)).
+- title: "Updating the error term in the prime number theorem"
+  authors: ["Timothy S. Trudgian"]
+  type: "paper"
+  id: "https://doi.org/10.1007/s11139-014-9656-6"
+  location: "Ramanujan J. 39 (2016), no. 2, 225-234 (arXiv:1401.2689)"
+  relationship: background
+  note: >-
+    Supplies Trudgian2016.v1.theorem_1_theta (R = 6.455) imported by pi_two_sided_route_a.
+- title: "Nonnegative trigonometric polynomials and a zero-free region for the Riemann zeta-function"
+  authors: ["Michael J. Mossinghoff", "Timothy S. Trudgian"]
+  type: "paper"
+  id: "arXiv:1410.3926"
+  location: "J. Number Theory 157 (2015), 329-349"
+  relationship: background
+  note: >-
+    Supplies MT.v2.corollary_1 (R = 6.315) imported by pi_two_sided_footnote_9392.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google DeepMind)"]
+    framework: "Antigravity"
+    role: >-
+      Directed by Rahim Iqbal (@abdulrahimiqbal): created DudekPlattNumerics.v5, the V5ToV1
+      bridge discharging DudekPlattNumerics.v1.pi_two_sided_paper, and the complete zero-sorry
+      Lean 4 solution at Solutions/DudekPlattNumerics.v5 proving both conclusions, checked locally
+      with lake build, ieantn.py progress, pp.all type/axiom comparison, and ieantn.py check.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked locally by the contributor and mechanical checks (core build, standalone solution
+    build, pp.all type/axiom comparison, ieantn.py progress, check, fingerprint, and diff); pending
+    human pull-request review and Comparator verification.
+
+limitations:
+- >-
+  Proved in Lean from Trudgian2016.v1.theorem_1_theta and MT.v2.corollary_1 respectively, but not
+  yet verified by Comparator: receipts require dispatching the verification workflow.
+- >-
+  Each conclusion is conditional on its literature-justified theta-error import (Trudgian2016.v1
+  or MT.v2); the underlying zero-free-region-to-theta contour integration is not formalized here.
+- >-
+  No novelty is claimed beyond the formalization and tightened numerical bounds.
