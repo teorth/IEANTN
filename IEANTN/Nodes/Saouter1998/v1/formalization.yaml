@@ -75,10 +75,9 @@ conclusions:
         from: Saouter1998.v2.odd_up_to_1e20
         bridge: IEANTN/Bridges/Saouter1998/V2ToV1.lean
         note: >-
-          The same statement with the same imports, proved as Saouter1998.v2. Not designated: that
-          node is still none-yet, and designating this bridge would replace the literature
-          citation with an unverified proof. Designate it once the receipt exists.
-    designated: saouter-paper
+          The v2 proof takes Saouter's prime ladder and Richstein's even Goldbach bound to
+          4 x 10^14 as hypotheses.
+    designated: proved-v2
 
 sources:
   - title: "Checking the odd Goldbach conjecture up to 10^20"

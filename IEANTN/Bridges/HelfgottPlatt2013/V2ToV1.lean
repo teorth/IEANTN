@@ -9,9 +9,7 @@ import IEANTN.Nodes.HelfgottPlatt2013.v2.Conclusions
 /-!
 # Bridge: `HelfgottPlatt2013.v2.odd_up_to_8_875e30` gives the v1 conclusion
 
-The two are the same proposition, with the same imports. Not designated on `HelfgottPlatt2013.v1`
-until `HelfgottPlatt2013.v2` has a receipt: designating it sooner would replace a literature
-citation with an unverified proof.
+The v1 and v2 conclusions are definitionally equal and have the same imports.
 -/
 
 namespace HelfgottPlatt2013
