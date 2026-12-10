@@ -37,14 +37,15 @@ conclusions:
   - id: montgomery-vaughan-paper
     kind: literature
     source: montgomery-vaughan-1973
-    locator: Theorem 2
+    locator: Theorem 2, display (1.10), page 121
     note: >-
       Asserted on the authority of the paper, which derives it from its large sieve inequality
       with weights; it has no numerical or literature input that could be an edge, so
       imports_status is none. Kadiri and Lumley cite it as [13, Theorem 2] on page 3 of
       arXiv:1407.7902v1, for display (2.6). The form stated, x > 0, y > 1 and a strict bound
-      2y / log y on pi(x + y) - pi(x), is the one the maintainer's earlier work cites; the 1973
-      article itself was not re-read for this node, and no page within it is claimed.
+      2y / log y on pi(x + y) - pi(x), is the case k = l = 1 of Theorem 2, display (1.10) on
+      page 121 of the 1973 article, stated there for positive real x, y and coprime k, l with
+      y > k.
   designated: montgomery-vaughan-paper
 
 sources:
