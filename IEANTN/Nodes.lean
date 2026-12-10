@@ -39,6 +39,7 @@ import IEANTN.Nodes.DudekPlattNumerics.v1.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v2.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v3.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v4.Challenge
+import IEANTN.Nodes.Dusart2010.v1.Challenge
 import IEANTN.Nodes.Dusart2018.v1.Challenge
 import IEANTN.Nodes.Erdos392.v1.Challenge
 import IEANTN.Nodes.FKBJ.v1.Challenge
@@ -64,6 +65,7 @@ import IEANTN.Nodes.Hiary2016.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v1.Challenge
+import IEANTN.Nodes.KadiriLumley.v2.Challenge
 import IEANTN.Nodes.Lcm.v1.Challenge
 import IEANTN.Nodes.Lcm.v1.Examples
 import IEANTN.Nodes.Lcm.v2.Challenge
@@ -72,6 +74,7 @@ import IEANTN.Nodes.LowZeroes.v1.Challenge
 import IEANTN.Nodes.MT.v1.Challenge
 import IEANTN.Nodes.MT.v2.Challenge
 import IEANTN.Nodes.MTY.v1.Challenge
+import IEANTN.Nodes.MontgomeryVaughan1973.v1.Challenge
 import IEANTN.Nodes.OliveiraESilva2014.v1.Challenge
 import IEANTN.Nodes.Patel2020.v1.Challenge
 import IEANTN.Nodes.Platt2015.v1.Challenge
@@ -85,6 +88,7 @@ import IEANTN.Nodes.PrimeInterval.v1.Examples
 import IEANTN.Nodes.PrimesBetweenCubes.v1.Challenge
 import IEANTN.Nodes.RamareSaouter2003.v1.Challenge
 import IEANTN.Nodes.Richstein2001.v1.Challenge
+import IEANTN.Nodes.Rosser1941.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v2.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v1.Challenge

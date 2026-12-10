@@ -1,0 +1,105 @@
+# Node metadata for `KadiriLumley.v2`.  See docs/NODES.md.
+#
+# KadiriLumley.v1.prime_in_interval_above_exp_59 on its own, statement unchanged, with imports
+# replaced by the published inputs its proof uses. A variant of v1, not a replacement.
+version: "v0.4"
+
+node:
+  id: KadiriLumley.v2
+  family: KadiriLumley
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Kadiri and Lumley: a prime in (x(1 - 1/1946282821), x) above exp(59)"
+  description: >-
+    KadiriLumley.v1.prime_in_interval_above_exp_59, split out with the imports a proof of it
+    uses: every x at least exp(59) has a prime in (x(1 - 1/1946282821), x). The row of Table 2 at
+    log x_0 = 59, from Theorem 2.7 once display (2.64) holds at that row, given the Riemann
+    hypothesis to 3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of
+    Montgomery and Vaughan and one column of Dusart's bound on theta.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: prime_in_interval_above_exp_59
+  declaration: KadiriLumley.v2.prime_in_interval_above_exp_59
+  challenge: KadiriLumley.v2.challenge_prime_in_interval_above_exp_59
+  imports:
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to_exact
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  - node: MontgomeryVaughan1973.v1
+    conclusion: theorem_2
+  - node: Dusart2010.v1
+    conclusion: theorem_5_2_k2_005
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A solution is to follow in Solutions/KadiriLumley.v2, and this stays none-yet until the
+      verification workflow writes a receipt. The route: Theorem 2.7 of arXiv:1407.7902v1, page 9,
+      at the row of Table 2, page 13, with log x_0 = 59, m = 61, delta = 4.589e-9,
+      T_1 = 20 499 925 573, sigma_0 = 0.93, a = 0.4522 and Delta = 1 946 282 821. Display (2.64)
+      is proved at that row with the true sum over the zeros, bounded through the Riemann
+      hypothesis to 3 000 175 332 800 and Rosser's count, so the paper's low-zero sums,
+      zero-free region and zero-density table of Theorem 3.2 (b), (c) and (e) are not needed.
+      Display (2.6) uses Montgomery and Vaughan's Theorem 2. Lemma 2.1, Costa Pereira's bounds on
+      psi(x) - theta(x) for x >= e^38, follows from Dusart's Theorem 5.2 at k = 2, eta = 0.05,
+      applied at sqrt(x). The proof gives the prime for x > exp(59); x = exp(59) follows by a
+      limit, since the endpoints exp(59) and exp(59)(1 - 1/1946282821) are not integers.
+      Every input is an edge, hence identified.
+  designated: unjustified
+
+  progress:
+    solution: Solutions/KadiriLumley.v2/
+    state: in-progress
+    remaining_holes: 0
+sources:
+- title: "Short effective intervals containing primes"
+  authors: ["Habiba Kadiri", "Allysa Lumley"]
+  type: "paper"
+  id: "https://mathscinet.ams.org/mathscinet-getitem?mr=3274183"
+  location: >-
+    Integers 14 (2014), Paper No. A61; arXiv:1407.7902v1, Theorem 2.7 and display (2.64) on
+    page 9, Table 2 on page 13
+  relationship: formalizes
+  note: >-
+    The same statement as KadiriLumley.v1.prime_in_interval_above_exp_59. Nothing is weakened.
+    KadiriLumley.v1's source note explains the MathSciNet identifier.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the node and this metadata under the direction of the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    The statement is KadiriLumley.v1.prime_in_interval_above_exp_59 verbatim, so a bridge back
+    to v1 is the identity once this node has a receipt.
+
+limitations:
+- >-
+  One row only. The row at log x_0 = 60 and the rest of Table 2 stay in KadiriLumley.v1.
+- >-
+  The imports differ from the paper's: a larger verified height replaces the paper's Platt
+  thesis height, low-zero sums, zero-free region and zero-density table, and Dusart's bound
+  stands in for Costa Pereira's Theorem 5. The paper's own route is recorded on KadiriLumley.v1.
+- >-
+  No novelty is claimed. The argument is Kadiri and Lumley's.
