@@ -8,7 +8,10 @@ import IEANTN.Bridges.ButheNumerics.V2ToV1
 import IEANTN.Bridges.ChebyshevNumerics.FromEquation335
 import IEANTN.Bridges.ChebyshevNumerics.V2FromEquation335
 import IEANTN.Bridges.DudekPlatt.V4ToV1
+import IEANTN.Bridges.DudekPlatt.V6RouteAToV1
+import IEANTN.Bridges.DudekPlatt.V6RouteBToV4
 import IEANTN.Bridges.DudekPlattNumerics.V4ToV3
+import IEANTN.Bridges.DudekPlattNumerics.V5ToV1
 import IEANTN.Bridges.FKS.ClassicalToAllX
 import IEANTN.Bridges.FKS.Rescaling
 import IEANTN.Bridges.FKS.ThresholdTwo

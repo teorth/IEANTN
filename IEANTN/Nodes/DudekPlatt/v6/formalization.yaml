@@ -1,0 +1,132 @@
+# Node metadata for `DudekPlatt.v6`.  See docs/NODES.md.
+#
+# Issue #63 completion: Route A (R = 6.455 -> exp(9657.8), recovering DudekPlatt.v1's exp(9658)
+# at the paper's own R = 6.455 and x_a = exp(9656.8)) and tightened Route B (MT.v2 R = 6.315 ->
+# exp(9393), sharpening DudekPlatt.v4's exp(9401) and beating Footnote 1's unrepaired exp(9394)).
+# `awaiting-verification`: complete zero-sorry solution at Solutions/DudekPlatt.v6.
+version: "v0.4"
+
+node:
+  id: DudekPlatt.v6
+  family: DudekPlatt
+  version: v6
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Dudek-Platt Issue #63: Route A recovery (exp(9657.8)) and sharpened Route B (exp(9393))"
+  description: >-
+    Settles Issue #63 completely under the repaired DudekPlatt.v3.criterion. First, Route A
+    recovers Dudek and Platt's own working threshold exp(9657.8) -- and hence Theorem 1.2's
+    exp(9658) -- directly from the paper's own R = 6.455 (Trudgian2016.v1.theorem_1_theta) and own
+    x_a = exp(9656.8) via DudekPlattNumerics.v5.pi_two_sided_route_a (m = -3101, M = 3341),
+    clearing the repaired criterion with > 6.16 log-units of slack. Second, Route B1 sharpens
+    DudekPlatt.v4 (exp(9401)) to exp(9393) from MT.v2.corollary_1 (R = 6.315) via
+    DudekPlattNumerics.v5.pi_two_sided_footnote_9392 (x_a = exp(9392), m = -3014.55, M = 3254.65),
+    beating even Footnote 1's unrepaired exp(9394). Numbered v6 to compose cleanly alongside
+    DudekPlatt.v5 (exp(3159) from FKS2.v1.corollary_22).
+  authors: ["Rahim Iqbal (AI-assisted)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11A41"]
+
+conclusions:
+- id: ramanujan_inequality_9657_8
+  issue: 63
+  declaration: DudekPlatt.v6.ramanujan_inequality_9657_8
+  challenge: DudekPlatt.v6.challenge_ramanujan_inequality_9657_8
+  imports:
+  - node: DudekPlatt.v3
+    conclusion: criterion
+  - node: DudekPlattNumerics.v5
+    conclusion: pi_two_sided_route_a
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlatt.v6, awaiting Comparator verification. It is
+      free of sorryAx, uses no native_decide, depends only on [propext, Classical.choice,
+      Quot.sound], and matches the generated challenge type under `set_option pp.all true`. The
+      justification stays `none-yet` until the verification workflow records a receipt.
+
+      Instantiates the repaired DudekPlatt.v3.criterion at M_a = 3341, m_a = -3101,
+      x_a = exp(9656.8) (from DudekPlattNumerics.v5.pi_two_sided_route_a, proved from
+      Trudgian2016.v1.theorem_1_theta at the paper's own R = 6.455). At log x = 9657.8, the
+      repaired threshold condition epsilonUpper 3341 x - epsilonLower (-3101) (exp 9656.8) x <
+      log x clears with > 6.16 log-units of slack (total <= 9651.7 < 9657.8). Bridged to
+      DudekPlatt.v1.ramanujan_inequality (exp(9658)) by IEANTN/Bridges/DudekPlatt/V6RouteAToV1.lean.
+  designated: unjustified
+- id: ramanujan_inequality_9393
+  issue: 63
+  declaration: DudekPlatt.v6.ramanujan_inequality_9393
+  challenge: DudekPlatt.v6.challenge_ramanujan_inequality_9393
+  imports:
+  - node: DudekPlatt.v3
+    conclusion: criterion
+  - node: DudekPlattNumerics.v5
+    conclusion: pi_two_sided_footnote_9392
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlatt.v6, awaiting Comparator verification. It is
+      free of sorryAx, uses no native_decide, depends only on [propext, Classical.choice,
+      Quot.sound], and matches the generated challenge type under `set_option pp.all true`. The
+      justification stays `none-yet` until the verification workflow records a receipt.
+
+      Instantiates the repaired DudekPlatt.v3.criterion at M_a = 3254.65, m_a = -3014.55,
+      x_a = exp(9392) (from DudekPlattNumerics.v5.pi_two_sided_footnote_9392, proved from
+      MT.v2.corollary_1 at R = 6.315). At log x = 9393, the repaired threshold condition clears
+      with > 0.51 log-units of slack, beating both DudekPlatt.v4 (exp(9401), bridged via
+      IEANTN/Bridges/DudekPlatt/V6RouteBToV4.lean) and Footnote 1's unrepaired exp(9394).
+  designated: unjustified
+
+sources:
+- title: "On solving a curious inequality of Ramanujan"
+  authors: ["Adrian W. Dudek", "David J. Platt"]
+  type: "paper"
+  id: "https://doi.org/10.1080/10586458.2014.990118"
+  location: "Exp. Math. 24 (2015), no. 3, 289-294"
+  relationship: adapts
+  note: >-
+    `adapts` rather than `formalizes`: uses the repaired DudekPlatt.v3.criterion together with
+    tightened parameters at the paper's main-text R = 6.455 (recovering its working threshold
+    exp(9657.8) and Theorem 1.2's exp(9658)) and at footnote 1's R = 6.315 (improving exp(9394)
+    to exp(9393)).
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google DeepMind)"]
+    framework: "Antigravity"
+    role: >-
+      Directed by Rahim Iqbal (@abdulrahimiqbal): created DudekPlatt.v6, the core bridges
+      V6RouteAToV1 and V6RouteBToV4, and the complete zero-sorry Lean 4 solution at
+      Solutions/DudekPlatt.v6 discharging both conclusions, checked locally with lake build,
+      ieantn.py progress, pp.all type/axiom comparison, and ieantn.py check.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked locally by the contributor and mechanical checks (core build, standalone solution
+    build, pp.all type/axiom comparison, ieantn.py progress, check, fingerprint, and diff); pending
+    human pull-request review and Comparator verification.
+
+limitations:
+- >-
+  Proved in Lean from DudekPlatt.v3.criterion and DudekPlattNumerics.v5, but not yet verified by
+  Comparator: receipts require dispatching the verification workflow.
+- >-
+  Transitively depends on Trudgian2016.v1.theorem_1_theta (for Route A) and MT.v2.corollary_1 (for
+  Route B1), both literature-justified.
+- >-
+  No novelty is claimed. The inequality is Ramanujan's, the method is Dudek and Platt's, the
+  theta bounds are Trudgian's and Mossinghoff-Trudgian's, and the repair is DudekPlatt.v3's.
