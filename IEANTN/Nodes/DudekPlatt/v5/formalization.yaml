@@ -1,0 +1,124 @@
+# Node metadata for `DudekPlatt.v5`.  See docs/NODES.md.
+#
+# Ramanujan's inequality above exp(3159), from the repaired DudekPlatt.v3 criterion and
+# FKS2.v1.corollary_22 alone -- 756 log-units below PrimeNumberTheoremAnd's exp(3915).
+# A variant of v1/v2/v3/v4, not a successor. `awaiting-verification`: a complete zero-sorry
+# solution is present at Solutions/DudekPlatt.v5 and awaits a Comparator receipt.
+version: "v0.4"
+
+node:
+  id: DudekPlatt.v5
+  family: DudekPlatt
+  version: v5
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Ramanujan's inequality above exp(3159) from FKS2 Corollary 22"
+  description: >-
+    Ramanujan's inequality pi(x)^2 < (e x / log x) pi(x/e) for all x > exp(3159), proved directly
+    from the repaired DudekPlatt.v3.criterion and FKS2.v1.corollary_22 alone -- both of which are
+    already lean-comparator verified in IEANTN. Bypassing Chebyshev's theta function via six
+    integrations by parts of the offset logarithmic integral Li(x) yields m_a = -935 and M_a = 1175
+    for x > exp(3158), clearing the repaired criterion at log x = 3159 with more than 5.4 log-units
+    of slack and improving PrimeNumberTheoremAnd's exp(3915) (DudekPlatt.v2) by 756 log-units
+    without introducing any intermediate numerics node.
+  authors: ["Rahim Iqbal (AI-assisted)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11A41"]
+
+conclusions:
+- id: ramanujan_inequality_3159
+  declaration: DudekPlatt.v5.ramanujan_inequality_3159
+  challenge: DudekPlatt.v5.challenge_ramanujan_inequality_3159
+  imports:
+  - node: DudekPlatt.v3
+    conclusion: criterion
+  - node: FKS2.v1
+    conclusion: corollary_22
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlatt.v5, awaiting Comparator verification. It is
+      free of sorryAx, uses no native_decide, depends only on the three standard axioms
+      [propext, Classical.choice, Quot.sound], and matches the generated challenge type under
+      `set_option pp.all true`. The justification stays `none-yet` until the verification workflow
+      records a receipt.
+
+      Deliberately not `literature`: exp(3159) is not printed in Dudek-Platt (2015) or in FKS2
+      (2023). Both imports -- DudekPlatt.v3.criterion (repaired Dudek-Platt Lemma 2.1) and
+      FKS2.v1.corollary_22 (|pi(x) - Li(x)| <= 9.2211 x sqrt(log x) exp(-0.84768363 sqrt(log x))
+      for x >= 2) -- are already lean-comparator verified in this network. Expanding Li(x) via six
+      elementary integrations by parts from t = 2 gives the two-sided estimate
+      mainTerm x - 935 x/(log x)^6 < pi(x) < mainTerm x + 1175 x/(log x)^6 for all x > exp(3158),
+      which clears DudekPlatt.v3.criterion's repaired threshold condition
+      epsilonUpper 1175 x - epsilonLower (-935) (exp 3158) x < log x at log x = 3159 with more
+      than 5.4 log-units of slack.
+  designated: unjustified
+
+sources:
+- title: "On solving a curious inequality of Ramanujan"
+  authors: ["Adrian W. Dudek", "David J. Platt"]
+  type: "paper"
+  id: "https://doi.org/10.1080/10586458.2014.990118"
+  location: "Exp. Math. 24 (2015), no. 3, 289-294"
+  relationship: adapts
+  note: >-
+    `adapts` rather than `formalizes`: the inequality is Ramanujan's and the criterion is the
+    repaired form of Dudek and Platt's Lemma 2.1 (DudekPlatt.v3), but exp(3159) is not a threshold
+    claimed by Dudek and Platt.
+- title: "Sharper bounds for the error term in the prime number theorem"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: "paper"
+  id: "https://doi.org/10.1007/s40993-023-00454-w"
+  location: "Res. Number Theory 9 (2023), no. 3, Paper No. 63, 19 pp."
+  relationship: background
+  note: >-
+    Supplies Corollary 22 (FKS2.v1.corollary_22), the explicit |pi(x) - Li(x)| bound consumed by
+    this node's proof.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google DeepMind)"]
+    framework: "Antigravity"
+    role: >-
+      Directed by Rahim Iqbal (@abdulrahimiqbal): created DudekPlatt.v5, the V5ToV2 bridge, and the
+      complete zero-sorry Lean 4 solution at Solutions/DudekPlatt.v5 deriving Ramanujan's
+      inequality for x > exp(3159) from DudekPlatt.v3.criterion and FKS2.v1.corollary_22 alone,
+      checked locally with lake build, ieantn.py progress, pp.all type/axiom comparison, and
+      ieantn.py check.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked locally by the contributor and mechanical checks (core build, standalone solution
+    build, pp.all type/axiom comparison, ieantn.py progress, check, fingerprint, and diff); pending
+    human pull-request review and Comparator verification.
+
+limitations:
+- >-
+  Proved in Lean from its two imports (DudekPlatt.v3.criterion and FKS2.v1.corollary_22), but not
+  yet verified by Comparator: a receipt requires dispatching the verification workflow.
+- >-
+  Both direct imports are already lean-comparator verified, so once this node receives a receipt it
+  will inherit only FKS2.v1.corollary_22's existing transitive dependencies (FKS.v1, BKLNW.v1,
+  FKS2Numerics.v1, FKS2NuAsymp.v1, and FKS2.v2) with no additional numerical or external-Lean
+  assertions.
+- >-
+  Strictly stronger than DudekPlatt.v2 (exp(3915)), DudekPlatt.v4 (exp(9401)), and DudekPlatt.v1
+  (exp(9658)). The implication to DudekPlatt.v2 is recorded by IEANTN/Bridges/DudekPlatt/V5ToV2.lean
+  and registered as a non-designated bridge on DudekPlatt.v2.
+- >-
+  No claim of mathematical novelty is made beyond the formalization: the inequality is Ramanujan's,
+  the repaired criterion is Dudek-Platt's (DudekPlatt.v3), and the Li error estimate is
+  Fiori-Kadiri-Swidinsky's (FKS2.v1.corollary_22).
