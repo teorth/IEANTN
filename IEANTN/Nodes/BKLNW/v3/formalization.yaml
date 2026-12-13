@@ -1,0 +1,94 @@
+# Node metadata for `BKLNW.v3`.  See docs/NODES.md.
+#
+# Pipeline variant for the high branch (`b > 38 log 10`) of BKLNW Corollary 5.1,
+# complementing `BKLNW.v2` (which covers `7 <= b <= 38 log 10`).
+version: "v0.4"
+
+node:
+  id: BKLNW.v3
+  family: BKLNW
+  version: v3
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "BKLNW pipeline: Corollary 5.1 high branch (b > 38 log 10)"
+  description: >-
+    Pipeline form of the high branch (b = 2*beta > 38 log 10) of Broadbent-Kadiri-Lumley-Ng-Wilk
+    Corollary 5.1, proving the exact statement of BKLNW.v1.corollary_5_1_above from Table 8
+    (BKLNWNumerics.v1), Buthe's (1.7) (Buthe.v1), and Platt-Trudgian's (2021) classical psi bound
+    (PlattTrudgian2021.v1).
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M06", "11M26"]
+
+conclusions:
+- id: corollary_5_1_above
+  declaration: BKLNW.v3.corollary_5_1_above
+  challenge: BKLNW.v3.challenge_corollary_5_1_above
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_theta_lower
+  - node: BKLNWNumerics.v1
+    conclusion: table8_psi_bound
+  - node: BKLNWNumerics.v1
+    conclusion: table8_last_row
+  - node: PlattTrudgian2021.v1
+    conclusion: theorem_1_classical
+  imports_status: identified
+  justifications:
+  - id: bklnw-paper
+    kind: literature
+    source: BKLNW
+    locator: "Corollary 5.1, equations (2.10)-(2.12), high branch b = 2*beta > 38 log 10"
+    note: >-
+      Definitionally identical statement to BKLNW.v1.corollary_5_1_above (reusing BKLNW.v1.table8
+      and BKLNW.v1.a2). For each Table 8 row (beta, eps) with 2*beta > 38 log 10 and every
+      x >= exp(2*beta), the leading term theta(sqrt x) <= (1 + eps) sqrt x is closed across
+      [exp(beta), inf) by combining BKLNWNumerics.v1.table8_psi_bound on [exp(beta), exp(25000)],
+      BKLNWNumerics.v1.table8_last_row (eps = 7.57240e-50 <= eps(beta)) on [exp(25000), exp(26000)],
+      and PlattTrudgian2021.v1.theorem_1_classical (row X = 10000, antitone above its peak and
+      <= 5.32e-50 < 7.57240e-50 at exp(26000)) on [exp(26000), inf). The k >= 3 tail uses the
+      global bound theta(y) <= (1 + 1.93378e-8) y together with uniform strictness at k = 3 or
+      k = 4 and dyadic monotonicity of BKLNW.v1.f.
+  designated: bklnw-paper
+
+sources:
+- title: "Sharper bounds for the Chebyshev function theta(x)"
+  authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3643"
+  location: "Math. Comp. 90 (2021), no. 331, 2281-2315"
+  relationship: formalizes
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (via ToolsEnabled HALO)"
+    role: >-
+      Completed by Gemini in TEHarness via ToolsEnabled HALO: designed and proved
+      BKLNW.v3.challenge_corollary_5_1_above in Solutions/BKLNW.v3/ with zero sorrys, zero
+      native_decide, and strictly standard axioms, and ran all local build, axiom, and network
+      invariant checks under human direction.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+
+limitations:
+- >-
+  Covers the high branch (b = 2*beta > 38 log 10) for tabulated Table 8 abscissae beta; the low
+  branch (7 <= b <= 38 log 10) is proved in BKLNW.v2.
+- >-
+  BKLNW.v1 is not modified or deprecated; it remains the paper-faithful node.
+- >-
+  A complete Lean proof is in Solutions/BKLNW.v3 (zero sorry, standard axioms only), awaiting
+  maintainer-side Comparator verification and receipt.
