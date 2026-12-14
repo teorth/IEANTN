@@ -1,0 +1,151 @@
+# Node metadata for `Schoenfeld1976Theorem11.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Schoenfeld1976Theorem11.v1
+  family: Schoenfeld1976Theorem11
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Schoenfeld (1976) Theorem 11 equations (7.2), (7.3), and (7.4)"
+  description: >-
+    Pipeline proof of the three displays of Theorem 11 from Lowell Schoenfeld, Sharper bounds for
+    the Chebyshev functions theta(x) and psi(x). II, Math. Comp. 30 (1976), 337-360 (p. 342;
+    corrigendum p. 900): (7.2) |psi(x) - x| < x eps0(x) for x >= 17, (7.3) |theta(x) - x| <
+    x eps0(x) for x >= 101, and (7.4) theta(x) - x <= psi(x) - x < x eps0(x) for x >= 1, each
+    retaining the explicit premise RiemannHypothesisUpTo 1894438.5122. All three statements have
+    canonical statement fingerprints identical to Schoenfeld1976.v1 and are proved in
+    Solutions/Schoenfeld1976Theorem11.v1/ from Buthe.v1, Comparator-verified
+    Schoenfeld1976Numerics.v1.psi_error_b23, BKLNW.v2.corollary_5_1, FKS.v3.psi_classical_bound,
+    and FKS2.v1.corollary_14 together with kernel-checked finite ranges.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: psi_theorem_11
+  issue: 335
+  declaration: Schoenfeld1976Theorem11.v1.psi_theorem_11
+  challenge: Schoenfeld1976Theorem11.v1.challenge_psi_theorem_11
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  - node: Schoenfeld1976Numerics.v1
+    conclusion: psi_error_b23
+  - node: FKS.v3
+    conclusion: psi_classical_bound
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976Theorem11.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
+      challenge type under pp.all. Covers [17, 35) by a kernel-checked decide table on lcm(1..n),
+      [35, exp 23] via Buthe.v1.theorem_2_psi and monotonicity of sqrt(X) * exp(R X^2 / 2 - X),
+      [exp 23, exp 500] via Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23 (consuming
+      RiemannHypothesisUpTo 1894438.5122), and [exp 500, infinity) via Comparator-verified
+      FKS.v3.psi_classical_bound.
+  designated: unjustified
+- id: theta_theorem_11
+  issue: 335
+  declaration: Schoenfeld1976Theorem11.v1.theta_theorem_11
+  challenge: Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_theta
+  - node: Buthe.v1
+    conclusion: theorem_2_theta_lower
+  - node: Schoenfeld1976Numerics.v1
+    conclusion: psi_error_b23
+  - node: BKLNW.v2
+    conclusion: corollary_5_1
+  - node: FKS2.v1
+    conclusion: corollary_14
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976Theorem11.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
+      challenge type under pp.all. Covers [101, 1423) using Buthe.v1.theorem_2_theta_lower for the
+      upper side and a kernel-checked prime-log lower-bound table (decide, zero native_decide) for
+      the lower side; [1423, exp 23] via Buthe.v1.theorem_2_theta and theorem_2_theta_lower;
+      [exp 23, exp 500] via Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23 and
+      BKLNW.v2.corollary_5_1 at b = 23; and [exp 500, infinity) via Comparator-verified
+      FKS2.v1.corollary_14.
+  designated: unjustified
+- id: psi_upper_theorem_11
+  issue: 335
+  declaration: Schoenfeld1976Theorem11.v1.psi_upper_theorem_11
+  challenge: Schoenfeld1976Theorem11.v1.challenge_psi_upper_theorem_11
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  - node: Schoenfeld1976Numerics.v1
+    conclusion: psi_error_b23
+  - node: FKS.v3
+    conclusion: psi_classical_bound
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976Theorem11.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
+      challenge type under pp.all. Proves theta(x) - x <= psi(x) - x from Mathlib's
+      Chebyshev.theta_le_psi, uses psi_theorem_11 for x >= 17, and discharges 1 <= x < 17 via the
+      kernel-checked inequality 10^n * lcm(1..n) < 27^n for 1 <= n <= 16 (with 27/10 < exp 1),
+      following the low-range method from issue #335 (attributed to ha123-png).
+  designated: unjustified
+
+sources:
+- title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
+  authors: ["Lowell Schoenfeld"]
+  type: "paper"
+  id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+  location: "Math. Comp. 30 (1976), 337-360, Theorem 11 (p. 342); corrigendum Math. Comp. 30 (1976), no. 136, p. 900 (doi:10.1090/S0025-5718-1976-0457375-1)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statements to Schoenfeld1976.v1.psi_theorem_11, theta_theorem_11, and
+    psi_upper_theorem_11 (same canonical statement fingerprints). Schoenfeld1976.v1 stays
+    paper-faithful; once verified by Comparator, Schoenfeld1976.v1 can record cycle-free bridges
+    from Schoenfeld1976Theorem11.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created Schoenfeld1976Theorem11.v1 and proved all three challenge theorems in
+      Solutions/Schoenfeld1976Theorem11.v1, verified locally with lake build, #print axioms,
+      pp.all type match, and scripts/ieantn.py check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with Schoenfeld1976.v1 on all three Theorem 11
+    conclusions; zero warnings, standard axioms, zero native_decide.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Derives Theorem 11 from Buthe.v1, Schoenfeld1976Numerics.v1, BKLNW.v2, FKS.v3, and FKS2.v1
+  rather than reproducing Schoenfeld's 1976 proof directly from RosserSchoenfeld.v1.
+- "No novelty is claimed. The statements are Schoenfeld's Theorem 11 (and its 1976 corrigendum)."
