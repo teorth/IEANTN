@@ -192,7 +192,19 @@ conclusions:
       constant below 1 -- which is the reason LeanCertTheta.v1 exists to carry the computation that can.
       Separately, the paper's own small-range upper bound on theta(x) - x is literally zero (M_k = 0 from
       Buthe's (1.7)); the computation it did run on that range, Table 13, bounds theta from below.
-  designated: bklnw-paper
+      The paper citation remains recorded, while the designated ground is now the core-compiled
+      unconditional bridge from Comparator-verified RosserSchoenfeld1962.v1.equation_3_35.
+  - id: from-equation-3-35
+    kind: bridged
+    from: RosserSchoenfeld1962.v1.equation_3_35
+    bridge: IEANTN/Bridges/BKLNW/ThetaErrorLeOne.lean
+    note: >-
+      Unconditional core-compiled proof: 0 <= theta(x) <= psi(x) < 1.03883 x <= 2 x for every
+      x > 0 via Mathlib's Chebyshev.theta_nonneg, Chebyshev.theta_le_psi, and the zero-import
+      Comparator-verified bound RosserSchoenfeld1962.v1.equation_3_35, whence |theta(x) - x| <= x
+      and E_theta(x) <= 1 throughout [2, e^30]. Eliminates BKLNW.v1.theta_error_le_one from the
+      unproved leaf set of all seven downstream dependants without adding any unproved assumptions.
+  designated: from-equation-3-35
 
   imports_status: identified
 - id: thm_1b_table
