@@ -1,0 +1,99 @@
+# Node metadata for `KadiriLumley60.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: KadiriLumley60.v1
+  family: KadiriLumley60
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Kadiri-Lumley (2014) Table 2 row log x0 = 60 from Buthe2016, PlattTrudgian, BKLNW, and PrimeInterval"
+  description: >-
+    Pipeline proof of Kadiri and Lumley's Theorem 1.1, Table 2 row log x0 = 60 (Integers 14 (2014),
+    Paper No. A61): for every real x >= exp 60 there is a prime p with
+    x * (1 - 1 / 1966196911) < p < x. The statement has the identical canonical statement
+    fingerprint to KadiriLumley.v1.prime_in_interval_above_exp_60 and is proved in
+    Solutions/KadiriLumley60.v1/ from PlattTrudgian.v1.rh_up_to, Buthe2016.v1.theorem_1_table2
+    (row b = 55), and the Comparator-verified BKLNW.v2.corollary_5_1 and
+    PrimeInterval.v1.numericalBound_hasPrimeInInterval.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: prime_in_interval_above_exp_60
+  declaration: KadiriLumley60.v1.prime_in_interval_above_exp_60
+  challenge: KadiriLumley60.v1.challenge_prime_in_interval_above_exp_60
+  imports:
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: Buthe2016.v1
+    conclusion: theorem_1_table2
+  - node: BKLNW.v2
+    conclusion: corollary_5_1
+  - node: PrimeInterval.v1
+    conclusion: numericalBound_hasPrimeInInterval
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/KadiriLumley60.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Instantiates Buthe2016.v1.theorem_1_table2 at row (55, 8.5e11, 1.12494e-10)
+      using PlattTrudgian.v1.rh_up_to (monotone from 3e12 to 8.5e11), converts E_psi to E_theta
+      via BKLNW.v2.corollary_5_1 at b = 55 (bounding BKLNW.v2.a_2 55 <= 82) to obtain
+      HasNumericalBound E_theta (1.2e-10) (exp 55), and applies
+      PrimeInterval.v1.numericalBound_hasPrimeInInterval on (x * (1 - 1 / 1966196911), x - 1]
+      to produce a prime strictly below x.
+  designated: unjustified
+
+sources:
+- title: "Short effective intervals containing primes"
+  authors: ["Habiba Kadiri", "Allysa Lumley"]
+  type: "paper"
+  id: "https://arxiv.org/abs/1407.7902"
+  location: "Integers 14 (2014), Paper No. A61, Theorem 1.1, Table 2 row log x0 = 60"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to KadiriLumley.v1.prime_in_interval_above_exp_60 (same canonical
+    statement fingerprint). KadiriLumley.v1 stays paper-faithful; once verified by Comparator,
+    KadiriLumley.v1 can record a cycle-free bridge from KadiriLumley60.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created KadiriLumley60.v1 and proved the challenge theorem in Solutions/KadiriLumley60.v1,
+      verified locally with lake build, #print axioms, pp.all type match, and scripts/ieantn.py
+      check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with KadiriLumley.v1.prime_in_interval_above_exp_60;
+    zero warnings, standard axioms.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Derives the log x0 = 60 row from Buthe2016.v1.theorem_1_table2, PlattTrudgian.v1.rh_up_to,
+  BKLNW.v2.corollary_5_1, and PrimeInterval.v1.numericalBound_hasPrimeInInterval rather than
+  reproducing Kadiri and Lumley's 2014 zero-density proof.
+- "No novelty is claimed. The statement is Kadiri and Lumley's."
