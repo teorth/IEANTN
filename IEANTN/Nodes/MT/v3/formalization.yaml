@@ -1,0 +1,94 @@
+# Node metadata for `MT.v3`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: MT.v3
+  family: MT
+  version: v3
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Mossinghoff-Trudgian Corollary 1 assembled from explicit network bounds"
+  description: >-
+    Pipeline proof of Mossinghoff-Trudgian (2015) Section 7, Corollary 1:
+    |theta(x) - x| <= x sqrt(8/(17 pi)) (log x / 6.315)^(1/4) exp(-sqrt(log x / 6.315)) for all
+    x >= 149. Identical canonical statement fingerprint to MT.v2.corollary_1, proved in
+    Solutions/MT.v3/ from Buthe2016.v1.theorem_2_theta, PlattTrudgian.v1.rh_up_to,
+    BKLNW.v2.table8_psi_bound_above, BKLNW.v2.corollary_5_1, and FKS2.v1.corollary_14 plus a
+    kernel-decided primorial bit-length check on [149, 599].
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: corollary_1
+  declaration: MT.v3.corollary_1
+  challenge: MT.v3.challenge_corollary_1
+  imports:
+  - node: Buthe2016.v1
+    conclusion: theorem_2_theta
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: BKLNW.v2
+    conclusion: table8_psi_bound_above
+  - node: BKLNW.v2
+    conclusion: corollary_5_1
+  - node: FKS2.v1
+    conclusion: corollary_14
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/MT.v3, awaiting Comparator verification. Complete,
+      uses only propext, Classical.choice and Quot.sound, and matches the challenge type under
+      pp.all. Proved across four regimes: (1) [149, 599] via kernel-decided primorial bit-lengths
+      giving E_theta(x) <= 0.135 < 0.136 <= mtRHS(599); (2) (599, exp 40] via Buthe2016.v1 and
+      PlattTrudgian.v1 (T = 3e12), split at exp 10; (3) [exp 40, exp 729] via BKLNW.v2 Table 8
+      (b = 40) and Corollary 5.1 giving E_theta(x) <= 2e-5 <= mtRHS(exp 729); (4) [exp 729, inf)
+      via FKS2.v1.corollary_14, closing via 1444 u^5 <= exp((112/125) u) for u = sqrt(log x) >= 27.
+  designated: unjustified
+
+sources:
+- title: "Nonnegative trigonometric polynomials and a zero-free region for the Riemann zeta-function"
+  authors: ["Michael J. Mossinghoff", "Timothy S. Trudgian"]
+  type: "paper"
+  id: "https://doi.org/10.1016/j.jnt.2015.05.010"
+  location: "J. Number Theory 157 (2015), 329-349, Section 7, Corollary 1"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to MT.v2.corollary_1 (same canonical statement fingerprint). MT.v2 stays
+    paper-faithful; once verified by Comparator, MT.v2.corollary_1 can record a cycle-free bridge
+    from MT.v3.corollary_1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created MT.v3 and proved MT.v3.challenge_corollary_1 in Solutions/MT.v3, verified locally
+      with lake build, #print axioms, pp.all type match, and scripts/ieantn.py check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with MT.v2.corollary_1; zero warnings, standard axioms.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Assembles MT.v2.corollary_1 from stronger network bounds rather than MT.v1.zero_free_region."
+- "No novelty is claimed. The statement is Mossinghoff and Trudgian's."
