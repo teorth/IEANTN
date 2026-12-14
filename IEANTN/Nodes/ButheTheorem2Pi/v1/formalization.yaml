@@ -1,0 +1,100 @@
+# Node metadata for `ButheTheorem2Pi.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheTheorem2Pi.v1
+  family: ButheTheorem2Pi
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Buthe Theorem 2 equation (1.9) on [2, 10^19] without refuted Lemma 3"
+  description: >-
+    Pipeline proof of Jan Buthe's Theorem 2 equation (1.9) (Math. Comp. 87 (2018), 1991-2009):
+    li(x) - pi(x) <= (sqrt(x) / log(x)) * (1.95 + 3.9 / log(x) + 19.5 / (log(x))^2) for all
+    2 <= x <= 10^19. Matches Buthe.v1.theorem_2_li_minus_pi verbatim (identical canonical statement
+    fingerprint) and closes the documented gap on (10^7, 5.40 * 10^8) using only non-refuted
+    inputs: ButheNumerics.v1.li_minus_pi_below_1e7, Buthe.v4.theorem_2_theta,
+    ButheNumerics.v1.eq_6_2, and Comparator-verified BKLNW.v2.corollary_5_1.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11A41", "11Y35"]
+
+conclusions:
+- id: theorem_2_li_minus_pi
+  declaration: ButheTheorem2Pi.v1.theorem_2_li_minus_pi
+  challenge: ButheTheorem2Pi.v1.challenge_theorem_2_li_minus_pi
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: li_minus_pi_below_1e7
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: BKLNW.v2
+    conclusion: corollary_5_1
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheTheorem2Pi.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Covers [2, 10^19] without refuted inputs: (i) on [2, 10^7], directly from
+      ButheNumerics.v1.li_minus_pi_below_1e7; (ii) on [10^7, 10^19], via the exact Stieltjes
+      identity (6.17) at a = 1500 paired with an explicit elementary antiderivative
+      G3(t) = (2 * sqrt(t) / (log t)^2) * (1 + 4 / log t + 48 / (log t)^2) for t >= exp 16,
+      a 10-piece chord bound on [1500, exp 16], and a certified upper bound on -A(1500) such that
+      1.94 * (I_const - G3(exp 16)) - A(1500) <= 0. The remaining cubic inequality in log x closes
+      in three regimes: [10^7, 1.44e7] via ButheNumerics.v1.eq_6_2 plus a kernel-checked
+      theta(sqrt(x)) <= 0.990 * sqrt(x) certificate and primorial tail bounds, [1.44e7, exp 22]
+      via ButheNumerics.v1.eq_6_2 and Comparator-verified BKLNW.v2.corollary_5_1 at b = 16, and
+      [exp 22, 10^19] via Buthe.v4.theorem_2_theta.
+  designated: unjustified
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), 1991-2009, Theorem 2 equation (1.9); arXiv:1511.02032v1 (1.6)"
+  relationship: formalizes
+  note: >-
+    Formalizes Theorem 2 equation (1.9) on [2, 10^19] using the non-refuted preprint form (1.6)
+    (Buthe.v4.theorem_2_theta), the sieve bound (6.2) (ButheNumerics.v1.eq_6_2), the direct check
+    below 10^7 (ButheNumerics.v1.li_minus_pi_below_1e7), and BKLNW.v2.corollary_5_1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: "TEHarness"
+    role: >-
+      Designed and wrote the pipeline node and the complete 0-sorry Lean 4 proof in
+      Solutions/ButheTheorem2Pi.v1/, checked locally for pp.all exact type match, standard axioms,
+      zero sorry/native_decide, and full network checks.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Statement checked against Buthe.v1.theorem_2_li_minus_pi by canonical statement fingerprint
+    (exact match e2c176561fc3b9501e1ca61c8e027906d616a6a6083d7bc3101a266f1dba6f8d). Solution built
+    cleanly with standard axioms only and exact pp.all challenge match.
+
+limitations:
+- >-
+  Conditional on four imported conclusions: ButheNumerics.v1.li_minus_pi_below_1e7,
+  Buthe.v4.theorem_2_theta, ButheNumerics.v1.eq_6_2, and Comparator-verified BKLNW.v2.corollary_5_1.
+- >-
+  Justification remains none-yet until Comparator verification records a receipt.
+- >-
+  No novelty is claimed. The bound is Buthe's Theorem 2 equation (1.9).
