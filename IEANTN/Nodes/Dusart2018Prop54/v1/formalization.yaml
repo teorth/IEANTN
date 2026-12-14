@@ -1,0 +1,90 @@
+# Node metadata for `Dusart2018Prop54.v1`.
+#
+# Shaped as a superset of Palomar's formalization.yaml so that a sufficiently-justified
+# conclusion can be spun off as a submission without restructuring. The `node`, `conclusions`
+# and `receipts` blocks are IEANTN additions; everything else follows Palomar's contract.
+version: "v0.4"
+
+node:
+  id: Dusart2018Prop54.v1
+  family: Dusart2018Prop54
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Pipeline proof of Dusart (2018) Proposition 5.4"
+  description: >-
+    Formal proof of Dusart's Proposition 5.4 (existence of a prime in `(x, x + x / (log x)^3]`
+    for every real `x >= 89693`), matching `Dusart2018.v1.proposition_5_4` verbatim. Above
+    `1.1e8` the proof establishes `theta(y) - theta(x) > 0` by combining
+    `ButheNumerics.v1.eq_6_2` on `[1.1e8, e^24]`, four rows of `BKLNW.v2.table8_psi_bound_above`
+    on `[e^24, e^24999]`, and `FKS.v3.psi_classical_bound` on `[e^24999, infty)` with an
+    explicit bound on higher prime powers `k >= 2` in `(x, y]`. On `[89693, 110007371)` the proof
+    uses a 26,502-prime kernel-verified smooth-predecessor Pocklington prime ladder (16 shards)
+    with zero compositeness checks.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11N56", "11Y70"]
+
+conclusions:
+- id: proposition_5_4
+  declaration: Dusart2018Prop54.v1.proposition_5_4
+  challenge: Dusart2018Prop54.v1.challenge_proposition_5_4
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: BKLNW.v2
+    conclusion: table8_psi_bound_above
+  - node: FKS.v3
+    conclusion: psi_classical_bound
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorry, 0-native_decide Lean 4 solution is provided in
+      `Solutions/Dusart2018Prop54.v1/` and awaits Comparator verification.
+  designated: unjustified
+
+sources:
+- title: "Explicit estimates of some functions over primes"
+  authors: ["Pierre Dusart"]
+  type: "paper"
+  id: "https://doi.org/10.1007/s11139-016-9839-4"
+  location: "Ramanujan J. 45 (2018), no. 1, 227-251"
+  relationship: formalizes
+  note: >-
+    Formalizes Proposition 5.4 (`x >= 89693`, half-open interval `(x, x + x / (log x)^3]`),
+    matching `Dusart2018.v1.proposition_5_4` verbatim.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness"
+    role: >-
+      Completed by Gemini in TEHarness (discovered via ToolsEnabled HALO). Constructed the
+      smooth-predecessor Pocklington prime ladder on `[89693, 1.1e8]`, proved the analytic
+      Chebyshev-to-prime-gap bounds above `1.1e8`, and verified all Lean 4 proofs locally.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Verified locally with `lake build`, `python3 scripts/ieantn.py check`, `fingerprint --check`,
+    `progress`, exact `pp.all` challenge matching, and `#print axioms` confirming strictly
+    standard axioms `[propext, Classical.choice, Quot.sound]`.
+
+limitations:
+- >-
+  Conditional on `ButheNumerics.v1.eq_6_2`, `BKLNW.v2.table8_psi_bound_above`, and
+  `FKS.v3.psi_classical_bound`.
+- >-
+  Awaiting Comparator verification before designation on `Dusart2018Prop54.v1`.

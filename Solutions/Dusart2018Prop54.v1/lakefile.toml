@@ -1,0 +1,32 @@
+name = "solution_Dusart2018Prop54_v1"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = [
+  "Pocklington",
+  "Ladder01",
+  "Ladder02",
+  "Ladder03",
+  "Ladder04",
+  "Ladder05",
+  "Ladder06",
+  "Ladder07",
+  "Ladder08",
+  "Ladder09",
+  "Ladder10",
+  "Ladder11",
+  "Ladder12",
+  "Ladder13",
+  "Ladder14",
+  "Ladder15",
+  "Ladder16",
+  "LargeRange",
+  "Solution",
+]
