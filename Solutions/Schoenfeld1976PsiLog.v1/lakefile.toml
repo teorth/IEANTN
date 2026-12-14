@@ -1,0 +1,108 @@
+name = "solution_Schoenfeld1976PsiLog_v1"
+defaultTargets = [
+  "Pocklington",
+  "LogBounds",
+  "LargeRange",
+  "Cert01",
+  "Cert02",
+  "Cert03",
+  "Cert04",
+  "Cert05",
+  "Cert06",
+  "Cert07",
+  "Cert08",
+  "Cert09",
+  "Cert10",
+  "Cert11",
+  "Cert12",
+  "Cert13",
+  "Cert14",
+  "Cert15",
+  "Cert16",
+  "Solution"
+]
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Pocklington"
+roots = ["Pocklington"]
+
+[[lean_lib]]
+name = "LogBounds"
+roots = ["LogBounds"]
+
+[[lean_lib]]
+name = "LargeRange"
+roots = ["LargeRange"]
+
+[[lean_lib]]
+name = "Cert01"
+roots = ["Cert01"]
+
+[[lean_lib]]
+name = "Cert02"
+roots = ["Cert02"]
+
+[[lean_lib]]
+name = "Cert03"
+roots = ["Cert03"]
+
+[[lean_lib]]
+name = "Cert04"
+roots = ["Cert04"]
+
+[[lean_lib]]
+name = "Cert05"
+roots = ["Cert05"]
+
+[[lean_lib]]
+name = "Cert06"
+roots = ["Cert06"]
+
+[[lean_lib]]
+name = "Cert07"
+roots = ["Cert07"]
+
+[[lean_lib]]
+name = "Cert08"
+roots = ["Cert08"]
+
+[[lean_lib]]
+name = "Cert09"
+roots = ["Cert09"]
+
+[[lean_lib]]
+name = "Cert10"
+roots = ["Cert10"]
+
+[[lean_lib]]
+name = "Cert11"
+roots = ["Cert11"]
+
+[[lean_lib]]
+name = "Cert12"
+roots = ["Cert12"]
+
+[[lean_lib]]
+name = "Cert13"
+roots = ["Cert13"]
+
+[[lean_lib]]
+name = "Cert14"
+roots = ["Cert14"]
+
+[[lean_lib]]
+name = "Cert15"
+roots = ["Cert15"]
+
+[[lean_lib]]
+name = "Cert16"
+roots = ["Cert16"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
