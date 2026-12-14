@@ -58,7 +58,16 @@ conclusions:
       conclusion is a quotation of Hiary2016.v1.zeta_half_line_bound, and the two statements are deliberately
       identical: this node records that KLN uses it, that one records where it comes from and carries
       the correction's provenance.
-  designated: kln-paper
+  - id: from-hiary2016
+    kind: bridged
+    from: Hiary2016.v1.zeta_half_line_bound
+    bridge: IEANTN/Bridges/KLN/FromHiary2016.lean
+    note: >-
+      Designated: KLN.v1.subconvexity_bound already imports Hiary2016.v1.zeta_half_line_bound and
+      the two statements are definitionally identical. Designating this core-compiled bridge
+      discharges KLN's literature step onto Hiary2016.v1 without adding any new assumption to the
+      five downstream conclusions that depend on KLN.v1.subconvexity_bound.
+  designated: from-hiary2016
 
   imports_status: identified
 - id: zero_density
