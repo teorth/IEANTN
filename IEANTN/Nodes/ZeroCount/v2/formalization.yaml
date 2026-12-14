@@ -1,0 +1,92 @@
+# Node metadata for `ZeroCount.v2`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ZeroCount.v2
+  family: ZeroCount
+  version: v2
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "ZeroCount.v2: |Q(t)| < 1 on (0, 280] from ZetaZeroLocations.v1"
+  description: >-
+    Pipeline proof of the first bound of Chirre-Helfgott Lemma B.1 (arXiv:2512.15709, restating
+    Rosser 1941): |N(t) - ((t / 2pi) log(t / 2pi) - t / 2pi + 7/8)| < 1 for all 0 < t <= 280.
+    The statement has the identical canonical statement fingerprint to ZeroCount.v1.rvm_error_small
+    and is proved in Solutions/ZeroCount.v2/ purely from the Comparator-verified conclusions
+    ZetaZeroLocations.v1.located_0_1000 and ZetaZeroLocations.v1.unique_0_1000 (zero unverified
+    leaves).
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11M06"]
+
+conclusions:
+- id: rvm_error_small
+  issue: 64
+  declaration: ZeroCount.v2.rvm_error_small
+  challenge: ZeroCount.v2.challenge_rvm_error_small
+  imports:
+  - node: ZetaZeroLocations.v1
+    conclusion: located_0_1000
+  - node: ZetaZeroLocations.v1
+    conclusion: unique_0_1000
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ZeroCount.v2, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Uses ZetaZeroLocations.v1.{located_0_1000, unique_0_1000} to biject the zeros
+      in (0, 280] with the first 126 certified ordinates (all simple, pairwise separated by > 0.3),
+      proves monotonicity of rvmMain(t) = u*(log u - 1) + 7/8 on [2*pi, inf) and |rvmMain t| < 1
+      on (0, 2*pi] via log_le_sub_one_of_pos, and certifies k < rvmMain(m_k/10^24 - 10^-20) and
+      rvmMain(m_k/10^24 + 10^-20) < k + 1 for all 126 zeros plus rvmMain(280) < 127 via a
+      kernel-checked Nat fixed-point exponential verifier (decide, zero native_decide).
+  designated: unjustified
+
+sources:
+- title: "Optimal bounds for sums of non-negative arithmetic functions"
+  authors: ["Andres Chirre", "Harald Andres Helfgott"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2512.15709"
+  location: "Lemma B.1, first bound (0 < t <= 280)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to ZeroCount.v1.rvm_error_small (same canonical statement fingerprint).
+    ZeroCount.v1 stays paper-faithful; once verified by Comparator, ZeroCount.v1 can record a
+    cycle-free bridge from ZeroCount.v2, giving rvm_error_small a fully kernel-verified ground
+    with zero unverified leaves.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created ZeroCount.v2 and proved the challenge theorem in Solutions/ZeroCount.v2, verified
+      locally with lake build, #print axioms, pp.all type match, and scripts/ieantn.py check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with ZeroCount.v1.rvm_error_small; zero warnings,
+    standard axioms, zero unverified imports.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Covers the first bound rvm_error_small (0 < t <= 280) of ZeroCount.v1; rvm_error_bound (all t >= 1) remains separate."
+- "No novelty is claimed. The statement is Chirre-Helfgott Lemma B.1 / Rosser (1941)."
