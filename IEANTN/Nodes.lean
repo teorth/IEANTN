@@ -116,6 +116,7 @@ import IEANTN.Nodes.ZeroFreeHeight.v1.Challenge
 import IEANTN.Nodes.ZetaGoodHeights.v1.Challenge
 import IEANTN.Nodes.ZetaHadamard.v1.Challenge
 import IEANTN.Nodes.ZetaLogDeriv.v1.Challenge
+import IEANTN.Nodes.ZetaLogDerivLaurent.v1.Challenge
 import IEANTN.Nodes.ZetaLogDerivValues.v1.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v1.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v1.Challenge
