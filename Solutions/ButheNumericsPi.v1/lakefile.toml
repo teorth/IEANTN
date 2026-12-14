@@ -1,0 +1,68 @@
+name = "solution_ButheNumericsPi_v1"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "LogBounds"
+roots = ["LogBounds"]
+
+[[lean_lib]]
+name = "LogIntegral"
+roots = ["LogIntegral"]
+
+[[lean_lib]]
+name = "Stieltjes"
+roots = ["Stieltjes"]
+
+[[lean_lib]]
+name = "Sieve"
+roots = ["Sieve"]
+
+[[lean_lib]]
+name = "SieveShard1"
+roots = ["SieveShard1"]
+
+[[lean_lib]]
+name = "SieveShard2"
+roots = ["SieveShard2"]
+
+[[lean_lib]]
+name = "SieveShard3"
+roots = ["SieveShard3"]
+
+[[lean_lib]]
+name = "SieveShard4"
+roots = ["SieveShard4"]
+
+[[lean_lib]]
+name = "SieveShard5"
+roots = ["SieveShard5"]
+
+[[lean_lib]]
+name = "SieveShard6"
+roots = ["SieveShard6"]
+
+[[lean_lib]]
+name = "SieveShard7"
+roots = ["SieveShard7"]
+
+[[lean_lib]]
+name = "SieveShard8"
+roots = ["SieveShard8"]
+
+[[lean_lib]]
+name = "SmallRange"
+roots = ["SmallRange"]
+
+[[lean_lib]]
+name = "LargeRange"
+roots = ["LargeRange"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
