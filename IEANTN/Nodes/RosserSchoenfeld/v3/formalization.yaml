@@ -1,0 +1,90 @@
+# Node metadata for `RosserSchoenfeld.v3`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: RosserSchoenfeld.v3
+  family: RosserSchoenfeld
+  version: v3
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Rosser-Schoenfeld (1975) Theorem 1 zero-free region from ZetaZeroLocations.v1 and MTY.v1"
+  description: >-
+    Pipeline proof of Rosser and Schoenfeld's Theorem 1, equation (1.27) (Math. Comp. 29 (1975),
+    243-269): riemannZeta (sigma + t * I) != 0 for all t >= 21 and
+    sigma >= 1 - 1 / (9.645908801 * log (t / 17)). The statement has the identical canonical
+    statement fingerprint to RosserSchoenfeld.v1.zero_free_region and is proved in
+    Solutions/RosserSchoenfeld.v3/ from ZetaZeroLocations.v1.located_0_1000 (for 21 <= t <= 1000)
+    and MTY.v1.classical_zero_free_region (for t > 1000).
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11N05"]
+
+conclusions:
+- id: zero_free_region
+  declaration: RosserSchoenfeld.v3.zero_free_region
+  challenge: RosserSchoenfeld.v3.challenge_zero_free_region
+  imports:
+  - node: ZetaZeroLocations.v1
+    conclusion: located_0_1000
+  - node: MTY.v1
+    conclusion: classical_zero_free_region
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/RosserSchoenfeld.v3, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Proved across two regimes: (1) 21 <= t <= 1000 via the elementary exponential
+      bound exp (21/100) < 21/17 giving 9.645908801 * log (t / 17) > 2, hence sigma > 1/2, ruled
+      out by the Comparator-verified ZetaZeroLocations.v1.located_0_1000; (2) t > 1000 via
+      17^12 < 1000^5 giving 5.558691 * log t <= 9.645908801 * log (t / 17), placing sigma + it
+      inside MTY.v1.classical_zero_free_region.
+  designated: unjustified
+
+sources:
+- title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x)"
+  authors: ["J. Barkley Rosser", "Lowell Schoenfeld"]
+  type: "paper"
+  id: "https://doi.org/10.2307/2005479"
+  location: "Math. Comp. 29 (1975), 243-269, Theorem 1, equation (1.27)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to RosserSchoenfeld.v1.zero_free_region (same canonical statement
+    fingerprint). RosserSchoenfeld.v1 stays paper-faithful; once verified by Comparator,
+    RosserSchoenfeld.v1 can record a cycle-free bridge from RosserSchoenfeld.v3.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created RosserSchoenfeld.v3 and proved the challenge theorem in Solutions/RosserSchoenfeld.v3,
+      verified locally with lake build, #print axioms, pp.all type match, and scripts/ieantn.py
+      check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with RosserSchoenfeld.v1.zero_free_region; zero
+    warnings, standard axioms.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Derives Theorem 1 (1.27) from ZetaZeroLocations.v1 and MTY.v1 rather than reproducing the 1975 Rosser-Schoenfeld trigonometric-polynomial argument."
+- "No novelty is claimed. The statement is Rosser and Schoenfeld's."
