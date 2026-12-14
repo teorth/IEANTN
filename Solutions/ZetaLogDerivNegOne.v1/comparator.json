@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZetaLogDerivNegOne.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZetaLogDerivNegOne.v1.challenge_logDeriv_neg_one",
+    "ZetaLogDerivNegOne.v1.challenge_deriv_logDeriv_neg_one"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
