@@ -1,0 +1,15 @@
+name = "solution_FKS2Cor23Mid_v1"
+defaultTargets = ["SmallGrid", "Solution"]
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "SmallGrid"
+roots = ["SmallGrid"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

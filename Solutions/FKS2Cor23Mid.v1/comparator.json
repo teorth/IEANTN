@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.FKS2Cor23Mid.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FKS2Cor23Mid.v1.challenge_corollary_23_mid_range"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
