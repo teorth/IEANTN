@@ -98,6 +98,15 @@ conclusions:
       trade a `literature` ground for one not yet verified at all; this entry records that the
       independent route exists and is machine-checked to imply this exact statement, matching `.v2`'s
       own (still unregistered) relationship to this node.
+  - id: bridge-from-v2
+    kind: bridged
+    from: DudekPlatt.v2.ramanujan_inequality_3915
+    bridge: IEANTN/Bridges/DudekPlatt/V2ToV1.lean
+    note: >-
+      Core-compiled bridge from DudekPlatt.v2.ramanujan_inequality_3915, which holds a live
+      lean-comparator receipt (run 46359731920) above exp(3915) < exp(9658), absorbing the
+      strict-to-non-strict endpoint convention via exp(3915) < exp(9658) <= x. Kept non-designated
+      so DudekPlatt.v1 retains its paper citation and does not gain DudekPlattNumerics.v2 leaves.
   designated: dudek-platt-paper
 - id: largest_counterexample_on_rh
   declaration: DudekPlatt.v1.largest_counterexample_on_rh

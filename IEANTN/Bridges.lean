@@ -7,6 +7,8 @@ import IEANTN.Bridges.Buthe.Theorem2LiGtPi
 import IEANTN.Bridges.ButheNumerics.V2ToV1
 import IEANTN.Bridges.ChebyshevNumerics.FromEquation335
 import IEANTN.Bridges.ChebyshevNumerics.V2FromEquation335
+import IEANTN.Bridges.DudekPlatt.V2ToV1
+import IEANTN.Bridges.DudekPlatt.V2ToV4
 import IEANTN.Bridges.DudekPlatt.V4ToV1
 import IEANTN.Bridges.DudekPlattNumerics.V4ToV3
 import IEANTN.Bridges.FKS.ClassicalToAllX
