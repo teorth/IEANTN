@@ -87,8 +87,8 @@ related_formalizations:
   - id: "https://github.com/calr3/ternary-goldbach"
     relationship: other
     note: >-
-      Charlie Reams's formalization of the ternary Goldbach theorem, after arXiv:1501.05438. Its
-      major arc estimates use weights that vanish at 0.
+      The formalization of the ternary Goldbach theorem by Charlie Reams and Harald Helfgott, after
+      arXiv:1501.05438. Its major arc estimates use weights that vanish at 0.
 
 automation:
   methods:
