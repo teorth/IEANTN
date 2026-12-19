@@ -86,6 +86,7 @@ import IEANTN.Nodes.PrimeInterval.v1.Examples
 import IEANTN.Nodes.PrimesBetweenCubes.v1.Challenge
 import IEANTN.Nodes.PrimesBetweenCubes.v1.Examples
 import IEANTN.Nodes.RamareSaouter2003.v1.Challenge
+import IEANTN.Nodes.RamareSaouter2003.v1.Examples
 import IEANTN.Nodes.Richstein2001.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v2.Challenge
