@@ -6,7 +6,7 @@ node:
   family: FKS2Cor23Mid
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "FKS2 Table 6 row 2 mid-range [e^6, e^20000] from FKS2, CH2, BKLNW, and Buthe"
@@ -61,7 +61,10 @@ conclusions:
       A = 0.18, B = 3/2, C = 1.6, R = 5.5666305, x0 = e^8.5, x1 = e^11.5. Both E_theta classical
       bounds are assembled from Buthe.v1.theorem_2_psi, CH2.v1.corollary_1_3_psi,
       BKLNW.v2.corollary_5_1, and FKS2.v1.corollary_14.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the error term in the Prime Number Theorem"

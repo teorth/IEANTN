@@ -1,0 +1,34 @@
+{
+  "challenge": "FKS2Cor23Mid.v1.challenge_corollary_23_mid_range",
+  "conclusion": "FKS2Cor23Mid.v1.corollary_23_mid_range",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "1fb65fc43cdd123bc9e6d96993f9398c5c8e2333"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:59:27Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/FKS2Cor23Mid.v1"
+  },
+  "statement": {
+    "BKLNW.v2.corollary_5_1": "95f3e65a79eef0254a99508e1fbbaa6086c44edaf609cd539fb3e18e294b2dde",
+    "Buthe.v1.theorem_2_psi": "447800284eca373b603b7a9eeaaf2698f358b3e38e08f28e2be4a4b6266f2816",
+    "CH2.v1.corollary_1_3_psi": "629398f4a7001b274d1271db2d2f61833861ce2030ef20c85ecc2cf646f09ca0",
+    "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b",
+    "FKS2.v2.theorem_3": "0dff8180fff07d30d4270abf0048e38d81554595b0e000af305b0571fd3122ad",
+    "FKS2Cor23Mid.v1.corollary_23_mid_range": "abb216d460d550cdc48c012c8edfe5f560d8d36ff988e4d3edb195202352c7f6"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
