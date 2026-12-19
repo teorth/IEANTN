@@ -6,7 +6,7 @@ node:
   family: KadiriLumley60
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Kadiri-Lumley (2014) Table 2 row log x0 = 60 from Buthe2016, PlattTrudgian, BKLNW, and PrimeInterval"
@@ -55,7 +55,10 @@ conclusions:
       HasNumericalBound E_theta (1.2e-10) (exp 55), and applies
       PrimeInterval.v1.numericalBound_hasPrimeInInterval on (x * (1 - 1 / 1966196911), x - 1]
       to produce a prime strictly below x.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Short effective intervals containing primes"
