@@ -11,7 +11,7 @@ node:
   family: DudekPlatt
   version: v6
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Dudek-Platt Issue #63: Route A recovery (exp(9657.8)) and sharpened Route B (exp(9393))"
@@ -62,7 +62,10 @@ conclusions:
       repaired threshold condition epsilonUpper 3341 x - epsilonLower (-3101) (exp 9656.8) x <
       log x clears with > 6.16 log-units of slack (total <= 9651.7 < 9657.8). Bridged to
       DudekPlatt.v1.ramanujan_inequality (exp(9658)) by IEANTN/Bridges/DudekPlatt/V6RouteAToV1.lean.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: ramanujan_inequality_9393
   issue: 63
   declaration: DudekPlatt.v6.ramanujan_inequality_9393
@@ -87,7 +90,10 @@ conclusions:
       MT.v2.corollary_1 at R = 6.315). At log x = 9393, the repaired threshold condition clears
       with > 0.51 log-units of slack, beating both DudekPlatt.v4 (exp(9401), bridged via
       IEANTN/Bridges/DudekPlatt/V6RouteBToV4.lean) and Footnote 1's unrepaired exp(9394).
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "On solving a curious inequality of Ramanujan"
