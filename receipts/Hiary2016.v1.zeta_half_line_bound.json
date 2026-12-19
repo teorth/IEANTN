@@ -1,0 +1,29 @@
+{
+  "challenge": "Hiary2016.v1.challenge_zeta_half_line_bound",
+  "conclusion": "Hiary2016.v1.zeta_half_line_bound",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "ac0861ed6e0ada3f2ca6a6905bc5962e5264b45e"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:00:21Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Hiary2016.v1"
+  },
+  "statement": {
+    "Hiary2016.v1.zeta_half_line_bound": "7bf4e09385b1b412844527a59bcdae81b3b6e03790530cda3f0d09a154245647"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
