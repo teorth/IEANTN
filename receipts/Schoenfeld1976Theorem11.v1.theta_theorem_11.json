@@ -1,0 +1,34 @@
+{
+  "challenge": "Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11",
+  "conclusion": "Schoenfeld1976Theorem11.v1.theta_theorem_11",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "607b3e22a0366e437c7e3d7f33fe93bf13d45f98"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:05:35Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Schoenfeld1976Theorem11.v1"
+  },
+  "statement": {
+    "BKLNW.v2.corollary_5_1": "95f3e65a79eef0254a99508e1fbbaa6086c44edaf609cd539fb3e18e294b2dde",
+    "Buthe.v1.theorem_2_theta": "e34587a37c532c4c8fc0691782b26f3d7f9825f62cb0e04ef7f11a221bac3fab",
+    "Buthe.v1.theorem_2_theta_lower": "35ce365b117b8b012e43d64b94970b2b5b9f3e259ddaec8ae8aea60725583f0e",
+    "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b",
+    "Schoenfeld1976Numerics.v1.psi_error_b23": "f5b5b91426cd753d4d0681903e1a215cfe095c47c9f438f6196ac220a219cbe5",
+    "Schoenfeld1976Theorem11.v1.theta_theorem_11": "b8531d98d8b27da54fc7f1ebbcc4d9a412393cd039b1b7d7a6763f66e2487a28"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

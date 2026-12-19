@@ -6,7 +6,7 @@ node:
   family: Schoenfeld1976Theorem11
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Schoenfeld (1976) Theorem 11 equations (7.2), (7.3), and (7.4)"
@@ -55,7 +55,10 @@ conclusions:
       [exp 23, exp 500] via Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23 (consuming
       RiemannHypothesisUpTo 1894438.5122), and [exp 500, infinity) via Comparator-verified
       FKS.v3.psi_classical_bound.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: theta_theorem_11
   issue: 335
   declaration: Schoenfeld1976Theorem11.v1.theta_theorem_11
@@ -84,7 +87,10 @@ conclusions:
       [exp 23, exp 500] via Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23 and
       BKLNW.v2.corollary_5_1 at b = 23; and [exp 500, infinity) via Comparator-verified
       FKS2.v1.corollary_14.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: psi_upper_theorem_11
   issue: 335
   declaration: Schoenfeld1976Theorem11.v1.psi_upper_theorem_11
@@ -107,14 +113,18 @@ conclusions:
       Chebyshev.theta_le_psi, uses psi_theorem_11 for x >= 17, and discharges 1 <= x < 17 via the
       kernel-checked inequality 10^n * lcm(1..n) < 27^n for 1 <= n <= 16 (with 27/10 < exp 1),
       following the low-range method from issue #335 (attributed to ha123-png).
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
   authors: ["Lowell Schoenfeld"]
   type: "paper"
   id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
-  location: "Math. Comp. 30 (1976), 337-360, Theorem 11 (p. 342); corrigendum Math. Comp. 30 (1976), no. 136, p. 900 (doi:10.1090/S0025-5718-1976-0457375-1)"
+  location: "Math. Comp. 30 (1976), 337-360, Theorem 11 (p. 342); corrigendum Math. Comp. 30 (1976), no.
+    136, p. 900 (doi:10.1090/S0025-5718-1976-0457375-1)"
   relationship: formalizes
 
 related_formalizations:

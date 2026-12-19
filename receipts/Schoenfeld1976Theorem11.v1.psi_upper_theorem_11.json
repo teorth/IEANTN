@@ -1,0 +1,32 @@
+{
+  "challenge": "Schoenfeld1976Theorem11.v1.challenge_psi_upper_theorem_11",
+  "conclusion": "Schoenfeld1976Theorem11.v1.psi_upper_theorem_11",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "607b3e22a0366e437c7e3d7f33fe93bf13d45f98"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:05:35Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Schoenfeld1976Theorem11.v1"
+  },
+  "statement": {
+    "Buthe.v1.theorem_2_psi": "447800284eca373b603b7a9eeaaf2698f358b3e38e08f28e2be4a4b6266f2816",
+    "FKS.v3.psi_classical_bound": "d93570a11c5afdd179e3666a075dbf3bd5c8a475d3061b5fe3ca30d8808ad00d",
+    "Schoenfeld1976Numerics.v1.psi_error_b23": "f5b5b91426cd753d4d0681903e1a215cfe095c47c9f438f6196ac220a219cbe5",
+    "Schoenfeld1976Theorem11.v1.psi_upper_theorem_11": "6b1c27f3e91e06c3df082471c47e0b70f7a5a3f9f242b586231e18cd2cc113ab"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
