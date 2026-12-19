@@ -6,7 +6,7 @@ node:
   family: ButheNumericsRiemannPi
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe Theorem 2 eq. (1.8) on [2, 10^7] from eq. (6.2)"
@@ -44,7 +44,10 @@ conclusions:
       Solutions/ButheNumericsRiemannPi.v1/ proving the exact verbatim statement of
       ButheNumerics.v1.li_minus_riemann_pi_below_1e7 solely from ButheNumerics.v1.eq_6_2.
       Remains none-yet until the verification workflow issues a Comparator/NanoDa receipt.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
