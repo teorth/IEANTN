@@ -6,7 +6,7 @@ node:
   family: ButheTheorem2Pi
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe Theorem 2 equation (1.9) on [2, 10^19] without refuted Lemma 3"
@@ -58,7 +58,10 @@ conclusions:
       theta(sqrt(x)) <= 0.990 * sqrt(x) certificate and primorial tail bounds, [1.44e7, exp 22]
       via ButheNumerics.v1.eq_6_2 and Comparator-verified BKLNW.v2.corollary_5_1 at b = 16, and
       [exp 22, 10^19] via Buthe.v4.theorem_2_theta.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"

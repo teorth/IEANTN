@@ -1,0 +1,33 @@
+{
+  "challenge": "ButheTheorem2Pi.v1.challenge_theorem_2_li_minus_pi",
+  "conclusion": "ButheTheorem2Pi.v1.theorem_2_li_minus_pi",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "87168891e1dfc1b166afb62824b0a495c247670c"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:02:02Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ButheTheorem2Pi.v1"
+  },
+  "statement": {
+    "BKLNW.v2.corollary_5_1": "95f3e65a79eef0254a99508e1fbbaa6086c44edaf609cd539fb3e18e294b2dde",
+    "Buthe.v4.theorem_2_theta": "2119fb5dc2d9d33270f96afdf76e0f2e14405d5daba8bea07e434737d095ac7c",
+    "ButheNumerics.v1.eq_6_2": "e611abce336e0a6a69eab8c72c85119bb8780a381f31894a726f6bdb1de9f47e",
+    "ButheNumerics.v1.li_minus_pi_below_1e7": "d589c14ed5383fb4fe145dd6b23c12993a3a7de7697ff4719552f016ec040b95",
+    "ButheTheorem2Pi.v1.theorem_2_li_minus_pi": "e2c176561fc3b9501e1ca61c8e027906d616a6a6083d7bc3101a266f1dba6f8d"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
