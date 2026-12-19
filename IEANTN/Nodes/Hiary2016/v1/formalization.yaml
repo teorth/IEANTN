@@ -6,7 +6,7 @@ node:
   family: Hiary2016
   version: v1
   kind: paper
-  status: stub
+  status: active
 project:
   name: 'Hiary: an explicit van der Corput estimate for zeta on the critical line'
   description: >-
@@ -80,7 +80,10 @@ conclusions:
       Lemma 3 is 'off by a factor of sqrt(2)'; and it 'affects many explicit estimates in the literature'.
       Patel gives corrected versions, so a Patel2022 node stating them would make this conclusion's imports
       drawable -- that is the next step here.
-  designated: hiary-paper
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 sources:
 - title: An explicit van der Corput estimate for zeta(1/2 + it)
   authors:
