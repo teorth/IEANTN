@@ -79,7 +79,19 @@ conclusions:
       Of all these inputs only MT.v1.zero_free_region is a node. Gourdon's height is exceeded by
       PlattTrudgian.v1.rh_up_to (3e12), which could stand in for it, but that is not what Dusart cites and
       is not drawn. So `traced`.
-  designated: dusart-paper
+  - id: bridge-from-prop54
+    kind: bridged
+    from: Dusart2018Prop54.v1.proposition_5_4
+    bridge: IEANTN/Bridges/Dusart2018/Prop54ToV1.lean
+    note: >-
+      Dusart2018Prop54.v1.proposition_5_4 is this statement verbatim (identical fingerprint), and holds
+      a Comparator receipt (run 50516303187) for a Lean proof resting on ButheNumerics.v1.eq_6_2,
+      BKLNW.v2.table8_psi_bound_above and FKS.v3.psi_classical_bound, with a kernel-checked prime
+      ladder on [89693, 1.1e8]. The bridge is the identity. Designated by the maintainer on 2026-12-19
+      in preference to the paper: the paper's route rests on Gourdon's unpublished verification of RH
+      and on an unshown computer check of [89693, 360653], while this one has only Lean-checked steps
+      and one numerical node among its leaves. The paper citation stays as a second ground.
+  designated: bridge-from-prop54
 
 sources:
 - title: "Explicit estimates of some functions over primes"
