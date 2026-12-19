@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.Schoenfeld1976.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Schoenfeld1976.v2.challenge_theta_log_upper_5_6a",
+    "Schoenfeld1976.v2.challenge_psi_theta_log_5_6b"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
