@@ -83,7 +83,7 @@ def corollary_22 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1), [`BKLNW.v1.theta_error_le_one`](BKLNW-v1.md#theta_error_le_one), [`FKS2NuAsymp.v1.nu_asymp_e30_le`](FKS2NuAsymp-v1.md#nu_asymp_e30_le), [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30), [`FKS2Numerics.v1.corollary_22_mid_range`](FKS2Numerics-v1.md#corollary_22_mid_range), [`FKS2.v2.proposition_13`](FKS2-v2.md#proposition_13), [`FKS2.v2.theorem_3`](FKS2-v2.md#theorem_3) |
-| Assumed by | nothing yet |
+| Assumed by | [`DudekPlatt.v5.ramanujan_inequality_3159`](DudekPlatt-v5.md#ramanujan_inequality_3159) |
 
 **Justification `fks2-paper-corollary-22`** — literature, Corollary 22 (epsilon_asymp_pi_explicit)
 

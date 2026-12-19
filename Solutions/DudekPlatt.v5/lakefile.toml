@@ -1,0 +1,14 @@
+name = "solution_DudekPlatt_v5"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "LiExpansion"
+roots = ["LiExpansion"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
