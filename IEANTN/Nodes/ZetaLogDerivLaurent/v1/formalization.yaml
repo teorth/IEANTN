@@ -6,7 +6,7 @@ node:
   family: ZetaLogDerivLaurent
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Alternating Laurent coefficients of -zeta'/zeta at s = 1 from Hadamard partial fractions"
@@ -53,7 +53,10 @@ conclusions:
       sum_rho m_rho / ||1 - rho||^2 < 0.105 < 1/9 by evaluating ZetaHadamard.v1 at (s, w) = (0, 2)
       with Mathlib's deriv_riemannZeta_zero and a 7-term lower bound on -zeta'/zeta(2), proving
       a_n > 0 uniformly for all n >= 1 since 3^{-(n+1)} strictly dominates 0.105 * 14^{-(n-1)}.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
 - title: "Optimal bounds for sums of non-negative arithmetic functions"
