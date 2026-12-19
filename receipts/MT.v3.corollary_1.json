@@ -1,0 +1,34 @@
+{
+  "challenge": "MT.v3.challenge_corollary_1",
+  "conclusion": "MT.v3.corollary_1",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "473a597d8abbc094f11c0ff9ac7b3fddfb834219"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:00:18Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/MT.v3"
+  },
+  "statement": {
+    "BKLNW.v2.corollary_5_1": "95f3e65a79eef0254a99508e1fbbaa6086c44edaf609cd539fb3e18e294b2dde",
+    "BKLNW.v2.table8_psi_bound_above": "82db1a5f1d93030d6af49b8fee381dec3d4e9e3cf67570c7ad4da1e097247c49",
+    "Buthe2016.v1.theorem_2_theta": "e42d6b01041d0e584271ad5973428bfcdc80e18ee3df8b5b4d69928bb145f978",
+    "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b",
+    "MT.v3.corollary_1": "fd8432a8bf921596c2dfcef6790d99d925be8160e80bb8f820c89658e30ce72d",
+    "PlattTrudgian.v1.rh_up_to": "73439a92990285f0e57e065923c3ab443344e83550d452c73fba5467776160eb"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

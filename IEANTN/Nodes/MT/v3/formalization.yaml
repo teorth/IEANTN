@@ -6,7 +6,7 @@ node:
   family: MT
   version: v3
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Mossinghoff-Trudgian Corollary 1 assembled from explicit network bounds"
@@ -55,7 +55,10 @@ conclusions:
       PlattTrudgian.v1 (T = 3e12), split at exp 10; (3) [exp 40, exp 729] via BKLNW.v2 Table 8
       (b = 40) and Corollary 5.1 giving E_theta(x) <= 2e-5 <= mtRHS(exp 729); (4) [exp 729, inf)
       via FKS2.v1.corollary_14, closing via 1444 u^5 <= exp((112/125) u) for u = sqrt(log x) >= 27.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Nonnegative trigonometric polynomials and a zero-free region for the Riemann zeta-function"
