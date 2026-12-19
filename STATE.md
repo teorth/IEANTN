@@ -110,7 +110,7 @@ adds the environment detail.
 | `DudekPlattNumerics.v5` | active | `pi_two_sided_route_a` | lean-comparator | 1 | #63 |
 | `DudekPlattNumerics.v5` | active | `pi_two_sided_footnote_9392` | lean-comparator | 1 | #63 |
 | `Dusart2010.v1` | stub | `theorem_5_2_k2_005` | literature | 0 | - |
-| `Dusart2018.v1` | stub | `proposition_5_4` | literature | 0 | - |
+| `Dusart2018.v1` | stub | `proposition_5_4` | literature | 1 | - |
 | `Dusart2018Prop54.v1` | active | `proposition_5_4` | lean-comparator | 3 | - |
 | `Erdos392.v1` | active | `factors_le_n` | lean-comparator | 0 | - |
 | `Erdos392.v1` | active | `factors_le_n_sq` | lean-comparator | 0 | - |
@@ -374,6 +374,7 @@ downstream.
 | `ZeroCount.v1.rvm_error_bound` | 4 |
 | `Platt2017.v1.rh_up_to` | 4 |
 | `OliveiraESilva2014.v1.even_up_to_4e18` | 4 |
+| `MT.v1.zero_free_region` | 4 |
 | `FKS2Numerics.v1.theta_asymp_ge_one_below_e30` | 4 |
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.theorem_3` | 4 |
@@ -390,7 +391,6 @@ downstream.
 | `Richstein2001.v1.even_up_to_4e14` | 3 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 3 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 3 |
-| `MT.v1.zero_free_region` | 3 |
 | `FKSNumerics.v1.psi_classical_mid_range` | 3 |
 | `FKS2Numerics.v1.corollary_22_mid_range` | 3 |
 | `Buthe2016.v1.theorem_2_psi` | 3 |
