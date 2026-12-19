@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
 import IEANTN.Bridges.BKLNW.ThetaErrorLeOne
+import IEANTN.Bridges.BKLNW.V2ToV1
 import IEANTN.Bridges.BKLNWNumerics.ThetaErrorLeOne
 import IEANTN.Bridges.Buthe.Theorem2LiGtPi
 import IEANTN.Bridges.ButheNumerics.V2ToV1
