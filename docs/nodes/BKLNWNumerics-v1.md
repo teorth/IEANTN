@@ -106,6 +106,12 @@ def theta_error_le_one : Prop :=
 
 > Same statement as BKLNW.v1.theta_error_le_one: Eθ(x) ≤ 1 on [2, e^30]. Transcribed from FKS2's use of those tables, not re-read off the printed tables.
 
+**Justification `from-buthe-theta-lower`** — bridged
+  
+  Bridged from Buthe.v1.theorem_2_theta_lower via `IEANTN/Bridges/BKLNWNumerics/ThetaErrorLeOne.lean`.
+
+> Direct Lean bridge from Buthe.v1.theorem_2_theta_lower (equation (1.7)) alone, without consulting Tables 13 or 14: e^30 < 3^30 < 10^19 gives theta(x) < x on [2, e^30], which with 0 <= theta(x) yields E_theta(x) <= 1. Retained as a spare compiled by the core build until Buthe.v1.theorem_2_theta_lower carries a verification receipt.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

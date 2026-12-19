@@ -210,9 +210,8 @@ limitations:
   neither check has been re-run.
 - >-
   `lemma_3_constant_nonpos` is inferred from the paper's use of Lemma 3 rather than displayed by the
-  paper. If Buthe's proof of (1.9) turns out to handle the A term some other way, this conclusion is
-  still true but stops being the right hypothesis, and the derivation recorded on
-  Buthe.v1.theorem_2_li_minus_pi would need revising.
+  paper. With Lemma 3's sign corrected (#268) it is no longer the fact (1.9) needs, and
+  Buthe.v1.theorem_2_li_minus_pi no longer imports it; see the note there.
 - >-
   `li_minus_pi_below_1e7` carries an `IEANTN.margin` factor at index 0, where the factor is 1. It says
   exactly what it says without it; the site marks a number whose provenance is a computation.

@@ -38,7 +38,6 @@ classification:
 
 conclusions:
 - id: lemma_3_bounds
-  issue: 268
   declaration: Buthe.v3.lemma_3_bounds
   challenge: Buthe.v3.challenge_lemma_3_bounds
   imports: []
@@ -137,18 +136,19 @@ limitations:
   Correcting the sign does not restore the paper's own derivation of (1.9) at the bottom of its range.
   Buthe gets (1.9) on [10^7, 10^19] from this lemma at a = 1500 with C = 1.95 and checks x <= 10^7
   directly. With the sign corrected the derivation acquires +|A(1500)| log x / sqrt x, and
-  A(1500) = -3.635606, which exceeds the room the printed constants leave until about x = 2.96 * 10^7.
+  A(1500) = -3.635606, which the printed C = 1.95 leaves no room for at all; with Buthe.v4's
+  C = 1.94 it fits from about x = 2.96 * 10^7.
   So there is a gap on (10^7, 2.96 * 10^7) that is neither derived nor directly checked. The printed
   (1.9) still looks comfortably true there -- 1.7299 actual against 2.2671 claimed at x = 10^7 -- so
   this is a defect in the route, not evidence against the equation. The figure 2.96 * 10^7 takes this
   node's conclusion as given. Bounding the integral by C = 1.94 times its true value instead of by
   (6.14), the route closes only from about x = 5.40 * 10^8.
 - >-
-  Two knock-ons for Buthe.v1.theorem_2_li_minus_pi, which imports the refuted version and has not yet
-  been rerouted. The fact it needs from ButheNumerics is now a LOWER bound on A(1500), not
+  Two knock-ons for Buthe.v1.theorem_2_li_minus_pi, which imports this conclusion in place of the
+  refuted one. The fact it needs from ButheNumerics is now a LOWER bound on A(1500), not
   lemma_3_constant_nonpos's A(1500) <= 0, which is the wrong direction once the sign flips. And its
-  direct-check threshold has to move past 2.96 * 10^7. Both are recorded on that conclusion; the
-  reroute is a separate piece of work and `housekeeping` queues it.
+  direct-check threshold has to move past 2.96 * 10^7. Neither is a node yet, so that conclusion is
+  `traced`, and both are recorded on it.
 - >-
   The lemma is stated at the paper's own generality, with a and b as parameters, not in the more useful
   form "given an admissible classical bound on E_theta, conclude one on E_pi" that FKS2.v2's pipelines

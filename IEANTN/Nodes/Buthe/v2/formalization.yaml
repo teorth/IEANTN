@@ -138,7 +138,9 @@ limitations:
 - >-
   Proving these does not by itself discharge Buthe.v1's (1.9) and (1.10). Each also needs a finite
   check from ButheNumerics.v1 -- A(1500) <= 0 for (1.9), A(10) > 0.1 for (1.10) -- and (1.9) needs the
-  range below 10^7, which Lemma 3 does not cover and the paper checks directly.
+  range below 10^7, which Lemma 3 does not cover and the paper checks directly. That A(1500) <= 0
+  is the right check only under the printed sign; with the sign corrected (Buthe.v3) (1.9) needs a
+  lower bound on A(1500) instead, see the note on Buthe.v1.theorem_2_li_minus_pi.
 - >-
   The lemma is stated at the paper's own generality, with a and b as parameters. It is NOT stated in
   the more useful form "given an admissible classical bound on E_theta, conclude one on E_pi", which is

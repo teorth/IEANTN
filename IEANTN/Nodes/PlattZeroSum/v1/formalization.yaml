@@ -52,6 +52,15 @@ conclusions:
       10.319317 to the rounding of the 0.03435... That confirms the transcription, not the computation.
       MULTIPLICITY: the paper sums over zeroes with multiplicity (its section 7 says so
       explicitly); zetaZeroesSum weights by zetaOrder, which agrees.
+  - id: bridge-from-lowzeroes
+    kind: bridged
+    from: LowZeroes.v1.sum_inv_ordinates_below_2e4
+    bridge: IEANTN/Bridges/LowZeroes/ToPlattZeroSum.lean
+    note: >-
+      Core-compiled bridge deriving PlattZeroSum.v1's rounded upper bound (10.3194) from
+      LowZeroes.v1.sum_inv_ordinates_below_2e4's tighter upper bound (10.319318 at margin 0 = 1)
+      for the identical sum over 0 < Im rho <= 20000. Spare rather than designated, preserving
+      the direct literature justification and avoiding replacing it with a numerical leaf.
   designated: ch2-computation
 
 sources:

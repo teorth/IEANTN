@@ -73,6 +73,22 @@ conclusions:
       Theorem 1 and encoding it correctly needs Fourier vocabulary the network lacks and a symmetric limit
       rather than a tsum -- see that node. Whittaker-Shannon and the FFT computation itself remain undrawable,
       so this stays `traced`.
+  - id: bridge-from-platttrudgian
+    kind: bridged
+    from: PlattTrudgian.v1.rh_up_to
+    bridge: IEANTN/Bridges/Platt/PlattTrudgianToLower.lean
+    note: >-
+      Spare cross-paper ground: RiemannHypothesisUpTo is antitone in its height, so Platt and
+      Trudgian's 2021 verification to 3 x 10^12 implies Platt's 2017 height 3.0610046 x 10^10.
+      Kept non-designated so Platt2017.v1 preserves its own computation provenance.
+  - id: bridge-from-fkbj
+    kind: bridged
+    from: FKBJ.v1.rh_up_to
+    bridge: IEANTN/Bridges/Platt/PlattTrudgianToLower.lean
+    note: >-
+      Spare cross-paper ground: RiemannHypothesisUpTo is antitone in its height, so FKBJ's
+      independent verification to 10^11 implies Platt's 2017 height 3.0610046 x 10^10. Kept
+      non-designated so Platt2017.v1 preserves its own computation provenance.
   designated: platt2017-paper
 sources:
 - title: Isolating some non-trivial zeros of zeta

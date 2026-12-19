@@ -36,7 +36,6 @@ classification:
 
 conclusions:
 - id: theorem_2_theta
-  issue: 283
   declaration: Buthe.v4.theorem_2_theta
   challenge: Buthe.v4.challenge_theorem_2_theta
   imports:
@@ -137,8 +136,9 @@ limitations:
   One-sided, as the paper's is. A two-sided estimate needs (1.7) as well, which is on Buthe.v1 and has a
   different range -- [1, 10^19] against (1427, 10^19] -- so the overlap is what a consumer gets.
 - >-
-  Buthe.v1.theorem_2_li_minus_pi still imports the refuted version. Rerouting it here is sound, since
-  1.94 <= 1.95 on [1500, 10^19] and that is the only use (1.9)'s derivation makes of the estimate, but
-  the reroute is separate work and `housekeeping` queues it.
+  Buthe.v1.theorem_2_li_minus_pi imports this in place of the refuted version. (1.9)'s derivation
+  uses (1.6) only on [1500, 10^19], which this covers, and 1.94 in place of 1.95 frees
+  0.01 + 0.02/log x + 0.1/(log x)^2 of room, which the corrected Lemma 3, Buthe.v3, spends on its
+  -A log x / sqrt x term from about x = 2.96 * 10^7.
 - >-
   No novelty is claimed. The estimate is Buthe's, in his own earlier wording.

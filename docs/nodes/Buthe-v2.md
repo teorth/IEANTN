@@ -65,7 +65,7 @@ noncomputable def lemma_3_bounds : Prop :=
 | Evidence | refuted (`none-yet`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi) |
+| Assumed by | nothing yet |
 
 **Justification `unjustified`** — **designated** — none-yet
 
@@ -112,7 +112,7 @@ def lemma_3_positivity : Prop :=
 Recorded by the node itself, not derived.
 
 - Neither conclusion is proved. Both are stated so that they CAN be proved: they import nothing, so a Lean solution is their whole justification, and nothing numerical stands in the way.
-- Proving these does not by itself discharge Buthe.v1's (1.9) and (1.10). Each also needs a finite check from ButheNumerics.v1 -- A(1500) <= 0 for (1.9), A(10) > 0.1 for (1.10) -- and (1.9) needs the range below 10^7, which Lemma 3 does not cover and the paper checks directly.
+- Proving these does not by itself discharge Buthe.v1's (1.9) and (1.10). Each also needs a finite check from ButheNumerics.v1 -- A(1500) <= 0 for (1.9), A(10) > 0.1 for (1.10) -- and (1.9) needs the range below 10^7, which Lemma 3 does not cover and the paper checks directly. That A(1500) <= 0 is the right check only under the printed sign; with the sign corrected (Buthe.v3) (1.9) needs a lower bound on A(1500) instead, see the note on Buthe.v1.theorem_2_li_minus_pi.
 - The lemma is stated at the paper's own generality, with a and b as parameters. It is NOT stated in the more useful form "given an admissible classical bound on E_theta, conclude one on E_pi", which is what FKS2.v2's pipelines do. Converting between the two shapes is real work and is deliberately not attempted here.
 - No novelty is claimed. The results are Buthe's.
 

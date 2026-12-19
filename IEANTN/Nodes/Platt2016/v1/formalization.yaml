@@ -1,0 +1,69 @@
+# Node metadata for `Platt2016.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Platt2016.v1
+  family: Platt2016
+  version: v1
+  kind: computation
+  status: stub
+
+project:
+  name: "Platt: numerical computations concerning the GRH"
+  description: >-
+    The verification of the generalized Riemann hypothesis for all primitive Dirichlet characters of
+    modulus q <= 400 000, to height max(10^8/q, 7.5 x 10^7/q + 200) for even q and
+    max(10^8/q, 3.75 x 10^7/q + 200) for odd q.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11Y35"]
+
+conclusions:
+  - id: theorem_10_1
+    declaration: Platt2016.v1.theorem_10_1
+    challenge: Platt2016.v1.challenge_theorem_10_1
+    imports: []
+    imports_status: undetermined
+    justifications:
+      - id: platt-computation
+        kind: numerical
+        source: platt2016
+        locator: "Theorem 10.1, page 3026"
+        note: >-
+          A large rigorous computation, so `numerical` and not `literature`. The analytic inputs of
+          the paper have not been traced here.
+    designated: platt-computation
+
+sources:
+  - title: "Numerical computations concerning the GRH"
+    authors: ["David J. Platt"]
+    type: "paper"
+    id: "arXiv:1305.3087"
+    location: "Math. Comp. 85 (2016), no. 302, 3009-3027"
+    relationship: formalizes
+    note: >-
+      Read in the published version.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Code"
+      role: >-
+        Transcribed the statements from the sources and wrote this metadata under the direction of
+        the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+
+limitations:
+  - >-
+    Recorded on citation. The computation is not rechecked here.

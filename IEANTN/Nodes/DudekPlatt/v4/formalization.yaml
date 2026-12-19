@@ -73,6 +73,15 @@ conclusions:
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/36205434681'
+  - id: bridge-from-v2
+    kind: bridged
+    from: DudekPlatt.v2.ramanujan_inequality_3915
+    bridge: IEANTN/Bridges/DudekPlatt/V2ToV4.lean
+    note: >-
+      Core-compiled threshold-monotonicity bridge from DudekPlatt.v2.ramanujan_inequality_3915
+      (lean-comparator receipt run 46359731920, threshold exp(3915) < exp(9401)). Recorded as a
+      non-designated spare route; DudekPlatt.v4 keeps its own direct lean-comparator receipt
+      designated.
   designated: comparator
 
 sources:

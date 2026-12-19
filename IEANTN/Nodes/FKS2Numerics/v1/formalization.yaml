@@ -56,10 +56,11 @@ conclusions:
     from: FKS2PiFloor.v1.table6_row2_floor
     bridge: IEANTN/Bridges/FKS2Numerics/PiFloor.lean
     note: >-
-      The identical statement, proved separately in Solutions/FKS2PiFloor.v1.
-      Not designated until that node has a verification receipt: the existing
-      numerical evidence must not be replaced by an unverified leaf.
-  designated: fks2-computation
+      Designated: the identical statement is proved in Solutions/FKS2PiFloor.v1 with zero imports
+      and holds a green lean-comparator verification receipt (run 44990079299). Designating this
+      core-compiled bridge replaces the numerical assumption with a Comparator-verified proof for
+      all downstream consumers (FKS2.v1.corollary_23 and FKS2.v1.corollary_26).
+  designated: proved-pi-floor
 - id: nu_asymp_e30_le
   declaration: FKS2Numerics.v1.nu_asymp_e30_le
   challenge: FKS2Numerics.v1.challenge_nu_asymp_e30_le
