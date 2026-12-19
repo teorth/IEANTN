@@ -9,7 +9,7 @@ node:
   family: KadiriLumley
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Kadiri and Lumley: a prime in (x(1 - 1/1946282821), x) above exp(59)"
@@ -60,12 +60,11 @@ conclusions:
       applied at sqrt(x). The proof gives the prime for x > exp(59); x = exp(59) follows by a
       limit, since the endpoints exp(59) and exp(59)(1 - 1/1946282821) are not integers.
       Every input is an edge, hence identified.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
-  progress:
-    solution: Solutions/KadiriLumley.v2/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Short effective intervals containing primes"
   authors: ["Habiba Kadiri", "Allysa Lumley"]

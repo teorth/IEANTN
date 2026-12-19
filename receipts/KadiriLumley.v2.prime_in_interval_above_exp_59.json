@@ -1,0 +1,33 @@
+{
+  "challenge": "KadiriLumley.v2.challenge_prime_in_interval_above_exp_59",
+  "conclusion": "KadiriLumley.v2.prime_in_interval_above_exp_59",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "93cfd1921beaeeb77571665792e0648d5058da03"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:02:08Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/KadiriLumley.v2"
+  },
+  "statement": {
+    "Dusart2010.v1.theorem_5_2_k2_005": "9deda89d2820c0f6117d51e817ebe88821c47aa7b08476f0cb912a54d4920a5e",
+    "KadiriLumley.v2.prime_in_interval_above_exp_59": "26df6442f4b505311b448fbacc3f4d99c56946f68f33428b65c9524c54ffec34",
+    "MontgomeryVaughan1973.v1.theorem_2": "e85b4416204d2d71dd9a68e4d76fc40d298223daa714baf0b299fd317972fbd3",
+    "PlattTrudgian.v1.rh_up_to_exact": "84eeec50a0ca5cef6045cca455a1b137eeb1617e651084d1fc040a99195d4a7e",
+    "Rosser1941.v1.theorem_19": "fc74958955a35a8e205eccc6af2f8a41d59c942adb319997c010b8126d5493e6"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
