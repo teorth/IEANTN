@@ -1,0 +1,31 @@
+{
+  "challenge": "RosserSchoenfeld.v3.challenge_zero_free_region",
+  "conclusion": "RosserSchoenfeld.v3.zero_free_region",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "2754bd221c9bac4a08056f85f4b39789d79b62e4"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:59:04Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RosserSchoenfeld.v3"
+  },
+  "statement": {
+    "MTY.v1.classical_zero_free_region": "2d36b5e9d3394c07fb84980c6be9bc37c621ba635342b0c72d53dd3511e49921",
+    "RosserSchoenfeld.v3.zero_free_region": "288ab7040c35be58a76b37373e37d990e7c27acc65159e7b4bf0afb7e9f3e099",
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

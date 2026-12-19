@@ -6,7 +6,7 @@ node:
   family: RosserSchoenfeld
   version: v3
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Rosser-Schoenfeld (1975) Theorem 1 zero-free region from ZetaZeroLocations.v1 and MTY.v1"
@@ -49,7 +49,10 @@ conclusions:
       out by the Comparator-verified ZetaZeroLocations.v1.located_0_1000; (2) t > 1000 via
       17^12 < 1000^5 giving 5.558691 * log t <= 9.645908801 * log (t / 17), placing sigma + it
       inside MTY.v1.classical_zero_free_region.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x)"
@@ -86,5 +89,6 @@ review:
 
 limitations:
 - "Awaiting maintainer-side Comparator verification and receipt recording."
-- "Derives Theorem 1 (1.27) from ZetaZeroLocations.v1 and MTY.v1 rather than reproducing the 1975 Rosser-Schoenfeld trigonometric-polynomial argument."
+- "Derives Theorem 1 (1.27) from ZetaZeroLocations.v1 and MTY.v1 rather than reproducing the 1975 Rosser-Schoenfeld
+  trigonometric-polynomial argument."
 - "No novelty is claimed. The statement is Rosser and Schoenfeld's."
