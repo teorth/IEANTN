@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZetaLogDerivLaurent.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZetaLogDerivLaurent.v1.challenge_logDeriv_laurent_alternating"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
