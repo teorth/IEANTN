@@ -15,10 +15,10 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 3 |
 | `bridged` | 15 |
-| `lean-comparator` | 121 |
+| `lean-comparator` | 123 |
 | `literature` | 58 |
 | `none-yet` | 30 |
-| `numerical` | 34 |
+| `numerical` | 32 |
 
 ## Nodes
 
@@ -90,8 +90,8 @@ adds the environment detail.
 | `DudekPlatt.v3` | active | `criterion` | lean-comparator-stale | 0 | #54 |
 | `DudekPlatt.v4` | active | `ramanujan_inequality_9401` | lean-comparator | 2 | #63 |
 | `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | numerical | 0 | - |
-| `DudekPlattNumerics.v2` | stub | `pi_lower_pnt` | numerical | 6 | - |
-| `DudekPlattNumerics.v2` | stub | `pi_upper_pnt` | numerical | 6 | - |
+| `DudekPlattNumerics.v2` | active | `pi_lower_pnt` | lean-comparator | 1 | - |
+| `DudekPlattNumerics.v2` | active | `pi_upper_pnt` | lean-comparator | 1 | - |
 | `DudekPlattNumerics.v3` | stub | `pi_two_sided_footnote` | numerical | 0 | #63 |
 | `DudekPlattNumerics.v4` | active | `pi_two_sided_footnote` | lean-comparator | 1 | #63 |
 | `Dusart2018.v1` | stub | `proposition_5_4` | literature | 0 | - |
@@ -315,7 +315,7 @@ downstream.
 
 | Conclusion | Dependants |
 |---|---:|
-| `PlattTrudgian.v1.rh_up_to` | 10 |
+| `PlattTrudgian.v1.rh_up_to` | 8 |
 | `RosserSchoenfeld1962.v1.equation_3_35` | 7 |
 | `FKBJ.v1.rh_up_to` | 7 |
 | `Buthe.v1.theorem_2_theta_lower` | 6 |
@@ -354,8 +354,6 @@ downstream.
 | `RosserSchoenfeld1962.v4.equation_3_36` | 2 |
 | `PlattZeroSum.v1.inv_ordinate_sum_le` | 2 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 2 |
-| `LeanCertTheta.v1.theta_rel_error_below_599` | 2 |
-| `LeanCertTheta.v1.theta_rel_error_at_599` | 2 |
 | `KLN.v1.zero_density` | 2 |
 | `HelfgottPlatt2013.v1.proth_ladders` | 2 |
 | `GammaAsymptotics.v2.digamma_sub_log_isBigO_strip` | 2 |
@@ -367,10 +365,8 @@ downstream.
 | `CotangentSeries.v1.cot_series_zeta_values` | 2 |
 | `CH2.v2.proposition_2_4_upper` | 2 |
 | `CH2.v2.proposition_2_4_lower` | 2 |
-| `Buthe2016.v1.theorem_2_theta` | 2 |
 | `Buthe.v1.theorem_2_psi` | 2 |
 | `BKLNWNumerics.v1.table8_psi_bound` | 2 |
-| `BKLNW.v1.thm_1b_table` | 2 |
 | `BKLNW.v1.table8_psi_bound_above` | 2 |
 | `ZetaZeroLocations.v9.located_8000_9000` | 1 |
 | `ZetaZeroLocations.v9.count_8000_9000` | 1 |

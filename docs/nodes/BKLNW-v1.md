@@ -251,7 +251,7 @@ def thm_1b_table : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | undetermined |
 | Assumes | nothing recorded |
-| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
+| Assumed by | nothing yet |
 
 **Justification `bklnw-paper-table-15`** — **designated** — literature, Table 15 (`Table:MasterResults`), with Theorem 1b
 
