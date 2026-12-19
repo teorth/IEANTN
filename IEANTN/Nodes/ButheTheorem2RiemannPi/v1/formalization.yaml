@@ -6,7 +6,7 @@ node:
   family: ButheTheorem2RiemannPi
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe Theorem 2 equation (1.8) for pi*(x) on [2, 10^19]"
@@ -56,7 +56,10 @@ conclusions:
       int_{100}^{exp 16} dt / (sqrt(t) * (log t)^2) <= G3(exp 16). Five piecewise regimes
       assembled from ButheNumerics.v1.eq_6_2 and Buthe.v1.table_1_interval_bounds close the
       strict inequality |li(x) - pi*(x)| < sqrt(x) / log(x) throughout [10^7, 10^19].
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
