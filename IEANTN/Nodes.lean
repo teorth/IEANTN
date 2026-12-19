@@ -17,6 +17,8 @@ import IEANTN.Nodes.Buthe.v5.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.Buthe2016.v2.Challenge
+import IEANTN.Nodes.Buthe2016.v3.Tables
+import IEANTN.Nodes.Buthe2016.v3.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge
@@ -59,8 +61,10 @@ import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
+import IEANTN.Nodes.HelfgottMajorArcs.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge
+import IEANTN.Nodes.HelfgottTernary.v1.Challenge
 import IEANTN.Nodes.Hiary2016.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
@@ -77,6 +81,7 @@ import IEANTN.Nodes.OliveiraESilva2014.v1.Challenge
 import IEANTN.Nodes.OliveiraESilva2014.v1.Examples
 import IEANTN.Nodes.Patel2020.v1.Challenge
 import IEANTN.Nodes.Platt2015.v1.Challenge
+import IEANTN.Nodes.Platt2016.v1.Challenge
 import IEANTN.Nodes.Platt2017.v1.Challenge
 import IEANTN.Nodes.PlattTrudgian.v1.Challenge
 import IEANTN.Nodes.PlattTrudgian2021.v1.Tables

@@ -9,7 +9,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | cited |
 | [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | verified |
 | [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 3 | computation |
-| [`Brown1967.v1`](Brown1967-v1.md) | paper | 0 | — |
+| [`Brown1967.v1`](Brown1967-v1.md) | paper | 1 | cited |
 | [`Buthe.v1`](Buthe-v1.md) | paper | 8 | refuted |
 | [`Buthe.v2`](Buthe-v2.md) | pipeline | 2 | refuted |
 | [`Buthe.v3`](Buthe-v3.md) | pipeline | 1 | unjustified |
@@ -17,6 +17,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Buthe.v5`](Buthe-v5.md) | pipeline | 1 | verified |
 | [`Buthe2016.v1`](Buthe2016-v1.md) | paper | 6 | refuted |
 | [`Buthe2016.v2`](Buthe2016-v2.md) | paper | 1 | asserted |
+| [`Buthe2016.v3`](Buthe2016-v3.md) | paper | 3 | cited |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
 | [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | verified |
@@ -54,8 +55,10 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | verified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
+| [`HelfgottMajorArcs.v1`](HelfgottMajorArcs-v1.md) | paper | 1 | cited |
 | [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | cited |
 | [`HelfgottPlatt2013.v2`](HelfgottPlatt2013-v2.md) | paper | 1 | verified |
+| [`HelfgottTernary.v1`](HelfgottTernary-v1.md) | paper | 1 | asserted |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | cited |
 | [`KLN.v1`](KLN-v1.md) | paper | 2 | cited |
 | [`Kadiri2005.v1`](Kadiri2005-v1.md) | paper | 1 | cited |
@@ -70,6 +73,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`OliveiraESilva2014.v1`](OliveiraESilva2014-v1.md) | computation | 1 | computation |
 | [`Patel2020.v1`](Patel2020-v1.md) | paper | 3 | verified |
 | [`Platt2015.v1`](Platt2015-v1.md) | computation | 1 | computation |
+| [`Platt2016.v1`](Platt2016-v1.md) | computation | 1 | computation |
 | [`Platt2017.v1`](Platt2017-v1.md) | computation | 1 | computation |
 | [`PlattTrudgian.v1`](PlattTrudgian-v1.md) | computation | 2 | cited |
 | [`PlattTrudgian2021.v1`](PlattTrudgian2021-v1.md) | paper | 2 | cited |

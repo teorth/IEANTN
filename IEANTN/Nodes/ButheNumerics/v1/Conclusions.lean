@@ -115,8 +115,10 @@ Lemma 3 gives (1.9) only for `10⁷ ≤ x ≤ 10¹⁹`; below `10⁷` the paper 
 have again been checked directly". That direct check is a separate claim from the analysis, and
 this is it.
 
-Stating it means `Buthe.v1.theorem_2_li_minus_pi` becomes a claim with all of its inputs written
-down: this conclusion on `[2, 10⁷]`, and Lemma 3 applied to (1.6) above it.
+The paper derives (1.9) above `10⁷` from Lemma 3 applied to (1.6). With Lemma 3's sign corrected
+(#268) and (1.6)'s `1.95` replaced by the preprint's `1.94` (`Buthe.v4`), that derivation closes
+only from about `2.96 · 10⁷`, so `Buthe.v1.theorem_2_li_minus_pi` also needs a direct check past
+this range; see its note.
 
 Carries a `margin 0` factor — see `IEANTN.margin`. -/
 noncomputable def li_minus_pi_below_1e7 : Prop :=
