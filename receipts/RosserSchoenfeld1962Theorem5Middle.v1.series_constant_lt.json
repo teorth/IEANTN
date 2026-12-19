@@ -1,0 +1,30 @@
+{
+  "challenge": "RosserSchoenfeld1962Theorem5Middle.v1.challenge_series_constant_lt",
+  "conclusion": "RosserSchoenfeld1962Theorem5Middle.v1.series_constant_lt",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b334a3cd2b803d5ed8f947e7437150ddd45e41a3"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:59:03Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RosserSchoenfeld1962Theorem5Middle.v1"
+  },
+  "statement": {
+    "RosserSchoenfeld1962MertensConstant.v1.correction_summable": "0edf97b28377f4d0fbeac4b90cc07e9354d50c190615b24fc0fcb4c28c4b5932",
+    "RosserSchoenfeld1962Theorem5Middle.v1.series_constant_lt": "101566aa6a0904645eec05860e732a84758949633f6e43c76562c0536f3e3a1e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

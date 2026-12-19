@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.RosserSchoenfeld1962Theorem5Middle.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RosserSchoenfeld1962Theorem5Middle.v1.challenge_series_constant_lt",
+    "RosserSchoenfeld1962Theorem5Middle.v1.challenge_middle_band"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
