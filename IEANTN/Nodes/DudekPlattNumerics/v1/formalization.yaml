@@ -57,6 +57,16 @@ conclusions:
       x_a = exp(9656.8) give M_a = 3343.4840... and m_a = -3103.3337.... The stated constants still
       follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with
       a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and m_a ~ -3100.15 (issue #323).
+  - id: bridge-from-v5
+    kind: bridged
+    from: DudekPlattNumerics.v5.pi_two_sided_route_a
+    bridge: IEANTN/Bridges/DudekPlattNumerics/V5ToV1.lean
+    note: >-
+      A second, independent ground, added for issue #63 (Route A): DudekPlattNumerics.v5 proves the
+      strictly stronger integer constants m_a = -3101, M_a = 3341 on the same range x > exp(9656.8)
+      directly in Lean from Trudgian2016.v1.theorem_1_theta (R = 6.455). Not designated:
+      DudekPlattNumerics.v5 is awaiting its Comparator receipt, so this node keeps its original
+      numerical ground designated.
   designated: dudek-platt-computation
 
 sources:

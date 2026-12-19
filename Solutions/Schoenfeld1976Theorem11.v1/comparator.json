@@ -1,0 +1,15 @@
+{
+  "challenge_module": "IEANTN.Nodes.Schoenfeld1976Theorem11.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Schoenfeld1976Theorem11.v1.challenge_psi_theorem_11",
+    "Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11",
+    "Schoenfeld1976Theorem11.v1.challenge_psi_upper_theorem_11"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

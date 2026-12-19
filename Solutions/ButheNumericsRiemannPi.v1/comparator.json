@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ButheNumericsRiemannPi.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ButheNumericsRiemannPi.v1.challenge_li_minus_riemann_pi_below_1e7"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

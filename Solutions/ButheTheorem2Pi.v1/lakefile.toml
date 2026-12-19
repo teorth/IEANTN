@@ -1,0 +1,19 @@
+name = "solution_ButheTheorem2Pi_v1"
+defaultTargets = ["PrimesCert", "LogIntegralCert", "Solution"]
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "PrimesCert"
+roots = ["PrimesCert"]
+
+[[lean_lib]]
+name = "LogIntegralCert"
+roots = ["LogIntegralCert"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

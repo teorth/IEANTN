@@ -1,0 +1,31 @@
+{
+  "challenge": "ZetaLogDerivLaurent.v1.challenge_logDeriv_laurent_alternating",
+  "conclusion": "ZetaLogDerivLaurent.v1.logDeriv_laurent_alternating",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "a3bbc1f4a78d2e916e2974186d8b7bac28dfc350"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:41:47Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516303187"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ZetaLogDerivLaurent.v1"
+  },
+  "statement": {
+    "LowZeroes.v1.no_zeroes_below_first_ordinate": "39e4043005c040b8bc69082f99b7593cbbcad9a1fbde2d5b072a302aa5a6c86f",
+    "ZetaHadamard.v1.logDeriv_partial_fractions": "d9365ded5cbac78caa988a0e175d0fd2c200a09012f73d3e5d029b7299a5a41c",
+    "ZetaLogDerivLaurent.v1.logDeriv_laurent_alternating": "eaa22ff15274701cfb0b046f891a02d9de438f94e5931add6b541596084a87f0"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

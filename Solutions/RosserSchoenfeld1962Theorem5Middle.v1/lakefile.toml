@@ -1,0 +1,10 @@
+name = "solution_RosserSchoenfeld1962Theorem5Middle_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["ConstantAnalysis", "ConstantLogBounds", "ConstantPrimeTable", "ConstantNumerics", "InverseNumerics", "SharpConstant", "Elementary", "Accumulator", "Blocks01", "LogBounds", "MiddleAnalysis", "Endpoints01", "Endpoints02", "Endpoints03", "Blocks02", "Endpoints04", "Blocks03", "Blocks04", "Blocks05", "Endpoints05", "Blocks06", "Blocks07", "Blocks08", "Blocks09", "Blocks10", "Endpoints06", "Endpoints07", "MiddleAssembly", "Solution"]

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.BKLNWTable8LastRow.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BKLNWTable8LastRow.v1.challenge_table8_last_row"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

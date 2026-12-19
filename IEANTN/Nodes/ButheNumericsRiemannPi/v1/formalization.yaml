@@ -1,0 +1,87 @@
+# Node metadata for `ButheNumericsRiemannPi.v1`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheNumericsRiemannPi.v1
+  family: ButheNumericsRiemannPi
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Buthe Theorem 2 eq. (1.8) on [2, 10^7] from eq. (6.2)"
+  description: >-
+    Pipeline derivation of ButheNumerics.v1.li_minus_riemann_pi_below_1e7,
+    |li(x) - pi*(x)| < margin 0 * (sqrt(x) / log(x)) for 2 <= x <= 10^7, solely from
+    ButheNumerics.v1.eq_6_2. Combines exact kernel-checked prime-power arithmetic and certified
+    midpoint/trapezoid quadrature for li(x) on [2, 3000] with Stieltjes partial summation for
+    pi*(x) and psi(x) and an explicit convex trapezoid plus closed-form antiderivative bound on
+    [3000, 10^7].
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: li_minus_riemann_pi_below_1e7
+  declaration: ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7
+  challenge: ButheNumericsRiemannPi.v1.challenge_li_minus_riemann_pi_below_1e7
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A complete 0-sorry, 0-native_decide Lean 4 solution lives in
+      Solutions/ButheNumericsRiemannPi.v1/ proving the exact verbatim statement of
+      ButheNumerics.v1.li_minus_riemann_pi_below_1e7 solely from ButheNumerics.v1.eq_6_2.
+      Remains none-yet until the verification workflow issues a Comparator/NanoDa receipt.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), no. 312, 1991-2009; Theorem 2 equation (1.8) and equation (6.2)"
+  relationship: formalizes
+  note: >-
+    Matches ButheNumerics.v1.li_minus_riemann_pi_below_1e7 verbatim, including the un-offset
+    principal-value logarithmic integral li, the Riemann prime-counting function pi*, and margin 0.
+    Reduces the [2, 10^7] direct check (664,579 primes) to ButheNumerics.v1.eq_6_2 together with a
+    kernel-checked prime-power table up to 3000 (430 primes).
+
+automation:
+  methods:
+  - method: ai-assisted
+    role: >-
+      Completed by Gemini in TEHarness (discovered via ToolsEnabled HALO). Developed the analytic
+      partial-summation reduction, quadrature bounds, and Lean 4 formalization; every prime-power
+      certificate, quadrature bound, and analytic step is checked by Lean's kernel.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Statement matches ButheNumerics.v1.li_minus_riemann_pi_below_1e7 with identical canonical
+    statement fingerprint. Verified locally with 0 sorry, 0 native_decide, standard axioms only,
+    and exact pp.all challenge signature match.
+
+limitations:
+- >-
+  Conditional on ButheNumerics.v1.eq_6_2 (-0.8 <= (t - psi(t))/sqrt(t) <= 0.81 on [100, 5*10^10]).
+- >-
+  Covers [2, 10^7] only; above 10^7 the full [2, 10^19] bound requires Table 1 / Table 2.
+- >-
+  No novelty is claimed; this formalizes Buthe's equation (1.8) on [2, 10^7] from equation (6.2).

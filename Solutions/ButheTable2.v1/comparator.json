@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ButheTable2.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ButheTable2.v1.challenge_table_2_interval_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

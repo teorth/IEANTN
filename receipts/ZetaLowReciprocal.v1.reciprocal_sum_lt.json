@@ -1,0 +1,31 @@
+{
+  "challenge": "ZetaLowReciprocal.v1.challenge_reciprocal_sum_lt",
+  "conclusion": "ZetaLowReciprocal.v1.reciprocal_sum_lt",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "57424aaa840305e4b22017ee4a08261b813436aa"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:01:36Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ZetaLowReciprocal.v1"
+  },
+  "statement": {
+    "ZetaLowReciprocal.v1.reciprocal_sum_lt": "13ea0482b6c1d5dc28c95b158d3c36a73036200847097d8a28b917d162e3389f",
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375",
+    "ZetaZeroLocations.v1.unique_0_1000": "93445e345535b1379fa136b7446c7346306021c31947f9f5a3654651cc98b73d"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

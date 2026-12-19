@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.KadiriLumley.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KadiriLumley.v2.challenge_prime_in_interval_above_exp_59"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

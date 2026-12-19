@@ -1,0 +1,31 @@
+{
+  "challenge": "ZeroCount.v2.challenge_rvm_error_small",
+  "conclusion": "ZeroCount.v2.rvm_error_small",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "dcceda374a5ba7fb640521c9cfc020d47e8639b0"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:02:05Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ZeroCount.v2"
+  },
+  "statement": {
+    "ZeroCount.v2.rvm_error_small": "c43e747cfdf971373791abf1bd986f2cc569122054c0302891c0409cd50d9813",
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375",
+    "ZetaZeroLocations.v1.unique_0_1000": "93445e345535b1379fa136b7446c7346306021c31947f9f5a3654651cc98b73d"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

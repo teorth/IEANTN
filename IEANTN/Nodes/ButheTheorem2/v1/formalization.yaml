@@ -1,0 +1,118 @@
+# Node metadata for `ButheTheorem2.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheTheorem2.v1
+  family: ButheTheorem2
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Buthe (2018) Theorem 2 equations (1.5) and (1.7) assembled from eq. (6.2) and Table 1"
+  description: >-
+    Pipeline proofs of equations (1.5) (|x - psi(x)| <= 0.94 sqrt x for 11 < x <= 10^19) and
+    (1.7) (0.05 sqrt x < x - theta(x) for 1 <= x <= 10^19) of Jan Buthe's Theorem 2 (Math. Comp.
+    87 (2018), 1991-2009). Both statements have identical canonical statement fingerprints to
+    Buthe.v1.theorem_2_psi and Buthe.v1.theorem_2_theta_lower and are proved in
+    Solutions/ButheTheorem2.v1/ solely from ButheNumerics.v1.eq_6_2 and
+    Buthe.v1.table_1_interval_bounds (cycle-free).
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35", "11M26"]
+
+conclusions:
+- id: theorem_2_psi
+  declaration: ButheTheorem2.v1.theorem_2_psi
+  challenge: ButheTheorem2.v1.challenge_theorem_2_psi
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: Buthe.v1
+    conclusion: table_1_interval_bounds
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheTheorem2.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Assembles (1.5) across three regimes: (1) (11, 100) via a kernel-checked Nat
+      fixed-point prime-log verifier on the 25 primes <= 97 (decide +kernel, zero native_decide);
+      (2) [100, 5*10^10] via ButheNumerics.v1.eq_6_2 (-0.8 <= R_psi <= 0.81); (3) [10^10, 10^19]
+      via all 31 dyadic rows of Buthe.v1.table_1_interval_bounds (each with -0.94 <= M^- and
+      M^+ <= 0.94).
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
+- id: theorem_2_theta_lower
+  declaration: ButheTheorem2.v1.theorem_2_theta_lower
+  challenge: ButheTheorem2.v1.challenge_theorem_2_theta_lower
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: Buthe.v1
+    conclusion: table_1_interval_bounds
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheTheorem2.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Assembles (1.7) across three regimes: (1) [1, 1600) via a kernel-checked linear
+      walk over prime-log upper bounds for the 251 primes < 1600 (decide +kernel, zero
+      native_decide); (2) [1600, 5*10^10] via ButheNumerics.v1.eq_6_2 on x, theorem_2_psi on sqrt x,
+      and Mathlib's Chebyshev.psi_sub_theta_ge_psi_add_psi_add_psi giving psi(sqrt x) <= psi x -
+      theta x; (3) [10^10, 10^19] via theorem_2_psi on both x and sqrt x together with
+      psi(sqrt x) <= psi x - theta x.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), 1991-2009, Theorem 2, equations (1.5) and (1.7)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statements to Buthe.v1.theorem_2_psi and Buthe.v1.theorem_2_theta_lower (same
+    canonical statement fingerprints). Once verified by Comparator, Buthe.v1 can record cycle-free
+    bridges from ButheTheorem2.v1 without touching BKLNW or any downstream consumer.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created ButheTheorem2.v1 and proved both challenge theorems in Solutions/ButheTheorem2.v1,
+      verified locally with lake build, #print axioms, pp.all type match, and scripts/ieantn.py
+      check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with Buthe.v1.theorem_2_psi and
+    Buthe.v1.theorem_2_theta_lower; zero warnings, standard axioms, acyclic imports.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Conditional on ButheNumerics.v1.eq_6_2 (sieve bound) and Buthe.v1.table_1_interval_bounds (Table 1)."
+- "No novelty is claimed. The statements are Buthe's Theorem 2 (1.5) and (1.7)."

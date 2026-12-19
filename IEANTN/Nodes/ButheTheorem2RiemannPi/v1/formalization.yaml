@@ -1,0 +1,101 @@
+# Node metadata for `ButheTheorem2RiemannPi.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheTheorem2RiemannPi.v1
+  family: ButheTheorem2RiemannPi
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Buthe Theorem 2 equation (1.8) for pi*(x) on [2, 10^19]"
+  description: >-
+    Pipeline proof of Jan Buthe's Theorem 2 equation (1.8) (Math. Comp. 87 (2018), 1991-2009):
+    |li(x) - pi*(x)| < sqrt(x) / log(x) for all 2 <= x <= 10^19. Matches
+    Buthe.v1.theorem_2_li_minus_riemann_pi verbatim (identical canonical statement fingerprint),
+    proved in Lean 4 from three non-refuted inputs: ButheNumerics.v1.li_minus_riemann_pi_below_1e7,
+    ButheNumerics.v1.eq_6_2, and Buthe.v1.table_1_interval_bounds.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11A41", "11Y35"]
+
+conclusions:
+- id: theorem_2_li_minus_riemann_pi
+  declaration: ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi
+  challenge: ButheTheorem2RiemannPi.v1.challenge_theorem_2_li_minus_riemann_pi
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: li_minus_riemann_pi_below_1e7
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: Buthe.v1
+    conclusion: table_1_interval_bounds
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheTheorem2RiemannPi.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
+      challenge type under pp.all. Covers [2, 10^19] using three non-refuted inputs: (i) on
+      [2, 10^7], directly from ButheNumerics.v1.li_minus_riemann_pi_below_1e7; (ii) on
+      [10^7, 10^19], via the exact Stieltjes identity relating riemannPrimeCounting x =
+      sum_{n <= x} Lambda(n) / log n and Chebyshev.psi x paired with integration by parts for
+      li(x) at basepoint a = 100, a kernel-certified bound |C_100| <= 1 (from exact pi*(100) =
+      428/15, lcm-based psi(100) bracket, and two-sided quadrature for li(100)), and the
+      elementary antiderivative G3(t) = (2 * sqrt(t) / (log t)^2) * (1 + 4 / log t + 48 /
+      (log t)^2) on [exp 16, infinity) combined with a 12-knot convex trapezoid bound showing
+      int_{100}^{exp 16} dt / (sqrt(t) * (log t)^2) <= G3(exp 16). Five piecewise regimes
+      assembled from ButheNumerics.v1.eq_6_2 and Buthe.v1.table_1_interval_bounds close the
+      strict inequality |li(x) - pi*(x)| < sqrt(x) / log(x) throughout [10^7, 10^19].
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), 1991-2009, Theorem 2 equation (1.8)"
+  relationship: formalizes
+  note: >-
+    Formalizes Theorem 2 equation (1.8) on [2, 10^19] from the direct check below 10^7
+    (ButheNumerics.v1.li_minus_riemann_pi_below_1e7), the sieve bound (6.2)
+    (ButheNumerics.v1.eq_6_2), and Table 1 (Buthe.v1.table_1_interval_bounds).
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: "TEHarness"
+    role: >-
+      Designed and wrote the pipeline node and the complete 0-sorry Lean 4 proof in
+      Solutions/ButheTheorem2RiemannPi.v1/, checked locally for pp.all exact type match, standard
+      axioms, zero sorry/native_decide, and full network checks.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Statement checked against Buthe.v1.theorem_2_li_minus_riemann_pi by canonical statement
+    fingerprint (exact match). Solution built cleanly with standard axioms only and exact pp.all
+    challenge match.
+
+limitations:
+- >-
+  Conditional on three imported conclusions: ButheNumerics.v1.li_minus_riemann_pi_below_1e7,
+  ButheNumerics.v1.eq_6_2, and Buthe.v1.table_1_interval_bounds.
+- >-
+  Justification remains none-yet until Comparator verification records a receipt.
+- >-
+  No novelty is claimed. The bound is Buthe's Theorem 2 equation (1.8).

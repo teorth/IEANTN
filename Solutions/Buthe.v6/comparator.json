@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Buthe.v6.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Buthe.v6.challenge_lemma_3_positivity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,21 @@
+name = "solution_Hiary2016_v1"
+defaultTargets = ["Hiary", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Hiary"
+globs = ["Hiary.+"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

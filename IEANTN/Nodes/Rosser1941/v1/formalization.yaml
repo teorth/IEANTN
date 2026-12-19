@@ -1,0 +1,83 @@
+# Node metadata for `Rosser1941.v1`.  See docs/NODES.md.
+#
+# A stub carrying Rosser's Theorem 19 so that KadiriLumley.v2 can draw an edge to it.
+version: "v0.4"
+
+node:
+  id: Rosser1941.v1
+  family: Rosser1941
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Rosser 1941: an explicit bound on the number of zeros of zeta up to height T"
+  description: >-
+    Theorem 19 of Rosser's Explicit bounds for some functions of prime numbers: for T at least 2,
+    the number of zeros of zeta with ordinate in (0, T], counted with multiplicity, differs from
+    (T/2 pi) log(T/2 pi) - T/2 pi + 7/8 by less than 0.137 log T + 0.443 log log T + 1.588.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26"]
+
+conclusions:
+- id: theorem_19
+  declaration: Rosser1941.v1.theorem_19
+  challenge: Rosser1941.v1.challenge_theorem_19
+  imports: []
+  imports_status: none
+  justifications:
+  - id: rosser-paper
+    kind: literature
+    source: rosser-1941
+    locator: Theorem 19, page 223
+    note: >-
+      Asserted on the authority of the paper, which proves it by Backlund's method from the
+      argument principle; it has no numerical or literature input that could be an edge, so
+      imports_status is none. The constants 0.137, 0.443, 1.588 and the range T >= 2 are as
+      Kadiri and Lumley quote them, arXiv:1407.7902v1 page 6 display (2.32) and page 11 Theorem
+      3.2 (d), and as ZeroCount.v1 records them. The count convention, ordinates in (0, T], is
+      the one ZeroCount.v1 attributes to Rosser, and the strict inequality is the form proved as
+      Rosser1941.zero_count_bounds in Solutions/RosserSchoenfeld.v2, which is a Lean proof of
+      exactly this statement inside another node's solution. Kadiri and Lumley print the bound
+      with a non-strict inequality, which is weaker. The 1941 article itself was not re-read for
+      this node; the page number follows that solution's citation of pages 223 to 224 for the
+      proof.
+  designated: rosser-paper
+
+sources:
+- title: "Explicit bounds for some functions of prime numbers"
+  authors: ["J. Barkley Rosser"]
+  type: "paper"
+  id: "https://doi.org/10.2307/2371291"
+  location: "Amer. J. Math. 63 (1941), no. 1, 211-232, Theorem 19"
+  relationship: formalizes
+  note: >-
+    DOI and pages confirmed against Crossref. Quoted by Kadiri and Lumley as [17, Theorem 19].
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the statement and this metadata under the direction of the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    Statement checked against Kadiri and Lumley's quotation, ZeroCount.v1 and the Lean statement
+    in Solutions/RosserSchoenfeld.v2; not against the 1941 article.
+
+limitations:
+- >-
+  One theorem of the paper. ZeroCount.v1 states Chirre and Helfgott's weaker restatement of it;
+  no bridge between the two is written yet.

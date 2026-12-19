@@ -1,0 +1,17 @@
+name = "solution_KadiriLumley_v2"
+defaultTargets = ["Solution", "LeanLab"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# The Kadiri and Lumley row 59 development, ported from the lab's LeanLab library.
+[[lean_lib]]
+name = "LeanLab"
+globs = ["LeanLab.+"]

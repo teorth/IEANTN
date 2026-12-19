@@ -1,0 +1,28 @@
+solution: Solutions/KadiriLumley.v2/
+state: in-progress
+source: >-
+  The lab's private lean-lab repository, main at 15ea6c1972, which contains 7c8cf7e5d3. The target
+  is LeanLab.KadiriLumley2014.Row59Budget.row59_of_inputs, ported with the import closure of its
+  module, 168 modules under LeanLab/, from Lean v4.35.0 and Mathlib v4.35.0 down to the core's
+  v4.34.0-rc2 and Mathlib 71a80585.
+targets:
+  - theorem: KadiriLumley.v2.challenge_prime_in_interval_above_exp_59
+    upstream: LeanLab.KadiriLumley2014.Row59Budget.row59_of_inputs
+    match: >-
+      Upstream proves the row for x > exp 59. Solution.lean closes x = exp 59: exp 59 lies strictly
+      between 42012104037905142549565934 and the next integer, by bounds on e from 36 Taylor
+      terms, so the prime found just above exp 59 is below it.
+conversions:
+  - PlattTrudgian.v1.rh_up_to_exact to the lab's VerifiedHeight, by the functional equation, conjugation and non-vanishing on Re s = 1.
+  - Rosser1941.v1.theorem_19 to the lab's RosserTheorem19, since zetaOrder and analyticOrderAt agree away from 1, and the strict bound gives the lab's non-strict one.
+  - MontgomeryVaughan1973.v1.theorem_2 to the lab's MVBrunTitchmarsh, counting primes in Ioc of the floors.
+  - Dusart2010.v1.theorem_5_2_k2_005 is the lab's hypothesis verbatim.
+port_changes:
+  - LeanLab/Compat/LogSum.lean proves sum_log_eq_log_factorial, le_sum_log and sum_log_le, missing from this Mathlib.
+  - LeanLab/Compat/ZetaFE.lean proves logDeriv_riemannZeta_one_sub, missing from this Mathlib.
+  - The lab's copy of linear_combination prime is dropped for Mathlib's own.
+  - Several convert steps on HasDerivAt are replaced by congr_deriv, where this Mathlib leaves instance goals.
+  - >-
+    The 49 lab leaves left unproved in the ported modules, outside the closure of the compared theorem,
+    are removed together with the 71 declarations that rest on them and the #print axioms and example
+    commands that name them, so no file of the solution contains an unproved declaration.

@@ -1,0 +1,10 @@
+name = "solution_ZetaLowReciprocal_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "HeadArithmetic", "HeadBound"]

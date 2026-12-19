@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Dusart2018Prop54.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Dusart2018Prop54.v1.challenge_proposition_5_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

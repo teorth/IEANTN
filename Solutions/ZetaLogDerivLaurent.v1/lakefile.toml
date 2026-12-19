@@ -1,0 +1,63 @@
+name = "solution_ZetaLogDerivLaurent_v1"
+defaultTargets = [
+  "GammaGaussSeries",
+  "GammaRecurrence",
+  "GammaRealAsymptotic",
+  "GammaComplexToReal",
+  "GammaOscillation",
+  "GammaPeriodic",
+  "GammaRealIdentity",
+  "GammaAnalytic",
+  "ZetaNoZeros",
+  "ZeroSumBound",
+  "Solution"
+]
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "GammaGaussSeries"
+roots = ["GammaGaussSeries"]
+
+[[lean_lib]]
+name = "GammaRecurrence"
+roots = ["GammaRecurrence"]
+
+[[lean_lib]]
+name = "GammaRealAsymptotic"
+roots = ["GammaRealAsymptotic"]
+
+[[lean_lib]]
+name = "GammaComplexToReal"
+roots = ["GammaComplexToReal"]
+
+[[lean_lib]]
+name = "GammaOscillation"
+roots = ["GammaOscillation"]
+
+[[lean_lib]]
+name = "GammaPeriodic"
+roots = ["GammaPeriodic"]
+
+[[lean_lib]]
+name = "GammaRealIdentity"
+roots = ["GammaRealIdentity"]
+
+[[lean_lib]]
+name = "GammaAnalytic"
+roots = ["GammaAnalytic"]
+
+[[lean_lib]]
+name = "ZetaNoZeros"
+roots = ["ZetaNoZeros"]
+
+[[lean_lib]]
+name = "ZeroSumBound"
+roots = ["ZeroSumBound"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
