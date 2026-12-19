@@ -1,0 +1,19 @@
+name = "solution_ButheTable2_v1"
+defaultTargets = ["Stieltjes", "BasepointCert", "Solution"]
+
+# The core library, for the node's `Conclusions`.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Stieltjes"
+roots = ["Stieltjes"]
+
+[[lean_lib]]
+name = "BasepointCert"
+roots = ["BasepointCert"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

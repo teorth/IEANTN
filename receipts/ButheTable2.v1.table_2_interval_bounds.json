@@ -1,0 +1,31 @@
+{
+  "challenge": "ButheTable2.v1.challenge_table_2_interval_bounds",
+  "conclusion": "ButheTable2.v1.table_2_interval_bounds",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "abdd8eae44e6b3332564b3f697eac43e069537e4"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:42:12Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516303187"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ButheTable2.v1"
+  },
+  "statement": {
+    "Buthe.v1.table_1_interval_bounds": "61f09b0349336603134fe23fdca49da5deb323d110dbc069c4f617ad57161d14",
+    "ButheNumerics.v1.eq_6_2": "e611abce336e0a6a69eab8c72c85119bb8780a381f31894a726f6bdb1de9f47e",
+    "ButheTable2.v1.table_2_interval_bounds": "bd05057c248cc4bff107ca763da5a0feac6112bd9f31774cd790d2d6b293b284"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

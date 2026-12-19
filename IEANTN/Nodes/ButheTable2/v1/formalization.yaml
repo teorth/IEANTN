@@ -1,0 +1,99 @@
+# Node metadata for `ButheTable2.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheTable2.v1
+  family: ButheTable2
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Buthe Table 2 interval bounds for pi*(t) from eq. (6.2) and Table 1"
+  description: >-
+    Pipeline proof of all 31 dyadic rows (62 upper and lower bounds) of Jan Buthe's Table 2
+    (Math. Comp. 87 (2018), 1991-2009): M- <= (li(t) - pi*(t)) * log(t) / sqrt(t) <= M+ for every
+    row (x, M-, M+) of Buthe.v1.table_2 and every t in [x, 2x]. Matches
+    Buthe.v1.table_2_interval_bounds verbatim (identical canonical statement fingerprint), proved
+    in Lean 4 solely from ButheNumerics.v1.eq_6_2 and Buthe.v1.table_1_interval_bounds without
+    relying on the paper's false integral bound (6.14).
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11A41", "11Y35"]
+
+conclusions:
+- id: table_2_interval_bounds
+  declaration: ButheTable2.v1.table_2_interval_bounds
+  challenge: ButheTable2.v1.challenge_table_2_interval_bounds
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: Buthe.v1
+    conclusion: table_1_interval_bounds
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheTable2.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Formally verifies all 62 interval bounds of Buthe's Table 2 across [10^10,
+      1.024e19] without using the false integral bound (6.14): (i) establishes the exact Stieltjes
+      partial-summation identity relating riemannPrimeCounting t = sum_{n <= t} Lambda(n)/log n
+      and Chebyshev.psi t paired with integration by parts for li(t) at basepoint a = 100;
+      (ii) certifies |li(100) - pi*(100) - (100 - psi(100))/log 100| <= 1 and int_{100}^x dt /
+      (sqrt(t) * (log t)^2) <= G3(x) for x >= exp 16 via a 12-knot convex trapezoid bound and the
+      elementary antiderivative G3(t) = (2 * sqrt(t) / (log t)^2) * (1 + 4/log t + 48/(log t)^2);
+      (iii) propagates cumulative piecewise bounds across all 31 Table 1 intervals and closes all
+      62 bounds by endpoint monotonicity of log(t)*P(log t) and log(t)/sqrt(t), checked by an
+      explicit norm_num rational certificate over all 31 rows.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), 1991-2009, Table 2 and Lemma 2"
+  relationship: formalizes
+  note: >-
+    Formalizes all 31 rows of Table 2 (matching Buthe.v1.table_2_interval_bounds verbatim) by
+    deriving them directly from the sieve bound (6.2) (ButheNumerics.v1.eq_6_2) and Table 1
+    (Buthe.v1.table_1_interval_bounds), avoiding the paper's flawed integral estimate (6.14).
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: "TEHarness"
+    role: >-
+      Designed and wrote the pipeline node and the complete 0-sorry Lean 4 proof in
+      Solutions/ButheTable2.v1/, checked locally for pp.all exact type match, standard axioms,
+      zero sorry/native_decide, and full network checks.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Statement checked against Buthe.v1.table_2_interval_bounds by canonical statement fingerprint
+    (exact match). Solution built cleanly with standard axioms only and exact pp.all challenge
+    match.
+
+limitations:
+- >-
+  Conditional on two imported conclusions: ButheNumerics.v1.eq_6_2 and
+  Buthe.v1.table_1_interval_bounds.
+- >-
+  Justification remains none-yet until Comparator verification records a receipt.
+- >-
+  No novelty is claimed. The table entries are Buthe's Table 2.
