@@ -31,7 +31,7 @@ conclusions:
   declaration: RosserSchoenfeld.v1.zero_free_region
   challenge: RosserSchoenfeld.v1.challenge_zero_free_region
   imports: []
-  imports_status: undetermined
+  imports_status: traced
   justifications:
   - id: rs-paper
     kind: literature
@@ -44,8 +44,36 @@ conclusions:
       from extraction; the rendered page shows the closed form. That is the second wrong transcription
       this failure mode has produced here. Stated in the paper's own shape rather than the network's:
       the log(t/17) denominator makes the region wider than the plain classical one, and forcing it into
-      ClassicalZeroFreeRegion would assert something on 3 <= t < 21 that the paper does not prove. Imports
-      are undetermined -- what Theorem 1 itself rests on has not been traced.
+      ClassicalZeroFreeRegion would assert something on 3 <= t < 21 that the paper does not prove.
+      What it rests on, traced at first hand from the published paper (Math. Comp. 29 (1975), Section 1,
+      pp. 244-251). The proof treats zeros with beta = 1/2 as trivially outside the region (for |t| >= 21)
+      and bounds the rest by Lemma 2, a de la Vallee-Poussin-type inequality, with sigma - 1 chosen as
+      nu/log|gamma/17|. Its inputs: (i) the Riemann hypothesis below height A = 1894438.51224..., from
+      Rosser-Yohe-Schoenfeld's computation extended to 3 502 500 zeros (p. 244): every zero with beta !=
+      1/2 has |gamma| > A. This is used twice, to put sigma in (1, 1.03] (x = nu/log|gamma/17| < 0.029172
+      'since |gamma| > A') and in bounding the terms G(rho) for zeros off the line (p. 247). It is exactly
+      RosserYoheSchoenfeld.v1.rh_up_to, whose height 1894438.5122 is A rounded down: with it the same x is
+      0.0291719252 to ten digits, and conjugate and functional-equation symmetry carry RiemannHypothesisUpTo
+      from the upper half of the right half-strip to every off-line zero. It is NOT drawn as an import:
+      adding it makes `diff` report a breaking change, because the designated bridge to
+      zero_free_region_classical and two FKS.v2 conclusions downstream of it would gain the assumption.
+      Drawing it is a new-version decision for the maintainer. (ii) Stechkin (Mat. Zametki 8 (1970)),
+      Lemma 2 and its Remark 2, adapted as Lemma 1. (iii) The partial-fraction formula for zeta'/zeta,
+      (1.11), from Landau's Handbuch (1909) pp. 316-317 -- the species of
+      ZetaHadamard.v1.logDeriv_partial_fractions, though stated with its additive constant b; and
+      sum_rho beta/(beta^2 + gamma^2) = (2 + C - log 4 pi)/2 and psi(3/2) = 2 - C - log 4, from Rosser
+      (Proc. LMS 1939) p. 29. (iv) The first ordinate exceeding 14.134725 (p. 247). (v) Stirling bounds for
+      Gamma'/Gamma from Edwards (1974) p. 113 and Whittaker-Watson p. 241. (vi) Numerical constants:
+      zeta'/zeta at the golden ratio and its derivative, computed by J. W. Wrench to 40 decimals and
+      confirmed independently by H. Robinson and E. Mitchell (p. 249); the nonnegative quartic cosine
+      polynomial 8(a + cos)^2(b + cos)^2 with a = 0.9126, b = 0.2766, found by D. Hollenbeck (pp. 249-250);
+      and an unshown 'calculation' turning (1.9) into the cubic in x on p. 250. Recomputed for this trace
+      with mpmath at 40 digits: zeta'/zeta(tau) = -1.1399158683..., its derivative 2.4808975061...; the
+      coefficients a_0..a_4, A_0 = 36.506331844352 and R_0 = 17.4496129458... as printed; sum a_k
+      log(2 pi/k) = 52.38866 (> 52.38865) and sum a_k/k^2 = 22.58342 (< 22.584); R_1 = (1 - 1/sqrt 5) R_0 =
+      9.645908800268, below the stated R = 9.645908801, which is all the last line of the proof needs;
+      and A = 1894438.512244, log A = 14.45443305299. The cubic on p. 250 was not rechecked. Of all these
+      inputs only (i) is a node, and it is not drawn, so `traced`.
   designated: rs-paper
 - id: zero_free_region_classical
   declaration: RosserSchoenfeld.v1.zero_free_region_classical
@@ -86,6 +114,12 @@ automation:
       Transcribed Theorem 1 from the paper, stated the classical shape it bridges to, and
       recorded what each rests on, under the direction of the maintainer. The bridge between
       the two is proved in Lean and recompiled on every push.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Traced what Theorem 1 rests on from the published paper and recomputed its constants with
+      mpmath; see the zero_free_region note.
 
 review:
   status: self-assessed
@@ -93,7 +127,9 @@ review:
   notes: >-
     Bibliographic details taken from blueprint/src/references.bib in PrimeNumberTheoremAnd
     rather than from the printed paper. Verify them against the paper before this node is
-    cited externally or used as the basis for a submission.
+    cited externally or used as the basis for a submission. The imports trace of zero_free_region
+    was read from the printed paper (Math. Comp. 29 (1975), pp. 243-269), whose title page agrees
+    with these details.
 
 limitations:
 - >-
