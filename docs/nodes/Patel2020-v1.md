@@ -15,7 +15,7 @@
 ## The source
 
 - **An explicit upper bound for \|zeta(1+it)\|** — Dhir Patel. arXiv:2009.00769  
-  _Read from the arXiv source mainbound.tex. The published venue, if any, was not checked._
+  _Read from the arXiv source mainbound.tex. Published as D. Patel, An explicit upper bound for \|zeta(1+it)\|, Indag. Math. (N.S.) 33 (2022), no. 5, 1012-1032, doi:10.1016/j.indag.2022.04.003. All three conclusions were checked against the published version and agree with it: Theorem 1.1 (the arXiv 'Theorem maintheorem') with the same three branches and t >= 3, Lemma 2.1 (corrected Cheng-Graham Lemma 2, bound (2/pi) U, sum over n in (a, b]) and Lemma 2.3 (corrected Cheng-Graham Lemma 3, bound 2 (L/V + 2)(2 sqrt(W)/sqrt(pi) + 1) under V < W, W > 1). The only difference found is in the 'in particular' tail: the published version gives t >= 8.541... x 10^60, the preprint 8.261... x 10^60. The published value is right: (1/5) log t + 44.02 drops below (1/2) log t + 1.93 at t = exp(42.09/0.3) = 8.5411394... x 10^60. That tail is not a separate conclusion here, so no statement changes._
 
 ## Conclusions
 
@@ -144,7 +144,7 @@ def cheng_graham_lemma_3 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- The corrected third-derivative test in the same section is not stated. In the formula for alpha_3 the preprint writes 32 lambda once and lambda_3 elsewhere, and lambda is never defined.
+- The corrected third-derivative test in the same section is not stated. In the formula for alpha_3 the preprint writes 32 lambda once and lambda_3 elsewhere, and lambda is never defined. The published version (Lemma 2.6, Indag. Math. 33 (2022) p. 1017) prints the same formula, so the ambiguity was not corrected in print.
 - The sum in the corrected Lemma 2 is taken over integers n with floor(a)+1 <= n <= floor(b), which is n in (a, b] when a and b are real. A non-integral endpoint convention different from that would be a different sum.
 - No novelty is claimed. The results are the cited author's, correcting Cheng and Graham.
 

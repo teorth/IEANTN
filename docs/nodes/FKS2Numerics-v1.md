@@ -45,20 +45,20 @@ def table6_row2_floor : Prop :=
 | Lean name | `FKS2Numerics.v1.table6_row2_floor` |
 | Challenge | `FKS2Numerics.v1.challenge_table6_row2_floor` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKS2Numerics/v1/Conclusions.lean#L102) |
-| Evidence | computation (`numerical`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
 
-**Justification `fks2-computation`** — **designated** — numerical, Sections 5.2-5.3, the direct check for small x behind Table 6's row 2
+**Justification `fks2-computation`** — numerical, Sections 5.2-5.3, the direct check for small x behind Table 6's row 2
 
 > A finite check rather than an argument, so `numerical`. On the window [e, e^6] -- x between 2.72 and 403 -- pi(x) is an exact prime count and Li(x) a certified quadrature, so the claim is bounded arithmetic with no analytic content. The paper describes it as checking directly for particularly small x. Imports `none`, and that is a real none: a finite computation on a bounded range consumes no other result in the network. PrimeNumberTheoremAnd carries the same datum as a deliberate `sorry` in its FKS2TrustedNumerics -- it has no import mechanism, so its FKS2 development reports sorryAx. Stating it here is what lets FKS2.v1's solution rest on the same computation without a hole.
 
-**Justification `proved-pi-floor`** — bridged
+**Justification `proved-pi-floor`** — **designated** — bridged
   
   Bridged from FKS2PiFloor.v1.table6_row2_floor via `IEANTN/Bridges/FKS2Numerics/PiFloor.lean`.
 
-> The identical statement, proved separately in Solutions/FKS2PiFloor.v1. Not designated until that node has a verification receipt: the existing numerical evidence must not be replaced by an unverified leaf.
+> Designated: the identical statement is proved in Solutions/FKS2PiFloor.v1 with zero imports and holds a green lean-comparator verification receipt (run 44990079299). Designating this core-compiled bridge replaces the numerical assumption with a Comparator-verified proof for all downstream consumers (FKS2.v1.corollary_23 and FKS2.v1.corollary_26).
 
 ### `nu_asymp_e30_le`
 

@@ -58,6 +58,12 @@ def rh_up_to : Prop :=
 
 > A spare ground, NOT designated. Platt2015 verifies to 3.06e10, and RiemannHypothesisUpTo is antitone, so it implies this conclusion outright. Designating it would make the node assert that its evidence is Platt's computation, which is not what Rosser-Schoenfeld 1975 and Schoenfeld 1976 used.
 
+**Justification `bridge-from-platttrudgian`** — bridged
+  
+  Bridged from PlattTrudgian.v1.rh_up_to via `IEANTN/Bridges/Platt/PlattTrudgianToHistoric.lean`.
+
+> Spare (not designated): PlattTrudgian.v1 verifies the Riemann hypothesis up to 3e12 with no imported premises, directly implying 1894438.5122 by antitonicity of RiemannHypothesisUpTo. Kept spare to preserve historical provenance for Rosser-Schoenfeld 1975 and Schoenfeld 1976.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

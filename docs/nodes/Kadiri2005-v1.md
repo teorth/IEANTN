@@ -47,6 +47,12 @@ def zero_free_region : Prop :=
 
 > Asserted on the authority of the paper, now read FIRST HAND from the published version, Acta Arith. 117.4 (2005). Theoreme 1.1 (Principal): 'La fonction zeta de Riemann ne s'annule jamais dans la region suivante : Re s >= 1 - 1/(R_0 log(\|Im s\|)), \|Im s\| >= 2, avec R_0 = 5.69693.' Constant, threshold and the closed form all confirmed. The node previously recorded this at second hand from MT, and the arXiv preprint held alongside gives the weaker 5.70176, which -- since MT starts from R = 5.7 and a smaller R is the stronger claim -- could not have supported the edge into MT. The published version was therefore load-bearing, and now it is held. Imports, both now edges. The paper takes its starting region from Rosser-Schoenfeld: 'Grace au resultat de Rosser, nous prenons tout d'abord R = 9.645908801', which is RosserSchoenfeld.v1.zero_free_region_classical -- the plain-shaped form, since Kadiri uses 1/(R log t) at heights past 3.3e9, and that form is bridged from the paper's own log(t/17) shape. And its height: 'pour T_0, nous prendrons la valeur de S. Wedeniwski, c'est a dire tres exactement 3 330 657 430.697', which is Wedeniwski.v1. Note what the second edge costs. Wedeniwski is the weakest evidence in the network -- a website, unpublished, with documented doubts -- so this conclusion, and everything downstream of it as far as FKS2, rests on it. Discharging Wedeniwski by a bridge from Platt2017 would remove that without changing any statement, and is the obvious next move.
 
+**Justification `from-mty`** — bridged
+  
+  Bridged from MTY.v1.classical_zero_free_region via `IEANTN/Bridges/ZeroFree/ClassicalMono.lean`.
+
+> Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.69693 at the same height threshold t0 = 2. Kept as a spare justification so Kadiri2005.v1 preserves its historical literature provenance while providing an acyclic cross-paper route off Wedeniwski.v1.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

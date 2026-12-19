@@ -1,0 +1,30 @@
+{
+  "challenge": "DudekPlattNumerics.v2.challenge_pi_lower_pnt",
+  "conclusion": "DudekPlattNumerics.v2.pi_lower_pnt",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "f40d6f810c5cd0144f1c2c070757b02f16e32df4"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:32:39Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516156937"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/DudekPlattNumerics.v2"
+  },
+  "statement": {
+    "DudekPlattNumerics.v2.pi_lower_pnt": "f0b117d7a1e37460a584a3a49e2ca8904c6c749cf51f50fbe14e4f0162721ea7",
+    "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

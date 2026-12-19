@@ -47,7 +47,7 @@ def theorem_2_theta : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to) |
-| Assumed by | nothing yet |
+| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi) |
 
 **Justification `buthe-preprint-v1`** — **designated** — literature, arXiv:1511.02032v1, Theorem 2, equation (1.6)
 
@@ -61,7 +61,7 @@ Recorded by the node itself, not derived.
 - Checked to 10^7 here and to 1.6 * 10^11 when the refutation was written, both by exact evaluation at every prime gap rather than by sampling. Above that nothing is checked and the citation carries it.
 - The margin is about a seventh of a percent, at x just below 19373. A Lean proof cannot afford a crude bound anywhere near that point, and any attempt to sharpen the constant below 1.9373 is attacking a statement that is false. This is a much tighter claim than the 1.95 form it replaces, which is the price of the threshold that makes it true.
 - One-sided, as the paper's is. A two-sided estimate needs (1.7) as well, which is on Buthe.v1 and has a different range -- [1, 10^19] against (1427, 10^19] -- so the overlap is what a consumer gets.
-- Buthe.v1.theorem_2_li_minus_pi still imports the refuted version. Rerouting it here is sound, since 1.94 <= 1.95 on [1500, 10^19] and that is the only use (1.9)'s derivation makes of the estimate, but the reroute is separate work and `housekeeping` queues it.
+- Buthe.v1.theorem_2_li_minus_pi imports this in place of the refuted version. (1.9)'s derivation uses (1.6) only on [1500, 10^19], which this covers, and 1.94 in place of 1.95 frees 0.01 + 0.02/log x + 0.1/(log x)^2 of room, which the corrected Lemma 3, Buthe.v3, spends on its -A log x / sqrt x term from about x = 2.96 * 10^7.
 - No novelty is claimed. The estimate is Buthe's, in his own earlier wording.
 
 ## How this node was made

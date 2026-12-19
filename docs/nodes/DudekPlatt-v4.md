@@ -57,6 +57,12 @@ noncomputable def ramanujan_inequality_9401 : Prop :=
 
 > Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/36205434681
 
+**Justification `bridge-from-v2`** — bridged
+  
+  Bridged from DudekPlatt.v2.ramanujan_inequality_3915 via `IEANTN/Bridges/DudekPlatt/V2ToV4.lean`.
+
+> Core-compiled threshold-monotonicity bridge from DudekPlatt.v2.ramanujan_inequality_3915 (lean-comparator receipt run 46359731920, threshold exp(3915) < exp(9401)). Recorded as a non-designated spare route; DudekPlatt.v4 keeps its own direct lean-comparator receipt designated.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

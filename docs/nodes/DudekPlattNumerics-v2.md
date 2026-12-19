@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | computation |
-| Status | stub |
+| Status | active |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -48,14 +48,20 @@ noncomputable def pi_lower_pnt : Prop :=
 | Lean name | `DudekPlattNumerics.v2.pi_lower_pnt` |
 | Challenge | `DudekPlattNumerics.v2.challenge_pi_lower_pnt` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L76) |
-| Evidence | computation (`numerical`) |
+| Solution | [`Solutions/DudekPlattNumerics.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/DudekPlattNumerics.v2) |
+| Receipt | [`DudekPlattNumerics.v2.pi_lower_pnt.json`](https://github.com/teorth/IEANTN/blob/main/receipts/DudekPlattNumerics.v2.pi_lower_pnt.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
-| Assumes | [`LeanCertTheta.v1.theta_rel_error_below_599`](LeanCertTheta-v1.md#theta_rel_error_below_599), [`LeanCertTheta.v1.theta_rel_error_at_599`](LeanCertTheta-v1.md#theta_rel_error_at_599), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`BKLNW.v1.thm_1b_table`](BKLNW-v1.md#thm_1b_table), [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
+| Assumes | [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
 | Assumed by | [`DudekPlatt.v2.ramanujan_inequality_3915`](DudekPlatt-v2.md#ramanujan_inequality_3915) |
 
-**Justification `pnt-plus-computation`** — **designated** — numerical, Ramanujan.mₐ_xₐ_ge_neg1194, with pi_lower_specific (stated for x > xₐ = exp 3914)
+**Justification `pnt-plus-computation`** — numerical, Ramanujan.mₐ_xₐ_ge_neg1194, with pi_lower_specific (stated for x > xₐ = exp 3914)
 
-> The constants are the output of a computation rather than of an argument, so `numerical`. They are LITERAL BOUNDS on PNT+'s own constants, not the exact values: PNT+ carries Mₐ and mₐ as functions and proves Mₐ exₐ <= 1426 and -1194 <= mₐ xₐ. That direction is the safe one -- a larger M weakens the upper estimate and a more negative m weakens the lower -- so this conclusion is IMPLIED BY PNT+'s pi_upper_specific and pi_lower_specific and is the weaker claim. Stating literals rather than functions is what lets DudekPlatt.v2's solution discharge the criterion's threshold condition by computation. These constants are load-bearing to two significant figures. At log x = 3915 the threshold condition clears by 0.4989 -- about half a unit of slack -- so loosening either eats directly into it. The thinness is not accidental: exp(3914) was chosen to sit just inside. IMPORTS, NOW TRACED. Both halves run through the same chain: pi_lower_specific and pi_upper_specific use pi_bound_abs_mul, which uses pi_bound, which bounds E_theta(x) (log x)^5 by a six-piece function a(x) on [2, infinity). The step from theta to pi is a partial summation that integrates a(t)/(log t)^7 over [2, x], so every piece is load-bearing and not just the one containing exp 3915. Piece by piece: [2, 3) is Mathlib, since the only prime below x there is 2; [3, 599) is LeanCertTheta.v1.theta_rel_error_below_599; the point 599 is LeanCertTheta.v1.theta_rel_error_at_599; (599, e^58) is Buthe2016.v1.theorem_2_theta applied at the height PlattTrudgian.v1.rh_up_to supplies; [e^58, e^1169) is BKLNW.v1.thm_1b_table at row b = 43, k = 1; and [e^1169, infinity) is three rows of Platt-Trudgian's Table 1, each of which PNT+ proves from FKS2.v1.corollary_14 by weakening the constants. All six are edges, hence `identified`. What that buys: of the unproved inputs, exactly two are computations -- the LeanCert theta checks, which are the only native_decide sites in the chain -- and three are sorries in PNT+: Buthe2.theorem_2b, ZetaSummary.PT_theorem_1 and BKLNW.thm_1b_table. All three are literature claims that this network already states or now states, which is why they can be edges at all. CAVEAT, and it matters. The chain was traced by reading it, not by `#print axioms`, which could not be run: the local PNT+ build tree spans two toolchains and no installed Lean can read it. A sorry or a native_decide reached by a path not followed would not have been caught. So `identified` records that the inputs found now have edges, not that a kernel has confirmed the list is complete. The figures an earlier version of this note quoted -- 72 modules in the Ramanujan closure, 14 with sorries, 19 with native_decide -- are a module-level upper bound on what these theorems could use, and are no longer the relevant measure now that the chain itself is written down.
+> A COMPLETE LEAN SOLUTION NOW EXISTS at Solutions/DudekPlattNumerics.v2, awaiting Comparator verification. It proves both `pi_lower_pnt` and `pi_upper_pnt` directly from `FKS2.v1.corollary_14` alone (with zero `sorry`, zero `native_decide`, and axioms exactly `[propext, Classical.choice, Quot.sound]`), completely eliminating the dependence on the refuted `BKLNW.v1.thm_1b_table` (Issue #369 / PR #370), `LeanCertTheta.v1`, `Buthe2016.v1`, `PlattTrudgian.v1`, and `PrimeNumberTheoremAnd`. The justification remains `pnt-plus-computation` until the verification workflow records a Comparator receipt. The constants themselves are literal bounds on PNT+'s constants (`Mₐ exₐ <= 1426`, `-1194 <= mₐ xₐ`); the new Lean proof uses native partial summation, five finite integrations by parts from `t = 2`, the elementary bound `\|θ(t) - t\|/(t log²t) <= 4` on `[2, x^{0.97}]`, and `FKS2.v1.corollary_14` on `[x^{0.97}, x]` to prove both inequalities directly with wide margin (`\|θ(x) - x\| <= 20 x / (log x)^5` for `log x >= 3914`, `<= 40 t / (log t)^5` for `log t >= 0.97 * 3914`).
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516156937
 
 ### `pi_upper_pnt`
 
@@ -94,29 +100,34 @@ noncomputable def pi_upper_pnt : Prop :=
 | Lean name | `DudekPlattNumerics.v2.pi_upper_pnt` |
 | Challenge | `DudekPlattNumerics.v2.challenge_pi_upper_pnt` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L103) |
-| Evidence | computation (`numerical`) |
+| Solution | [`Solutions/DudekPlattNumerics.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/DudekPlattNumerics.v2) |
+| Receipt | [`DudekPlattNumerics.v2.pi_upper_pnt.json`](https://github.com/teorth/IEANTN/blob/main/receipts/DudekPlattNumerics.v2.pi_upper_pnt.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
-| Assumes | [`LeanCertTheta.v1.theta_rel_error_below_599`](LeanCertTheta-v1.md#theta_rel_error_below_599), [`LeanCertTheta.v1.theta_rel_error_at_599`](LeanCertTheta-v1.md#theta_rel_error_at_599), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`BKLNW.v1.thm_1b_table`](BKLNW-v1.md#thm_1b_table), [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
+| Assumes | [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
 | Assumed by | [`DudekPlatt.v2.ramanujan_inequality_3915`](DudekPlatt-v2.md#ramanujan_inequality_3915) |
 
-**Justification `pnt-plus-computation-upper`** — **designated** — numerical, Ramanujan.Mₐ_exₐ_le_1426, with pi_upper_specific (stated for x > exₐ = exp 3915)
+**Justification `pnt-plus-computation-upper`** — numerical, Ramanujan.Mₐ_exₐ_le_1426, with pi_upper_specific (stated for x > exₐ = exp 3915)
 
-> The upper half, separated from the lower one because THE TWO START AT DIFFERENT PLACES. 1426 is a LITERAL BOUND on PNT+'s own Mₐ exₐ, not the exact value, and that direction is the safe one -- a larger M raises the right side -- so this is implied by pi_upper_specific and is the weaker claim. The threshold is exp(3915). PNT+ states pi_upper_specific as "for all x > exₐ" and proves exₐ = exp 1 * xₐ = exp 3915 itself, in exₐ_eq. This node previously stated both halves as one conjunction from exp(3914) and asserted in its note that doing so "is what PNT+ supports"; on (exp 3914, exp 3915] it was not supported by anything. The safety argument recorded at the time is correct about the constants and silent about the threshold, and the one-lower-point shape was carried over from DudekPlattNumerics.v1 and .v4, where it is sound because their constants come from a single formula evaluated at that point rather than from two lemmas. Splitting the conclusion is what makes the asymmetry impossible to lose again. Imports `identified`, and they are the same six as the lower half, for the same reason: both halves go through pi_bound_abs_mul and so through the whole of PNT+'s six-piece bound on E_theta. The trace, what it leaves unproved and the caveat on how it was obtained are written out once, in pi_lower_pnt's note above.
+> A COMPLETE LEAN SOLUTION NOW EXISTS at Solutions/DudekPlattNumerics.v2, awaiting Comparator verification. Like `pi_lower_pnt`, this upper bound is now proved directly in Lean from `FKS2.v1.corollary_14` alone (in fact the same proof holds for all `x > exp(3914)` and hence for all `x > exp(3915)`), completely removing the refuted `BKLNW.v1.thm_1b_table` (Issue #369) and the other four former imports (`LeanCertTheta.v1`, `Buthe2016.v1`, `PlattTrudgian.v1`, and `PrimeNumberTheoremAnd`). The justification remains `pnt-plus-computation-upper` until the verification workflow records a Comparator receipt.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516156937
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- A computation asserted on PrimeNumberTheoremAnd's authority. Nothing here is proved in Lean and the check has not been re-run. Anything downstream -- which is to say DudekPlatt.v2 -- inherits that, and inherits it as its ONLY unproved input.
-- Its provenance is a Lean development with sorries and native_decide in its closure, not a peer reviewed paper. That is a different kind of trust from `literature` and arguably a weaker one, and it is worth being uncomfortable about rather than reassured by the word "Lean".
-- The imports are now traced and drawn, but by reading PNT+'s proof chain rather than by `#print axioms`, which could not be run here. An input reached by a path not followed would have been missed, so the edge list is the best available account and not a verified one.
-- It quantifies over an unbounded range, so unlike ButheNumerics.v1's conclusions it is not a finite check. `numerical` records where its constants came from, not that the claim is bounded.
+- A complete zero-sorry Lean 4 solution now exists at Solutions/DudekPlattNumerics.v2 resting solely on FKS2.v1.corollary_14 (which is already Comparator-verified), but has not yet been assigned a Comparator receipt by the verification workflow. Once verified, DudekPlatt.v2 (Ramanujan's inequality for x > exp(3915)) will have zero unproved numerical/PNT+ inputs.
+- It quantifies over an unbounded range, so unlike ButheNumerics.v1's conclusions it is not a finite check.
 - The margin at the threshold is about 0.5 in log x. Both `IEANTN.margin` sites sit at index 0; raising either would be a real weakening rather than a bookkeeping change, and would need the threshold condition rechecked.
 - No novelty is claimed.
 
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Found PNT+'s literal bounds on its own constants, checked that the criterion's threshold condition survives at them, and stated the resulting estimate, under the direction of the maintainer. No proof is claimed.
+- **agent** (Gemini (Google DeepMind)) — Directed by Rahim Iqbal (@abdulrahimiqbal): rerouted DudekPlattNumerics.v2 off the refuted BKLNW.v1.thm_1b_table (Issue #369) and the four other unnecessary imports onto FKS2.v1.corollary_14 alone, and wrote the complete zero-sorry Lean 4 solution at Solutions/DudekPlattNumerics.v2 (SharedCalculus.lean and Solution.lean), verified locally with lake build, ieantn.py progress, and ieantn.py check.
 
 ---
 

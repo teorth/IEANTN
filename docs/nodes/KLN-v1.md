@@ -41,14 +41,20 @@ def subconvexity_bound : Prop :=
 | Lean name | `KLN.v1.subconvexity_bound` |
 | Challenge | `KLN.v1.challenge_subconvexity_bound` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KLN/v1/Conclusions.lean#L65) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
 | Assumed by | [`FKS.v1.psi_bound_all_x`](FKS-v1.md#psi_bound_all_x), [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`FKS.v2.psi_bound_all_x`](FKS-v2.md#psi_bound_all_x), [`FKS.v2.psi_classical_bound`](FKS-v2.md#psi_classical_bound), [`FKSNumerics.v1.psi_classical_above_e200000`](FKSNumerics-v1.md#psi_classical_above_e200000) |
 
-**Justification `kln-paper`** — **designated** — literature, Lemma 3.2, equation (3.2), with the constant corrected
+**Justification `kln-paper`** — literature, Lemma 3.2, equation (3.2), with the constant corrected
 
 > The paper prints a1 = 0.63 and this node states 0.77. FKS (J. Math. Anal. Appl. 527 (2023) 127426) reports that 0.63 rests on an erroneous explicit version of the Cheng-Graham second derivative test, gives 0.77 as the corrected value, and says the error 'would render many results concerning the prime number theorem unreliable'; it then redoes its own work with 0.77. Stating the printed value would put a knowably false claim in the network, which nothing could soundly import -- so the correction is made in place rather than by keeping a faithful-to-print version that would have no valid consumer. The bound itself is Hiary's, quoted by KLN in the form its density argument uses. A later preprint of Hiary, Patel and Yang announces 0.618, which would be a strict improvement and is the natural content of a future version of this node. Audited against both sources 2026-08-26 and confirmed exact. KLN's Lemma 3.2 (3.2) is '\|zeta(1/2 + it)\| <= a1 t^(1/6) log t for all t >= 3' with a1 = 0.63; FKS Remark 1.5(2) gives the same shape and states 'after accounting for this correction, the constant, a1, changes to 0.77', and FKS's Tables 7 and 8 record that they are computed with a1 = 0.77. Shape, range and corrected constant therefore all check out. Imports: KLN's LaTeX source settles it -- 'Statement (3.2) is [Hiary, Theorem 1.1]', and its introduction lists among its ingredients 'the most recent explicit subconvexity bound for the Riemann zeta function (due to Hiary)'. So this conclusion is a quotation of Hiary2016.v1.zeta_half_line_bound, and the two statements are deliberately identical: this node records that KLN uses it, that one records where it comes from and carries the correction's provenance.
+
+**Justification `from-hiary2016`** — **designated** — bridged
+  
+  Bridged from Hiary2016.v1.zeta_half_line_bound via `IEANTN/Bridges/KLN/FromHiary2016.lean`.
+
+> Designated: KLN.v1.subconvexity_bound already imports Hiary2016.v1.zeta_half_line_bound and the two statements are definitionally identical. Designating this core-compiled bridge discharges KLN's literature step onto Hiary2016.v1 without adding any new assumption to the five downstream conclusions that depend on KLN.v1.subconvexity_bound.
 
 ### `zero_density`
 
