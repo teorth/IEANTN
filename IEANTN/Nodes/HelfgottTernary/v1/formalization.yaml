@@ -1,0 +1,78 @@
+# Node metadata for `HelfgottTernary.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: HelfgottTernary.v1
+  family: HelfgottTernary
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Helfgott: The ternary Goldbach problem, a one-sided zero count"
+  description: >-
+    The explicit count of zeros of a primitive Dirichlet L-function with imaginary part between 0 and
+    T, with error 0.15 log(qT) + 3.389, display (3.95) of Part I of the book manuscript.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11P32"]
+
+conclusions:
+  - id: zero_count_3_95
+    declaration: HelfgottTernary.v1.zero_count_3_95
+    challenge: HelfgottTernary.v1.challenge_zero_count_3_95
+    imports: []
+    imports_status: traced
+    justifications:
+      - id: helfgott-book
+        kind: asserted
+        source: helfgott-book
+        locator: "Part I, display (3.95) and footnote 5, page 86; N(T, chi) is defined on page 85"
+        note: >-
+          `asserted` and not `literature`: the book takes the bound from Trudgian, An improved upper
+          bound for the error in the zero-counting formulae for Dirichlet L-functions and Dedekind
+          zeta-functions, Math. Comp. 84 (2015), Theorem 1, which counts zeros with |Im s| <= T, and
+          says in footnote 5 that the same argument gives half of that bound one-sidedly, without
+          carrying the argument out. The constants 0.15 and 3.389 are half of the entries 0.300 and
+          6.778 for eta = 0.20 in the preprint of Trudgian's Table 1. The published table, page
+          1440, has 0.298 and 6.828, whose halves 0.149 and 3.414 imply this display only for
+          qT >= e^25. Bennett, Martin, O'Bryant and Rechnitzer, Counting zeros of Dirichlet
+          L-functions, Math. Comp. 90 (2021), report a gap in Trudgian's proof and prove, in
+          Corollary 1.2, the two-sided bound 0.298 log(qT) + 4.358 for q > 1 and T >= 5/7, whose
+          half is below the error term here. A one-sided form of their result would be a sounder
+          footing. None of these papers is a node.
+    designated: helfgott-book
+
+sources:
+  - title: "The ternary Goldbach problem"
+    authors: ["H. A. Helfgott"]
+    type: "book"
+    id: "https://webusers.imj-prg.fr/~harald.helfgott/anglais/book.html"
+    location: "book manuscript, Part I, version of 15 December 2019, pages 85 and 86"
+    relationship: formalizes
+    note: >-
+      An earlier version of the book is arXiv:1501.05438.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Code"
+      role: >-
+        Transcribed the statements from the sources and wrote this metadata under the direction of
+        the maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+
+limitations:
+  - >-
+    One display of the book is recorded, as an input to HelfgottMajorArcs.v1.
