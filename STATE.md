@@ -29,7 +29,7 @@ adds the environment detail.
 | `BKLNW.v1` | active | `table8_psi_bound` | literature | 2 | - |
 | `BKLNW.v1` | active | `table8_psi_bound_above` | literature | 2 | - |
 | `BKLNW.v1` | active | `theta_error_le_one` | bridged | 1 | - |
-| `BKLNW.v1` | active | `thm_1b_table` | literature | 0 | - |
+| `BKLNW.v1` | active | `thm_1b_table` | refuted | 0 | - |
 | `BKLNW.v2` | active | `corollary_5_1` | lean-comparator | 3 | - |
 | `BKLNW.v2` | active | `table8_psi_bound_above` | lean-comparator | 2 | - |
 | `BKLNWNumerics.v1` | stub | `table8_psi_bound` | numerical | 2 | - |

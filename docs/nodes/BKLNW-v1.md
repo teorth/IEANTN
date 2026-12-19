@@ -248,7 +248,7 @@ def thm_1b_table : Prop :=
 | Lean name | `BKLNW.v1.thm_1b_table` |
 | Challenge | `BKLNW.v1.challenge_thm_1b_table` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/BKLNW/v1/Conclusions.lean#L155) |
-| Evidence | cited (`literature`) |
+| Evidence | refuted (`literature`) |
 | Sources traced | undetermined |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
