@@ -1,0 +1,31 @@
+{
+  "challenge": "ButheTheorem2.v1.challenge_theorem_2_theta_lower",
+  "conclusion": "ButheTheorem2.v1.theorem_2_theta_lower",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "2d5c791d40ee7e588ccea4a39b4502f4cbba7c56"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T18:00:49Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ButheTheorem2.v1"
+  },
+  "statement": {
+    "Buthe.v1.table_1_interval_bounds": "61f09b0349336603134fe23fdca49da5deb323d110dbc069c4f617ad57161d14",
+    "ButheNumerics.v1.eq_6_2": "e611abce336e0a6a69eab8c72c85119bb8780a381f31894a726f6bdb1de9f47e",
+    "ButheTheorem2.v1.theorem_2_theta_lower": "35ce365b117b8b012e43d64b94970b2b5b9f3e259ddaec8ae8aea60725583f0e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
