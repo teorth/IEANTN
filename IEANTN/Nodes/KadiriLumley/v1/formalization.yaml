@@ -69,6 +69,16 @@ conclusions:
       [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality ([16] or Montgomery-Vaughan
       [13, Theorem 2]), Ramare-Saouter's explicit formula [16, Lemma 4] and Faber-Kadiri's preliminary
       estimates [4]; none is a node. Delta itself is the authors' computation (Section 3).
+  - id: proved-v2
+    kind: bridged
+    from: KadiriLumley.v2.prime_in_interval_above_exp_59
+    bridge: IEANTN/Bridges/KadiriLumley/V2ToV1.lean
+    note: >-
+      The same statement, proved as KadiriLumley.v2 from the Riemann hypothesis to
+      3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of Montgomery and
+      Vaughan and Dusart's bound on theta, in place of the imports above. Not designated: that
+      node is still none-yet, and designating this bridge would replace the literature citation
+      with an unverified proof. Designate it once the receipt exists.
   designated: kadiri-lumley-paper
 - id: prime_in_interval_above_exp_60
   declaration: KadiriLumley.v1.prime_in_interval_above_exp_60

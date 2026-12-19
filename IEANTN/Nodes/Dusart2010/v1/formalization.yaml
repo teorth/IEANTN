@@ -1,0 +1,80 @@
+# Node metadata for `Dusart2010.v1`.  See docs/NODES.md.
+#
+# A stub carrying one column of Dusart's Theorem 5.2 so that KadiriLumley.v2 can draw an edge to
+# it. The column k = 0 of that table is false as printed; see the Conclusions module docstring.
+version: "v0.4"
+
+node:
+  id: Dusart2010.v1
+  family: Dusart2010
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Dusart 2010: an explicit bound on theta(x) - x"
+  description: >-
+    The column k = 2, eta = 0.05 of Theorem 5.2 of Estimates of some functions over primes
+    without R.H.: |theta(x) - x| < 0.05 x / (log x)^2 for every x >= 122568683.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: theorem_5_2_k2_005
+  declaration: Dusart2010.v1.theorem_5_2_k2_005
+  challenge: Dusart2010.v1.challenge_theorem_5_2_k2_005
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: dusart-paper
+    kind: literature
+    source: dusart-2010
+    locator: Theorem 5.2, page 4, the column k = 2, eta_k = 0.05, x_k = 122 568 683
+    note: >-
+      Asserted on the authority of the paper, read from arXiv:1002.0442v1 for this node. The
+      proof on page 5 combines the paper's bounds on psi(x) - x with Proposition 3.2 on
+      psi(x) - theta(x), a numerical check giving 0.04809 for this column, and Tables 6.4 and
+      6.5. Those bounds rest on a verification of the Riemann hypothesis, a zero-free region and
+      direct computation for small x; these are written down but not drawn, hence traced. The
+      inequality is strict as printed in Theorem 5.2.
+  designated: dusart-paper
+
+sources:
+- title: "Estimates of some functions over primes without R.H."
+  authors: ["Pierre Dusart"]
+  type: "paper"
+  id: "arXiv:1002.0442"
+  location: "arXiv:1002.0442v1 (2010), Theorem 5.2, page 4"
+  relationship: formalizes
+  note: >-
+    The preprint, read for this node. Only the column k = 2, eta = 0.05 is stated.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Read Theorem 5.2 and wrote the statement and this metadata under the direction of the
+      maintainer.
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    Statement checked against page 4 of arXiv:1002.0442v1.
+
+limitations:
+- >-
+  One column of a twelve column table. The column k = 0, eta = 1, x_0 = 1 is false as printed,
+  since theta(x) = 0 for 1 <= x < 2 makes |theta(x) - x| = x, which is not < x; the paper's own
+  proof of Theorem 6.10 on page 10 quotes Theorem 5.2 with a non-strict inequality, under which
+  that column holds. The other columns are not stated and not checked.
