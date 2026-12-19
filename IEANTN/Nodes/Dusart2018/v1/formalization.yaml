@@ -38,7 +38,10 @@ conclusions:
 - id: proposition_5_4
   declaration: Dusart2018.v1.proposition_5_4
   challenge: Dusart2018.v1.challenge_proposition_5_4
-  imports: []
+  imports:
+  - node: MT.v1
+    conclusion: zero_free_region
+  imports_status: traced
   justifications:
   - id: dusart-paper
     kind: literature
@@ -52,6 +55,30 @@ conclusions:
       of evidence and belong in separate nodes. Audited against the published version on 2026-08-26 and
       confirmed exact: 'For all x >= 89 693, there exists a prime p such that x < p <= x(1 + 1/ln^3 x)'
       -- threshold, power and the open-left, closed-right convention all match.
+      What it rests on, traced at first hand from the published paper (pp. 229-237, 242-243). The proof
+      (p. 243) shows theta(x(1 + beta/ln^3 x)) > theta(x) once beta >= 2 eta_3/(1 + eta_3/ln^3 x_0), using
+      eta_3 = 0.499 for x >= x_0 = 4e18 ('Theorem 4.2 with a little more precision', so not a value printed
+      in its table), hence beta = 0.998 <= 1. Its inputs: (i) Theorem 4.2, the bound |theta(x) - x| <
+      eta_k x/ln^k x, which combines Proposition 3.2 (|psi(x) - x| <= eps_0 x, Table 1) with |psi(x) -
+      theta(x)| < 1.4262 sqrt x from Rosser-Schoenfeld 1962 Theorem 13, and above the table Dusart's
+      Math. Comp. 85 (2016) Theorem 1.1. Proposition 3.2 is Faber-Kadiri's (Math. Comp. 84 (2015)) Theorem,
+      restated as Theorem 3.1, fed with: the Riemann hypothesis to H_2 = 2 445 999 556 030, from Gourdon's
+      2004 computation, which the paper itself calls 'not really published'; sum_{0 < gamma <= T_0} 1/gamma
+      <= 11.6377324 at T_0 = 1 132 490.982, from Odlyzko's list of zeros (Lemma 2.1); Rosser's 1941 bound
+      |N(T) - F(T)| <= 0.137 log T + 0.443 log log T + 1.588 (Theorem 2.2); Ramare's zero-density
+      estimate (Math. Comp. 85 (2016), Theorem 1.1; Theorem 2.3); and the zero-free region with R =
+      5.573412 for |t| >= 2 of Mossinghoff-Trudgian (Theorem 2.4), which is exactly MT.v1.zero_free_region
+      and is drawn as the import. (ii) Maximal prime gaps below 4e18, from Nicely, Nyman-Nicely and
+      Oliveira e Silva-Herzog-Pardi (Math. Comp. 83 (2014), Table 8), giving the range [360653, 4e18].
+      OliveiraESilva2014.v1 states only the Goldbach side of that computation, not its gap table, so
+      there is nothing to draw. (iii) An unshown computer check of [89693, 360653]. Rechecked for this
+      trace: 2 eta_3/(1 + eta_3/ln^3(4e18)) = 0.997994; against the OEIS record-gap tables (A002386,
+      A005250), every maximal gap in [360653, 4e18] is at most 0.638 of x/ln^3 x (worst at the record 112
+      after 370261); and a direct sieve finds no failure on [89693, 400000]. The threshold is sharp: the gap
+      from 89689 to 89753 fails for x just below 89693, and at x = 89693 it uses 0.992 of the allowance.
+      Of all these inputs only MT.v1.zero_free_region is a node. Gourdon's height is exceeded by
+      PlattTrudgian.v1.rh_up_to (3e12), which could stand in for it, but that is not what Dusart cites and
+      is not drawn. So `traced`.
   designated: dusart-paper
 
 sources:
@@ -73,14 +100,20 @@ automation:
     role: >-
       Transcribed the paper's Proposition 5.4 into the network's vocabulary and wrote this
       metadata, under the direction and review of the maintainer. No proof is claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Traced what Proposition 5.4 rests on from the published paper, drew the one input that is a node,
+      and rechecked the prime-gap and small-range steps numerically; see the proposition_5_4 note.
 
 review:
   status: self-assessed
   reviewers: ["Terence Tao"]
   notes: >-
     The statement was transcribed from the PNT+ formalization of the same proposition, which
-    carries its own citation to the paper. It has not been checked against the printed paper
-    directly.
+    carries its own citation to the paper. The maintainer's 2026-08-26 audit and the later imports
+    trace both read the published version (Ramanujan J. 45 (2018), 227-251).
 
 limitations:
 - >-
