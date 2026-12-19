@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZeroCount.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZeroCount.v2.challenge_rvm_error_small"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
