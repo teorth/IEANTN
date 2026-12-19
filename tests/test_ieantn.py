@@ -3293,3 +3293,15 @@ class TestRefutedConclusions(FixtureRepo):
         conclusion = ieantn.conclusions_of(ieantn.load_nodes()["A.v1"])[0]
         self.assertEqual(ieantn.designated_kind(conclusion), "literature")
         self.assertEqual(ieantn.display_kind("A.v1.main", conclusion), ieantn.REFUTED_KIND)
+
+    def test_a_consumer_of_a_refuted_conclusion_is_queued_for_rerouting(self) -> None:
+        """With the forwarding address, so the queue says where to send it."""
+        self.write_node("Upstream.v1", refuted_with(
+            "issue: 260\ncounterexample: it evaluates to -0.1449\ncorrected: B.v1.main"))
+        self.write_node("B.v1", LITERATURE)
+        self.write_node("A.v1", IMPORTING)
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            ieantn.housekeeping()
+        self.assertIn("reroute   A.v1.main  off refuted Upstream.v1.main -> B.v1.main  [#260]",
+                      printed.getvalue())

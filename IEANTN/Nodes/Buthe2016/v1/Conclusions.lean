@@ -36,7 +36,8 @@ verification as a hypothesis rather than an import. So this node imports nothing
 genuine `none` rather than an untraced `undetermined`.
 
 Theorem 1 — a relative-error bound of a different shape from Theorem 2 — is recorded through the
-paper's Tables 1 and 2 in `Tables.lean`. The Logan-kernel display of Theorem 1 is not stated.
+paper's Tables 1 and 2 in `Tables.lean`. The Logan-kernel display of Theorem 1 is not stated here;
+`Buthe2016.v3` states it, with the tables' `c` and `α` columns.
 
 ## Watch the logarithmic integral
 

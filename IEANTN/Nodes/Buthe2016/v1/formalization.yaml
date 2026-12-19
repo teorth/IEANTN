@@ -191,6 +191,7 @@ limitations:
 - >-
   Theorem 1 is stated through Tables 1 and 2, not in the Logan-kernel form of the theorem display. That
   form needs Vocabulary this node does not yet justify promoting. Table 2's height 2.445e12 is Gourdon
-  (2004), which is not a node.
+  (2004), which is not a node. Buthe2016.v3 states the Logan-kernel form, with node-local definitions,
+  and the full five-column tables.
 - >-
   No novelty is claimed. The results are Buthe's.
