@@ -6,7 +6,7 @@ node:
   family: ButheNumericsPi
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Formal verification of Buthe (2018) equation (1.9) on [2, 10^7] from eq. (6.2)"
@@ -53,7 +53,10 @@ conclusions:
       proved from ButheNumerics.v1.eq_6_2 via exact Stieltjes partial summation, exact
       higher-prime-power bounds theta(t^(1/k)) for t <= 10^7, and convex trapezoid quadrature
       over 200 integer intervals.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
