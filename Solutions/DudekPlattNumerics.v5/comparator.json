@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.DudekPlattNumerics.v5.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DudekPlattNumerics.v5.challenge_pi_two_sided_route_a",
+    "DudekPlattNumerics.v5.challenge_pi_two_sided_footnote_9392"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

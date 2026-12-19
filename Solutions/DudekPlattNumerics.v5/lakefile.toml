@@ -1,0 +1,14 @@
+name = "solution_DudekPlattNumerics_v5"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "SharedCalculus"
+roots = ["SharedCalculus"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

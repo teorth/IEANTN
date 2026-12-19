@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.DudekPlatt.v6.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DudekPlatt.v6.challenge_ramanujan_inequality_9657_8",
+    "DudekPlatt.v6.challenge_ramanujan_inequality_9393"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
