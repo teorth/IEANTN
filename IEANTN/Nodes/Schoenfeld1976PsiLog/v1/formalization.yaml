@@ -6,10 +6,11 @@ node:
   family: Schoenfeld1976PsiLog
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
-  name: "Schoenfeld (1976) Theorem 7*, psi displays (5.5a*) and (5.5b*) from network bounds and Pocklington certificates"
+  name: "Schoenfeld (1976) Theorem 7*, psi displays (5.5a*) and (5.5b*) from network bounds and Pocklington
+    certificates"
   description: >-
     Pipeline proofs of the two psi(x) displays of Lowell Schoenfeld's Theorem 7*
     (Math. Comp. 30 (1976), 337-360, p. 357): equation (5.5a*), |psi(x) - x| < 0.0220646 x / log x
@@ -53,7 +54,10 @@ conclusions:
       ButheNumerics.v1.eq_6_2; and (4) [161971, 200939] via ButheNumerics.v1.eq_6_2 anchored at
       x0 = 11776 (lower) and x1 = 211949 (upper) with kernel-verified Pocklington prime and
       prime-power certificates on (11776, 211949].
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 - id: psi_log_lower_5_5b
   declaration: Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b
   challenge: Schoenfeld1976PsiLog.v1.challenge_psi_log_lower_5_5b
@@ -76,7 +80,10 @@ conclusions:
       (rows b = 20 and b = 40); (3) [200939, exp 20] via ButheNumerics.v1.eq_6_2; and (4)
       [89909, 200939] via ButheNumerics.v1.eq_6_2 anchored at x0 = 11776 with kernel-verified
       Pocklington prime and prime-power certificates on (11776, 200939].
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
