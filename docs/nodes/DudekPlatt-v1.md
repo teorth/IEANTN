@@ -59,6 +59,12 @@ noncomputable def ramanujan_inequality : Prop :=
 
 > A second, independent ground, added for issue #63: DudekPlatt.v4 states the identical inequality above the strictly smaller threshold exp(9401) and proves it (Solutions/DudekPlatt.v4) from the REPAIRED DudekPlatt.v3.criterion and DudekPlattNumerics.v3.pi_two_sided_footnote alone -- no dependence on the paper's own defective Lemma 2.1 as printed, and no numerical certificate in the bridge itself. Since exp(9401) < exp(9658) and the inequality is monotone in the threshold, `.v4`'s conclusion implies this one pointwise; the bridge is exactly that one-line monotonicity argument, compiled by the core build. `Solutions/DudekPlatt.v4/Endpoint.lean` composes `.v4`'s own solution with this bridge into a single reproducible witness for the literal exp(9658) target, an ordinary `lake build` in that project alone. Not designated: `.v4`'s own designated justification is itself still `none-yet` (awaiting a Comparator receipt, per SECURITY.md), so promoting this bridge would trade a `literature` ground for one not yet verified at all; this entry records that the independent route exists and is machine-checked to imply this exact statement, matching `.v2`'s own (still unregistered) relationship to this node.
 
+**Justification `bridge-from-v2`** — bridged
+  
+  Bridged from DudekPlatt.v2.ramanujan_inequality_3915 via `IEANTN/Bridges/DudekPlatt/V2ToV1.lean`.
+
+> Core-compiled bridge from DudekPlatt.v2.ramanujan_inequality_3915, which holds a live lean-comparator receipt (run 46359731920) above exp(3915) < exp(9658), absorbing the strict-to-non-strict endpoint convention via exp(3915) < exp(9658) <= x. Kept non-designated so DudekPlatt.v1 retains its paper citation and does not gain DudekPlattNumerics.v2 leaves.
+
 ### `largest_counterexample_on_rh`
 
 **Theorem 1.3.** On the Riemann hypothesis, the largest integer counterexample to Ramanujan's

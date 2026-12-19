@@ -51,7 +51,7 @@ def theta_rel_error_below_599 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
+| Assumed by | nothing yet |
 
 **Justification `pnt-plus-native-decide`** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 500, `allThetaChecks_3_599`
 
@@ -89,7 +89,7 @@ def theta_rel_error_at_599 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`DudekPlattNumerics.v2.pi_lower_pnt`](DudekPlattNumerics-v2.md#pi_lower_pnt), [`DudekPlattNumerics.v2.pi_upper_pnt`](DudekPlattNumerics-v2.md#pi_upper_pnt) |
+| Assumed by | nothing yet |
 
 **Justification `pnt-plus-native-decide-599`** — numerical, PrimeNumberTheoremAnd/IEANTN/Ramanujan/Ramanujan.lean line 505, `thetaCheck599`
 

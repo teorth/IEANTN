@@ -1,0 +1,149 @@
+# Node metadata for `Buthe2016.v3`.  See docs/NODES.md.
+#
+# A variant of Buthe2016.v1, not a successor: the paper's Theorem 1 in its Logan-kernel form, which
+# v1 records only through the (b, T, delta_0) columns of Tables 1 and 2. Both nodes stay.
+version: "v0.4"
+
+node:
+  id: Buthe2016.v3
+  family: Buthe2016
+  version: v3
+  kind: paper
+  status: awaiting-solution
+
+project:
+  name: "Buthe 2016, Theorem 1: the Logan-kernel bound for psi(x) - x"
+  description: >-
+    Theorem 1 of Jan Buthe's Estimating pi(x) and related functions under partial RH assumptions
+    (Math. Comp. 85, 2016), stated in full: under RH up to height c/eps, |psi(x) - x| <= x e^{alpha
+    eps}(E1 + E2 + E3) for x >= e^{alpha eps} x0, with E1, E2, E3 built from Logan's kernel ell_{c,eps},
+    its Fourier transform eta_{c,eps} and the auxiliary functions mu_c, nu_c. Also the paper's Tables 1
+    and 2 with all five printed columns, and the caption's claim that each delta_0 bounds
+    e^{alpha eps}(E1 + E2 + E3) at eps = c/T. Buthe2016.v1 states Theorem 2 and the (b, T, delta_0)
+    reading of the tables; this node supplies what that reading comes from.
+  authors: ["WEIWENLAN"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Terence Tao"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11Y35"]
+
+conclusions:
+- id: theorem_1
+  issue: 56
+  declaration: Buthe2016.v3.theorem_1
+  challenge: Buthe2016.v3.challenge_theorem_1
+  imports: []
+  imports_status: none
+  justifications:
+  - id: buthe2016-paper
+    kind: literature
+    source: Buthe2016
+    locator: Theorem 1 and display (6.1), Section 6 'Bounds of Chebyshov type', arXiv:1410.7015v4 p. 10
+    note: >-
+      Asserted on the authority of the paper, which proves it from its Propositions 2-4. Transcribed
+      from arXiv:1410.7015v4, the version Buthe2016.v1 was transcribed from; the published Math. Comp.
+      version could not be retrieved for comparison. Imports none, and it is a real none: like
+      Theorem 2 it is a conditional, universally quantified in its parameters with the verification
+      height c/eps as a hypothesis, so a consumer supplies the verification. The kernel functions are
+      node-local definitions transcribed from Sections 2 and 5 of the paper. One reading is not
+      the paper's own: (mu_c)_+ is taken to be the right limit, the notation of the same author's 2018
+      paper. It differs from mu_c only at alpha = 0. Recomputing e^{alpha eps}(E1 + E2 + E3) from
+      these definitions reproduces every printed delta_0 in Tables 1 and 2 to within 0.13%, always
+      just below it. In that check the zero sum was approximated by the Riemann-von Mangoldt
+      density, so it is a check on the transcription, not a verification of the tables.
+  designated: buthe2016-paper
+- id: table1_theorem_1_output
+  issue: 56
+  declaration: Buthe2016.v3.table1_theorem_1_output
+  challenge: Buthe2016.v3.challenge_table1_theorem_1_output
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: buthe2016-table1
+    kind: numerical
+    source: Buthe2016
+    locator: Table 1 and its caption, arXiv:1410.7015v4 p. 11
+    note: >-
+      The caption's claim: each delta_0 is an upper bound for e^{alpha eps}(E1 + E2 + E3) in
+      Theorem 1, applied with eps = c/T, and the row satisfies Theorem 1's hypotheses. Kind
+      `numerical` because it rests on Buthe's computation, not on a displayed argument. That
+      computation evaluates mu_c(alpha) and nu_c(alpha) by power series or the Riemann sums of
+      Lemma 8. It evaluates or bounds the zero sum in E3 up to height T, piecewise by Lemma 7,
+      which rests on the zero-counting estimate of the paper's Lemma 3. Imports `traced`: the
+      inputs are named here, but a computation cannot be drawn as an edge. Unlike
+      Buthe2016.v1.theorem_1_table1, this conclusion has no RH hypothesis. It is a statement about
+      numbers, including a sum over the zeros up to T, and not yet about psi. margin 0 is a site
+      on the computed delta_0.
+  designated: buthe2016-table1
+- id: table2_theorem_1_output
+  issue: 56
+  declaration: Buthe2016.v3.table2_theorem_1_output
+  challenge: Buthe2016.v3.challenge_table2_theorem_1_output
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: buthe2016-table2
+    kind: numerical
+    source: Buthe2016
+    locator: Table 2 and its caption, arXiv:1410.7015v4 p. 12
+    note: >-
+      Same claim as table1_theorem_1_output, for the rows of Table 2, at heights up to 2.445e12.
+      The paper attributes that height to Gourdon (2004). It enters this conclusion only as the
+      range of the zero sum in E3, not as a hypothesis. Imports `traced` for the same reason as
+      Table 1.
+  designated: buthe2016-table2
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "arXiv:1410.7015v4; Math. Comp. 85 (2016), no. 301, 2483-2498"
+  location: "Mathematics of Computation 85 (2016), 2483-2498; DOI 10.1090/mcom/3060"
+  relationship: formalizes
+  note: >-
+    Transcribed from the arXiv v4 LaTeX source and PDF: Theorem 1 on p. 10, Table 1 on p. 11,
+    Table 2 on p. 12. The definitions of ell_{c,eps}, eta_{c,eps} and I_0 come from Section 2.
+    Those of mu_{c,eps} and nu_{c,eps} come from the head of Section 5. Page numbers are arXiv
+    pages, not journal pages.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "GitHub Copilot CLI"
+    role: >-
+      Transcribed Theorem 1, its kernel definitions and the two full tables from the arXiv source,
+      under the direction of the contributor. It also recomputed every tabulated delta_0 from the
+      transcribed definitions as a consistency check. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["WEIWENLAN"]
+  notes: >-
+    The statement and tables were read from the arXiv v4 LaTeX source and checked against the
+    rendered PDF. A numerical check gives the transcription independent support. With the zero sum
+    replaced by its Riemann-von Mangoldt main term, e^{alpha eps}(E1 + E2 + E3) comes out at between
+    0.99874 and 0.99995 of the printed delta_0 for all 25 rows, never above it. A misread
+    definition, such as nu_c, (mu_c)_+ or the grouping of E2, or a mistyped c, alpha or delta_0,
+    would have shown up there. The closest agreement is in the rows where E1 dominates.
+
+limitations:
+- >-
+  Nothing is proved in Lean here. Theorem 1 rests on the cited paper and the table conclusions
+  on its computations.
+- >-
+  The published version could not be retrieved for comparison, and the transcription follows
+  arXiv:1410.7015v4. Buthe2016.v1 was transcribed from the same version.
+- >-
+  (mu_c)_+ is not defined in the 2016 paper. It is read as the right limit, following the 2018
+  paper (Buthe.v1). For alpha > 0 the reading makes no difference.
+- >-
+  The bridge from these conclusions to Buthe2016.v1.theorem_1_table1 and theorem_1_table2 is not
+  written. It is a direct instantiation of theorem_1 at eps = c/T, x0 = e^{b - alpha eps}.
+- >-
+  No novelty is claimed. The results are Buthe's.

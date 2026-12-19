@@ -71,20 +71,20 @@ def odd_up_to_1e20 : Prop :=
 | Lean name | `Saouter1998.v1.odd_up_to_1e20` |
 | Challenge | `Saouter1998.v1.challenge_odd_up_to_1e20` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Saouter1998/v1/Conclusions.lean#L59) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Saouter1998.v1.prime_ladder`](Saouter1998-v1.md#prime_ladder), [`Richstein2001.v1.even_up_to_4e14`](Richstein2001-v1.md#even_up_to_4e14) |
 | Assumed by | nothing yet |
 
-**Justification `saouter-paper`** — **designated** — literature, the main result, stated in the title and abstract
+**Justification `saouter-paper`** — literature, the main result, stated in the title and abstract
 
 > The paper derives the range from the ladder and Sinisalo's even verification to 4 x 10^11, Math. Comp. 61 (1993), which is not a node. Richstein2001.v1 is imported in its place: its range contains Sinisalo's, so the implication is the paper's with a stronger even input, and the ladder's step bound is still Sinisalo's 4 x 10^11. Odd n up to 4 x 10^14 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n minus the nearest rung below it, or the rung before that when the difference is 2, is even and between 4 and 4 x 10^11.
 
-**Justification `proved-v2`** — bridged
+**Justification `proved-v2`** — **designated** — bridged
   
   Bridged from Saouter1998.v2.odd_up_to_1e20 via `IEANTN/Bridges/Saouter1998/V2ToV1.lean`.
 
-> The same statement with the same imports, proved as Saouter1998.v2. Not designated: that node is still none-yet, and designating this bridge would replace the literature citation with an unverified proof. Designate it once the receipt exists.
+> The v2 proof takes Saouter's prime ladder and Richstein's even Goldbach bound to 4 x 10^14 as hypotheses.
 
 ## Limitations
 

@@ -47,6 +47,12 @@ def rh_up_to : Prop :=
 
 > A large finite computation, so `numerical` rather than `literature`: what stands behind it is a program that ran, not an argument a referee read. The height is now confirmed at first hand -- the paper states that the authors 'determined all zeros of zeta(1/2 + it) with \|t\| < 10^11 to an absolute precision of 2^-64', which agrees with Buthe's description of the input to his Theorem 2. Note the node states only the consequence that no zero below that height lies off the critical line; the algorithm consumes the tabulated zeros themselves, to the stated precision, and that is data rather than a proposition. Formalizable surface, assessed 2026-08-26. A verification of this kind is not one opaque computation: most of the paper is analysis that could be formalized, and the computational core is small. Recording where the line falls is what lets a reader size the hole rather than guess at it, and is the prerequisite for ever splitting the node into a formal harness, a computational core, and a bridge from the two to the conclusion. Here the analytic part is Section 2, 'Estimation of the remainder': Theorem 2.1, attributed to Rosser, giving N(T) = (T/2pi) log(T/2pi) - T/2pi + ... ; Lemmas 2.4 to 2.6 on sums over zeros and the asymptotics of Ei; and Theorems 2.7 and 2.8, the two methods that bound the remainder. Sections 4 and 5 add Propositions 4.1 and 4.2 on Fourier transforms. The computational core is Section 3, computing the zeros, together with the sieve of Section 4. External inputs, none currently an edge: Theorem 2.1 is Rosser's zero-counting formula, and RosserSchoenfeld.v1 exists as a node that states nothing yet -- making that conclusion would turn this into a real edge, and is the most actionable thing on this node.
 
+**Justification `bridge-from-platttrudgian`** — bridged
+  
+  Bridged from PlattTrudgian.v1.rh_up_to via `IEANTN/Bridges/Platt/PlattTrudgianToLower.lean`.
+
+> Spare cross-paper ground: RiemannHypothesisUpTo is antitone in its height, so Platt and Trudgian's 2021 verification to 3 x 10^12 implies the FKBJ height 10^11. Kept non-designated so FKBJ.v1 preserves the historical provenance of the computation Buthe.v1 relied on while recording the machine-checked implication in the core build.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

@@ -27,11 +27,13 @@ precisely what the network exists not to do.
 
 ## What to add first
 
-The **corrected** second-derivative test, not the printed one. Where that is argued is
-D. Patel, *An Explicit Upper Bound for `|zeta(1 + it)|`*, Indag. Math. (N.S.) **33** (2022), no. 5,
-1012-1032, Footnote 3 -- which is not held and is not on arXiv. Until it is, this node cannot
-honestly state its headline result, and `Hiary2016.v1` stays `traced` with the dependency named in
-prose.
+Nothing, as things stand: the **corrected** second-derivative test now has a home of its own.
+It is argued in D. Patel, *An Explicit Upper Bound for `|zeta(1 + it)|`*, Indag. Math. (N.S.)
+**33** (2022), no. 5, 1012-1032, Section 2 -- Lemma 2.1 corrects Cheng-Graham's Lemma 2 and
+Lemma 2.3 corrects their Lemma 3 (the "Footnote 3" this note once cited is about typos in a
+different proof). The paper is on arXiv as 2009.00769 and both corrections are stated, with
+receipts, as `Patel2020.v1.cheng_graham_lemma_2` and `Patel2020.v1.cheng_graham_lemma_3`. Transcribing
+the printed Lemma 3 here would still put a knowably wrong statement into the network.
 
 Lemmas 5 and 7 are not implicated and could be stated on their own. Nothing consumes them
 directly, so there is no reason to yet.

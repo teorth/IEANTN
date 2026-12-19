@@ -49,6 +49,12 @@ def inv_ordinate_sum_le : Prop :=
 
 > The paper states 2 sum_{0 < gamma <= t_0} 1/gamma = 10.319317... = (1/2 pi) log^2(t_0/2 pi) - 0.03435... with t_0 = 2 * 10^4, "by a brief computation using the location of all rho with gamma <= t_0 (furnished by D. Platt)". This node asserts the upper bound on that authority, rounded up to 10.3194. A CONSISTENCY CHECK, NOT A VERIFICATION: (1/2 pi) log^2(20000/2 pi) = 10.353677..., and the paper's own decomposition gives 10.353677 - 0.03435 = 10.31933, agreeing with the printed 10.319317 to the rounding of the 0.03435... That confirms the transcription, not the computation. MULTIPLICITY: the paper sums over zeroes with multiplicity (its section 7 says so explicitly); zetaZeroesSum weights by zetaOrder, which agrees.
 
+**Justification `bridge-from-lowzeroes`** — bridged
+  
+  Bridged from LowZeroes.v1.sum_inv_ordinates_below_2e4 via `IEANTN/Bridges/LowZeroes/ToPlattZeroSum.lean`.
+
+> Core-compiled bridge deriving PlattZeroSum.v1's rounded upper bound (10.3194) from LowZeroes.v1.sum_inv_ordinates_below_2e4's tighter upper bound (10.319318 at margin 0 = 1) for the identical sum over 0 < Im rho <= 20000. Spare rather than designated, preserving the direct literature justification and avoiding replacing it with a numerical leaf.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

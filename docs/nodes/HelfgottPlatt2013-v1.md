@@ -77,20 +77,20 @@ def odd_up_to_8_875e30 : Prop :=
 | Lean name | `HelfgottPlatt2013.v1.odd_up_to_8_875e30` |
 | Challenge | `HelfgottPlatt2013.v1.challenge_odd_up_to_8_875e30` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/HelfgottPlatt2013/v1/Conclusions.lean#L64) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`HelfgottPlatt2013.v1.proth_ladders`](HelfgottPlatt2013-v1.md#proth_ladders), [`OliveiraESilva2014.v1.even_up_to_4e18`](OliveiraESilva2014-v1.md#even_up_to_4e18) |
 | Assumed by | nothing yet |
 
-**Justification `helfgott-platt-paper`** — **designated** — literature, Theorem 4.1, page 4 of arXiv:1305.3062v2
+**Justification `helfgott-platt-paper`** — literature, Theorem 4.1, page 4 of arXiv:1305.3062v2
 
 > The paper derives the range from the ladders and the even verification to 4 x 10^18 of Oliveira e Silva, Herzog and Pardi, which is OliveiraESilva2014.v1.even_up_to_4e18, the paper's own even input. Odd n up to 4 x 10^18 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n minus the nearest rung below it, or the rung before that when the difference is 2, is even and between 4 and 4 x 10^18. A Lean proof of this implication, with both inputs as hypotheses, is the Palomar entry PALOMAR-2026-11-16-000012.
 
-**Justification `proved-v2`** — bridged
+**Justification `proved-v2`** — **designated** — bridged
   
   Bridged from HelfgottPlatt2013.v2.odd_up_to_8_875e30 via `IEANTN/Bridges/HelfgottPlatt2013/V2ToV1.lean`.
 
-> The same statement with the same imports, proved as HelfgottPlatt2013.v2. Not designated: that node is still none-yet, and designating this bridge would replace the literature citation with an unverified proof. Designate it once the receipt exists.
+> The v2 proof takes the prime ladders and the even Goldbach bound of Oliveira e Silva, Herzog and Pardi to 4 x 10^18 as hypotheses.
 
 ## Limitations
 
