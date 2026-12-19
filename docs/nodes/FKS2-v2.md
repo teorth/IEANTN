@@ -91,7 +91,7 @@ def theorem_3 : Prop :=
 | Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS2.v1.corollary_22`](FKS2-v1.md#corollary_22), [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
+| Assumed by | [`FKS2.v1.corollary_22`](FKS2-v1.md#corollary_22), [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26), [`FKS2Cor23Mid.v1.corollary_23_mid_range`](FKS2Cor23Mid-v1.md#corollary_23_mid_range) |
 
 **Justification `fks2-paper-theorem-3`** — literature, Theorem 3 (prop_asym_pi)
 

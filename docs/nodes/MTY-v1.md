@@ -40,7 +40,7 @@ def classical_zero_free_region : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`RosserSchoenfeld.v3.zero_free_region`](RosserSchoenfeld-v3.md#zero_free_region) |
 
 **Justification `mty-classical`** — **designated** — literature, Theorem thmClassical
 

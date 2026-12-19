@@ -36,7 +36,7 @@ def correction_summable : Prop := Summable primeCorrection
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`RosserSchoenfeld1962Theorem5Middle.v1.series_constant_lt`](RosserSchoenfeld1962Theorem5Middle-v1.md#series_constant_lt) |
 
 **Justification `pending-verification`** — none-yet
 
@@ -126,7 +126,7 @@ def series_constant_gt : Prop := (653 : ℝ) / 2500 < seriesConstant
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant`](RosserSchoenfeld1962MertensLimit-v1.md#finite_upper_for_limit_constant) |
+| Assumed by | [`RosserSchoenfeld1962MertensLimit.v1.finite_upper_for_limit_constant`](RosserSchoenfeld1962MertensLimit-v1.md#finite_upper_for_limit_constant), [`RosserSchoenfeld1962Theorem5Middle.v1.middle_band`](RosserSchoenfeld1962Theorem5Middle-v1.md#middle_band) |
 
 **Justification `pending-verification`** — none-yet
 

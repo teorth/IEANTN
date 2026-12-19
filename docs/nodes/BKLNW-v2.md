@@ -42,7 +42,7 @@ def corollary_5_1 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
-| Assumed by | nothing yet |
+| Assumed by | [`ButheTheorem2Pi.v1.theorem_2_li_minus_pi`](ButheTheorem2Pi-v1.md#theorem_2_li_minus_pi), [`FKS2Cor23Mid.v1.corollary_23_mid_range`](FKS2Cor23Mid-v1.md#corollary_23_mid_range), [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60), [`MT.v3.corollary_1`](MT-v3.md#corollary_1), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
 
 **Justification `bklnw-paper`** — literature, Corollary 5.1, equations (2.10) to (2.12), restricted to b <= 38 log 10
 
@@ -77,7 +77,7 @@ def table8_psi_bound_above : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`BKLNWNumerics.v1.table8_last_row`](BKLNWNumerics-v1.md#table8_last_row) |
-| Assumed by | nothing yet |
+| Assumed by | [`Dusart2018Prop54.v1.proposition_5_4`](Dusart2018Prop54-v1.md#proposition_5_4), [`MT.v3.corollary_1`](MT-v3.md#corollary_1), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976.v2.theta_log_upper_5_6a`](Schoenfeld1976-v2.md#theta_log_upper_5_6a), [`Schoenfeld1976PsiLog.v1.psi_log_5_5a`](Schoenfeld1976PsiLog-v1.md#psi_log_5_5a), [`Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b`](Schoenfeld1976PsiLog-v1.md#psi_log_lower_5_5b) |
 
 **Justification `from-table8`** — literature, Table 8 in the form used by Corollaries 2.1 and 15.1
 

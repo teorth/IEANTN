@@ -42,7 +42,7 @@ def table8_psi_bound : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
-| Assumed by | [`BKLNW.v2.corollary_5_1`](BKLNW-v2.md#corollary_5_1), [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above) |
+| Assumed by | [`BKLNW.v2.corollary_5_1`](BKLNW-v2.md#corollary_5_1), [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above), [`BKLNW.v3.corollary_5_1_above`](BKLNW-v3.md#corollary_5_1_above) |
 
 **Justification `bklnw-table8`** — **designated** — numerical, Table 8, read as its Corollary 8.1 reads it
 
@@ -75,7 +75,7 @@ def table8_last_row : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
-| Assumed by | [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above) |
+| Assumed by | [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above), [`BKLNW.v3.corollary_5_1_above`](BKLNW-v3.md#corollary_5_1_above) |
 
 **Justification `bklnw-table8-last-row`** — **designated** — numerical, Appendix B.1, Table 8, last row (b = 25000)
 

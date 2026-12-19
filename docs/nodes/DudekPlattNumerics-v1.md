@@ -67,6 +67,12 @@ noncomputable def pi_two_sided_paper : Prop :=
 
 > The constants come from evaluating an explicit formula at a chosen a rather than from an argument, so `numerical`. From the paper: "It can be verified that choosing a = 3223 gives x_a = exp(9656.8) with the values m_a = -3103.33, M_a = 3343.48. One then computes, using Lemma 2.1, that x_a = exp(9657.8) will work." The second value is e times the first, which is what confirms Lemma 2.1's threshold is e*x_a rather than e^(x_a), and exp(9657.8) rounded up is the exp(9658) of Theorem 1.2. NOT a bounded-range check like ButheNumerics.v1's: this quantifies over all x > exp(9656.8) and rests on Trudgian's explicit theta error term, the paper's Lemma 2.2 with R = 6.455, which the network does not hold. `traced` rather than `none` for exactly that reason -- the input is known and written down but is not yet a node. If it becomes one, this conclusion gains an edge and may become derivable rather than asserted. The printed m_a and M_a round toward the stronger bound: formulas (M) and (m) at a = 3223 and x_a = exp(9656.8) give M_a = 3343.4840... and m_a = -3103.3337.... The stated constants still follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and m_a ~ -3100.15 (issue #323).
 
+**Justification `bridge-from-v5`** — bridged
+  
+  Bridged from DudekPlattNumerics.v5.pi_two_sided_route_a via `IEANTN/Bridges/DudekPlattNumerics/V5ToV1.lean`.
+
+> A second, independent ground, added for issue #63 (Route A): DudekPlattNumerics.v5 proves the strictly stronger integer constants m_a = -3101, M_a = 3341 on the same range x > exp(9656.8) directly in Lean from Trudgian2016.v1.theorem_1_theta (R = 6.455). Not designated: DudekPlattNumerics.v5 is awaiting its Comparator receipt, so this node keeps its original numerical ground designated.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

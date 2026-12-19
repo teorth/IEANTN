@@ -66,7 +66,7 @@ noncomputable def logDeriv_partial_fractions : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi) |
+| Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi), [`ZetaLogDerivLaurent.v1.logDeriv_laurent_alternating`](ZetaLogDerivLaurent-v1.md#logDeriv_laurent_alternating) |
 
 **Justification `montgomery-vaughan`** — literature, Corollary 10.14
 

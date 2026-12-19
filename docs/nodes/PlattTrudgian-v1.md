@@ -40,7 +40,7 @@ def rh_up_to : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS.v1.psi_bound_all_x`](FKS-v1.md#psi_bound_all_x), [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`FKS.v2.psi_bound_all_x`](FKS-v2.md#psi_bound_all_x), [`FKS.v2.psi_classical_bound`](FKS-v2.md#psi_classical_bound), [`FKSNumerics.v1.psi_classical_above_e200000`](FKSNumerics-v1.md#psi_classical_above_e200000), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`PlattTrudgian2021.v1.theorem_1_classical`](PlattTrudgian2021-v1.md#theorem_1_classical), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
+| Assumed by | [`FKS.v1.psi_bound_all_x`](FKS-v1.md#psi_bound_all_x), [`FKS.v1.psi_classical_bound`](FKS-v1.md#psi_classical_bound), [`FKS.v2.psi_bound_all_x`](FKS-v2.md#psi_bound_all_x), [`FKS.v2.psi_classical_bound`](FKS-v2.md#psi_classical_bound), [`FKSNumerics.v1.psi_classical_above_e200000`](FKSNumerics-v1.md#psi_classical_above_e200000), [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`MT.v3.corollary_1`](MT-v3.md#corollary_1), [`PlattTrudgian2021.v1.theorem_1_classical`](PlattTrudgian2021-v1.md#theorem_1_classical), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
 
 **Justification `platttrudgian-paper`** — **designated** — literature, the paper's main result
 
@@ -77,7 +77,7 @@ def rh_up_to_exact : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`CH2.v1.corollary_1_3_lambda_sum`](CH2-v1.md#corollary_1_3_lambda_sum), [`CH2.v1.corollary_1_3_psi`](CH2-v1.md#corollary_1_3_psi) |
+| Assumed by | [`CH2.v1.corollary_1_3_lambda_sum`](CH2-v1.md#corollary_1_3_lambda_sum), [`CH2.v1.corollary_1_3_psi`](CH2-v1.md#corollary_1_3_psi), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
 
 **Justification `platttrudgian-theorem-1`** — **designated** — literature, Theorem 1
 

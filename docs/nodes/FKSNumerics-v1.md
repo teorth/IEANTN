@@ -49,7 +49,7 @@ def psi_classical_mid_range : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound) |
+| Assumed by | [`BKLNWTable8LastRow.v1.table8_last_row`](BKLNWTable8LastRow-v1.md#table8_last_row), [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound) |
 
 **Justification `fks-lemma-5-3-interpolation`** — **designated** — numerical, the proof of Lemma 5.3 (arXiv:2204.02588 v2 and v3 numbering): its grid, its table, and the check 121.096 (b_{i+1}/R)^{3/2} exp(-2 sqrt(b_{i+1}/R)) > eps(exp(b_i))
 

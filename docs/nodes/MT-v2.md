@@ -50,7 +50,7 @@ def corollary_1 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region) |
-| Assumed by | [`DudekPlattNumerics.v4.pi_two_sided_footnote`](DudekPlattNumerics-v4.md#pi_two_sided_footnote) |
+| Assumed by | [`DudekPlattNumerics.v4.pi_two_sided_footnote`](DudekPlattNumerics-v4.md#pi_two_sided_footnote), [`DudekPlattNumerics.v5.pi_two_sided_footnote_9392`](DudekPlattNumerics-v5.md#pi_two_sided_footnote_9392) |
 
 **Justification `mt-paper-corollary-1`** — **designated** — literature, Section 7, Corollary 1
 

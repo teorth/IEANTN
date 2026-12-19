@@ -95,7 +95,7 @@ noncomputable def no_zeroes_below_first_ordinate : Prop :=
 | Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`ZetaLogDerivLaurent.v1.logDeriv_laurent_alternating`](ZetaLogDerivLaurent-v1.md#logDeriv_laurent_alternating) |
 
 **Justification `first-ordinate-computation`** — numerical, the first nontrivial zero ordinate, as used throughout the explicit-formula literature
 

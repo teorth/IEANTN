@@ -131,7 +131,7 @@ def corollary_1_3_psi : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe.v1.theorem_2_psi`](Buthe-v1.md#theorem_2_psi) |
-| Assumed by | nothing yet |
+| Assumed by | [`FKS2Cor23Mid.v1.corollary_23_mid_range`](FKS2Cor23Mid-v1.md#corollary_23_mid_range) |
 
 **Justification `ch2-paper`** — literature, Corollary 1.3, first display
 

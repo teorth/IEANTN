@@ -41,7 +41,7 @@ def psi_error_b23 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ZetaZeroLocations.v1.located_0_1000`](ZetaZeroLocations-v1.md#located_0_1000), [`ZetaZeroLocations.v1.unique_0_1000`](ZetaZeroLocations-v1.md#unique_0_1000), [`ZetaZeroLocations.v1.count_0_1000`](ZetaZeroLocations-v1.md#count_0_1000) |
-| Assumed by | nothing yet |
+| Assumed by | [`Schoenfeld1976Theorem11.v1.psi_theorem_11`](Schoenfeld1976Theorem11-v1.md#psi_theorem_11), [`Schoenfeld1976Theorem11.v1.psi_upper_theorem_11`](Schoenfeld1976Theorem11-v1.md#psi_upper_theorem_11), [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
 
 **Justification `schoenfeld-table`** — literature, Table on printed p. 358, row b = 23 (recalculation described on p. 353)
 

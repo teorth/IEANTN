@@ -102,7 +102,7 @@ noncomputable def li_minus_pi_below_1e7 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi) |
+| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi), [`ButheTheorem2Pi.v1.theorem_2_li_minus_pi`](ButheTheorem2Pi-v1.md#theorem_2_li_minus_pi) |
 
 **Justification `buthe-computation`** — **designated** — numerical, Proof of Theorem 2, equation (1.9) -- "the remaining values have again been checked directly"
 
@@ -187,7 +187,7 @@ def eq_6_2 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`ButheNumericsPi.v1.li_minus_pi_below_1e7`](ButheNumericsPi-v1.md#li_minus_pi_below_1e7), [`ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7`](ButheNumericsRiemannPi-v1.md#li_minus_riemann_pi_below_1e7), [`ButheTable2.v1.table_2_interval_bounds`](ButheTable2-v1.md#table_2_interval_bounds), [`ButheTheorem2.v1.theorem_2_psi`](ButheTheorem2-v1.md#theorem_2_psi), [`ButheTheorem2.v1.theorem_2_theta_lower`](ButheTheorem2-v1.md#theorem_2_theta_lower), [`ButheTheorem2Pi.v1.theorem_2_li_minus_pi`](ButheTheorem2Pi-v1.md#theorem_2_li_minus_pi), [`ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi`](ButheTheorem2RiemannPi-v1.md#theorem_2_li_minus_riemann_pi), [`Dusart2018Prop54.v1.proposition_5_4`](Dusart2018Prop54-v1.md#proposition_5_4), [`Schoenfeld1976PsiLog.v1.psi_log_5_5a`](Schoenfeld1976PsiLog-v1.md#psi_log_5_5a), [`Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b`](Schoenfeld1976PsiLog-v1.md#psi_log_lower_5_5b) |
 
 **Justification `buthe-computation`** — **designated** — numerical, Equation (6.2)
 
@@ -220,7 +220,7 @@ noncomputable def li_minus_riemann_pi_below_1e7 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi`](ButheTheorem2RiemannPi-v1.md#theorem_2_li_minus_riemann_pi) |
 
 **Justification `buthe-computation`** — **designated** — numerical, Proof of Theorem 2, equation (1.8) -- direct check below 10^7
 

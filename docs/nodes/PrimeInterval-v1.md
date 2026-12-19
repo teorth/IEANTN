@@ -123,7 +123,7 @@ def numericalBound_hasPrimeInInterval : Prop :=
 | Receipt state | verified under Mathlib 5b1c36187593 -> 71a80585ee49 |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60) |
 
 **Justification `solution`** — none-yet
 

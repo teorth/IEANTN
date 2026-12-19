@@ -45,7 +45,7 @@ def theorem_1_classical : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`KLN.v1.zero_density`](KLN-v1.md#zero_density) |
-| Assumed by | nothing yet |
+| Assumed by | [`BKLNW.v3.corollary_5_1_above`](BKLNW-v3.md#corollary_5_1_above) |
 
 **Justification `pt2021-paper`** — **designated** — literature, Theorem 1, the asymptotic half, over Table 1
 

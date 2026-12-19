@@ -40,7 +40,7 @@ def rh_up_to : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region) |
+| Assumed by | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region), [`Trudgian2016.v1.theorem_1_theta`](Trudgian2016-v1.md#theorem_1_theta) |
 
 **Justification `platt-paper`** — **designated** — numerical, Section 7 ("The Computation"), the zero computation the paper reports
 

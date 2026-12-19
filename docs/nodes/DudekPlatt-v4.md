@@ -63,6 +63,12 @@ noncomputable def ramanujan_inequality_9401 : Prop :=
 
 > Core-compiled threshold-monotonicity bridge from DudekPlatt.v2.ramanujan_inequality_3915 (lean-comparator receipt run 46359731920, threshold exp(3915) < exp(9401)). Recorded as a non-designated spare route; DudekPlatt.v4 keeps its own direct lean-comparator receipt designated.
 
+**Justification `bridge-from-v6-route-b`** — bridged
+  
+  Bridged from DudekPlatt.v6.ramanujan_inequality_9393 via `IEANTN/Bridges/DudekPlatt/V6RouteBToV4.lean`.
+
+> A second, independent ground, added for issue #63: DudekPlatt.v6 tightens this node's exp(9401) to exp(9393) from the same MT.v2.corollary_1 (R = 6.315) and repaired DudekPlatt.v3.criterion (beating even footnote 1's unrepaired exp(9394)). Not designated: DudekPlatt.v4 already holds a direct lean-comparator receipt and DudekPlatt.v6 is awaiting its own Comparator verification.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

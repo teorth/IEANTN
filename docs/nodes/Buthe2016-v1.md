@@ -68,7 +68,7 @@ def theorem_2_theta : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`MT.v3.corollary_1`](MT-v3.md#corollary_1) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, the theta estimate
 
@@ -183,7 +183,7 @@ def theorem_1_table2 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60) |
 
 **Justification `buthe2016-table2`** — **designated** — numerical, Theorem 1, via Table 2
 

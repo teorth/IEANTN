@@ -79,7 +79,7 @@ def psi_classical_bound : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`BKLNW.v1.table8_psi_bound_above`](BKLNW-v1.md#table8_psi_bound_above), [`FKSNumerics.v1.psi_classical_mid_range`](FKSNumerics-v1.md#psi_classical_mid_range), [`FKSNumerics.v1.psi_classical_above_e200000`](FKSNumerics-v1.md#psi_classical_above_e200000) |
-| Assumed by | nothing yet |
+| Assumed by | [`Dusart2018Prop54.v1.proposition_5_4`](Dusart2018Prop54-v1.md#proposition_5_4), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976PsiLog.v1.psi_log_5_5a`](Schoenfeld1976PsiLog-v1.md#psi_log_5_5a), [`Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b`](Schoenfeld1976PsiLog-v1.md#psi_log_lower_5_5b), [`Schoenfeld1976Theorem11.v1.psi_theorem_11`](Schoenfeld1976Theorem11-v1.md#psi_theorem_11), [`Schoenfeld1976Theorem11.v1.psi_upper_theorem_11`](Schoenfeld1976Theorem11-v1.md#psi_upper_theorem_11) |
 
 **Justification `unjustified`** — none-yet
 

@@ -43,7 +43,7 @@ def located_0_1000 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Schoenfeld1976Numerics.v1.psi_error_b23`](Schoenfeld1976Numerics-v1.md#psi_error_b23), [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) |
+| Assumed by | [`RosserSchoenfeld.v3.zero_free_region`](RosserSchoenfeld-v3.md#zero_free_region), [`Schoenfeld1976Numerics.v1.psi_error_b23`](Schoenfeld1976Numerics-v1.md#psi_error_b23), [`ZeroCount.v2.rvm_error_small`](ZeroCount-v2.md#rvm_error_small), [`ZetaLowReciprocal.v1.reciprocal_sum_lt`](ZetaLowReciprocal-v1.md#reciprocal_sum_lt), [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) |
 
 **Justification `integration-pending`** — none-yet
 
@@ -77,7 +77,7 @@ def unique_0_1000 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Schoenfeld1976Numerics.v1.psi_error_b23`](Schoenfeld1976Numerics-v1.md#psi_error_b23) |
+| Assumed by | [`Schoenfeld1976Numerics.v1.psi_error_b23`](Schoenfeld1976Numerics-v1.md#psi_error_b23), [`ZeroCount.v2.rvm_error_small`](ZeroCount-v2.md#rvm_error_small), [`ZetaLowReciprocal.v1.reciprocal_sum_lt`](ZetaLowReciprocal-v1.md#reciprocal_sum_lt) |
 
 **Justification `integration-pending`** — none-yet
 
