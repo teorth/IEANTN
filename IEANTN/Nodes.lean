@@ -82,6 +82,7 @@ import IEANTN.Nodes.LeanCertTheta.v1.Challenge
 import IEANTN.Nodes.LowZeroes.v1.Challenge
 import IEANTN.Nodes.MT.v1.Challenge
 import IEANTN.Nodes.MT.v2.Challenge
+import IEANTN.Nodes.MT.v3.Challenge
 import IEANTN.Nodes.MTY.v1.Challenge
 import IEANTN.Nodes.MontgomeryVaughan1973.v1.Challenge
 import IEANTN.Nodes.OliveiraESilva2014.v1.Challenge
