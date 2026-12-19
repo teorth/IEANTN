@@ -59,7 +59,10 @@ conclusions:
       and `FKS2.v1.corollary_14` on `[x^{0.97}, x]` to prove both inequalities directly with wide
       margin (`|θ(x) - x| <= 20 x / (log x)^5` for `log x >= 3914`, `<= 40 t / (log t)^5` for
       `log t >= 0.97 * 3914`).
-  designated: pnt-plus-computation
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516156937'
+  designated: comparator
 - id: pi_upper_pnt
   declaration: DudekPlattNumerics.v2.pi_upper_pnt
   challenge: DudekPlattNumerics.v2.challenge_pi_upper_pnt
@@ -80,7 +83,10 @@ conclusions:
       and the other four former imports (`LeanCertTheta.v1`, `Buthe2016.v1`, `PlattTrudgian.v1`,
       and `PrimeNumberTheoremAnd`). The justification remains `pnt-plus-computation-upper` until
       the verification workflow records a Comparator receipt.
-  designated: pnt-plus-computation-upper
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516156937'
+  designated: comparator
 
 sources:
 - title: "On solving a curious inequality of Ramanujan"
