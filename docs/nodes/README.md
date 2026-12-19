@@ -6,7 +6,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 
 | Node | Kind | Claims | Weakest evidence |
 |---|---|---:|---|
-| [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | cited |
+| [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | refuted |
 | [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | verified |
 | [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 3 | computation |
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 1 | cited |
@@ -35,7 +35,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`DudekPlatt.v3`](DudekPlatt-v3.md) | pipeline | 1 | verified, stale |
 | [`DudekPlatt.v4`](DudekPlatt-v4.md) | paper | 1 | verified |
 | [`DudekPlattNumerics.v1`](DudekPlattNumerics-v1.md) | computation | 1 | computation |
-| [`DudekPlattNumerics.v2`](DudekPlattNumerics-v2.md) | computation | 2 | computation |
+| [`DudekPlattNumerics.v2`](DudekPlattNumerics-v2.md) | computation | 2 | verified |
 | [`DudekPlattNumerics.v3`](DudekPlattNumerics-v3.md) | computation | 1 | computation |
 | [`DudekPlattNumerics.v4`](DudekPlattNumerics-v4.md) | computation | 1 | verified |
 | [`Dusart2018.v1`](Dusart2018-v1.md) | paper | 1 | cited |
