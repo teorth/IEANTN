@@ -59,6 +59,15 @@ conclusions:
       conclusion, and everything downstream of it as far as FKS2, rests on it. Discharging Wedeniwski
       by a bridge from Platt2017 would remove that without changing any statement, and is the obvious
       next move.
+  - id: from-mty
+    kind: bridged
+    from: MTY.v1.classical_zero_free_region
+    bridge: IEANTN/Bridges/ZeroFree/ClassicalMono.lean
+    note: >-
+      Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.69693
+      at the same height threshold t0 = 2. Kept as a spare justification so Kadiri2005.v1 preserves
+      its historical literature provenance while providing an acyclic cross-paper route off
+      Wedeniwski.v1.
   designated: kadiri-paper
 
 sources:

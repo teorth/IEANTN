@@ -51,6 +51,14 @@ conclusions:
       So Theorem 1 consumes both, and then iterates. R = 5.7 is Kadiri's 5.69693 rounded in the safe direction;
       the height is Platt, 'Computing pi(x) analytically', now Platt2015.v1. This conclusion previously
       recorded `none`, an affirmative claim that it rested on nothing, which was wrong.
+  - id: from-mty
+    kind: bridged
+    from: MTY.v1.classical_zero_free_region
+    bridge: IEANTN/Bridges/ZeroFree/ClassicalMono.lean
+    note: >-
+      Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.573412
+      at the same height threshold t0 = 2. Kept as a spare justification so MT.v1 preserves its
+      own literature provenance.
   designated: mt-paper
   imports_status: identified
 - id: zero_free_region_sharpened
@@ -80,6 +88,14 @@ conclusions:
       is the second edge, as for Theorem 1. The dependence on the height is recorded as an import rather
       than as a hypothesis in the statement; if the requirement ever changes this conclusion should become
       a new version rather than be edited.
+  - id: from-mty
+    kind: bridged
+    from: MTY.v1.classical_zero_free_region
+    bridge: IEANTN/Bridges/ZeroFree/ClassicalMono.lean
+    note: >-
+      Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.5666305
+      at the same height threshold t0 = 2. Kept as a spare justification so MT.v1 preserves its
+      own literature provenance.
   designated: mt-paper
   imports_status: identified
 sources:
