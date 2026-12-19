@@ -11,7 +11,7 @@ node:
   family: DudekPlattNumerics
   version: v5
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Sharpened explicit pi estimates for Dudek-Platt Route A (R = 6.455) and Route B (R = 6.315)"
@@ -62,7 +62,10 @@ conclusions:
       m_a = -3101 and M_a = 3341 for all x > exp(9656.8). This strictly implies
       DudekPlattNumerics.v1.pi_two_sided_paper (-3103.33 / 3343.48) via
       IEANTN/Bridges/DudekPlattNumerics/V5ToV1.lean.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: pi_two_sided_footnote_9392
   issue: 63
   declaration: DudekPlattNumerics.v5.pi_two_sided_footnote_9392
@@ -86,7 +89,10 @@ conclusions:
       Splitting at x^(99/100) gives whole-range integral normalized bound < 42/100, 720 I_7
       normalized < 95/1000, and 2A normalized < 1/1000, yielding m_a = -3014.55 = -60291/20 and
       M_a = 3254.65 = 65093/20 for all x > exp(9392).
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "On solving a curious inequality of Ramanujan"
