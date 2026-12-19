@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.Schoenfeld1976PsiLog.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Schoenfeld1976PsiLog.v1.challenge_psi_log_5_5a",
+    "Schoenfeld1976PsiLog.v1.challenge_psi_log_lower_5_5b"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

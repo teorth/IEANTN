@@ -1,0 +1,127 @@
+# Node metadata for `Schoenfeld1976PsiLog.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Schoenfeld1976PsiLog.v1
+  family: Schoenfeld1976PsiLog
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Schoenfeld (1976) Theorem 7*, psi displays (5.5a*) and (5.5b*) from network bounds and Pocklington
+    certificates"
+  description: >-
+    Pipeline proofs of the two psi(x) displays of Lowell Schoenfeld's Theorem 7*
+    (Math. Comp. 30 (1976), 337-360, p. 357): equation (5.5a*), |psi(x) - x| < 0.0220646 x / log x
+    for x >= 161971, and equation (5.5b*), -(0.0220646 x / log x) < psi(x) - x for x >= 89909.
+    Both statements match Schoenfeld1976.v1 verbatim (identical canonical statement fingerprints)
+    and are proved in Solutions/Schoenfeld1976PsiLog.v1/ from ButheNumerics.v1.eq_6_2,
+    BKLNW.v2.table8_psi_bound_above, and FKS.v3.psi_classical_bound together with kernel-checked
+    Pocklington primality certificates on (11776, 211949].
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: psi_log_5_5a
+  declaration: Schoenfeld1976PsiLog.v1.psi_log_5_5a
+  challenge: Schoenfeld1976PsiLog.v1.challenge_psi_log_5_5a
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: BKLNW.v2
+    conclusion: table8_psi_bound_above
+  - node: FKS.v3
+    conclusion: psi_classical_bound
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976PsiLog.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound (zero sorry, zero
+      native_decide), and matches the challenge type under pp.all. Combines (1) [exp 25000, inf)
+      via FKS.v3.psi_classical_bound; (2) [exp 20, exp 25000] via BKLNW.v2.table8_psi_bound_above
+      (rows b = 20 and b = 40); (3) [200939, exp 20] (lower) and [195055, exp 20] (upper) via
+      ButheNumerics.v1.eq_6_2; and (4) [161971, 200939] via ButheNumerics.v1.eq_6_2 anchored at
+      x0 = 11776 (lower) and x1 = 211949 (upper) with kernel-verified Pocklington prime and
+      prime-power certificates on (11776, 211949].
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+- id: psi_log_lower_5_5b
+  declaration: Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b
+  challenge: Schoenfeld1976PsiLog.v1.challenge_psi_log_lower_5_5b
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: BKLNW.v2
+    conclusion: table8_psi_bound_above
+  - node: FKS.v3
+    conclusion: psi_classical_bound
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976PsiLog.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound (zero sorry, zero
+      native_decide), and matches the challenge type under pp.all. Combines (1) [exp 25000, inf)
+      via FKS.v3.psi_classical_bound; (2) [exp 20, exp 25000] via BKLNW.v2.table8_psi_bound_above
+      (rows b = 20 and b = 40); (3) [200939, exp 20] via ButheNumerics.v1.eq_6_2; and (4)
+      [89909, 200939] via ButheNumerics.v1.eq_6_2 anchored at x0 = 11776 with kernel-verified
+      Pocklington prime and prime-power certificates on (11776, 200939].
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
+  authors: ["Lowell Schoenfeld"]
+  type: "paper"
+  id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+  location: "Math. Comp. 30 (1976), no. 134, 337-360, Theorem 7*, equations (5.5a*) and (5.5b*)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statements to Schoenfeld1976.v1.psi_log_5_5a and
+    Schoenfeld1976.v1.psi_log_lower_5_5b (same canonical statement fingerprints). Schoenfeld1976.v1
+    stays paper-faithful; once verified by Comparator, Schoenfeld1976.v1 can record cycle-free
+    bridges from Schoenfeld1976PsiLog.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: "TEHarness"
+    role: >-
+      Designed and wrote the pipeline node Schoenfeld1976PsiLog.v1 and the complete 0-sorry Lean 4
+      proof in Solutions/Schoenfeld1976PsiLog.v1/, verified locally with Solutions lake build, root
+      lake build, pp.all exact type match, #print axioms, and scripts/ieantn.py checks.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with Schoenfeld1976.v1.psi_log_5_5a and
+    Schoenfeld1976.v1.psi_log_lower_5_5b; zero warnings, standard axioms only, zero native_decide.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Assembles equations (5.5a*) and (5.5b*) from modern network bounds and kernel-checked Pocklington
+  prime certificates rather than Schoenfeld's original 1976 explicit-formula tables.
+- "No novelty is claimed. The statements are Schoenfeld's."
