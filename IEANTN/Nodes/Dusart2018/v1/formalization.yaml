@@ -87,11 +87,12 @@ conclusions:
       Dusart2018Prop54.v1.proposition_5_4 is this statement verbatim (identical fingerprint), and holds
       a Comparator receipt (run 50516303187) for a Lean proof resting on ButheNumerics.v1.eq_6_2,
       BKLNW.v2.table8_psi_bound_above and FKS.v3.psi_classical_bound, with a kernel-checked prime
-      ladder on [89693, 1.1e8]. The bridge is the identity. Designated by the maintainer on 2026-12-19
-      in preference to the paper: the paper's route rests on Gourdon's unpublished verification of RH
-      and on an unshown computer check of [89693, 360653], while this one has only Lean-checked steps
-      and one numerical node among its leaves. The paper citation stays as a second ground.
-  designated: bridge-from-prop54
+      ladder on [89693, 1.1e8]. The bridge is the identity. NOT designated: transitively this route
+      rests on more unproved leaves than the paper does (the RH heights, zero-free regions and zero
+      density behind BKLNW.v2 and FKS.v3), so designating it would grow the leaf set, which `diff`
+      forbids. Its value is independence from the paper's unpublished Gourdon height and unshown
+      computer check: if the citation is ever disputed, re-designating here is a one-line change.
+  designated: dusart-paper
 
 sources:
 - title: "Explicit estimates of some functions over primes"
