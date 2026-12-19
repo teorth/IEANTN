@@ -1,0 +1,117 @@
+# Node metadata for `ZetaLogDerivNegOne.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ZetaLogDerivNegOne.v1
+  family: ZetaLogDerivNegOne
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Certified values of zeta'/zeta(-1) and (zeta'/zeta)'(-1)"
+  description: >-
+    Pipeline formalization proving the two numerical values at s = -1 from ZetaLogDerivValues.v1:
+    zeta'/zeta(-1) = 1.985054 +/- 1e-6 (logDeriv_neg_one) and (zeta'/zeta)'(-1) = -0.937985 +/-
+    1e-6 (deriv_logDeriv_neg_one), matching ZetaLogDerivValues.v1 verbatim (identical canonical
+    statement fingerprints). Both conclusions are derived in Solutions/ZetaLogDerivNegOne.v1/
+    solely from Comparator-verified ZetaLogDeriv.v1.logDeriv_functional_equation, Mathlib's
+    Complex.digamma_nat_add_one, real log-convexity of Gamma for trigamma(2) = pi^2/6 - 1,
+    LSeries_deriv / LSeries_iteratedDeriv at s = 2, and kernel-checked convex-tail bounds for
+    zeta'(2), zeta''(2), and the Euler-Mascheroni constant.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11Y60"]
+
+conclusions:
+- id: logDeriv_neg_one
+  declaration: ZetaLogDerivNegOne.v1.logDeriv_neg_one
+  challenge: ZetaLogDerivNegOne.v1.challenge_logDeriv_neg_one
+  imports:
+  - node: ZetaLogDeriv.v1
+    conclusion: logDeriv_functional_equation
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ZetaLogDerivNegOne.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, zero sorry,
+      zero native_decide, and matches the challenge type under pp.all. Evaluates
+      ZetaLogDeriv.v1.logDeriv_functional_equation at s = 2 to get zeta'/zeta(-1) =
+      -zeta'/zeta(2) + log(2 pi) + gamma - 1, and certifies gamma, log(2 pi), and zeta'(2)
+      via kernel-checked rational series and convex trapezoid/midpoint tail bounds.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+- id: deriv_logDeriv_neg_one
+  declaration: ZetaLogDerivNegOne.v1.deriv_logDeriv_neg_one
+  challenge: ZetaLogDerivNegOne.v1.challenge_deriv_logDeriv_neg_one
+  imports:
+  - node: ZetaLogDeriv.v1
+    conclusion: logDeriv_functional_equation
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ZetaLogDerivNegOne.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, zero sorry,
+      zero native_decide, and matches the challenge type under pp.all. Differentiates
+      ZetaLogDeriv.v1.logDeriv_functional_equation on a neighborhood of s = 2 to obtain
+      (zeta'/zeta)'(-1) = (zeta'/zeta)'(2) + digamma'(2) - pi^2/4, proves digamma'(2) =
+      pi^2/6 - 1 via real log-convexity of Gamma and the digamma recurrence, and certifies
+      zeta''(2) via LSeries_iteratedDeriv and kernel-checked convex trapezoid/midpoint tail bounds.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "Explicit bounds for the logarithmic derivative of the Riemann zeta-function (Chirre-Helfgott
+    Section 8 constants)"
+  authors: ["Andres Chirre", "Harald Andres Helfgott"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2512.15709"
+  location: "arXiv:2512.15709, Section 8 (Lemma 8.5 / lem:moruno and lem:arles)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statements to ZetaLogDerivValues.v1.logDeriv_neg_one and
+    ZetaLogDerivValues.v1.deriv_logDeriv_neg_one (same canonical statement fingerprints).
+    ZetaLogDerivValues.v1 stays untouched; once verified by Comparator, ZetaLogDerivValues.v1
+    can record cycle-free bridges from ZetaLogDerivNegOne.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created ZetaLogDerivNegOne.v1 and proved both challenge theorems in
+      Solutions/ZetaLogDerivNegOne.v1, verified locally with lake build, #print axioms,
+      pp.all type match, and scripts/ieantn.py check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with ZetaLogDerivValues.v1 on both s = -1
+    conclusions; zero warnings, standard axioms, zero native_decide.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Conditional on Comparator-verified ZetaLogDeriv.v1.logDeriv_functional_equation.
+- "No novelty is claimed. The numerical bounds match ZetaLogDerivValues.v1 verbatim."
