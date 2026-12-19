@@ -56,9 +56,13 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: verify-${{ inputs.node }}
-  cancel-in-progress: false
+# No workflow-level `concurrency`. It used to be `verify-${{ inputs.node }}`, keyed on the whole
+# comma-separated node list, and a 26-node dispatch (run 50516167545) was rejected before any job
+# existed -- "a workflow file issue", no log, no jobs -- while the same nodes and branches split
+# 17 + 9 both planned cleanly. GitHub documents no length limit on a group name, but nothing else
+# differed. A list-keyed group was also the weaker guard: it serialised two dispatches of the
+# *identical* list and nothing else, so `A,B` and `B,C` could record `B` at once. The guard now
+# lives on the `receipt` job, one group per node, where the write it protects actually happens.
 
 jobs:
   # Parse the inputs into a matrix, refusing anything not shaped like a node id or a branch name.
@@ -224,6 +228,19 @@ jobs:
       fail-fast: false
       matrix:
         target: ${{ fromJSON(needs.plan.outputs.targets) }}
+    # One group per node, so two runs never record the same node at once. `plan` rejects a
+    # repeated node, so legs of one run never share a group and nothing inside a run serialises.
+    # Different nodes on one branch are still allowed to race; the rebase-and-retry below is what
+    # handles that. `matrix` is available here and not at workflow level, which is why this is a
+    # job-level group. Nothing here may be cancelled: a leg waiting in this group has already had
+    # its Comparator verdict, so cancelling it loses a proved receipt. That is why `queue: max`.
+    # The default (`queue: single`) keeps one pending job per group and cancels the older pending
+    # one when a newer arrives -- so three runs recording one node would silently drop the middle
+    # one's receipt. With `max`, up to 100 wait their turn.
+    concurrency:
+      group: verify-receipt-${{ matrix.target.node }}
+      cancel-in-progress: false
+      queue: max
     runs-on: ubuntu-latest
     permissions:
       contents: write
