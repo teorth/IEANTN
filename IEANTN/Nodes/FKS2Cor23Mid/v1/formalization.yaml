@@ -1,0 +1,110 @@
+# Node metadata for `FKS2Cor23Mid.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: FKS2Cor23Mid.v1
+  family: FKS2Cor23Mid
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "FKS2 Table 6 row 2 mid-range [e^6, e^20000] from FKS2, CH2, BKLNW, and Buthe"
+  description: >-
+    Pipeline proof of the mid-range bound behind Fiori, Kadiri, and Swidinsky's Corollary 23
+    (Res. Number Theory 9 (2023), Paper No. 63, Table 6 row 2): E_pi(x) <= margin 0 *
+    admissibleBound 0.826 0.25 1 5.5666305 x for all x in [e^6, e^20000]. The statement has the
+    identical canonical statement fingerprint to FKS2Numerics.v1.corollary_23_mid_range and is
+    proved in Solutions/FKS2Cor23Mid.v1/ from four Comparator-verified conclusions
+    (FKS2.v1.corollary_14, FKS2.v2.theorem_3, CH2.v1.corollary_1_3_psi, BKLNW.v2.corollary_5_1)
+    together with Buthe.v1.theorem_2_psi.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11Y35"]
+
+conclusions:
+- id: corollary_23_mid_range
+  declaration: FKS2Cor23Mid.v1.corollary_23_mid_range
+  challenge: FKS2Cor23Mid.v1.challenge_corollary_23_mid_range
+  imports:
+  - node: FKS2.v1
+    conclusion: corollary_14
+  - node: FKS2.v2
+    conclusion: theorem_3
+  - node: CH2.v1
+    conclusion: corollary_1_3_psi
+  - node: BKLNW.v2
+    conclusion: corollary_5_1
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/FKS2Cor23Mid.v1, awaiting Comparator verification.
+      Complete, uses only propext, Classical.choice and Quot.sound, and matches the challenge type
+      under pp.all. Covers [e^6, e^20000] in three regimes without dependency cycles or refuted
+      inputs: (i) on [e^6, e^8.5], a kernel-checked Nat fixed-point monotone Li / primeCounting
+      certificate over 78 exp(k/10) steps using a trial-division sieve via the 19 primes <= 67,
+      giving E_pi(x) <= 0.255 <= admissibleBound 0.826 0.25 1 5.5666305 x as well as boundary
+      estimates E_pi(e^7) <= 0.061 and E_pi(e^8.5) <= 0.040; (ii) on [e^8.5, e^11.5], a first
+      application of FKS2.v2.theorem_3 with A = 0.45, B = 3/2, C = 1.6, R = 5.5666305, x0 = e^7,
+      x1 = e^8.5; and (iii) on [e^11.5, e^20000], a second application of FKS2.v2.theorem_3 with
+      A = 0.18, B = 3/2, C = 1.6, R = 5.5666305, x0 = e^8.5, x1 = e^11.5. Both E_theta classical
+      bounds are assembled from Buthe.v1.theorem_2_psi, CH2.v1.corollary_1_3_psi,
+      BKLNW.v2.corollary_5_1, and FKS2.v1.corollary_14.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the error term in the Prime Number Theorem"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2206.12557"
+  location: "Res. Number Theory 9 (2023), Paper No. 63; Table 6, row 2 mid-range [e^6, e^20000]"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to FKS2Numerics.v1.corollary_23_mid_range (same canonical statement
+    fingerprint). FKS2Numerics.v1 stays unchanged as the paper's numerical leaf; once verified by
+    Comparator, FKS2Numerics.v1 can record a cycle-free bridge from FKS2Cor23Mid.v1 because none
+    of FKS2Cor23Mid.v1's imports depend on corollary_23_mid_range or FKS2.v1.corollary_23.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created FKS2Cor23Mid.v1 and proved the challenge theorem in Solutions/FKS2Cor23Mid.v1,
+      verified locally with lake build, #print axioms, pp.all type match, and scripts/ieantn.py
+      check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with FKS2Numerics.v1.corollary_23_mid_range; zero
+    warnings, standard axioms only.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Derives the [e^6, e^20000] mid-range via a kernel-checked monotone grid below e^8.5 and two
+  applications of FKS2.v2.theorem_3 (consuming FKS2.v1.corollary_14, CH2.v1.corollary_1_3_psi,
+  BKLNW.v2.corollary_5_1, and Buthe.v1.theorem_2_psi) rather than reproducing the paper's
+  extended Table 4 step-function transport.
+- "No novelty is claimed. The statement is Fiori, Kadiri, and Swidinsky's."
