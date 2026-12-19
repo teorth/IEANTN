@@ -9,7 +9,7 @@ node:
   family: BKLNW
   version: v3
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "BKLNW pipeline: Corollary 5.1 high branch (b > 38 log 10)"
@@ -58,7 +58,10 @@ conclusions:
       <= 5.32e-50 < 7.57240e-50 at exp(26000)) on [exp(26000), inf). The k >= 3 tail uses the
       global bound theta(y) <= (1 + 1.93378e-8) y together with uniform strictness at k = 3 or
       k = 4 and dyadic monotonicity of BKLNW.v1.f.
-  designated: bklnw-paper
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev function theta(x)"
