@@ -6,7 +6,7 @@ node:
   family: ButheTheorem2
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe (2018) Theorem 2 equations (1.5) and (1.7) assembled from eq. (6.2) and Table 1"
@@ -49,7 +49,10 @@ conclusions:
       (2) [100, 5*10^10] via ButheNumerics.v1.eq_6_2 (-0.8 <= R_psi <= 0.81); (3) [10^10, 10^19]
       via all 31 dyadic rows of Buthe.v1.table_1_interval_bounds (each with -0.94 <= M^- and
       M^+ <= 0.94).
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: theorem_2_theta_lower
   declaration: ButheTheorem2.v1.theorem_2_theta_lower
   challenge: ButheTheorem2.v1.challenge_theorem_2_theta_lower
@@ -71,7 +74,10 @@ conclusions:
       and Mathlib's Chebyshev.psi_sub_theta_ge_psi_add_psi_add_psi giving psi(sqrt x) <= psi x -
       theta x; (3) [10^10, 10^19] via theorem_2_psi on both x and sqrt x together with
       psi(sqrt x) <= psi x - theta x.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
