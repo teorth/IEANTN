@@ -1,0 +1,31 @@
+{
+  "challenge": "DudekPlatt.v5.challenge_ramanujan_inequality_3159",
+  "conclusion": "DudekPlatt.v5.ramanujan_inequality_3159",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "fa66c4c844dd06d64932565b7feecc447c388967"
+  },
+  "run": {
+    "recorded_at": "2026-12-19T17:31:31Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516156937"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/DudekPlatt.v5"
+  },
+  "statement": {
+    "DudekPlatt.v3.criterion": "c97db9a5c2d3dc385af1f67b804e8d1fa26d309b5831e45679c3b5243fdd6aaa",
+    "DudekPlatt.v5.ramanujan_inequality_3159": "0a5b031b65b9c89766385258ec232db0e67b0f74a8eb57d5d4e32a375c88752b",
+    "FKS2.v1.corollary_22": "e9ceaee5c7cdc90a04c7b7723c6a4236500c3cfa2ff085e72dd87e161435c87c"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
