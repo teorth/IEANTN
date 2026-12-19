@@ -1,0 +1,90 @@
+# Node metadata for `BKLNWTable8LastRow.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: BKLNWTable8LastRow.v1
+  family: BKLNWTable8LastRow
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "BKLNW Table 8 last row ([e^25000, e^26000]) from FKS mid-range bound"
+  description: >-
+    Pipeline proof of the final row (b = 25000) of Broadbent-Kadiri-Lumley-Ng-Wilk Table 8:
+    |psi(x) - x| <= 7.57240e-50 * x for all e^25000 <= x <= e^26000. Matches
+    BKLNWNumerics.v1.table8_last_row verbatim (identical canonical statement fingerprint),
+    proved in Lean 4 from the zero-import node FKSNumerics.v1.psi_classical_mid_range without
+    introducing any cycle with BKLNW.v1 or BKLNW.v2.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: table8_last_row
+  declaration: BKLNWTable8LastRow.v1.table8_last_row
+  challenge: BKLNWTable8LastRow.v1.challenge_table8_last_row
+  imports:
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_mid_range
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/BKLNWTable8LastRow.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
+      challenge type under pp.all. For x in [e^25000, e^26000] subset [e^2100, e^200000], applies
+      FKSNumerics.v1.psi_classical_mid_range, proves u^3 * exp(-2u) is antitone for u >= 3/2 via
+      its derivative (3 - 2u) * u^2 * exp(-2u) <= 0, certifies sqrt(25000 / 5.5666305) >= 67, and
+      bounds 121.096 * 67^3 * exp(-134) <= 7.57240e-50 via Real.exp_one_gt_d9 (2.718^134 <=
+      exp 134, over 32x safety margin).
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the Chebyshev function theta(x)"
+  authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3643"
+  location: "Math. Comp. 90 (2021), no. 331, 2281-2315; arXiv:2002.11068v2 Appendix B.1 Table 8 (b = 25000)"
+  relationship: formalizes
+  note: >-
+    Formalizes the final row [e^25000, e^26000] of BKLNW Table 8 (matching
+    BKLNWNumerics.v1.table8_last_row verbatim) by deriving it analytically from the sharper
+    FKS classical mid-range bound FKSNumerics.v1.psi_classical_mid_range.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini"]
+    framework: "TEHarness"
+    role: >-
+      Designed and wrote the pipeline node and the complete 0-sorry Lean 4 proof in
+      Solutions/BKLNWTable8LastRow.v1/, checked locally for pp.all exact type match, standard
+      axioms, zero sorry/native_decide, and full network checks.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Statement checked against BKLNWNumerics.v1.table8_last_row by canonical statement fingerprint
+    (exact match). Solution built cleanly with standard axioms only and exact pp.all challenge
+    match.
+
+limitations:
+- >-
+  Conditional on FKSNumerics.v1.psi_classical_mid_range (which has no imports of its own).
+- >-
+  Justification remains none-yet until Comparator verification records a receipt.
+- >-
+  No novelty is claimed. The table row is BKLNW's and the classical bound is FKS's.

@@ -8,6 +8,7 @@ import IEANTN.Nodes.BKLNW.v1.Challenge
 import IEANTN.Nodes.BKLNW.v2.Challenge
 import IEANTN.Nodes.BKLNW.v3.Challenge
 import IEANTN.Nodes.BKLNWNumerics.v1.Challenge
+import IEANTN.Nodes.BKLNWTable8LastRow.v1.Challenge
 import IEANTN.Nodes.Brown1967.v1.Challenge
 import IEANTN.Nodes.Buthe.v1.Tables
 import IEANTN.Nodes.Buthe.v1.Challenge
