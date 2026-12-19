@@ -13,6 +13,7 @@ import IEANTN.Bridges.ChebyshevNumerics.V2FromEquation335
 import IEANTN.Bridges.DudekPlatt.V2ToV1
 import IEANTN.Bridges.DudekPlatt.V2ToV4
 import IEANTN.Bridges.DudekPlatt.V4ToV1
+import IEANTN.Bridges.DudekPlatt.V5ToV2
 import IEANTN.Bridges.DudekPlatt.V6RouteAToV1
 import IEANTN.Bridges.DudekPlatt.V6RouteBToV4
 import IEANTN.Bridges.DudekPlattNumerics.V4ToV3
