@@ -1,0 +1,50 @@
+# Port plan for ZetaZeroLocations.v2, from Garald1/zeta-zero-locations.
+#
+# Best-practice file, not a schema CI enforces -- see docs/SOLUTIONS.md. `remaining_holes` lives
+# on the node's formalization.yaml and is derived by `ieantn.py progress --write`.
+# The port itself, and the reasoning behind this layout, are in
+# Solutions/ZetaZeroLocations.v1/progress.yaml; only what differs for this range is recorded here.
+
+solution: Solutions/ZetaZeroLocations.v2/
+state: awaiting-verification
+source: >-
+  Garald1/zeta-zero-locations, branch ieantn-pin @ 607b2f2 (1 December 2026): main cb923ae ported
+  to the core's Lean v4.34.0-rc2 and Mathlib 71a8058, now for the whole default build (every range
+  and Count10000), not only the closure of Zeros0to1000Solution. PORTING-IEANTN.md on that branch
+  lists every change, file by file; nothing under challenge/ changed. 607b2f2 differs from
+  8e8df56, which v1 pins, only in ZetaCert/Count1000.lean and the notes; no pin changed.
+
+targets:
+  - conclusion: located_1000_2000
+    upstream: Zeros1000to2000.located   # solution/Zeros1000to2000Solution.lean
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary, as for v1. zetaZeroesIn Set.univ (Set.Ioc 1000 2000) is
+      zerosBetween 1000 2000 by unfolding; zetaOrder s = 1 follows from analyticOrderAt riemannZeta
+      s = 1 because zeta is analytic away from 1 and 1000 < Im s; ordinates_1000_2000 is
+      ordinates by rfl.
+  - conclusion: unique_1000_2000
+    upstream: Zeros1000to2000.unique
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary: s in zetaZeroes is riemannZeta s = 0 by definition.
+  - conclusion: count_1000_2000
+    upstream: Zeros1000to2000.count
+    upstream_state: proved
+    statement_match: Exact, through the set equality above (868 zeros).
+
+bridge: >-
+  Solution.lean is v1's, with the range, the names and one line changed: `0 < Im s` is obtained from
+  `1000 < Im s` by lt_trans rather than read off the hypothesis.
+
+checks_before_build: >-
+  5 December 2026, without Lean: the node's statements have v1's shape exactly (same text up to the
+  range and the count); Tables.lean agrees with the lists ord0, ord1, ... of
+  challenge/Zeros1000to2000.lean at 607b2f2 chunk by chunk (300, 300, 268), so
+  ordinates_eq is the same `rfl` as in v1; the manifest is v1's with ZetaCert's rev moved to
+  607b2f2.
+
+remaining: >-
+  On a machine with enough memory (see v1's resources): lake build here, then the pre-check of
+  docs/NODES.md step 4 (pp.all types identical to the challenge's; axioms only propext,
+  Classical.choice, Quot.sound). Record the results under `results`, as for v1.
