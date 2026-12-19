@@ -71,6 +71,15 @@ conclusions:
       being a proof. NOT designated: the direct justification above rests on this node's own paper, while
       this one would route trust through another node. Its value is that the relationship is checked on
       every push.
+  - id: bridge-from-platttrudgian
+    kind: bridged
+    from: PlattTrudgian.v1.rh_up_to
+    bridge: IEANTN/Bridges/Platt/PlattTrudgianToHistoric.lean
+    note: >-
+      Spare (not designated): PlattTrudgian.v1 verifies the Riemann hypothesis up to 3e12 with no
+      imported premises, which implies 3.06e10 directly by antitonicity of RiemannHypothesisUpTo
+      without routing through Platt2017.v1's Trudgian2011.v1 import. Kept spare to preserve this
+      node's historical provenance and downstream leaf sets.
   designated: platt-paper
 sources:
 - title: Computing pi(x) Analytically

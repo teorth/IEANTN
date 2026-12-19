@@ -63,6 +63,15 @@ conclusions:
       that way. Note also that the paper's Theorem 1 states the sharper height 3,000,175,332,800 -- 'the
       lowest 12,363,153,437,138 non-trivial zeroes have Re rho = 1/2'. This node states 3e12, which is
       implied and is the figure the downstream literature quotes.
+  - id: bridge-from-exact
+    kind: bridged
+    from: PlattTrudgian.v1.rh_up_to_exact
+    bridge: IEANTN/Bridges/Platt/PlattTrudgianExactToRounded.lean
+    note: >-
+      Core-compiled bridge showing PlattTrudgian.v1.rh_up_to_exact (3 000 175 332 800) implies the
+      rounded height 3 x 10^12 via riemannHypothesisUpTo_mono. Spare rather than designated,
+      preserving the direct citation to the paper's abstract and keeping downstream leaf sets
+      unchanged.
   designated: platttrudgian-paper
   imports_status: traced
 - id: rh_up_to_exact

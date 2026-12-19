@@ -63,6 +63,15 @@ conclusions:
       Section 4. External inputs, none currently an edge: Theorem 2.1 is Rosser's zero-counting formula,
       and RosserSchoenfeld.v1 exists as a node that states nothing yet -- making that conclusion would
       turn this into a real edge, and is the most actionable thing on this node.
+  - id: bridge-from-platttrudgian
+    kind: bridged
+    from: PlattTrudgian.v1.rh_up_to
+    bridge: IEANTN/Bridges/Platt/PlattTrudgianToLower.lean
+    note: >-
+      Spare cross-paper ground: RiemannHypothesisUpTo is antitone in its height, so Platt and
+      Trudgian's 2021 verification to 3 x 10^12 implies the FKBJ height 10^11. Kept non-designated
+      so FKBJ.v1 preserves the historical provenance of the computation Buthe.v1 relied on while
+      recording the machine-checked implication in the core build.
   designated: fkbj-paper
 sources:
 - title: A practical analytic method for calculating pi(x)

@@ -68,6 +68,15 @@ conclusions:
       text extraction silently drops absolute-value bars around a displayed fraction, and the definitions
       were read from extracted text. They have since been read from the rendered page, where the bars
       are plainly there. Nothing about the statements needed to change.
+  - id: from-fks-v3
+    kind: bridged
+    from: FKS.v3.psi_bound_all_x
+    bridge: IEANTN/Bridges/FKS/V3ToV1.lean
+    note: >-
+      Identical statement proved in FKS.v3, which holds a verified lean-comparator receipt
+      (run 42580879995). Kept as a spare justification until FKS.v3's upstream imports
+      (BKLNW.v1.table8_psi_bound_above, FKSNumerics.v1.*) are discharged, so downstream nodes do
+      not gain new unproved assumptions.
   designated: fks-paper
 - id: psi_classical_bound
   declaration: FKS.v1.psi_classical_bound
@@ -118,6 +127,16 @@ conclusions:
       was wrong. PDF text extraction silently drops absolute-value bars around a displayed fraction, and
       the definitions were read from extracted text. They have since been read from the rendered page,
       where the bars are plainly there. Nothing about the statements needed to change.
+  - id: from-fks-v3
+    kind: bridged
+    from: FKS.v3.psi_classical_bound
+    bridge: IEANTN/Bridges/FKS/V3ToV1.lean
+    note: >-
+      Follows from FKS.v3.psi_classical_bound (x0 = 2) by monotonicity in the threshold since
+      2 <= exp 30. FKS.v3 holds a verified lean-comparator receipt (run 42580879995). Kept as a
+      spare justification until FKS.v3's upstream imports (BKLNW.v1.table8_psi_bound_above,
+      FKSNumerics.v1.*) are discharged, so downstream nodes (FKS.v2, FKS2.v1) do not gain new
+      unproved assumptions.
   designated: fks-paper
 - id: rescaled_A_exceeds_printed
   declaration: FKS.v1.rescaled_A_exceeds_printed
