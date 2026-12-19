@@ -25,6 +25,7 @@ import IEANTN.Nodes.Buthe2016.v3.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge
+import IEANTN.Nodes.ButheNumericsPi.v1.Challenge
 import IEANTN.Nodes.ButheNumericsRiemannPi.v1.Challenge
 import IEANTN.Nodes.ButheTable2.v1.Challenge
 import IEANTN.Nodes.ButheTheorem2.v1.Challenge

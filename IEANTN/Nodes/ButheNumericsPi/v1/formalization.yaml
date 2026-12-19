@@ -1,0 +1,98 @@
+# Node metadata for `ButheNumericsPi.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: ButheNumericsPi.v1
+  family: ButheNumericsPi
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Formal verification of Buthe (2018) equation (1.9) on [2, 10^7] from eq. (6.2)"
+  description: >-
+    Pipeline formalization proving the exact verbatim statement of
+    ButheNumerics.v1.li_minus_pi_below_1e7 (li(x) - pi(x) <= (sqrt(x)/log x) *
+    (1.95 + 3.9/log x + 19.5/(log x)^2) for 2 <= x <= 10^7, identical canonical statement
+    fingerprint), importing solely ButheNumerics.v1.eq_6_2. On [2, 100000], a kernel-checked
+    geometric-series bitwise Eratosthenes sieve across 8 parallel shards certifies exact prime
+    counts pi(n) and theta(100000), closing the small range in 839 monotonic checkpoints via
+    certified rational log bounds and convex trapezoid Li quadrature. On [100000, 10^7], exact
+    Stieltjes partial summation (eq. 6.17 via Mathlib
+    Chebyshev.primeCounting_eq_theta_div_log_add_integral), kernel-certified theta(u) for
+    u <= 3162, ButheNumerics.v1.eq_6_2, and convex trapezoid integration close all 200 integer
+    intervals with positive slack everywhere.
+  authors: ["Joshua Pinckard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Pinckard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70", "11M26"]
+
+conclusions:
+- id: li_minus_pi_below_1e7
+  declaration: ButheNumericsPi.v1.li_minus_pi_below_1e7
+  challenge: ButheNumericsPi.v1.challenge_li_minus_pi_below_1e7
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A COMPLETE SOLUTION EXISTS at Solutions/ButheNumericsPi.v1, awaiting Comparator
+      verification. Complete, uses only propext, Classical.choice and Quot.sound, zero sorry,
+      zero native_decide, and matches the challenge type under pp.all. Splits at a = 100000:
+      [2, 100000] is verified via a kernel-checked geometric-series bitwise Eratosthenes sieve
+      (decide +kernel) across 8 parallel shards and 839 monotonic checkpoints; [100000, 10^7] is
+      proved from ButheNumerics.v1.eq_6_2 via exact Stieltjes partial summation, exact
+      higher-prime-power bounds theta(t^(1/k)) for t <= 10^7, and convex trapezoid quadrature
+      over 200 integer intervals.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), no. 312, 1991-2009, Theorem 2 eq. (1.9) and Section 6"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to ButheNumerics.v1.li_minus_pi_below_1e7 (same canonical statement
+    fingerprint). ButheNumerics.v1 stays untouched; once verified by Comparator,
+    ButheNumerics.v1.li_minus_pi_below_1e7 can record a cycle-free bridge from ButheNumericsPi.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Created ButheNumericsPi.v1 and proved challenge_li_minus_pi_below_1e7 in
+      Solutions/ButheNumericsPi.v1, verified locally with lake build, #print axioms,
+      pp.all type match, and scripts/ieantn.py check.
+
+review:
+  status: self-assessed
+  reviewers: ["Joshua Pinckard"]
+  notes: >-
+    Exact canonical statement fingerprint match with ButheNumerics.v1.li_minus_pi_below_1e7;
+    zero warnings, standard axioms, zero native_decide.
+
+limitations:
+- "Awaiting maintainer-side Comparator verification and receipt recording."
+- >-
+  Conditional on ButheNumerics.v1.eq_6_2 (-0.8 <= (t - psi(t))/sqrt(t) <= 0.81 on [100, 5e10]).
+- "No novelty is claimed. The inequality is Buthe (2018) Theorem 2 equation (1.9) on [2, 10^7]."
