@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-120 node version(s), 261 conclusion(s).  1 state nothing yet.
+121 node version(s), 262 conclusion(s).  1 state nothing yet.
 
 ## Evidence
 
@@ -15,7 +15,7 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 3 |
 | `bridged` | 15 |
-| `lean-comparator` | 123 |
+| `lean-comparator` | 124 |
 | `literature` | 58 |
 | `none-yet` | 30 |
 | `numerical` | 32 |
@@ -89,6 +89,7 @@ adds the environment detail.
 | `DudekPlatt.v2` | active | `ramanujan_inequality_3915` | lean-comparator | 3 | #54 |
 | `DudekPlatt.v3` | active | `criterion` | lean-comparator-stale | 0 | #54 |
 | `DudekPlatt.v4` | active | `ramanujan_inequality_9401` | lean-comparator | 2 | #63 |
+| `DudekPlatt.v5` | active | `ramanujan_inequality_3159` | lean-comparator | 2 | - |
 | `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | numerical | 0 | - |
 | `DudekPlattNumerics.v2` | active | `pi_lower_pnt` | lean-comparator | 1 | - |
 | `DudekPlattNumerics.v2` | active | `pi_upper_pnt` | lean-comparator | 1 | - |
@@ -330,6 +331,7 @@ downstream.
 | `FKS2NuAsymp.v1.nu_asymp_e30_le` | 4 |
 | `FKS2.v2.proposition_13` | 4 |
 | `FKS.v1.psi_classical_bound` | 4 |
+| `DudekPlatt.v3.criterion` | 4 |
 | `BKLNW.v1.theta_error_le_one` | 4 |
 | `BKLNW.v1.corollary_5_1` | 4 |
 | `ZetaZeroes.v1.zeroes_off_axis_in_strip` | 3 |
@@ -340,7 +342,6 @@ downstream.
 | `MT.v1.zero_free_region` | 3 |
 | `FKS2Numerics.v1.corollary_22_mid_range` | 3 |
 | `FKS2.v2.theorem_3` | 3 |
-| `DudekPlatt.v3.criterion` | 3 |
 | `Buthe2016.v1.theorem_2_psi` | 3 |
 | `ZetaZeroLocations.v1.located_0_1000` | 2 |
 | `ZetaZeroLocations.v1.count_0_1000` | 2 |
@@ -402,6 +403,7 @@ downstream.
 | `KadiriLumley.v1.prime_in_interval_above_exp_59` | 1 |
 | `Hiary2016.v1.zeta_half_line_bound` | 1 |
 | `HelfgottTernary.v1.zero_count_3_95` | 1 |
+| `FKS2.v1.corollary_22` | 1 |
 | `Dusart2018.v1.proposition_5_4` | 1 |
 | `DudekPlattNumerics.v3.pi_two_sided_footnote` | 1 |
 | `DudekPlattNumerics.v2.pi_upper_pnt` | 1 |

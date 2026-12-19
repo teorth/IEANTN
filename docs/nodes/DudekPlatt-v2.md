@@ -61,6 +61,12 @@ noncomputable def ramanujan_inequality_3915 : Prop :=
 
 > Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46359731920
 
+**Justification `bridge-from-v5`** — bridged
+  
+  Bridged from DudekPlatt.v5.ramanujan_inequality_3159 via `IEANTN/Bridges/DudekPlatt/V5ToV2.lean`.
+
+> A second, independent ground: DudekPlatt.v5 proves the identical inequality above the strictly smaller threshold exp(3159) directly from DudekPlatt.v3.criterion and FKS2.v1.corollary_22 alone (756 log-units lower, with no DudekPlattNumerics.v2 import). Not designated: DudekPlatt.v2 already holds a direct lean-comparator receipt and DudekPlatt.v5 is awaiting its own Comparator verification.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
