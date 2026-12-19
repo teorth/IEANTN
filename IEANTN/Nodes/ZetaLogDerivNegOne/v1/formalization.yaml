@@ -6,7 +6,7 @@ node:
   family: ZetaLogDerivNegOne
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Certified values of zeta'/zeta(-1) and (zeta'/zeta)'(-1)"
@@ -48,7 +48,10 @@ conclusions:
       ZetaLogDeriv.v1.logDeriv_functional_equation at s = 2 to get zeta'/zeta(-1) =
       -zeta'/zeta(2) + log(2 pi) + gamma - 1, and certifies gamma, log(2 pi), and zeta'(2)
       via kernel-checked rational series and convex trapezoid/midpoint tail bounds.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 - id: deriv_logDeriv_neg_one
   declaration: ZetaLogDerivNegOne.v1.deriv_logDeriv_neg_one
   challenge: ZetaLogDerivNegOne.v1.challenge_deriv_logDeriv_neg_one
@@ -67,10 +70,14 @@ conclusions:
       (zeta'/zeta)'(-1) = (zeta'/zeta)'(2) + digamma'(2) - pi^2/4, proves digamma'(2) =
       pi^2/6 - 1 via real log-convexity of Gamma and the digamma recurrence, and certifies
       zeta''(2) via LSeries_iteratedDeriv and kernel-checked convex trapezoid/midpoint tail bounds.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+  designated: comparator
 
 sources:
-- title: "Explicit bounds for the logarithmic derivative of the Riemann zeta-function (Chirre-Helfgott Section 8 constants)"
+- title: "Explicit bounds for the logarithmic derivative of the Riemann zeta-function (Chirre-Helfgott
+    Section 8 constants)"
   authors: ["Andres Chirre", "Harald Andres Helfgott"]
   type: "paper"
   id: "https://arxiv.org/abs/2512.15709"
