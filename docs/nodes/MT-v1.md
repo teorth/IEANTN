@@ -51,6 +51,12 @@ def zero_free_region : Prop :=
 
 > Asserted on the authority of the paper. The unconditional headline value. Imports: Section 3 says plainly 'We select T0 = 3.06e10 as established in [10], t0 = 10^5, theta = 1.85573, r = 5, and R = 5.7', and Section 2 defines T0 as 'a height to which the Riemann hypothesis has been verified' and R as 'a positive constant for which the classical zero-free region has already been established'. So Theorem 1 consumes both, and then iterates. R = 5.7 is Kadiri's 5.69693 rounded in the safe direction; the height is Platt, 'Computing pi(x) analytically', now Platt2015.v1. This conclusion previously recorded `none`, an affirmative claim that it rested on nothing, which was wrong.
 
+**Justification `from-mty`** — bridged
+  
+  Bridged from MTY.v1.classical_zero_free_region via `IEANTN/Bridges/ZeroFree/ClassicalMono.lean`.
+
+> Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.573412 at the same height threshold t0 = 2. Kept as a spare justification so MT.v1 preserves its own literature provenance.
+
 ### `zero_free_region_sharpened`
 
 **§6.1**, the value the downstream chain actually uses: the classical zero-free region holds
@@ -87,6 +93,12 @@ def zero_free_region_sharpened : Prop :=
 **Justification `mt-paper`** — **designated** — literature, Section 6.1
 
 > Asserted on the authority of the paper. Section 6.1 states: 'if T0 = 3e11, then by choosing theta = 1.85567 with F16(phi), we obtain that R0 = 5.5666305 is permissible', and its footnote 1 reads 'The value T0 = 3e11 has been announced by Jan Buthe and Jens Franke in a personal communication.' So the height this conclusion needs is 3e11, not the 3e12 that FKS quotes alongside it, and at the time of publication that height rested on a personal communication -- the weakest provenance in the network's vocabulary. The import of PlattTrudgian.v1 is therefore valid but not for the reason previously recorded here: MT did not use Platt-Trudgian, which is six years later. What has happened is that the hypothesis MT took on a private announcement is now implied by a published verification, 3e12 being comfortably past 3e11. Recording it this way is the point of the network: the claim's real requirement is RiemannHypothesisUpTo 3e11, and any node meeting that discharges it. Kadiri2005.v1 is the second edge, as for Theorem 1. The dependence on the height is recorded as an import rather than as a hypothesis in the statement; if the requirement ever changes this conclusion should become a new version rather than be edited.
+
+**Justification `from-mty`** — bridged
+  
+  Bridged from MTY.v1.classical_zero_free_region via `IEANTN/Bridges/ZeroFree/ClassicalMono.lean`.
+
+> Implied by Mossinghoff-Trudgian-Yang's sharper classical constant R = 5.558691 <= 5.5666305 at the same height threshold t0 = 2. Kept as a spare justification so MT.v1 preserves its own literature provenance.
 
 ## Limitations
 

@@ -45,6 +45,12 @@ def even_up_to_4e14 : Prop :=
 
 > A computation, not a proof: the paper reports an exhaustive machine verification over the even integers below 4 x 10^14. Nothing in this network checks it, and nothing can -- the result is the output of a program run in 2001. It is recorded on the authority of the paper and its publication in Mathematics of Computation.
 
+**Justification `bridge-from-oliveira-e-silva-2014`** — bridged
+  
+  Bridged from OliveiraESilva2014.v1.even_up_to_4e18 via `IEANTN/Bridges/Goldbach/OliveiraESilvaToRichstein.lean`.
+
+> Core-compiled bridge showing OliveiraESilva2014.v1.even_up_to_4e18 (4 x 10^18) implies Richstein's 4 x 10^14 bound via goldbachEvenUpTo_mono. Spare rather than designated so Richstein's 2001 historical provenance stays intact for downstream consumers (such as Ramare-Saouter's odd-Goldbach height) and downstream leaf sets remain unchanged.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

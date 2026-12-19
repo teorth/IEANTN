@@ -51,6 +51,12 @@ def theorem_1_classical : Prop :=
 
 > Asserted on the authority of the paper. Imports, now complete. The paper fixes R = 5.573412, which is exactly MT.v1.zero_free_region -- MT's unsharpened Theorem 1 value, not the 5.5666305 of its Section 6.1 that the FKS chain uses. Its Lemma 4 is the verification to 3e12, which is PlattTrudgian.v1. Its Lemma 5 is the zero-density estimate, attributed to 'Kadiri, Lumley, and Ng [16]', which is KLN.v1.zero_density -- stated on that node in exactly this Lemma 5 form for that reason. All three are edges. Equation (4) carries absolute value bars -- \|(psi(x) - x)/x\| <= A (...) -- matching E_psi. An earlier draft of this node said otherwise, because `get_text` on the PDF drops the bars around a displayed fraction; the rendered page settles it.
 
+**Justification `from-fks`** — bridged
+  
+  Bridged from FKS.v1.psi_classical_bound via `IEANTN/Bridges/PlattTrudgian2021/FromFKS.lean`.
+
+> For y = log x / 5.573412 and z = log x / 5.5666305, each row gives 1 ≤ y ≤ z ≤ 1.5 y. Use 121.096 · 1.5² < 350 ≤ A, B ≥ 3/2 and C ≤ 2.
+
 ### `theorem_1_numerical`
 
 **Theorem 1, the numerical bound.** For each row `(X, A, B, C, ε₀)` of Table 1,
@@ -79,11 +85,17 @@ def theorem_1_numerical : Prop :=
 
 > Asserted on the authority of the paper. Imports, now complete. The paper fixes R = 5.573412, which is exactly MT.v1.zero_free_region -- MT's unsharpened Theorem 1 value, not the 5.5666305 of its Section 6.1 that the FKS chain uses. Its Lemma 4 is the verification to 3e12, which is PlattTrudgian.v1. Its Lemma 5 is the zero-density estimate, attributed to 'Kadiri, Lumley, and Ng [16]', which is KLN.v1.zero_density -- stated on that node in exactly this Lemma 5 form for that reason. All three are edges. Equation (4) carries absolute value bars -- \|(psi(x) - x)/x\| <= A (...) -- matching E_psi. An earlier draft of this node said otherwise, because `get_text` on the PDF drops the bars around a displayed fraction; the rendered page settles it.
 
+**Justification `from-fks`** — bridged
+  
+  Bridged from FKS.v1.psi_classical_bound via `IEANTN/Bridges/PlattTrudgian2021/FromFKS.lean`.
+
+> For each row, bound twice the square root of X / 5.5666305 below by an integer m. For s ≥ m/2 and m ≥ 3, the tangent inequality for exp gives s³ exp(−2s) ≤ (m/2)³ exp(−m). Using exp(1) ≥ 2.7 leaves a rational comparison with the printed epsilon.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Both conclusions rest on the cited paper; neither is proved in Lean here.
+- The paper remains the designated source for both conclusions. The alternative Lean proofs assume FKS.v1.psi_classical_bound, itself backed by a citation.
 - Table 1's sigma column is deliberately not recorded: Theorem 1 says 'for each row {X, A, B, C, eps_0}', so sigma is the zero-density abscissa the authors optimised over, not part of what is claimed.
 - The paper's Theorem 2, on a Ramanujan inequality, is not stated; nothing consumes it.
 - No novelty is claimed. The results are the authors'.

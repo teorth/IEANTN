@@ -52,6 +52,12 @@ def rh_up_to : Prop :=
 
 > A second, independent ground, and the place where 'same computation, two papers' stops being prose. RiemannHypothesisUpTo is antitone in its height, so Platt2017.v1's 3.0610046e10 implies this node's 3.06e10; the bridge is four lines and is compiled by the core build, so it cannot silently stop being a proof. NOT designated: the direct justification above rests on this node's own paper, while this one would route trust through another node. Its value is that the relationship is checked on every push.
 
+**Justification `bridge-from-platttrudgian`** — bridged
+  
+  Bridged from PlattTrudgian.v1.rh_up_to via `IEANTN/Bridges/Platt/PlattTrudgianToHistoric.lean`.
+
+> Spare (not designated): PlattTrudgian.v1 verifies the Riemann hypothesis up to 3e12 with no imported premises, which implies 3.06e10 directly by antitonicity of RiemannHypothesisUpTo without routing through Platt2017.v1's Trudgian2011.v1 import. Kept spare to preserve this node's historical provenance and downstream leaf sets.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

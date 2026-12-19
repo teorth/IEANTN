@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 3 |
-| `bridged` | 10 |
+| `bridged` | 15 |
 | `lean-comparator` | 121 |
-| `literature` | 62 |
+| `literature` | 58 |
 | `none-yet` | 30 |
-| `numerical` | 35 |
+| `numerical` | 34 |
 
 ## Nodes
 
@@ -28,7 +28,7 @@ adds the environment detail.
 | `BKLNW.v1` | active | `corollary_5_1_above` | literature | 1 | - |
 | `BKLNW.v1` | active | `table8_psi_bound` | literature | 2 | - |
 | `BKLNW.v1` | active | `table8_psi_bound_above` | literature | 2 | - |
-| `BKLNW.v1` | active | `theta_error_le_one` | literature | 1 | - |
+| `BKLNW.v1` | active | `theta_error_le_one` | bridged | 1 | - |
 | `BKLNW.v1` | active | `thm_1b_table` | literature | 0 | - |
 | `BKLNW.v2` | active | `corollary_5_1` | lean-comparator | 3 | - |
 | `BKLNW.v2` | active | `table8_psi_bound_above` | lean-comparator | 2 | - |
@@ -115,7 +115,7 @@ adds the environment detail.
 | `FKS2.v2` | active | `theorem_3` | lean-comparator-stale | 0 | - |
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_le` | lean-comparator | 0 | #273 |
 | `FKS2NuAsymp.v1` | active | `nu_asymp_e30_gt` | lean-comparator | 0 | #273 |
-| `FKS2Numerics.v1` | stub | `table6_row2_floor` | numerical | 0 | - |
+| `FKS2Numerics.v1` | stub | `table6_row2_floor` | bridged | 0 | - |
 | `FKS2Numerics.v1` | stub | `nu_asymp_e30_le` | refuted | 0 | - |
 | `FKS2Numerics.v1` | stub | `theta_asymp_ge_one_below_e30` | bridged | 0 | - |
 | `FKS2Numerics.v1` | stub | `corollary_22_mid_range` | numerical | 0 | - |
@@ -136,11 +136,11 @@ adds the environment detail.
 | `Goldbach.v1` | active | `odd_up_to_kadiri_lumley` | lean-comparator | 4 | - |
 | `HelfgottMajorArcs.v1` | stub | `theorem_1_1` | literature | 2 | - |
 | `HelfgottPlatt2013.v1` | stub | `proth_ladders` | numerical | 0 | - |
-| `HelfgottPlatt2013.v1` | stub | `odd_up_to_8_875e30` | literature | 2 | - |
+| `HelfgottPlatt2013.v1` | stub | `odd_up_to_8_875e30` | bridged | 2 | - |
 | `HelfgottPlatt2013.v2` | active | `odd_up_to_8_875e30` | lean-comparator | 2 | - |
 | `HelfgottTernary.v1` | stub | `zero_count_3_95` | asserted | 0 | - |
 | `Hiary2016.v1` | stub | `zeta_half_line_bound` | literature | 0 | - |
-| `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
+| `KLN.v1` | active | `subconvexity_bound` | bridged | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
 | `Kadiri2005.v1` | stub | `zero_free_region` | literature | 2 | - |
 | `KadiriLumley.v1` | active | `prime_in_interval_above_exp_59` | literature | 2 | - |
@@ -216,7 +216,7 @@ adds the environment detail.
 | `RosserSchoenfeld1962Theorem5Finite.v1` | active | `upper_bound_from_constant_lower` | lean-comparator | 0 | - |
 | `RosserYoheSchoenfeld.v1` | stub | `rh_up_to` | numerical | 0 | - |
 | `Saouter1998.v1` | stub | `prime_ladder` | numerical | 0 | - |
-| `Saouter1998.v1` | stub | `odd_up_to_1e20` | literature | 2 | - |
+| `Saouter1998.v1` | stub | `odd_up_to_1e20` | bridged | 2 | - |
 | `Saouter1998.v2` | active | `odd_up_to_1e20` | lean-comparator | 2 | - |
 | `Schoenfeld1976.v1` | stub | `psi_theorem_11` | literature | 0 | - |
 | `Schoenfeld1976.v1` | stub | `theta_theorem_11` | literature | 0 | - |

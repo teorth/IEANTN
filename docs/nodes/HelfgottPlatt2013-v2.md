@@ -47,7 +47,7 @@ def odd_up_to_8_875e30 : Prop :=
 
 **Justification `unjustified`** — none-yet
 
-> Proved in Solutions/HelfgottPlatt2013.v2. Stays none-yet until the verification workflow writes a receipt. The proof: odd n up to 4 x 10^18 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n lies in a range [i W, (i + 1) W] with W = 2^54 x 10^9, and the highest rung p of that range's ladder at or below n - 4 exists, since the first rung is at most i W + 2 x 10^18 and the last is above (i + 1) W - 2 x 10^18. Then n - p is even and lies in [4, 4 x 10^18 + 2], inside the even range. The covering lemma is an induction on the ladder.
+> Proved in Solutions/HelfgottPlatt2013.v2. Odd n up to 4 x 10^18 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, n lies in a range [i W, (i + 1) W] with W = 2^54 x 10^9, and the highest rung p of that range's ladder at or below n - 4 exists, since the first rung is at most i W + 2 x 10^18 and the last is above (i + 1) W - 2 x 10^18. Then n - p is even and lies in [4, 4 x 10^18 + 2], inside the even range. The covering lemma is an induction on the ladder.
 
 **Justification `comparator`** — **designated** — lean-comparator
 

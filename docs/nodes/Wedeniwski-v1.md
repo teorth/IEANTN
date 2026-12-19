@@ -52,6 +52,12 @@ def rh_up_to : Prop :=
 
 > A second and far better ground, and the reason this node need not stay the weakest thing in the network. Platt2017 verifies to 3.0610046e10, nearly ten times this height, with interval arithmetic and through peer review; RiemannHypothesisUpTo is antitone, so that claim implies this one outright. The bridge is compiled by the core build. NOT designated, deliberately. This node exists to record what Kadiri2005 actually cited, and Kadiri2005 cited ZetaGrid. Designating this would quietly rewrite that history -- the node would assert its evidence is Platt's computation, which is not what happened in 2005. Keeping the website designated and the bridge spare separates two questions that were previously tangled: what did the paper rely on, and is the claim true on better evidence today. The answers are 'a website' and 'yes'.
 
+**Justification `bridge-from-platttrudgian`** — bridged
+  
+  Bridged from PlattTrudgian.v1.rh_up_to via `IEANTN/Bridges/Platt/PlattTrudgianToHistoric.lean`.
+
+> Spare (not designated): PlattTrudgian.v1 verifies the Riemann hypothesis up to 3e12 (nearly three orders of magnitude beyond ZetaGrid) with no imported premises, directly implying this height by antitonicity of RiemannHypothesisUpTo without routing through Platt2017.v1's Trudgian2011.v1 import. Kept spare to preserve historical provenance and downstream leaf sets.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

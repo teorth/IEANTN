@@ -56,7 +56,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
 | [`HelfgottMajorArcs.v1`](HelfgottMajorArcs-v1.md) | paper | 1 | cited |
-| [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | cited |
+| [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | computation |
 | [`HelfgottPlatt2013.v2`](HelfgottPlatt2013-v2.md) | paper | 1 | verified |
 | [`HelfgottTernary.v1`](HelfgottTernary-v1.md) | paper | 1 | asserted |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | cited |
@@ -99,7 +99,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RosserSchoenfeld1962Theorem5.v1`](RosserSchoenfeld1962Theorem5-v1.md) | pipeline | 4 | verified |
 | [`RosserSchoenfeld1962Theorem5Finite.v1`](RosserSchoenfeld1962Theorem5Finite-v1.md) | pipeline | 4 | verified |
 | [`RosserYoheSchoenfeld.v1`](RosserYoheSchoenfeld-v1.md) | computation | 1 | computation |
-| [`Saouter1998.v1`](Saouter1998-v1.md) | paper | 2 | cited |
+| [`Saouter1998.v1`](Saouter1998-v1.md) | paper | 2 | computation |
 | [`Saouter1998.v2`](Saouter1998-v2.md) | paper | 1 | verified |
 | [`Schoenfeld1976.v1`](Schoenfeld1976-v1.md) | paper | 8 | cited |
 | [`Schoenfeld1976Numerics.v1`](Schoenfeld1976Numerics-v1.md) | paper | 1 | verified |

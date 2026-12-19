@@ -46,7 +46,7 @@ def odd_up_to_1e20 : Prop :=
 
 **Justification `unjustified`** — none-yet
 
-> Proved in Solutions/Saouter1998.v2. Stays none-yet until the verification workflow writes a receipt. The proof: odd n up to 4 x 10^14 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, the highest rung p at or below n - 4 exists because the ladder starts at 138412033 and ends above 10^20, and n - p is even and lies in [4, 4 x 10^11 + 4), inside the even range. The covering lemma is an induction on the ladder.
+> Proved in Solutions/Saouter1998.v2. Odd n up to 4 x 10^14 + 3 follow from the even input by subtracting 3, as in Goldbach.v1.even_implies_odd; above that, the highest rung p at or below n - 4 exists because the ladder starts at 138412033 and ends above 10^20, and n - p is even and lies in [4, 4 x 10^11 + 4), inside the even range. The covering lemma is an induction on the ladder.
 
 **Justification `comparator`** — **designated** — lean-comparator
 
