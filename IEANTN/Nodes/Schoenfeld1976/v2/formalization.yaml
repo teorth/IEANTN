@@ -6,7 +6,7 @@ node:
   family: Schoenfeld1976
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Schoenfeld (1976) Theorem 7*, equations (5.6a*) and (5.6b*) assembled from network bounds"
@@ -50,7 +50,10 @@ conclusions:
       giving theta(x) - x < -0.05 sqrt x < 0; (2) (10^19, exp 25000] via Chebyshev.theta_le_psi and
       BKLNW.v2.table8_psi_bound_above (row b = 40, eps = 1.93378e-8); (3) (exp 25000, inf) via
       FKS2.v1.corollary_14 and the degree-10 exponential series bound at u = sqrt(log x / R) >= 67.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 - id: psi_theta_log_5_6b
   declaration: Schoenfeld1976.v2.psi_theta_log_5_6b
   challenge: Schoenfeld1976.v2.challenge_psi_theta_log_5_6b
@@ -81,7 +84,10 @@ conclusions:
       bound at (log x)/2 >= 11; (2) (10^19, exp 25000] via BKLNW.v2.table8_psi_bound_above (row
       b = 40) and BKLNW.v2.corollary_5_1 (at b = 30 with elementary a_2(30) <= 50); (3)
       (exp 25000, inf) via FKS.v3.psi_classical_bound and FKS2.v1.corollary_14.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
@@ -119,5 +125,6 @@ review:
 
 limitations:
 - "Awaiting maintainer-side Comparator verification and receipt recording."
-- "Assembles equations (5.6a*) and (5.6b*) from stronger modern network bounds rather than Schoenfeld's original 1976 explicit-formula tables."
+- "Assembles equations (5.6a*) and (5.6b*) from stronger modern network bounds rather than Schoenfeld's
+  original 1976 explicit-formula tables."
 - "No novelty is claimed. The statements are Schoenfeld's."
