@@ -6,7 +6,7 @@ node:
   family: ZeroCount
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "ZeroCount.v2: |Q(t)| < 1 on (0, 280] from ZetaZeroLocations.v1"
@@ -51,7 +51,10 @@ conclusions:
       on (0, 2*pi] via log_le_sub_one_of_pos, and certifies k < rvmMain(m_k/10^24 - 10^-20) and
       rvmMain(m_k/10^24 + 10^-20) < k + 1 for all 126 zeros plus rvmMain(280) < 127 via a
       kernel-checked Nat fixed-point exponential verifier (decide, zero native_decide).
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+  designated: comparator
 
 sources:
 - title: "Optimal bounds for sums of non-negative arithmetic functions"
@@ -88,5 +91,6 @@ review:
 
 limitations:
 - "Awaiting maintainer-side Comparator verification and receipt recording."
-- "Covers the first bound rvm_error_small (0 < t <= 280) of ZeroCount.v1; rvm_error_bound (all t >= 1) remains separate."
+- "Covers the first bound rvm_error_small (0 < t <= 280) of ZeroCount.v1; rvm_error_bound (all t >= 1)
+  remains separate."
 - "No novelty is claimed. The statement is Chirre-Helfgott Lemma B.1 / Rosser (1941)."
