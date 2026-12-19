@@ -105,6 +105,7 @@ import IEANTN.Nodes.Richstein2001.v1.Challenge
 import IEANTN.Nodes.Rosser1941.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld.v2.Challenge
+import IEANTN.Nodes.RosserSchoenfeld.v3.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v2.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v3.Challenge
