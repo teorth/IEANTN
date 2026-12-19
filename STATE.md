@@ -7,18 +7,18 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-116 node version(s), 254 conclusion(s).  2 state nothing yet.
+120 node version(s), 261 conclusion(s).  1 state nothing yet.
 
 ## Evidence
 
 | Designated justification | Conclusions |
 |---|---:|
-| `asserted` | 2 |
+| `asserted` | 3 |
 | `bridged` | 10 |
 | `lean-comparator` | 121 |
-| `literature` | 59 |
+| `literature` | 62 |
 | `none-yet` | 30 |
-| `numerical` | 32 |
+| `numerical` | 35 |
 
 ## Nodes
 
@@ -35,19 +35,19 @@ adds the environment detail.
 | `BKLNWNumerics.v1` | stub | `table8_psi_bound` | numerical | 2 | - |
 | `BKLNWNumerics.v1` | stub | `table8_last_row` | numerical | 1 | - |
 | `BKLNWNumerics.v1` | stub | `theta_error_le_one` | numerical | 1 | - |
-| `Brown1967.v1` | stub | *(none yet)* | - | - | - |
+| `Brown1967.v1` | active | `theorem_1` | literature | 0 | #373 |
 | `Buthe.v1` | active | `theorem_2_psi` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_theta` | refuted | 1 | - |
 | `Buthe.v1` | active | `theorem_2_theta_lower` | literature | 1 | - |
 | `Buthe.v1` | active | `theorem_2_li_minus_riemann_pi` | literature | 1 | - |
-| `Buthe.v1` | active | `theorem_2_li_minus_pi` | literature | 5 | - |
+| `Buthe.v1` | active | `theorem_2_li_minus_pi` | literature | 4 | - |
 | `Buthe.v1` | active | `theorem_2_li_gt_pi` | literature | 4 | - |
 | `Buthe.v1` | active | `table_1_interval_bounds` | literature | 0 | - |
 | `Buthe.v1` | active | `table_2_interval_bounds` | literature | 0 | - |
 | `Buthe.v2` | awaiting-solution | `lemma_3_bounds` | refuted | 0 | #56 |
 | `Buthe.v2` | awaiting-solution | `lemma_3_positivity` | none-yet | 0 | #56 |
-| `Buthe.v3` | awaiting-solution | `lemma_3_bounds` | none-yet | 0 | #268 |
-| `Buthe.v4` | active | `theorem_2_theta` | literature | 1 | #283 |
+| `Buthe.v3` | awaiting-solution | `lemma_3_bounds` | none-yet | 0 | - |
+| `Buthe.v4` | active | `theorem_2_theta` | literature | 1 | - |
 | `Buthe.v5` | active | `lemma_3_bounds` | lean-comparator | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_psi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_2_theta` | literature | 0 | - |
@@ -55,7 +55,10 @@ adds the environment detail.
 | `Buthe2016.v1` | stub | `theorem_2_li_minus_pi` | literature | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table1` | numerical | 0 | - |
 | `Buthe2016.v1` | stub | `theorem_1_table2` | numerical | 0 | - |
-| `Buthe2016.v2` | awaiting-solution | `theorem_2_li_minus_riemann_pi` | asserted | 0 | #284 |
+| `Buthe2016.v2` | awaiting-solution | `theorem_2_li_minus_riemann_pi` | asserted | 0 | - |
+| `Buthe2016.v3` | awaiting-solution | `theorem_1` | literature | 0 | #56 |
+| `Buthe2016.v3` | awaiting-solution | `table1_theorem_1_output` | numerical | 0 | #56 |
+| `Buthe2016.v3` | awaiting-solution | `table2_theorem_1_output` | numerical | 0 | #56 |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_nonpos` | bridged | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_gt_at_10` | refuted | 0 | - |
@@ -131,9 +134,11 @@ adds the environment detail.
 | `Goldbach.v1` | active | `odd_up_to_ramare_saouter` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_1_1325e26` | lean-comparator | 2 | - |
 | `Goldbach.v1` | active | `odd_up_to_kadiri_lumley` | lean-comparator | 4 | - |
+| `HelfgottMajorArcs.v1` | stub | `theorem_1_1` | literature | 2 | - |
 | `HelfgottPlatt2013.v1` | stub | `proth_ladders` | numerical | 0 | - |
 | `HelfgottPlatt2013.v1` | stub | `odd_up_to_8_875e30` | literature | 2 | - |
 | `HelfgottPlatt2013.v2` | active | `odd_up_to_8_875e30` | lean-comparator | 2 | - |
+| `HelfgottTernary.v1` | stub | `zero_count_3_95` | asserted | 0 | - |
 | `Hiary2016.v1` | stub | `zeta_half_line_bound` | literature | 0 | - |
 | `KLN.v1` | active | `subconvexity_bound` | literature | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
@@ -158,6 +163,7 @@ adds the environment detail.
 | `Patel2020.v1` | active | `cheng_graham_lemma_2` | lean-comparator | 0 | - |
 | `Patel2020.v1` | active | `cheng_graham_lemma_3` | lean-comparator | 0 | - |
 | `Platt2015.v1` | stub | `rh_up_to` | numerical | 0 | - |
+| `Platt2016.v1` | stub | `theorem_10_1` | numerical | 0 | - |
 | `Platt2017.v1` | stub | `rh_up_to` | numerical | 1 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to` | literature | 0 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to_exact` | literature | 0 | - |
@@ -392,12 +398,14 @@ downstream.
 | `RosserSchoenfeld1962Theorem5Finite.v1.upper_bound_from_constant_lower` | 1 |
 | `RosserSchoenfeld1962MertensConstant.v1.series_constant_gt` | 1 |
 | `RosserSchoenfeld.v1.zero_free_region_classical` | 1 |
+| `Platt2016.v1.theorem_10_1` | 1 |
 | `Platt2015.v1.rh_up_to` | 1 |
 | `MTY.v1.korobov_vinogradov_region` | 1 |
 | `MT.v2.corollary_1` | 1 |
 | `KadiriLumley.v1.prime_in_interval_above_exp_60` | 1 |
 | `KadiriLumley.v1.prime_in_interval_above_exp_59` | 1 |
 | `Hiary2016.v1.zeta_half_line_bound` | 1 |
+| `HelfgottTernary.v1.zero_count_3_95` | 1 |
 | `Dusart2018.v1.proposition_5_4` | 1 |
 | `DudekPlattNumerics.v3.pi_two_sided_footnote` | 1 |
 | `DudekPlattNumerics.v2.pi_upper_pnt` | 1 |
@@ -409,10 +417,9 @@ downstream.
 | `CH2.v1.corollary_1_2_lambda_sum` | 1 |
 | `ButheNumerics.v3.neg_lemma_3_constant_gt_at_10` | 1 |
 | `ButheNumerics.v1.li_minus_pi_below_1e7` | 1 |
-| `ButheNumerics.v1.lemma_3_constant_nonpos` | 1 |
+| `Buthe.v4.theorem_2_theta` | 1 |
+| `Buthe.v3.lemma_3_bounds` | 1 |
 | `Buthe.v2.lemma_3_positivity` | 1 |
-| `Buthe.v2.lemma_3_bounds` | 1 |
-| `Buthe.v1.theorem_2_theta` | 1 |
 | `BKLNWNumerics.v1.table8_last_row` | 1 |
 
 ## Inactive nodes

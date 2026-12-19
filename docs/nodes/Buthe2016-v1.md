@@ -37,7 +37,7 @@ def theorem_2_psi : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_2_psi` |
 | Challenge | `Buthe2016.v1.challenge_theorem_2_psi` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L65) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L66) |
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -64,7 +64,7 @@ def theorem_2_theta : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_2_theta` |
 | Challenge | `Buthe2016.v1.challenge_theorem_2_theta` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L73) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L74) |
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -93,7 +93,7 @@ def theorem_2_li_minus_riemann_pi : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_2_li_minus_riemann_pi` |
 | Challenge | `Buthe2016.v1.challenge_theorem_2_li_minus_riemann_pi` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L83) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L84) |
 | Evidence | refuted (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -122,7 +122,7 @@ def theorem_2_li_minus_pi : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_2_li_minus_pi` |
 | Challenge | `Buthe2016.v1.challenge_theorem_2_li_minus_pi` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L93) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L94) |
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -154,7 +154,7 @@ def theorem_1_table1 : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_1_table1` |
 | Challenge | `Buthe2016.v1.challenge_theorem_1_table1` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L106) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L107) |
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -179,7 +179,7 @@ def theorem_1_table2 : Prop :=
 |---|---|
 | Lean name | `Buthe2016.v1.theorem_1_table2` |
 | Challenge | `Buthe2016.v1.challenge_theorem_1_table2` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L112) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe2016/v1/Conclusions.lean#L113) |
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -195,7 +195,7 @@ Recorded by the node itself, not derived.
 
 - Every conclusion rests on the cited paper; none is proved in Lean here.
 - The four Theorem 2 conclusions are stated against li rather than Li, as the paper states them. A node consuming them alongside FKS2, which works with Li, must do the conversion; li 2 is about 1.045 and the bounds are of size sqrt(x) log x / (8 pi).
-- Theorem 1 is stated through Tables 1 and 2, not in the Logan-kernel form of the theorem display. That form needs Vocabulary this node does not yet justify promoting. Table 2's height 2.445e12 is Gourdon (2004), which is not a node.
+- Theorem 1 is stated through Tables 1 and 2, not in the Logan-kernel form of the theorem display. That form needs Vocabulary this node does not yet justify promoting. Table 2's height 2.445e12 is Gourdon (2004), which is not a node. Buthe2016.v3 states the Logan-kernel form, with node-local definitions, and the full five-column tables.
 - No novelty is claimed. The results are Buthe's.
 
 ## How this node was made
