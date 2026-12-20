@@ -120,7 +120,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "solution_Buthe_v5",
+  "name": "solution_Buthe_v3",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

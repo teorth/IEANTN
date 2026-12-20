@@ -1,8 +1,8 @@
 {
-  "challenge_module": "IEANTN.Nodes.Buthe.v7.Challenge",
+  "challenge_module": "IEANTN.Nodes.Buthe.v3.Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Buthe.v7.challenge_lemma_3_bounds"
+    "Buthe.v3.challenge_lemma_3_bounds"
   ],
   "permitted_axioms": [
     "propext",

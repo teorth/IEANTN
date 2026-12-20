@@ -17,13 +17,11 @@ import IEANTN.Nodes.Buthe.v3.Challenge
 import IEANTN.Nodes.Buthe.v4.Challenge
 import IEANTN.Nodes.Buthe.v5.Challenge
 import IEANTN.Nodes.Buthe.v6.Challenge
-import IEANTN.Nodes.Buthe.v7.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
 import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.Buthe2016.v2.Challenge
 import IEANTN.Nodes.Buthe2016.v3.Tables
 import IEANTN.Nodes.Buthe2016.v3.Challenge
-import IEANTN.Nodes.ButheMoments.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge

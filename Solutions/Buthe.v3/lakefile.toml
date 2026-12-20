@@ -1,4 +1,4 @@
-name = "solution_Buthe_v7"
+name = "solution_Buthe_v3"
 defaultTargets = ["Solution"]
 
 # The core library, for the node's `Conclusions`. Add whatever else the proof needs --
