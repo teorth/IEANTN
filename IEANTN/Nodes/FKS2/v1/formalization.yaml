@@ -1,6 +1,6 @@
 # Node metadata for `FKS2.v1`.  See docs/NODES.md.
 #
-# Four corollaries of the paper, all `lean-comparator` verified.
+# Four corollaries of the paper, with conditional Lean proofs.
 version: "v0.4"
 
 node:
@@ -19,7 +19,7 @@ project:
     Corollary 22, the headline asymptotic |pi(x) - Li(x)| <= 9.2211 x sqrt(log x) exp(-0.84768363
     sqrt(log x)) for x >= 2; Corollary 23 at the [0.826, 0.25, 1.00, 1.000] row of Table 6; and Corollary
     26, |pi(x) - Li(x)| <= 0.4298 x / log x for x >= 2. The pipelines themselves live on FKS2.v2, the
-    pipeline variant, and are imported here rather than restated.
+    pipeline variant. The proofs here now need only Theorem 3 of the two.
   authors: ["Terence Tao"]
   license: "Apache-2.0"
   responsible_maintainers: ["Terence Tao"]
@@ -38,38 +38,16 @@ conclusions:
   imports:
   - node: FKS.v1
     conclusion: psi_classical_bound
-  - node: BKLNW.v1
-    conclusion: corollary_5_1
-  - node: BKLNW.v1
-    conclusion: theta_error_le_one
-  - node: FKS2NuAsymp.v1
-    conclusion: nu_asymp_e30_le
-  - node: FKS2Numerics.v1
-    conclusion: theta_asymp_ge_one_below_e30
-  - node: FKS2.v2
-    conclusion: proposition_13
   justifications:
   - id: fks2-paper
     kind: literature
     source: FKS2
     locator: Corollary 14
     note: >-
-      Asserted on the authority of the paper. The parameters are transcribed from PNT+'s formalization
-      of the same corollary (PrimeNumberTheoremAnd/IEANTN/FKS2.lean, `corollary_14`), which proves it
-      in Lean from the paper's Proposition 13 and its numerical inputs; that proof is complete there,
-      so this is a conclusion a port could justify rather than a bare citation. Imports: FKS supplies
-      the E_psi bound that Proposition 13 converts. The other input the paper names is BKLNW -- Corollary
-      5.1 for the coefficients a1, a2 in Proposition 13's multiplier, and Tables 13 and 14 to cover 2
-      <= x <= e^30 -- both of which are now recorded. Corollary 5.1 is stated on 7 <= b <= 38 log 10,
-      which covers the x0 = e^30 this proof uses; Tables 13 and 14 enter as the single inequality E_theta(x)
-      <= 1 on [2, e^30] that the proof actually consumes. Absolute values, checked against the rendered
-      page. FKS (1.1) defines E_psi(x) = |(psi(x) - x)/x| and FKS2 (1) and (2) define E_pi, E_theta and
-      E_psi the same way, all with bars, exactly as this network's Vocabulary does. An earlier note here
-      claimed the papers defined these signed and that the conclusions were therefore stronger than the
-      printed corollaries; that was wrong. PDF text extraction silently drops absolute-value bars around
-      a displayed fraction, and the definitions were read from extracted text. They have since been read
-      from the rendered page, where the bars are plainly there. Nothing about the statements needed to
-      change.
+      The paper uses Proposition 13 to convert the FKS psi estimate, with a numerical
+      bound on nu at exp 30 (see #273). The Lean proof instead uses the elementary
+      psi - theta bound above exp 50 and E_theta <= 1 below. This needs only FKS,
+      not the conversion, its BKLNW inputs or the numerical estimates at exp 30.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
@@ -81,18 +59,8 @@ conclusions:
   imports:
   - node: FKS.v1
     conclusion: psi_classical_bound
-  - node: BKLNW.v1
-    conclusion: corollary_5_1
-  - node: BKLNW.v1
-    conclusion: theta_error_le_one
-  - node: FKS2NuAsymp.v1
-    conclusion: nu_asymp_e30_le
-  - node: FKS2Numerics.v1
-    conclusion: theta_asymp_ge_one_below_e30
   - node: FKS2Numerics.v1
     conclusion: corollary_22_mid_range
-  - node: FKS2.v2
-    conclusion: proposition_13
   - node: FKS2.v2
     conclusion: theorem_3
   imports_status: identified
@@ -119,8 +87,7 @@ conclusions:
       This is what dominates Table 6's rows far out, so it is also what corollary_23's tail will rest
       on. PrimeNumberTheoremAnd has only the tail (corollary_22_tail), not the full corollary. IMPORT
       ADDED, found by proving. The tail applies Theorem 3 to Corollary 14, so this conclusion rests on
-      FKS2.v2.proposition_13 as well as FKS2.v2.theorem_3 -- Corollary 14 is what Theorem 3 is applied
-      TO. The list previously named only theorem_3.
+      FKS2.v2.theorem_3 to convert Corollary 14 to a bound on E_pi.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
@@ -131,22 +98,12 @@ conclusions:
   imports:
   - node: FKS.v1
     conclusion: psi_classical_bound
-  - node: BKLNW.v1
-    conclusion: corollary_5_1
-  - node: BKLNW.v1
-    conclusion: theta_error_le_one
-  - node: FKS2NuAsymp.v1
-    conclusion: nu_asymp_e30_le
-  - node: FKS2Numerics.v1
-    conclusion: theta_asymp_ge_one_below_e30
   - node: FKS2Numerics.v1
     conclusion: corollary_22_mid_range
   - node: FKS2Numerics.v1
     conclusion: table6_row2_floor
   - node: FKS2Numerics.v1
     conclusion: corollary_23_mid_range
-  - node: FKS2.v2
-    conclusion: proposition_13
   - node: FKS2.v2
     conclusion: theorem_3
   justifications:
@@ -204,22 +161,12 @@ conclusions:
   imports:
   - node: FKS.v1
     conclusion: psi_classical_bound
-  - node: BKLNW.v1
-    conclusion: corollary_5_1
-  - node: BKLNW.v1
-    conclusion: theta_error_le_one
-  - node: FKS2NuAsymp.v1
-    conclusion: nu_asymp_e30_le
-  - node: FKS2Numerics.v1
-    conclusion: theta_asymp_ge_one_below_e30
   - node: FKS2Numerics.v1
     conclusion: corollary_22_mid_range
   - node: FKS2Numerics.v1
     conclusion: table6_row2_floor
   - node: FKS2Numerics.v1
     conclusion: corollary_23_mid_range
-  - node: FKS2.v2
-    conclusion: proposition_13
   - node: FKS2.v2
     conclusion: theorem_3
   justifications:
@@ -275,6 +222,13 @@ automation:
       Transcribed the four corollaries from the paper and wrote the Lean solution proving
       them from the imported pipelines and numerical inputs, under the direction of the
       maintainer. Comparator accepted that solution; the receipts record the runs.
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Derived Corollary 14 directly from FKS, reduced the hypotheses of all four
+      solutions and updated the graph.
+
 review:
   status: self-assessed
   reviewers: ["Terence Tao"]
@@ -290,10 +244,9 @@ review:
 
 limitations:
 - >-
-  Each conclusion is proved in Lean here, but only CONDITIONALLY: the step from its imports to its
-  statement is what Comparator checked. The imports themselves are not proved here. In particular
-  FKS2Numerics.v1's five finite computations are asserted on the paper's authority and have not been
-  re-run, and FKS.v1 and BKLNW.v1 are cited, so anything downstream inherits all of that.
+  These proofs are conditional on the FKS bound for psi. Corollaries 22, 23 and 26 also use
+  Theorem 3 and numerical inputs from FKS2Numerics.v1. Comparator checks the implication
+  from the imports, not the imports themselves.
 - >-
   Two errata in the source paper, both still present in the published version. Lemma 10's `a = 0`
   bullet states that g decreases for all log(x) > -2b/c, where its own proof derives that the

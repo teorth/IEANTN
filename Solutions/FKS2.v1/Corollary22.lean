@@ -342,12 +342,7 @@ the summand at most `0.313 · e^{-19880}`, and `e^{19880} ≥ e^{10} ≥ 20000` 
 room. -/
 theorem corollary_22
     (hpsi : FKS.v1.psi_classical_bound)
-    (hconv : BKLNW.v1.corollary_5_1)
-    (hsmall : BKLNW.v1.theta_error_le_one)
-    (hnu : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (hfloor : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (hmid : FKS2Numerics.v1.corollary_22_mid_range)
-    (hprop13 : FKS2.v2.proposition_13)
     (hthm3 : FKS2.v2.theorem_3) :
     FKS2.v1.corollary_22 := by
   intro x hx
@@ -361,7 +356,7 @@ theorem corollary_22
     have hsq2 : (0.8325 : ℝ) ≤ sqrt (log 2) := by
       have h := Real.sqrt_le_sqrt (show ((0.8325 : ℝ)) ^ 2 ≤ log 2 by nlinarith [hlog2])
       rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 0.8325)] at h
-    have h14 : FKS2.v1.corollary_14 := corollary_14 hprop13 hpsi hconv hsmall hnu hfloor
+    have h14 : FKS2.v1.corollary_14 := corollary_14 hpsi
     have htail := hthm3 9.2203 (3 / 2) 0.84768363 1 2 (exp 20000)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
       (by rw [Real.sqrt_one]; linarith)

@@ -3,11 +3,9 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
-import IEANTN.Nodes.BKLNW.v1.Conclusions
 import IEANTN.Nodes.FKS.v1.Conclusions
 import IEANTN.Nodes.FKS2.v1.Conclusions
 import IEANTN.Nodes.FKS2.v2.Conclusions
-import IEANTN.Nodes.FKS2NuAsymp.v1.Conclusions
 import IEANTN.Nodes.FKS2Numerics.v1.Conclusions
 
 /-!
@@ -22,51 +20,31 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
 theorem FKS2.v1.challenge_corollary_14
-    (fks_v1_psi_classical_bound : FKS.v1.psi_classical_bound)
-    (bklnw_v1_corollary_5_1 : BKLNW.v1.corollary_5_1)
-    (bklnw_v1_theta_error_le_one : BKLNW.v1.theta_error_le_one)
-    (fks2nuasymp_v1_nu_asymp_e30_le : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (fks2numerics_v1_theta_asymp_ge_one_below_e30 : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
-    (fks2_v2_proposition_13 : FKS2.v2.proposition_13) :
+    (fks_v1_psi_classical_bound : FKS.v1.psi_classical_bound) :
     FKS2.v1.corollary_14 := by
   sorry
 
 theorem FKS2.v1.challenge_corollary_22
     (fks_v1_psi_classical_bound : FKS.v1.psi_classical_bound)
-    (bklnw_v1_corollary_5_1 : BKLNW.v1.corollary_5_1)
-    (bklnw_v1_theta_error_le_one : BKLNW.v1.theta_error_le_one)
-    (fks2nuasymp_v1_nu_asymp_e30_le : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (fks2numerics_v1_theta_asymp_ge_one_below_e30 : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (fks2numerics_v1_corollary_22_mid_range : FKS2Numerics.v1.corollary_22_mid_range)
-    (fks2_v2_proposition_13 : FKS2.v2.proposition_13)
     (fks2_v2_theorem_3 : FKS2.v2.theorem_3) :
     FKS2.v1.corollary_22 := by
   sorry
 
 theorem FKS2.v1.challenge_corollary_23
     (fks_v1_psi_classical_bound : FKS.v1.psi_classical_bound)
-    (bklnw_v1_corollary_5_1 : BKLNW.v1.corollary_5_1)
-    (bklnw_v1_theta_error_le_one : BKLNW.v1.theta_error_le_one)
-    (fks2nuasymp_v1_nu_asymp_e30_le : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (fks2numerics_v1_theta_asymp_ge_one_below_e30 : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (fks2numerics_v1_corollary_22_mid_range : FKS2Numerics.v1.corollary_22_mid_range)
     (fks2numerics_v1_table6_row2_floor : FKS2Numerics.v1.table6_row2_floor)
     (fks2numerics_v1_corollary_23_mid_range : FKS2Numerics.v1.corollary_23_mid_range)
-    (fks2_v2_proposition_13 : FKS2.v2.proposition_13)
     (fks2_v2_theorem_3 : FKS2.v2.theorem_3) :
     FKS2.v1.corollary_23 := by
   sorry
 
 theorem FKS2.v1.challenge_corollary_26
     (fks_v1_psi_classical_bound : FKS.v1.psi_classical_bound)
-    (bklnw_v1_corollary_5_1 : BKLNW.v1.corollary_5_1)
-    (bklnw_v1_theta_error_le_one : BKLNW.v1.theta_error_le_one)
-    (fks2nuasymp_v1_nu_asymp_e30_le : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (fks2numerics_v1_theta_asymp_ge_one_below_e30 : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (fks2numerics_v1_corollary_22_mid_range : FKS2Numerics.v1.corollary_22_mid_range)
     (fks2numerics_v1_table6_row2_floor : FKS2Numerics.v1.table6_row2_floor)
     (fks2numerics_v1_corollary_23_mid_range : FKS2Numerics.v1.corollary_23_mid_range)
-    (fks2_v2_proposition_13 : FKS2.v2.proposition_13)
     (fks2_v2_theorem_3 : FKS2.v2.theorem_3) :
     FKS2.v1.corollary_26 := by
   sorry
