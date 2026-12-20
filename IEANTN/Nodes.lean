@@ -22,6 +22,8 @@ import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.Buthe2016.v2.Challenge
 import IEANTN.Nodes.Buthe2016.v3.Tables
 import IEANTN.Nodes.Buthe2016.v3.Challenge
+import IEANTN.Nodes.Buthe2016Psi.v1.Challenge
+import IEANTN.Nodes.Buthe2016Repair.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge

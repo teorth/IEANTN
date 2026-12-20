@@ -1,0 +1,42 @@
+name = "solution_Buthe2016Repair_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+# Compile only the numerical helpers, not the sibling's Solution module.
+[[lean_lib]]
+name = "RiemannPiTools"
+srcDir = "../ButheNumericsRiemannPi.v1"
+roots = ["LogBounds", "LogIntegral", "Stieltjes", "SmallRange"]
+
+[[lean_lib]]
+name = "PartialRH"
+
+[[lean_lib]]
+name = "Interval"
+
+[[lean_lib]]
+name = "Sharpness"
+
+[[lean_lib]]
+name = "Before"
+
+[[lean_lib]]
+name = "Window"
+
+[[lean_lib]]
+name = "PsiInitial"
+
+[[lean_lib]]
+name = "Transfer"
+
+[[lean_lib]]
+name = "Right"
+
+[[lean_lib]]
+name = "Constant"
+
+[[lean_lib]]
+name = "Solution"

@@ -605,8 +605,10 @@ limitations prose.
 Both export layouts preserve nested solution modules. Only the root `Solution.lean` is renamed
 to `NodeSolution.lean`; a helper with that root name must be renamed before exporting. Composed
 exports rewrite imports by full module name under each node's own `vendored/` directory, keeping
-similarly named helpers from different nodes separate. Lake configuration and hidden dependency
-or build directories are not copied.
+similarly named helpers from different nodes separate. If a `[[lean_lib]]` in `lakefile.toml`
+uses a sibling `srcDir` such as `../GammaAsymptotics.v2`, both layouts copy only the helper
+modules listed in its `roots`. List every helper they import from that sibling too. Lake
+configuration and hidden dependency or build directories are not copied.
 
 What it does is inline. A Palomar Challenge's import closure must be Lean core and Mathlib only, so
 the emitted Challenge cannot `import IEANTN.Vocabulary`; instead `Tools/Spinoff.lean` walks the

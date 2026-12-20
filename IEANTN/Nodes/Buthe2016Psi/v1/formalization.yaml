@@ -1,0 +1,62 @@
+version: "v0.4"
+
+node:
+  id: Buthe2016Psi.v1
+  family: Buthe2016Psi
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "The strengthened psi bound in Buthe (2016)"
+  description: >-
+    The intermediate estimate for psi in the proof of Theorem 2, away from jumps.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: strong_psi
+  declaration: Buthe2016Psi.v1.strong_psi
+  challenge: Buthe2016Psi.v1.challenge_strong_psi
+  imports: []
+  imports_status: none
+  justifications:
+  - id: section-seven
+    kind: literature
+    note: >-
+      Equation (7.3) in the proof of Theorem 2, section 7 of arXiv:1410.7015v4.
+      The proof treats x >= 10^19,
+      then exp(18) through exp(44), then 5000 through exp(18). This is the psi estimate
+      only, not the false claim about pi* below 97. Restrict to nonintegral x to avoid
+      choosing between half weight and full weight at prime powers.
+  designated: section-seven
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: paper
+  id: "https://doi.org/10.1090/mcom/3060"
+  location: "Math. Comp. 85 (2016), no. 301, 2483-2498, section 7"
+  relationship: formalizes
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Transcribed the intermediate estimate and wrote the metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- "No Lean proof here of the intermediate estimate or its numerical checks."
