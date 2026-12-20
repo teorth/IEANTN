@@ -66,6 +66,19 @@ conclusions:
           on the whole ray, independently of audit.py.
     designated: unjustified
 
+  - id: coefficient_failure
+    declaration: FKSAsymptotic.v1.coefficient_failure
+    challenge: FKSAsymptotic.v1.challenge_coefficient_failure
+    imports: []
+    imports_status: none
+    justifications:
+      - id: unjustified
+        kind: none-yet
+        note: >-
+          Proof in Solutions/FKSAsymptotic.v1. Round L up to 189.547823, use a lower
+          telescoping bound on the first 30000 terms and drop the nonnegative remainder.
+    designated: unjustified
+
 sources:
   - title: "Sharper bounds for the Chebyshev function psi(x)"
     authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
@@ -101,5 +114,5 @@ review:
 
 limitations:
   - >-
-    The solution proves the 121.0360 upper bound at K = 200000, not the reported decimal
-    evaluations, the failure at K = 100000 or any result on E_psi.
+    The solution proves the 121.0360 upper bound at K = 200000 and its failure at the
+    original endpoint at K = 100000, not the decimal evaluations or any result on E_psi.

@@ -4,7 +4,8 @@
   "theorem_names": [
     "FKSAsymptotic.v1.challenge_coefficient_antitone",
     "FKSAsymptotic.v1.challenge_coefficient_doubling",
-    "FKSAsymptotic.v1.challenge_coefficient_ray"
+    "FKSAsymptotic.v1.challenge_coefficient_ray",
+    "FKSAsymptotic.v1.challenge_coefficient_failure"
   ],
   "permitted_axioms": [
     "propext",

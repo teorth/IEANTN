@@ -16,7 +16,8 @@ The distinction matters for `FKSNumerics.v1.psi_classical_above_e200000`. At tha
 printed mesh gives `121.0360705…`, not an upper bound of `121.0360`. Doubling `K` gives
 `121.0326551…`. See the numerical audit in `formalization.yaml`. Independently of that audit,
 the solution proves that doubling the mesh size cannot increase `A`, that `A` decreases
-weakly with `L`, and that the refined sum is bounded by `121.0360` on the whole ray.
+weakly with `L`, and that `121.0360` fails on the original mesh at the endpoint but holds
+on the refined mesh on the whole ray.
 -/
 
 noncomputable section
@@ -58,5 +59,10 @@ def coefficient_doubling : Prop :=
 large-`x` range in Corollary 1.4, including the lower endpoint. -/
 def coefficient_ray : Prop :=
   ∀ L : ℝ, √(200000 / 5.5666305) ≤ L → coefficient 200000 L ≤ 121.036
+
+/-- **Table 6, `log x₀ = 200000`, as printed.** The claimed numerical upper bound does
+not hold for (5.2) with this mesh. This says nothing adverse about the bound for `Eψ`. -/
+def coefficient_failure : Prop :=
+  121.036 < coefficient 100000 √(200000 / 5.5666305)
 
 end FKSAsymptotic.v1

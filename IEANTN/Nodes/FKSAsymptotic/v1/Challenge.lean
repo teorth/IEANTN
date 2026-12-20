@@ -24,3 +24,6 @@ theorem FKSAsymptotic.v1.challenge_coefficient_doubling : FKSAsymptotic.v1.coeff
 
 theorem FKSAsymptotic.v1.challenge_coefficient_ray : FKSAsymptotic.v1.coefficient_ray := by
   sorry
+
+theorem FKSAsymptotic.v1.challenge_coefficient_failure : FKSAsymptotic.v1.coefficient_failure := by
+  sorry
