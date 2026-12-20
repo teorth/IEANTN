@@ -5,14 +5,14 @@ node:
   family: Buthe2016Repair
   version: v1
   kind: pipeline
-  status: active
+  status: awaiting-verification
 
 project:
-  name: "The exact exception to Buthe (7.1)"
+  name: "The cutoff at 97 in Buthe2016.v2"
   description: >-
-    The failure interval below 97, the sharp multiplier through 5000, a refutation
-    of the v1 statement and a derivation of
-    the repaired bound from the intermediate psi estimate.
+    Formalize the failure window and counterexample reported in IEANTN #284,
+    and justify the choice of 97 in Buthe2016.v2. The proof of the v2 bound
+    uses the intermediate psi estimate from the proof of Theorem 2.
   authors: ["Teddy Tennant"]
   license: "Apache-2.0"
   responsible_maintainers: ["Teddy Tennant"]
@@ -34,19 +34,8 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      Certified unit cells, a single crossing on [96, 97) and partial summation from 3000.
-      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
-- id: multiplier
-  declaration: Buthe2016Repair.v1.multiplier
-  challenge: Buthe2016Repair.v1.challenge_multiplier
-  imports: []
-  imports_status: none
-  justifications:
-  - id: unjustified
-    kind: none-yet
-    note: >-
-      The least multiplier on [59, 5000] is the error ratio just before 97.
+      Check the failure interval reported in #284 on [59, 5000]. The left endpoint
+      is specified by equality, not by rounding the numerical estimate in the issue.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
   designated: unjustified
 - id: optimal
@@ -58,7 +47,8 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      The whole interval [96.9, 97) fails and is in range for T = 1000.
+      The failures in #284 approach 97 from below within range for T = 1000,
+      ruling out every smaller cutoff for Buthe2016.v2.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
   designated: unjustified
 - id: refutation
@@ -72,21 +62,8 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      At x = 96.9. The solution separately excludes real zeros in the open critical strip.
-      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
-- id: improved
-  declaration: Buthe2016Repair.v1.improved
-  challenge: Buthe2016Repair.v1.challenge_improved
-  imports:
-  - node: Buthe2016Psi.v1
-    conclusion: strong_psi
-  imports_status: identified
-  justifications:
-  - id: unjustified
-    kind: none-yet
-    note: >-
-      Keep the saving in the psi estimate when integrating the error term.
+      Use x = 96.9 from #284 to refute Buthe2016.v1.theorem_2_li_minus_riemann_pi.
+      The solution separately excludes real zeros in the open critical strip.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
   designated: unjustified
 - id: repaired
@@ -100,7 +77,8 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      Combine the finite interval and the stronger estimate from 3000 onwards.
+      Exactly Buthe2016.v2.theorem_2_li_minus_riemann_pi. Combine the finite check
+      through 3000 with partial summation using (7.3) above 5000.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
   designated: unjustified
 
@@ -118,7 +96,8 @@ related_formalizations:
   note: >-
     Imports Joshua Pinckard's SmallRange and its dependencies in ButheNumericsRiemannPi.v1
     for the quadrature, prime-power arithmetic, Stieltjes identity and boundary data.
-    The height extension follows the compactness argument from ZetaZeroes.v1.
+    Adapts Terence Tao's Mellin argument from CH2.v1 and his compactness argument
+    from ZetaZeroes.v1 for the height extension.
 
 automation:
   methods:
@@ -133,4 +112,4 @@ review:
 
 limitations:
 - "Full weight at equality, not the half weight of sections 2 and 7 of arXiv:1410.7015v4."
-- "The two tail results use the intermediate psi estimate, not proved here."
+- "The proof of repaired assumes the intermediate psi estimate, not proved here."

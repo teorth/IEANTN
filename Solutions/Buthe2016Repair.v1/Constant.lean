@@ -10,7 +10,7 @@ import PsiInitial
 import Transfer
 
 /-!
-# The optimal multiplier in Büthe (7.1) through 5000
+# The optimal multiplier for the repository count through 5000
 
 At 97 the count jumps. Its value immediately to the left, not at 97, determines
 the sharp multiplier. On the last bad cell we hold the count fixed even at the
@@ -128,5 +128,18 @@ theorem best_closed (c : ℝ) : (∀ x : ℝ, 59 ≤ x → x ≤ 5000 →
   refine ⟨fun h ↦ (best c).mp fun x hx ↦ h x hx.le, fun hc x hx hu ↦ ?_⟩
   exact (sharpConstant_strict x hx hu).le.trans
     (mul_le_mul_of_nonneg_right hc (allowance_pos (by linarith)).le)
+
+/-- The least multiplier of the (7.1) allowance is the left limit of the error ratio
+at 97. It works strictly everywhere, and including 59 does not change it. -/
+lemma optimal_multiplier :
+    let C := (li 97 - riemannPrimeCounting 96) / (√97 * log 97 / (8 * π))
+    (1.078 < C ∧ C < 1.089) ∧
+    (∀ x : ℝ, 59 ≤ x → x ≤ 5000 →
+      |riemannPrimeCounting x - li x| < C * (√x * log x / (8 * π))) ∧
+    (∀ c : ℝ, (∀ x : ℝ, 59 < x → x ≤ 5000 →
+      |riemannPrimeCounting x - li x| ≤ c * (√x * log x / (8 * π))) ↔ C ≤ c) ∧
+    (∀ c : ℝ, (∀ x : ℝ, 59 ≤ x → x ≤ 5000 →
+      |riemannPrimeCounting x - li x| ≤ c * (√x * log x / (8 * π))) ↔ C ≤ c) :=
+  ⟨sharpConstant_enclosure, sharpConstant_strict, best, best_closed⟩
 
 end Buthe2016Repair.v1

@@ -21,20 +21,12 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 theorem Buthe2016Repair.v1.challenge_exception : Buthe2016Repair.v1.exception := by
   sorry
 
-theorem Buthe2016Repair.v1.challenge_multiplier : Buthe2016Repair.v1.multiplier := by
-  sorry
-
 theorem Buthe2016Repair.v1.challenge_optimal : Buthe2016Repair.v1.optimal := by
   sorry
 
 theorem Buthe2016Repair.v1.challenge_refutation
     (zetazerolocations_v1_located_0_1000 : ZetaZeroLocations.v1.located_0_1000) :
     Buthe2016Repair.v1.refutation := by
-  sorry
-
-theorem Buthe2016Repair.v1.challenge_improved
-    (buthe2016psi_v1_strong_psi : Buthe2016Psi.v1.strong_psi) :
-    Buthe2016Repair.v1.improved := by
   sorry
 
 theorem Buthe2016Repair.v1.challenge_repaired

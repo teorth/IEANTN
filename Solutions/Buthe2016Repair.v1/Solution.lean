@@ -8,7 +8,7 @@ import Constant
 import Right
 
 /-!
-# The sharp cutoff in Büthe (7.1)
+# The sharp cutoff in `Buthe2016.v2`
 
 `Before` and `Interval` check the cells on either side of the last bad cell. `Window`
 locates the crossing there. `PsiInitial` and `Transfer` take the unconditional result to
@@ -28,25 +28,26 @@ theorem challenge_exception : exception := by
   · exact (hf x h h').trans ⟨fun hξ ↦ ⟨hξ, h'⟩, And.left⟩
   exact iff_of_false (finite_range x h' hx').not_gt fun hc ↦ h'.not_gt hc.2
 
-theorem challenge_multiplier : multiplier :=
-  ⟨sharpConstant_enclosure, sharpConstant_strict, best, best_closed⟩
-
 theorem challenge_optimal : optimal := sharp
 
-theorem challenge_refutation (h : ZetaZeroLocations.v1.located_0_1000) : refutation :=
-  refuted h
+theorem challenge_refutation
+    (zetazerolocations_v1_located_0_1000 : ZetaZeroLocations.v1.located_0_1000) : refutation :=
+  refuted zetazerolocations_v1_located_0_1000
 
-theorem challenge_improved (h : Buthe2016Psi.v1.strong_psi) : improved := by
+/-- A stronger estimate above the certified initial range. -/
+lemma improved (h : Buthe2016Psi.v1.strong_psi) :
+    ∀ T : ℝ, RiemannHypothesisUpTo T → ∀ x : ℝ, 3000 ≤ x → Buthe2016.v1.withinRange T x →
+      |riemannPrimeCounting x - li x| ≤ √x * (log x - 1 - 6 / (log x - 2)) / (8 * π) := by
   intro T hT x hx hr
   refine transfer hx fun t ht ↦ ?_
   rcases le_total t 5000 with hu | hu
   · exact Dev.psi_initial ht.1 hu
   exact right_limit h T hT t hu (within_mono ht.1 ht.2 hr)
 
-theorem challenge_repaired (h : Buthe2016Psi.v1.strong_psi) : repaired := by
+theorem challenge_repaired (buthe2016psi_v1_strong_psi : Buthe2016Psi.v1.strong_psi) : repaired := by
   intro T hT x hx hr
   rcases le_total x 3000 with hu | hu
   · exact interval x hx hu
-  exact weaken hu (challenge_improved h T hT x hu hr)
+  exact weaken hu (improved buthe2016psi_v1_strong_psi T hT x hu hr)
 
 end Buthe2016Repair.v1
