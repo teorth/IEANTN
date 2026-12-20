@@ -1,0 +1,14 @@
+name = "solution_ButheTheorem2Pi_v2"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Transfer"
+roots = ["Transfer", "Summation", "Anchor", "PsiBound", "Inverse"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

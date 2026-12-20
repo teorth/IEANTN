@@ -1,0 +1,79 @@
+version: "v0.4"
+
+node:
+  id: ButheTheorem2Pi.v2
+  family: ButheTheorem2Pi
+  version: v2
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Buthe (1.9) by inverse partial summation"
+  description: >-
+    Prove the same bound as ButheTheorem2Pi.v1 without importing the theta bound
+    Buthe.v4.theorem_2_theta or BKLNW.v2.corollary_5_1. Use the sieve estimate (6.2), Table 1 and
+    the small-range prime-counting estimate. The last already has a Comparator-verified
+    solution from (6.2) alone.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: theorem_2_li_minus_pi
+  declaration: ButheTheorem2Pi.v2.theorem_2_li_minus_pi
+  challenge: ButheTheorem2Pi.v2.challenge_theorem_2_li_minus_pi
+  imports:
+  - node: ButheNumerics.v1
+    conclusion: eq_6_2
+  - node: Buthe.v1
+    conclusion: table_1_interval_bounds
+  - node: ButheNumericsPi.v1
+    conclusion: li_minus_pi_below_1e7
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Solution in Solutions/ButheTheorem2Pi.v2, pending Comparator. In the expression
+      (li - pi) log x - (x - theta) the jumps cancel. Integrate (li - pi)/x up to 10^7,
+      then return to (6.17) and bound prime powers using (6.2). The leading coefficient
+      in the large range can be reduced to 1.942.
+  designated: unjustified
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: paper
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Math. Comp. 87 (2018), 1991-2009, Theorem 2 equation (1.9)"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Reuses Joshua Pinckard's ButheTheorem2Pi.v1 statement, primorial evaluator,
+    Stieltjes identity and antiderivative. Adapts the Table 1 argument of his
+    ButheTheorem2.v1 and the derivative argument of FKS2PiFloor.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Developed the inverse summation argument and explicit estimates, wrote the
+      Lean proofs and metadata, and tested locally.
+
+review:
+  status: self-assessed
+
+limitations:
+- "Conditional on the three listed conclusions. This does not prove (6.2) or Table 1."

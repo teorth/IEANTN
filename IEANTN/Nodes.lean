@@ -30,6 +30,7 @@ import IEANTN.Nodes.ButheNumericsRiemannPi.v1.Challenge
 import IEANTN.Nodes.ButheTable2.v1.Challenge
 import IEANTN.Nodes.ButheTheorem2.v1.Challenge
 import IEANTN.Nodes.ButheTheorem2Pi.v1.Challenge
+import IEANTN.Nodes.ButheTheorem2Pi.v2.Challenge
 import IEANTN.Nodes.ButheTheorem2RiemannPi.v1.Challenge
 import IEANTN.Nodes.CH2.v1.Challenge
 import IEANTN.Nodes.CH2.v2.Challenge
