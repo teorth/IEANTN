@@ -76,9 +76,9 @@ sources:
   type: paper
   id: "https://doi.org/10.1090/mcom/3264"
   location: "Lemma 3 and (6.17)"
-  relationship: background
+  relationship: adapts
   note: >-
-    The definition of A is Buthe's. These checks at the two cutoffs are new inputs to
+    We adapt (6.17) by bounding the initial integral via differences of A. These checks at the two cutoffs are new inputs to
     the argument, not numerical assertions attributed to the paper.
 
 automation:
