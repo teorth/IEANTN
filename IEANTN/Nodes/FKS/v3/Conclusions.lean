@@ -24,7 +24,8 @@ all-`x` bound from it. `Solutions/FKS.v3` is that assembly.
   `BKLNW.v1.table8_psi_bound_above`.
 * `log x ∈ [2100, 200000]`: the interpolation in the proof of Lemma 5.3. Import
   `FKSNumerics.v1.psi_classical_mid_range`.
-* `log x ≥ 200000`: Theorem 1.2, with `A(e²⁰⁰⁰⁰⁰) = 121.0360`. Import
+* `log x ≥ 200000`: Theorem 1.2, with upper bound `121.0360` (see the mesh correction in
+  `FKSAsymptotic.v1`). Import
   `FKSNumerics.v1.psi_classical_above_e200000`.
 
 The paper's proof covers `log x ≤ 2100` with its Lemma 5.2, which is false as printed for

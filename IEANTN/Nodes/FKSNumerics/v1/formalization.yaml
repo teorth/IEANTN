@@ -98,9 +98,10 @@ conclusions:
           formula under Cully-Hugill and Johnston's hypotheses, the N(T) bound of Lemma 2.1, and
           S0(T0) from Platt's zeros via LMFDB.
 
-          Provisional home, as proposed on issue #52. Theorem 1.2 is analysis; once a pipeline node
-          states it with A(x0) as a function, this conclusion should shrink to the evaluation
-          A(e^200000) <= 121.0360, which is what belongs on a computation node.
+          Provisional home, as proposed on issue #52. FKSAsymptotic.v1.coefficient_ray gives
+          the numerical bound A(e^200000) <= 121.0360 with K = 200000. At the printed
+          K = 100000 this numerical inequality fails; see Solutions/FKSAsymptotic.v1/audit.py.
+          The analytic passage from A to E_psi is still required.
     designated: fks-theorem-1-2-row
 
 sources:
@@ -150,16 +151,15 @@ review:
 
 limitations:
   - >-
-    Both claims are asserted on the paper's authority. Nothing here is proved in Lean, and the
-    computation has not been re-run: only the Lemma 5.3 table's printed summary was checked for
-    internal consistency.
+    Both claims are asserted on the paper's authority. Neither is proved here in Lean. The
+    Lemma 5.3 computation has not been re-run: only its printed summary was checked for internal
+    consistency. For the separate Table 6 computation see FKSAsymptotic.v1.
   - >-
     The middle range is stated folded with the largest per-range constant, 121.096. The per-range
     constants are not stated, because nothing in the network consumes them.
   - >-
-    psi_classical_above_e200000 is analysis, not computation, and is here provisionally: once a
-    pipeline node states Theorem 1.2 with A(x0) as a function, it should shrink to the evaluation
-    A(e^200000) <= 121.0360.
+    psi_classical_above_e200000 is analysis, not computation, and is here provisionally until a
+    pipeline node states Theorem 1.2 with A(x0) as a function.
   - >-
     The middle window is closed at e^2100 although the printed lemma opens there. The proof's grid
     starts at b = 2100, so the endpoint is checked.
