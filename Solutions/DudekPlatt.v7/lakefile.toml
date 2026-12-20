@@ -1,0 +1,38 @@
+name = "solution_DudekPlatt_v7"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "FksEnvelope"
+roots = ["FksEnvelope"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Remainder"
+roots = ["Remainder"]
+
+[[lean_lib]]
+name = "Gap"
+roots = ["Gap"]
+
+[[lean_lib]]
+name = "Theta"
+roots = ["Theta"]
+
+[[lean_lib]]
+name = "Primitive"
+roots = ["Primitive"]
+
+[[lean_lib]]
+name = "PartialSummation"
+roots = ["PartialSummation"]
+
+[[lean_lib]]
+name = "Sharpness"
+roots = ["Sharpness"]

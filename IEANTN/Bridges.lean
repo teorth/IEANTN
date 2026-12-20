@@ -16,6 +16,7 @@ import IEANTN.Bridges.DudekPlatt.V4ToV1
 import IEANTN.Bridges.DudekPlatt.V5ToV2
 import IEANTN.Bridges.DudekPlatt.V6RouteAToV1
 import IEANTN.Bridges.DudekPlatt.V6RouteBToV4
+import IEANTN.Bridges.DudekPlatt.V7ToV5
 import IEANTN.Bridges.DudekPlattNumerics.V4ToV3
 import IEANTN.Bridges.DudekPlattNumerics.V5ToV1
 import IEANTN.Bridges.Dusart2018.Prop54ToV1

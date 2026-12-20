@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.DudekPlatt.v7.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DudekPlatt.v7.challenge_ramanujan_gap",
+    "DudekPlatt.v7.challenge_ramanujan_inequality_3158_442"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
