@@ -1,0 +1,90 @@
+# Node metadata for `FKSAsymptotic.v1`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: FKSAsymptotic.v1
+  family: FKSAsymptotic
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Monotonicity and mesh refinement for the FKS asymptotic coefficient"
+  description: >-
+    The normalized finite sum in (5.2) for the parameters of Table 6, with variable K. These
+    are the comparisons needed to repair the numerical evaluation described by FKSNumerics.v1
+    without relaxing its 121.0360 bound or changing the analytic inputs.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+  - id: coefficient_antitone
+    declaration: FKSAsymptotic.v1.coefficient_antitone
+    challenge: FKSAsymptotic.v1.challenge_coefficient_antitone
+    imports: []
+    imports_status: none
+    justifications:
+      - id: unjustified
+        kind: none-yet
+        note: >-
+          Proof in Solutions/FKSAsymptotic.v1. The difference of the two normalized densities
+          at distinct L is itself increasing in w. This treats the dependence of the paper's
+          C_{1,k} on L in (3.33).
+    designated: unjustified
+  - id: coefficient_doubling
+    declaration: FKSAsymptotic.v1.coefficient_doubling
+    challenge: FKSAsymptotic.v1.challenge_coefficient_doubling
+    imports: []
+    imports_status: none
+    justifications:
+      - id: unjustified
+        kind: none-yet
+        note: >-
+          Proof in Solutions/FKSAsymptotic.v1. Bisect each summand of (3.27); only the second
+          half changes its weight, and its mass is nonnegative.
+    designated: unjustified
+
+sources:
+  - title: "Sharper bounds for the Chebyshev function psi(x)"
+    authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127426"
+    location: "arXiv:2204.02588v3, Proposition 3.14, (3.27), (5.1), (5.2), Table 6"
+    relationship: formalizes
+    note: >-
+      The normalized monotonicity statement is specialized to the Table 6 parameters.
+      The refinement comparison is a consequence of the sum, not a separate printed theorem.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "Wizard"
+      role: >-
+        Audited the numerical evaluation, proposed the refinement, and wrote the node and proof.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    Numerical audit of (5.2) with c1 = 17.4194, c2 = 2.9089 as in the proof of Theorem 1.2.
+    Run python Solutions/FKSAsymptotic.v1/audit.py with python-flint 0.9.0. It evaluates
+    (3.22) in log coordinates at 105 bits with Arb, without the rearrangement (3.27) used in
+    Lean. The first 19 Table 6 bounds hold at K = 100000. All 12 from log x0 = 200000 to 10^9
+    are too small at that K, but all 31 suffice at K = 200000. At log x0 = 200000 the results
+    are 121.03607051407083598 and 121.03265510755341173 respectively (within 1e-17). Even
+    dropping all three additive terms in (5.2) from the first result leaves it above 121.0360.
+    This checks the formula against the printed parameters, not the authors' original code.
+
+limitations:
+  - >-
+    No numerical evaluations or results on E_psi are proved here. In particular the comparison
+    with 121.0360 requires an independent evaluation of the refined sum.

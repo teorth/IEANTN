@@ -26,8 +26,8 @@ states the second and, provisionally, the third.
   same subdivisions.
 * `psi_classical_above_e200000`: the classical bound with `A = 121.0360` for `x ≥ e²⁰⁰⁰⁰⁰`. This is
   analysis plus one evaluation, not a finite check, and it is here only until a pipeline node states
-  Theorem 1.2 with `A(x₀)` as a function; then `A(e²⁰⁰⁰⁰⁰) ≤ 121.0360` is what stays here. That
-  placement is the one proposed on issue #52.
+  Theorem 1.2 with `A(x₀)` as a function; then the evaluation on the refined mesh below is what stays
+  here. That placement is the one proposed on issue #52.
 
 Not here: the data `A(x₀)` would read once it is a function (Table 1's `S₀(T₀)` and the
 zero-density table), which belongs with that pipeline.
@@ -108,9 +108,15 @@ Theorem 1.2 says that for `log x₀ > 1000`, and `R ≤ 5.573412` a zero-free-re
 `log x₀ = 200000`, where the table prints `121.0360` (arXiv v2 and v3 alike). The proof of
 Corollary 1.4 uses exactly this for `log x > 200000`.
 
+**Mesh correction.** With the constants of §5 and `K = 100000` as in Table 6, (5.2) gives
+`121.036070514…`, above the printed bound. Use `K = 200000` instead: (5.2) gives `121.032655107…`.
+See `FKSAsymptotic.v1` for the comparisons in `K` and `log t₀`, and its solution's `audit.py`
+for the interval calculation. This is a discrepancy in the numerical justification, not a
+counterexample to the bound on `Eψ`.
+
 **Provisional.** Theorem 1.2 is analysis, not a computation. This conclusion is here so that an
 assembled `FKS` has an edge to import while no node states Theorem 1.2; once one does, with `A(x₀)`
-as a function, this should shrink to the evaluation `A(e²⁰⁰⁰⁰⁰) ≤ 121.0360`. -/
+as a function, this should shrink to the evaluation `A(e²⁰⁰⁰⁰⁰) ≤ 121.0360` at `K = 200000`. -/
 def psi_classical_above_e200000 : Prop :=
   ∀ x ≥ Real.exp 200000, Eψ x ≤ margin 0 * admissibleBound 121.0360 (3 / 2) 2 5.5666305 x
 
