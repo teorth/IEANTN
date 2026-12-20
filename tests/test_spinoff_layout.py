@@ -7,8 +7,21 @@ import unittest.mock
 from test_ieantn import LITERATURE, FixtureRepo, bridged, ieantn, importing
 
 
+def add_sibling_library(solution):
+    (solution / "lakefile.toml").write_text(
+        '[[lean_lib]]\nname = "Tools"\nsrcDir = "../Tools.v1"\n'
+        'roots = ["Estimate", "Bounds.Log"]\n'
+        '[[lean_lib]]\nname = "Solution"\nroots = ["Solution"]\n')
+    sibling = solution.parent / "Tools.v1"
+    (sibling / "Bounds").mkdir(parents=True)
+    (sibling / "Estimate.lean").write_text("import Bounds.Log\n")
+    (sibling / "Bounds" / "Log.lean").write_text("import Mathlib\n")
+    (sibling / "Bounds" / "Unused.lean").write_text("import NeverCopy\n")
+    (sibling / "Solution.lean").write_text("import NeverCopy\n")
+
+
 class TestSpinoffLayout(FixtureRepo):
-    def emit(self, global_name=False, nested=False):
+    def emit(self, global_name=False, nested=False, sibling=False):
         self.write_node("A.v1", LITERATURE)
         nodes = ieantn.load_nodes()
         nodes["A.v1"]["conclusions"][0]["justifications"][0]["kind"] = "lean-comparator"
@@ -18,7 +31,11 @@ class TestSpinoffLayout(FixtureRepo):
         (solution / "Solution.lean").write_text(f"import {helper}\ntheorem A.v1.challenge_main : A.v1.main := trivial\n")
         helper_file = solution.joinpath(*helper.split(".")).with_suffix(".lean")
         helper_file.parent.mkdir(parents=True, exist_ok=True)
-        helper_file.write_text("import IEANTN.Nodes.A.v1.Conclusions\n")
+        if sibling:
+            add_sibling_library(solution)
+            helper_file.write_text("import Estimate\n")
+        else:
+            helper_file.write_text("import IEANTN.Nodes.A.v1.Conclusions\n")
         source = self.root / "IEANTN" / "Nodes" / "A" / "v1" / "Conclusions.lean"
         name = "A.v1.main" if global_name else "main"
         source.write_text(f"import Mathlib\ndef {name} : Prop := True\n")
@@ -40,6 +57,41 @@ class TestSpinoffLayout(FixtureRepo):
                          ["Helpers.Inner", "NodeSolution"])
         self.assertTrue((target / "Helpers" / "Inner.lean").is_file())
         self.assertEqual(ieantn.imports_of(target / "NodeSolution.lean"), ["Helpers.Inner"])
+
+    def test_one_level_export_includes_only_explicit_sibling_roots(self):
+        target = self.emit(sibling=True)
+        self.assertEqual(ieantn.imports_of(target / "Solution.lean"),
+                         ["Bounds.Log", "Estimate", "Helper", "NodeSolution"])
+        self.assertEqual(ieantn.imports_of(target / "NodeSolution.lean"), ["Helper"])
+        self.assertEqual(ieantn.imports_of(target / "Estimate.lean"), ["Bounds.Log"])
+        self.assertTrue((target / "Bounds" / "Log.lean").is_file())
+        self.assertFalse((target / "Bounds" / "Unused.lean").exists())
+
+    def test_invalid_sibling_roots_are_refused_before_copying(self):
+        directory = self.root / "Solutions" / "A.v1"
+        directory.mkdir(parents=True)
+        (directory / "Solution.lean").write_text("import Estimate\n")
+        add_sibling_library(directory)
+        (directory / "Estimate.lean").write_text("import Local\n")
+        sibling = directory.parent / "Tools.v1"
+        (sibling / "Link.lean").symlink_to(directory / "Estimate.lean")
+        target = self.root / "export"
+        for src, roots, error in [
+            ("../../Tools.v1", ["Estimate"], "immediate sibling"),
+            ("../Tools.v1", [], "explicit helper roots"),
+            ("../Tools.v1", ["../Escape"], "invalid sibling helper"),
+            ("../Tools.v1", ["Missing"], "missing or unsafe"),
+            ("../Tools.v1", ["Solution"], "invalid sibling helper"),
+            ("../Tools.v1", ["Estimate"], "conflicts"),
+            ("../Tools.v1", ["Bounds.Log", "Bounds.Log"], "conflicts"),
+            ("../Tools.v1", ["Link"], "missing or unsafe"),
+        ]:
+            with self.subTest(src=src, roots=roots):
+                (directory / "lakefile.toml").write_text(
+                    f'[[lean_lib]]\nname = "Tools"\nsrcDir = "{src}"\nroots = {json.dumps(roots)}\n')
+                with self.assertRaisesRegex(SystemExit, error):
+                    ieantn.vendor_solution("A.v1", target)
+                self.assertFalse(target.exists())
 
     def test_composed_vendor_preserves_nested_paths_and_rewrites_exact_modules(self):
         directory = self.root / "Solutions" / "A.v1"
@@ -202,6 +254,20 @@ class TestComposition(FixtureRepo):
                              f"def {node}.marker := True\n")
         self.assertIn("- Leaf.v1.main", text)
         self.assertFalse((self.root / "export" / "lakefile.toml").exists())
+
+    def test_composed_export_rewrites_imports_between_sibling_roots(self) -> None:
+        self.write_node("Leaf.v1", LITERATURE)
+        for node, dependency in [("B.v1", "Leaf.v1"), ("A.v1", "B.v1")]:
+            self.write_node(node, importing(dependency).replace("kind: none-yet", "kind: lean-comparator"))
+            self.put_solution(node, f"import Estimate\ntheorem {node}.challenge_main := True.intro\n")
+        add_sibling_library(self.root / "Solutions" / "A.v1")
+        (self.root / "Solutions" / "B.v1" / "Estimate.lean").write_text("import Mathlib\n")
+        ok, text = self.spin()
+        self.assertTrue(ok, text)
+        copied = self.root / "export" / "vendored" / "A" / "v1"
+        self.assertEqual(ieantn.imports_of(copied / "NodeSolution.lean"), ["vendored.A.v1.Estimate"])
+        self.assertEqual(ieantn.imports_of(copied / "Estimate.lean"), ["vendored.A.v1.Bounds.Log"])
+        self.assertEqual(ieantn.imports_of(copied / "Bounds" / "Log.lean"), ["Mathlib"])
 
     def test_a_citation_in_the_middle_is_refused(self) -> None:
         self.write_node("Other.v1", LITERATURE)

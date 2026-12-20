@@ -49,6 +49,8 @@ import tempfile
 import textwrap
 import time
 import sys
+import tomllib
+from collections.abc import Iterator
 
 try:
     import yaml
@@ -5923,6 +5925,40 @@ def vendored_module(node_id: str, stem: str) -> str:
     return f"vendored.{node_id}.{stem}"
 
 
+def sibling_solution_sources(solution_dir: pathlib.Path) -> Iterator[tuple[pathlib.Path, pathlib.Path]]:
+    """Yield (source, module path) for explicit helper roots, never a sibling's whole tree."""
+    lakefile = solution_dir / "lakefile.toml"
+    if not lakefile.is_file():
+        return
+    try:
+        libraries = tomllib.loads(lakefile.read_text(encoding="utf-8")).get("lean_lib", [])
+    except tomllib.TOMLDecodeError as exc:
+        sys.exit(f"error: {rel(lakefile)}: {exc}")
+    if not isinstance(libraries, list) or not all(isinstance(lib, dict) for lib in libraries):
+        sys.exit(f"error: {rel(lakefile)}: expected [[lean_lib]] entries")
+    for lib in libraries:
+        src = lib.get("srcDir", ".")
+        if src == ".":
+            continue
+        if not isinstance(src, str) or not re.fullmatch(r"\.\./[A-Za-z][A-Za-z0-9_]*\.v[0-9]+", src):
+            sys.exit(f"error: {rel(lakefile)}: expected an immediate sibling srcDir, got {src!r}")
+        sibling = SOLUTIONS / pathlib.Path(src).name
+        if sibling == solution_dir or sibling.is_symlink():
+            sys.exit(f"error: {rel(lakefile)}: invalid sibling srcDir {src!r}")
+        roots = lib.get("roots")
+        if not isinstance(roots, list) or not roots:
+            sys.exit(f"error: {rel(lakefile)}: {src} needs explicit helper roots")
+        for root in roots:
+            if (not isinstance(root, str) or not LEAN_PATH_RE.fullmatch(root)
+                    or root in {"Solution", "NodeSolution", "Challenge", "lakefile"}):
+                sys.exit(f"error: {rel(lakefile)}: invalid sibling helper root {root!r}")
+            relative = pathlib.Path(*root.split(".")).with_suffix(".lean")
+            path = sibling / relative
+            if not path.is_file() or path.resolve() != sibling.resolve() / relative:
+                sys.exit(f"error: {rel(lakefile)}: missing or unsafe sibling root {rel(path)}")
+            yield path, relative
+
+
 def copy_solution_sources(node_id: str, target: pathlib.Path, destination: pathlib.Path,
                           prefix: str = "") -> list[str]:
     """Copy project modules, preserving directories and excluding Lake's dependency/build tree.
@@ -5930,8 +5966,19 @@ def copy_solution_sources(node_id: str, target: pathlib.Path, destination: pathl
     Only the root `Solution.lean` is renamed. `Solution/Extra.lean` and
     `Helpers/Solution.lean` are different modules, so imports are mapped by their full names.
     """
+    def module(path: pathlib.Path) -> str:
+        return ".".join(path.with_suffix("").parts)
+
     solution_dir = SOLUTIONS / node_id
-    files: dict[pathlib.Path, pathlib.Path] = {}
+    files: dict[str, tuple[pathlib.Path, pathlib.Path]] = {}
+
+    def add_source(path: pathlib.Path, relative: pathlib.Path) -> None:
+        name = module(relative)
+        if name in files:
+            sys.exit(f"error: {rel(path)} conflicts with {rel(files[name][0])} for module {name}")
+        copied = pathlib.Path("NodeSolution.lean") if name == "Solution" else relative
+        files[name] = (path, copied)
+
     for directory, children, names in os.walk(solution_dir):
         parent = pathlib.Path(directory)
         # Prune dependency/build directories before descending: a warm solution
@@ -5944,18 +5991,15 @@ def copy_solution_sources(node_id: str, target: pathlib.Path, destination: pathl
             relative = (parent / name).relative_to(solution_dir)
             if relative == pathlib.Path("lakefile.lean"):
                 continue
-            files[relative] = (pathlib.Path("NodeSolution.lean")
-                               if relative == pathlib.Path("Solution.lean") else relative)
-    if len(set(files.values())) != len(files):
+            add_source(parent / name, relative)
+    for path, relative in sibling_solution_sources(solution_dir):
+        add_source(path, relative)
+    if "Solution" in files and "NodeSolution" in files:
         sys.exit(f"error: {rel(solution_dir)} contains NodeSolution.lean, which conflicts with "
                  "the exported name of Solution.lean; rename that helper before exporting.")
 
-    def module(path: pathlib.Path) -> str:
-        return ".".join(path.with_suffix("").parts)
-
-    modules = {module(source): prefix + module(copied) for source, copied in files.items()}
-    for source, copied in files.items():
-        path = solution_dir / source
+    modules = {name: prefix + module(copied) for name, (_, copied) in files.items()}
+    for path, copied in files.values():
         original = path.read_text(encoding="utf-8")
         local = [
             module for module in IMPORT_RE.findall(strip_lean_comments(original))

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "IEANTN.Nodes.Buthe2016Repair.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Buthe2016Repair.v1.challenge_exception",
+    "Buthe2016Repair.v1.challenge_multiplier",
+    "Buthe2016Repair.v1.challenge_optimal",
+    "Buthe2016Repair.v1.challenge_refutation",
+    "Buthe2016Repair.v1.challenge_improved",
+    "Buthe2016Repair.v1.challenge_repaired"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

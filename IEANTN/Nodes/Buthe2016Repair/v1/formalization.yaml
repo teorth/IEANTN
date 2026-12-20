@@ -1,0 +1,136 @@
+version: "v0.4"
+
+node:
+  id: Buthe2016Repair.v1
+  family: Buthe2016Repair
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "The exact exception to Buthe (7.1)"
+  description: >-
+    The failure interval below 97, the sharp multiplier through 5000, a refutation
+    of the v1 statement and a derivation of
+    the repaired bound from the intermediate psi estimate.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: exception
+  declaration: Buthe2016Repair.v1.exception
+  challenge: Buthe2016Repair.v1.challenge_exception
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Certified unit cells, a single crossing on [96, 97) and partial summation from 3000.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+- id: multiplier
+  declaration: Buthe2016Repair.v1.multiplier
+  challenge: Buthe2016Repair.v1.challenge_multiplier
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      The least multiplier on [59, 5000] is the error ratio just before 97.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+- id: optimal
+  declaration: Buthe2016Repair.v1.optimal
+  challenge: Buthe2016Repair.v1.challenge_optimal
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      The whole interval [96.9, 97) fails and is in range for T = 1000.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+- id: refutation
+  declaration: Buthe2016Repair.v1.refutation
+  challenge: Buthe2016Repair.v1.challenge_refutation
+  imports:
+  - node: ZetaZeroLocations.v1
+    conclusion: located_0_1000
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      At x = 96.9. The solution separately excludes real zeros in the open critical strip.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+- id: improved
+  declaration: Buthe2016Repair.v1.improved
+  challenge: Buthe2016Repair.v1.challenge_improved
+  imports:
+  - node: Buthe2016Psi.v1
+    conclusion: strong_psi
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Keep the saving in the psi estimate when integrating the error term.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+- id: repaired
+  declaration: Buthe2016Repair.v1.repaired
+  challenge: Buthe2016Repair.v1.challenge_repaired
+  imports:
+  - node: Buthe2016Psi.v1
+    conclusion: strong_psi
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Combine the finite interval and the stronger estimate from 3000 onwards.
+      Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
+  designated: unjustified
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: paper
+  id: "https://doi.org/10.1090/mcom/3060"
+  location: "Math. Comp. 85 (2016), no. 301, 2483-2498, section 7"
+  relationship: adapts
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Imports Joshua Pinckard's SmallRange and its dependencies in ButheNumericsRiemannPi.v1
+    for the quadrature, prime-power arithmetic, Stieltjes identity and boundary data.
+    The height extension follows the compactness argument from ZetaZeroes.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Developed the Lean proofs, statements and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- "Full weight at equality, not the half weight of sections 2 and 7 of arXiv:1410.7015v4."
+- "The two tail results use the intermediate psi estimate, not proved here."
