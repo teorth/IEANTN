@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Goldbach.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Goldbach.v2.challenge_odd_up_to_kadiri_lumley"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

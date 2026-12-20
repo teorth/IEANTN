@@ -1,0 +1,89 @@
+version: "v0.4"
+
+node:
+  id: Goldbach.v2
+  family: Goldbach
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "The full odd Goldbach range of Kadiri and Lumley"
+  description: >-
+    Every odd integer from 7 to 1966196911 times H, with H = 4 x 10^18, is a sum of three
+    primes, assuming even Goldbach to H and Kadiri and Lumley's Table 2. The opening row
+    reaches the threshold for the row at log x0 = 60 without Ramare and Saouter's theorem.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11N05"]
+
+conclusions:
+- id: odd_up_to_kadiri_lumley
+  declaration: Goldbach.v2.odd_up_to_kadiri_lumley
+  challenge: Goldbach.v2.challenge_odd_up_to_kadiri_lumley
+  imports:
+  - node: OliveiraESilva2014.v1
+    conclusion: even_up_to_4e18
+  - node: KadiriLumley.v1
+    conclusion: table_2
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      The proof in Solutions/Goldbach.v2 awaits Comparator verification. Subtract 3 up to H + 3.
+      Above that, take x = n - 2. The opening row gives an interval of length at most H up to
+      x = 36082898 H, which exceeds exp(60). The row at 60 then suffices. Both ends are open,
+      so the even remainder is in [4, H]. Only those two rows are used, but the hypothesis is
+      the entire table, a literature input, not a verification of either row.
+  designated: unjustified
+
+sources:
+- title: "Short effective intervals containing primes"
+  authors: ["Habiba Kadiri", "Allysa Lumley"]
+  type: "paper"
+  id: "https://arxiv.org/abs/1407.7902v1"
+  location: "Corollary 1.2, Table 2 and section 3.4"
+  relationship: formalizes
+  note: >-
+    Corollary 1.2 says at most three primes. Here there are exactly three. The multiplier
+    1966196911 agrees with the corollary and Table 2, not 1966090061 in the proof in section
+    3.4 of arXiv:1407.7902v1. The proof here does not use the extra partitions at H + 2 and H + 4.
+
+related_formalizations:
+- id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+  relationship: background
+  note: >-
+    PrimeNumberTheoremAnd/IEANTN/Goldbach.lean already proves this endpoint in
+    kadiri_lumley_odd_goldbach_finite. Here the open interval and parity avoid extra
+    primality certificates.
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Goldbach.v1.odd_up_to_kadiri_lumley reaches (H - 4) times 1966196911 plus 4. Its general
+    reduction allows a closed right endpoint. This proof uses the open endpoint in Table 2
+    and does not depend on the older reduction.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Found the parity argument and the overlap of the two rows, wrote the proof and metadata,
+      and checked the statement against the preprint.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    Both calls are strictly above the respective thresholds, as in Theorem 1.1, even though
+    the Table 2 hypothesis allows equality. The endpoint is even, and both strict interval
+    inequalities are used before rounding the even remainder.
