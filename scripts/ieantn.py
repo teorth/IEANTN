@@ -506,10 +506,8 @@ def designated_of(conclusion: dict) -> dict | None:
     spare when the designated one goes stale. But exactly one is *designated*, and only designated
     justifications carry trust.
 
-    That is what keeps the transport check simple and the dependency report meaningful. Designation
-    is a function, so the designated-transport graph has out-degree one and plain acyclicity is
-    exactly the right condition; and the report can answer "what does this rest on" with one chain
-    instead of a disjunction over every chain that happens to exist.
+    That fixes one set of requirements to check for cycles and report, rather than a
+    disjunction over every way to justify this conclusion.
     """
     wanted = conclusion.get("designated")
     for justification in justifications_of(conclusion):
@@ -1681,14 +1679,10 @@ def _check_acyclic(edges: dict[str, list[str]], problems: Problems, label: str) 
 
 
 def check_graph() -> bool:
-    """Metadata well-formedness, referential integrity, and the two acyclicity conditions.
+    """Metadata well-formedness, referential integrity and acyclicity of trust.
 
-    Three relations, three different rules:
-
-    * **imports** must be acyclic -- trust flows along them;
-    * **bridges** need not be, and are deliberately bidirectional;
-    * **justification transport** (`bridged`) must be acyclic, or two versions can each borrow
-      their justification from the other and neither is justified by anything.
+    Bridges can run both ways. Imports and *designated* bridges together must be acyclic:
+    a proof of A assuming B cannot in turn justify B by a bridge from A.
     """
     problems = Problems()
     nodes = load_nodes()
@@ -2137,16 +2131,22 @@ def check_graph() -> bool:
                 f"{d.get('node')}.{d.get('conclusion')}"
                 for d in (conclusion.get("imports") or [])
             ]
-            # Only the *designated* justification carries trust, so only it can create a
-            # transport edge. Designation is a function, so this graph has out-degree at most
-            # one and plain acyclicity is exactly the condition needed.
+            # Only the designated justification carries trust, through all its sources.
             justification = designated_of(conclusion) or {}
             transport_edges[key] = (
                 bridge_sources(justification) if justification.get("kind") == "bridged" else []
             )
 
+    # Keep the specific diagnostics for pure cycles without reporting them twice.
+    before = len(problems.errors)
     _check_acyclic(import_edges, problems, "import")
     _check_acyclic(transport_edges, problems, "justification-transport")
+    if len(problems.errors) == before:
+        combined = {
+            key: list(dict.fromkeys(imports + transport_edges[key]))
+            for key, imports in import_edges.items()
+        }
+        _check_acyclic(combined, problems, "combined import and designated-bridge")
 
     return problems.report("node graph")
 
@@ -5208,10 +5208,10 @@ def _bridged_cycle(stack: list[str], key: str, is_bridged) -> list[str]:
     A `bridged` conclusion is not recorded as a leaf; its sources are. When a source is the
     conclusion already being walked, that walk used to stop and return nothing, which is also
     what a real proof returns. The members of the loop are unproved until something outside
-    the loop grounds them. An import cycle is left alone: those conclusions are already
-    recorded as leaves on the way in.
+    the loop grounds them. The back edge can land on a conditional Comparator proof,
+    not just on a bridge. Inspect the whole cycle, excluding the path into it.
     """
-    if key not in stack or not is_bridged(key):
+    if key not in stack:
         return []
     start = stack.index(key)
     return [name for name in stack[start:] if is_bridged(name)]
