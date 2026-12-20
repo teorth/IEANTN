@@ -1,0 +1,97 @@
+version: "v0.4"
+
+node:
+  id: ButheMoments.v1
+  family: ButheMoments
+  version: v1
+  kind: computation
+  status: active
+
+project:
+  name: "Two initial integrals in Buthe's Lemma 3"
+  description: >-
+    Finite data for the proof in Buthe.v7. The script certificate.py in this directory uses
+    only the Python standard library (3.8+). It bounds the two integrals by evaluating differences
+    of A, avoiding numerical quadrature over a function with millions of discontinuities.
+    A single sieve to floor(exp(20)) = 485165195 suffices for all three conclusions.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: theta_le
+  declaration: ButheMoments.v1.theta_le
+  challenge: ButheMoments.v1.challenge_theta_le
+  imports: []
+  imports_status: none
+  justifications:
+  - id: sieve
+    kind: numerical
+    note: >-
+      Run python3 IEANTN/Nodes/ButheMoments/v1/certificate.py. Within each block of consecutive
+      primes the script checks an upper bound on theta at the last prime against the first prime,
+      subdividing when necessary. Between primes theta is constant. It starts with theta(10) =
+      log(210). All logarithms use the odd-power series for twice atanh, with a geometric tail.
+  designated: sieve
+- id: witnesses
+  declaration: ButheMoments.v1.witnesses
+  challenge: ButheMoments.v1.challenge_witnesses
+  imports: []
+  imports_status: none
+  justifications:
+  - id: sieve
+    kind: numerical
+    note: >-
+      The same certificate.py stops the sieve at 3593310 and 36917098. The gap to the upper
+      bound on theta is nonnegative and 100 times its square is at least 289 times the argument.
+  designated: sieve
+- id: moments
+  declaration: ButheMoments.v1.moments
+  challenge: ButheMoments.v1.challenge_moments
+  imports: []
+  imports_status: none
+  justifications:
+  - id: sieve
+    kind: numerical
+    note: >-
+      For n = 16, 20, certificate.py encloses exp(n) by its Taylor sum through degree 96
+      and a geometric tail, resolving its floor. The sieve counts primes exactly and bounds
+      theta from above there. For li(exp(n)) - li(10) substitute u = log t and integrate
+      the series of exp(u)/u from a lower bound on log(10) to n. The omitted integral is
+      at most the omitted exponential tail divided by 97. The check uses rational arithmetic.
+      The expected counts are 595341 and 25614562, and the resulting upper bounds rounded
+      up to three decimal places are 38.693 and 154.481, respectively.
+  designated: sieve
+
+sources:
+- title: "An analytic method for bounding psi(x)"
+  authors: ["Jan Buthe"]
+  type: paper
+  id: "https://doi.org/10.1090/mcom/3264"
+  location: "Lemma 3 and (6.17)"
+  relationship: background
+  note: >-
+    The definition of A is Buthe's. These checks at the two cutoffs are new inputs to
+    the argument, not numerical assertions attributed to the paper.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Selected the cutoffs and witnesses, wrote the Lean statements and metadata, and wrote
+      and ran the integer and rational checks.
+
+review:
+  status: self-assessed
+
+limitations:
+- "Numerical evidence only. Neither the sieve nor the rational bounds are verified in Lean."
