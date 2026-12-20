@@ -9,11 +9,11 @@ node:
   status: active
 
 project:
-  name: "Monotonicity and mesh refinement for the FKS asymptotic coefficient"
+  name: "The FKS asymptotic coefficient on the refined mesh"
   description: >-
-    The normalized finite sum in (5.2) for the parameters of Table 6, with variable K. These
-    are the comparisons needed to repair the numerical evaluation described by FKSNumerics.v1
-    without relaxing its 121.0360 bound or changing the analytic inputs.
+    The normalized finite sum in (5.2) for the parameters of Table 6, with variable K.
+    Doubling K repairs the numerical evaluation described by FKSNumerics.v1 without
+    relaxing its 121.0360 bound or changing the analytic inputs.
   authors: ["Teddy Tennant"]
   license: "Apache-2.0"
   responsible_maintainers: ["Teddy Tennant"]
@@ -52,6 +52,20 @@ conclusions:
           half changes its weight, and its mass is nonnegative.
     designated: unjustified
 
+  - id: coefficient_ray
+    declaration: FKSAsymptotic.v1.coefficient_ray
+    challenge: FKSAsymptotic.v1.challenge_coefficient_ray
+    imports: []
+    imports_status: none
+    justifications:
+      - id: unjustified
+        kind: none-yet
+        note: >-
+          Proof in Solutions/FKSAsymptotic.v1. At L = 189.5478 a rational function times an
+          exponential bounds the remaining sum by telescoping. Monotonicity gives the bound
+          on the whole ray, independently of audit.py.
+    designated: unjustified
+
 sources:
   - title: "Sharper bounds for the Chebyshev function psi(x)"
     authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
@@ -62,6 +76,7 @@ sources:
     note: >-
       The normalized monotonicity statement is specialized to the Table 6 parameters.
       The refinement comparison is a consequence of the sum, not a separate printed theorem.
+      The 121.0360 bound uses K = 200000 instead of the printed 100000.
 
 automation:
   methods:
@@ -86,5 +101,5 @@ review:
 
 limitations:
   - >-
-    No numerical evaluations or results on E_psi are proved here. In particular the comparison
-    with 121.0360 requires an independent evaluation of the refined sum.
+    The solution proves the 121.0360 upper bound at K = 200000, not the reported decimal
+    evaluations, the failure at K = 100000 or any result on E_psi.

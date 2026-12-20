@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Teddy Tennant
 -/
 import IEANTN.Nodes.FKSAsymptotic.v1.Conclusions
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Monotone
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Monotonicity and refinement of the FKS sum
+# Monotonicity, refinement and a uniform bound for the FKS sum
 
 In (3.33) the factor `C₁,ₖ` still depends on `L = log t₀`. To compare its values at `L ≤ M`,
 write the difference of two powers at a single `w` as a product of nonnegative increasing
@@ -178,5 +180,233 @@ theorem challenge_coefficient_doubling : coefficient_doubling := by
   unfold coefficient
   exact add_le_add_left (add_le_add_left (add_le_add_left
     (mul_le_mul_of_nonneg_left (split_sum K K hL) (by norm_num)) _) _) _
+
+/-!
+## Table 6 with doubled `K`
+
+We bound the sum at `L = 189.5478`, rounding down from `√(200000 / R)`. Write `t = w - 1`,
+`W(t) = weight L (1 + t)` and `h = 3 / K`. Replace the density by an upper bound `m` via
+summation by parts. To avoid evaluating 200000 summands, find a nonnegative `p` with
+
+`m(t + h) - m(t) + (W(t + h) / W(t)) * p(t + h) ≤ p(t)`.
+
+Multiplication by `W(t)` gives a telescoping bound with total `m(0) + p(0)`. Both `m` and
+`p` are chosen so the step inequality follows from a single polynomial with positive
+coefficients. This certificate uses no evaluations from `audit.py`.
+-/
+
+/-- Reserve at each grid point: `p` pays for future increments of the majorant `m`.
+The unused gap between `m` and the density can be carried forward because the weight
+is decreasing. At the first point the entire majorant is unused. -/
+private lemma mesh_bound (K : ℕ) (L d : ℝ) (hL : 0 < L) (hd : 3 / (K : ℝ) = d)
+    (m p : ℝ → ℝ) (hp : ∀ {t : ℝ}, 0 ≤ t → 0 ≤ p t)
+    (hs : ∀ {t : ℝ}, 0 ≤ t → m (t + d) - m t +
+      weight L (1 + (t + d)) / weight L (1 + t) * p (t + d) ≤ p t)
+    (hm : ∀ {t : ℝ}, 0 ≤ t → density L (1 + t) ≤ m t) :
+    ∑ i ∈ range K, term K L i ≤ p 0 + m 0 := by
+  let t (i : ℕ) : ℝ := 3 * i / (K : ℝ)
+  let w (i : ℕ) := weight L (grid K i)
+  let D (i : ℕ) := if i = 0 then 0 else density L (grid K i)
+  let R (i : ℕ) := w i * (p (t i) + (m (t i) - D i))
+  have ht (i : ℕ) : 0 ≤ t i := by unfold t; positivity
+  have hw (i : ℕ) : 0 < w i := exp_pos _
+  have hgap (i : ℕ) : 0 ≤ m (t i) - D i := by
+    apply sub_nonneg.mpr
+    refine le_trans ?_ (hm (ht i))
+    unfold D
+    split
+    · unfold density; have := ht i; positivity
+    · exact le_rfl
+  have step (i : ℕ) : term K L i ≤ R i - R (i + 1) := by
+    have hi : t (i + 1) = t i + d := by
+      unfold t
+      rw [Nat.cast_add, Nat.cast_one, mul_add, mul_one, add_div, hd]
+    have hs' := hs (ht i)
+    rw [← hi] at hs'
+    change m (t (i + 1)) - m (t i) + w (i + 1) / w i * p (t (i + 1)) ≤ p (t i) at hs'
+    have hpay := mul_le_mul_of_nonneg_left hs' (hw i).le
+    rw [mul_add, ← mul_assoc, mul_div_cancel₀ _ (hw i).ne'] at hpay
+    have hdec : w (i + 1) ≤ w i := weight_le (grid_one K i) (grid_mono K i) hL
+    have hcarry := mul_le_mul_of_nonneg_right hdec (hgap (i + 1))
+    have hnext : D (i + 1) = density L (grid K (i + 1)) :=
+      ite_eq_right (Nat.succ_ne_zero i)
+    change w i * (density L (grid K (i + 1)) - D i) ≤ _
+    rw [← hnext]
+    unfold R
+    linarith only [hpay, hcarry]
+  calc
+    _ ≤ ∑ i ∈ range K, (R i - R (i + 1)) := sum_le_sum fun i _ ↦ step i
+    _ = R 0 - R K := sum_range_sub' R K
+    _ ≤ R 0 := sub_le_self _ (mul_nonneg (hw K).le (add_nonneg (hp (ht K)) (hgap K)))
+    _ = _ := by simp [R, w, weight, grid, t, D]
+
+/-- Majorize the fractional power in the density by its tangent at 1. -/
+private def maj (t : ℝ) : ℝ :=
+  46.31922 * exp (0.958091 * t) * ((1 + t) ^ 3 * (1 + 0.0037911 * t)) +
+    0.015347 * (1 + t) ^ 2
+
+private lemma exp_step : exp (0.958091 * 0.000015) ≤ 1.0000143715 := by
+  refine (exp_bound' (by norm_num) (by norm_num) (n := 3) (by decide)).trans ?_
+  norm_num [sum_range_succ, Nat.factorial]
+
+private lemma log_base_bound : log 189.5478 ≤ 5.24467 := by
+  have h : 1.27719 ≤ exp 0.24467 := by
+    refine le_trans ?_ (sum_le_exp_of_nonneg (by norm_num) 5)
+    norm_num [sum_range_succ, Nat.factorial]
+  rw [log_le_iff_le_exp (by norm_num), show (5.24467 : ℝ) = (↑(5 : ℕ) : ℝ) + 0.24467 by norm_num,
+    exp_add, ← exp_one_pow]
+  calc
+    _ ≤ (2.7182818283 : ℝ) ^ 5 * 1.27719 := by norm_num
+    _ ≤ _ := by gcongr; exact exp_one_gt_d9.le
+
+-- Combine the two constant exponentials before rounding. A cubic lower bound
+-- at the small complementary argument suffices for the resulting upper bound.
+private lemma density_scale_bound :
+    17.4194 * (189.5478 : ℝ) ^ (4 / (5.5666305 * 189.5478) : ℝ) *
+      exp (16 / (3 * 5.5666305)) ≤ 46.31922 := by
+  have h : 1.02227198 ≤ exp 0.0220276 := by
+    refine le_trans ?_ (sum_le_exp_of_nonneg (by norm_num) 4)
+    norm_num [sum_range_succ, Nat.factorial]
+  rw [rpow_def_of_pos (by norm_num), mul_assoc, ← exp_add]
+  calc
+    _ ≤ 17.4194 * exp (1 - 0.0220276) := by
+      apply mul_le_mul_of_nonneg_left (exp_le_exp.mpr ?_) (by norm_num)
+      linarith only [log_base_bound]
+    _ ≤ 46.31922 := by
+      rw [exp_sub, ← mul_div_assoc, div_le_iff₀ (exp_pos _)]
+      linarith only [h, exp_one_lt_d9]
+
+private lemma density_bound {t : ℝ} (ht : 0 ≤ t) : density 189.5478 (1 + t) ≤ maj t := by
+  have hp : (1 + t) ^ (3 + 4 / (5.5666305 * 189.5478) : ℝ) ≤
+      (1 + t) ^ 3 * (1 + 0.0037911 * t) := by
+    rw [rpow_add (by positivity), rpow_ofNat]
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    refine (rpow_one_add_le_one_add_mul_self (by linarith) (by norm_num) (by norm_num)).trans ?_
+    gcongr
+    norm_num
+  have he : exp (16 / (3 * 5.5666305) * t) ≤ exp (0.958091 * t) := by
+    gcongr
+    norm_num
+  unfold density maj
+  rw [show 16 * (1 + t) / (3 * 5.5666305) =
+    16 / (3 * 5.5666305) + 16 / (3 * 5.5666305) * t by ring, exp_add,
+    ← mul_assoc, ← mul_assoc, ← div_mul_eq_mul_div]
+  exact add_le_add (mul_le_mul (mul_le_mul density_scale_bound he (exp_pos _).le (by norm_num))
+    hp (by positivity) (by positivity))
+    (mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _))
+
+private def h : ℝ := 0.000015
+private def E : ℝ := 1.0000143715
+private def F (t : ℝ) : ℝ := 46.31922 * ((1 + t) ^ 3 * (1 + 0.0037911 * t))
+private def G (t : ℝ) : ℝ := E * F (t + h) - F t + 0.015347 * h * (2 + 2 * t + h)
+private def U (t : ℝ) : ℝ := (1 + t) * (1 + (t + h))
+private def V (t : ℝ) : ℝ := 189.5478 * h * (U t - 1)
+private def M (t : ℝ) : ℝ := U t ^ 2 + U t * V t + V t ^ 2 / 2
+
+-- With `m = maj` and `a = 0.958091`, `G` bounds the majorant increment divided by
+-- `exp (a*t)`. Also `W(t + h)/W(t) = exp (-V/U) ≤ U²/M` by a quadratic Taylor bound.
+-- So for `p(t) = exp (a*t) * P(t)/Q(t)` we only need `rational` below. For fixed `Q`,
+-- requiring every coefficient after clearing denominators to be positive gives linear
+-- constraints on `P`. The following choice costs only `P(0)/Q(0) = 14.183`.
+private def P (t : ℝ) : ℝ := 14.183 + 171.62 * t + 1209.4 * t ^ 2 + 4102 * t ^ 3 +
+  8179 * t ^ 4 + 7257 * t ^ 5 + 4510 * t ^ 6 + t ^ 7 + 1304 * t ^ 8
+private def Q (t : ℝ) : ℝ := 1 + 26 * t + 265 * t ^ 2 + 1260 * t ^ 3 + 2360 * t ^ 4
+
+/-- All 17 coefficients are positive. -/
+private lemma residual {t : ℝ} (ht : 0 ≤ t) :
+    0 ≤ M t * (P t - G t * Q t) * Q (t + h) - E * U t ^ 2 * P (t + h) * Q t := by
+  unfold M G F V U P Q h E
+  ring_nf
+  positivity
+
+private lemma h_pos : 0 < h := by norm_num [h]
+
+private lemma U_pos {t : ℝ} (ht : 0 ≤ t) : 0 < U t := by
+  unfold U; have := h_pos; positivity
+
+private lemma V_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ V t := by
+  unfold V
+  refine mul_nonneg (mul_pos (by norm_num) h_pos).le (sub_nonneg.mpr ?_)
+  unfold U
+  exact one_le_mul_of_one_le_of_one_le (le_add_of_nonneg_right ht)
+    (le_add_of_nonneg_right (add_nonneg ht h_pos.le))
+
+private lemma M_pos {t : ℝ} (ht : 0 ≤ t) : 0 < M t := by
+  unfold M; have := U_pos ht; have := V_nonneg ht; positivity
+
+private lemma Q_pos {t : ℝ} (ht : 0 ≤ t) : 0 < Q t := by unfold Q; positivity
+
+private lemma rational {t : ℝ} (ht : 0 ≤ t) :
+    G t + U t ^ 2 / M t * (E * (P (t + h) / Q (t + h))) ≤ P t / Q t := by
+  have hM := M_pos ht
+  have hQ := Q_pos ht
+  have hQ' := Q_pos (add_nonneg ht h_pos.le)
+  field_simp
+  linarith only [residual ht]
+
+private lemma ratio {t : ℝ} (ht : 0 ≤ t) :
+    weight 189.5478 (1 + (t + h)) / weight 189.5478 (1 + t) ≤ U t ^ 2 / M t := by
+  have hu := U_pos ht
+  have he := quadratic_le_exp_of_nonneg (div_nonneg (V_nonneg ht) hu.le)
+  unfold weight
+  rw [← exp_sub, show -(1 + (t + h) - 1) ^ 2 / (1 + (t + h)) * 189.5478 -
+      -(1 + t - 1) ^ 2 / (1 + t) * 189.5478 = -(V t / U t) by
+        have := h_pos
+        unfold V U
+        field_simp
+        ring, exp_neg, inv_eq_one_div, div_le_div_iff₀ (exp_pos _) (M_pos ht)]
+  calc
+    _ = U t ^ 2 * (1 + V t / U t + (V t / U t) ^ 2 / 2) := by unfold M; field_simp
+    _ ≤ _ := mul_le_mul_of_nonneg_left he (sq_nonneg _)
+
+private def p (t : ℝ) : ℝ := exp (0.958091 * t) * (P t / Q t)
+
+private lemma p_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ p t := by unfold p P Q; positivity
+
+private lemma exp_succ (t : ℝ) :
+    exp (0.958091 * (t + h)) ≤ exp (0.958091 * t) * E := by
+  rw [mul_add, exp_add]
+  exact mul_le_mul_of_nonneg_left exp_step (exp_pos _).le
+
+private lemma maj_step {t : ℝ} (ht : 0 ≤ t) :
+    maj (t + h) - maj t ≤ exp (0.958091 * t) * G t := by
+  have := h_pos
+  have hf : 0 ≤ F (t + h) := by unfold F; positivity
+  have he : 1 ≤ exp (0.958091 * t) := one_le_exp (by positivity)
+  have hfm (x : ℝ) : maj x = exp (0.958091 * x) * F x + 0.015347 * (1 + x) ^ 2 := by
+    unfold maj F
+    ring
+  rw [hfm, hfm]
+  unfold G
+  linarith only [mul_le_mul_of_nonneg_right (exp_succ t) hf,
+    mul_le_mul_of_nonneg_right he (show 0 ≤ 0.015347 * h * (2 + 2 * t + h) by positivity)]
+
+private lemma reserve_step {t : ℝ} (ht : 0 ≤ t) :
+    maj (t + h) - maj t + weight 189.5478 (1 + (t + h)) / weight 189.5478 (1 + t) *
+      p (t + h) ≤ p t := by
+  have ht' := add_nonneg ht h_pos.le
+  have hm := M_pos ht
+  have hp : 0 ≤ P (t + h) / Q (t + h) := by unfold P Q; positivity
+  calc
+    _ ≤ exp (0.958091 * t) * G t + U t ^ 2 / M t *
+        (exp (0.958091 * t) * E * (P (t + h) / Q (t + h))) :=
+      add_le_add (maj_step ht) (mul_le_mul (ratio ht)
+        (mul_le_mul_of_nonneg_right (exp_succ t) hp) (p_nonneg ht') (by positivity))
+    _ = exp (0.958091 * t) * (G t + U t ^ 2 / M t * (E * (P (t + h) / Q (t + h)))) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left (rational ht) (exp_pos _).le
+
+private lemma endpoint : coefficient 200000 189.5478 ≤ 121.036 := by
+  have hb := mesh_bound 200000 189.5478 h (by norm_num) (by norm_num [h])
+    maj p p_nonneg reserve_step density_bound
+  unfold coefficient
+  refine le_trans (add_le_add_left (add_le_add_left (add_le_add_left
+    (mul_le_mul_of_nonneg_left hb (by norm_num)) _) _) _) ?_
+  norm_num [maj, p, P, Q]
+
+theorem challenge_coefficient_ray : coefficient_ray := by
+  intro L hL
+  have hlo : (189.5478 : ℝ) ≤ L := (le_sqrt_of_sq_le (by norm_num)).trans hL
+  have he : exp 1 ≤ 189.5478 := exp_one_lt_d9.le.trans (by norm_num)
+  exact (challenge_coefficient_antitone 200000 (by decide) he (he.trans hlo) hlo).trans endpoint
 
 end FKSAsymptotic.v1

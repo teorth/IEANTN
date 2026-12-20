@@ -14,9 +14,9 @@ parameters of §5 and Table 6 except for the mesh size `K`. The independent vari
 
 The distinction matters for `FKSNumerics.v1.psi_classical_above_e200000`. At that row the
 printed mesh gives `121.0360705…`, not an upper bound of `121.0360`. Doubling `K` gives
-`121.0326551…`. See the numerical audit in `formalization.yaml`. Here are two facts about
-that repair independent of any numerical evaluation: refining the mesh cannot increase `A`,
-and the repaired coefficient at one point bounds it on the whole ray from that point.
+`121.0326551…`. See the numerical audit in `formalization.yaml`. Independently of that audit,
+the solution proves that doubling the mesh size cannot increase `A`, that `A` decreases
+weakly with `L`, and that the refined sum is bounded by `121.0360` on the whole ray.
 -/
 
 noncomputable section
@@ -53,5 +53,10 @@ def coefficient_antitone : Prop :=
 (5.2). This holds also at the first interval, whose left endpoint has no mass subtracted. -/
 def coefficient_doubling : Prop :=
   ∀ K : ℕ, 2 ≤ K → ∀ L : ℝ, 0 < L → coefficient (2 * K) L ≤ coefficient K L
+
+/-- **Table 6, `log x₀ = 200000`, with doubled `K`.** The bound on (5.2) needed for the
+large-`x` range in Corollary 1.4, including the lower endpoint. -/
+def coefficient_ray : Prop :=
+  ∀ L : ℝ, √(200000 / 5.5666305) ≤ L → coefficient 200000 L ≤ 121.036
 
 end FKSAsymptotic.v1
