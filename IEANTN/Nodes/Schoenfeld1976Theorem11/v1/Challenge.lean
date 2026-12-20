@@ -3,10 +3,11 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Joshua Pinckard
 -/
-import IEANTN.Nodes.BKLNW.v2.Conclusions
 import IEANTN.Nodes.Buthe.v1.Conclusions
+import IEANTN.Nodes.ButheTheorem2.v1.Conclusions
 import IEANTN.Nodes.FKS.v3.Conclusions
 import IEANTN.Nodes.FKS2.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v4.Conclusions
 import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Conclusions
 import IEANTN.Nodes.Schoenfeld1976Theorem11.v1.Conclusions
 
@@ -29,10 +30,9 @@ theorem Schoenfeld1976Theorem11.v1.challenge_psi_theorem_11
   sorry
 
 theorem Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11
-    (buthe_v1_theorem_2_theta : Buthe.v1.theorem_2_theta)
-    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower)
+    (buthetheorem2_v1_theorem_2_psi : ButheTheorem2.v1.theorem_2_psi)
+    (rosserschoenfeld1962_v4_equation_3_36 : RosserSchoenfeld1962.v4.equation_3_36)
     (schoenfeld1976numerics_v1_psi_error_b23 : Schoenfeld1976Numerics.v1.psi_error_b23)
-    (bklnw_v2_corollary_5_1 : BKLNW.v2.corollary_5_1)
     (fks2_v1_corollary_14 : FKS2.v1.corollary_14) :
     Schoenfeld1976Theorem11.v1.theta_theorem_11 := by
   sorry
