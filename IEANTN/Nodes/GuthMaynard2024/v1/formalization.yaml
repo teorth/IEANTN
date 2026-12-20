@@ -1,0 +1,134 @@
+# Node metadata for `GuthMaynard2024.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: GuthMaynard2024.v1
+  family: GuthMaynard2024
+  version: v1
+  kind: paper
+  status: active
+
+project:
+  name: "Guth-Maynard (2024): zero-density estimates for the Riemann zeta function"
+  description: >-
+    Statements of the zero-density estimates of L. Guth and J. Maynard, New large value estimates
+    for Dirichlet polynomials (arXiv:2405.20552v2; v1 May 2024), expressed on IEANTN.zetaN':
+    Theorem 1.2 (exponent 15(1 - sigma)/(3 + 5 sigma)) and the uniform 30/13 zero-density display
+    directly following Theorem 1.2, with a core-compiled Lean bridge deducing the 30/13 bound from
+    Ingham1940.v1.zero_density and GuthMaynard2024.v1.zero_density.
+  authors: ["Dmitriy Shultsev"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Dmitriy Shultsev"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11M06", "11N05"]
+
+conclusions:
+- id: zero_density
+  declaration: GuthMaynard2024.v1.zero_density
+  challenge: GuthMaynard2024.v1.challenge_zero_density
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: guth-maynard-theorem-1-2
+    kind: literature
+    source: GuthMaynard2024
+    locator: "Theorem 1.2 (\\label{thrm:ZeroDensity}), Section 1, proved in Section 12.1 of arXiv:2405.20552v2 (identical in arXiv:2405.20552v1)"
+    note: >-
+      Asserted on the authority of Guth and Maynard (arXiv:2405.20552v2, Theorem 1.2). Two
+      transcription conventions are worth recording explicitly: (1) Guth and Maynard define
+      N(sigma, T) on Re(rho) >= sigma, |Im(rho)| <= T, whereas IEANTN.zetaN' sigma T counts zeros
+      in (sigma, 1) x (0, T) with multiplicity, so zetaN' sigma T <= N(sigma, T) and the bound on
+      zetaN' follows immediately; (2) the quantifier order "for all epsilon > 0, there exists C > 0,
+      for all sigma in [1/2, 1) and T >= 2" reads the paper's T^(15(1 - sigma)/(3 + 5 sigma) + o(1))
+      bound as uniform in sigma in [1/2, 1), which is the standard reading required by the paper's
+      short-interval prime corollaries (Corollaries 1.3-1.5) and Section 12.1, though Theorem 1.2
+      does not write out the sigma quantifier explicitly. Imports traced: Section 12.1 deduces
+      Theorem 1.2 from the main Dirichlet polynomial large-values bound (Theorem 1.1) together with
+      the classical zero-detection reduction into Class I / Class II zeros (citing Ivic, Chapter 11,
+      Montgomery's zero-detecting polynomials, the fourth moment of zeta on the critical line, and
+      the Heath-Brown/Bourgain large-values bound for sigma near 1); none of these inputs are
+      currently IEANTN nodes.
+  designated: guth-maynard-theorem-1-2
+
+- id: zero_density_30_13
+  declaration: GuthMaynard2024.v1.zero_density_30_13
+  challenge: GuthMaynard2024.v1.challenge_zero_density_30_13
+  imports: []
+  imports_status: none
+  justifications:
+  - id: from-ingham-and-zero-density
+    kind: bridged
+    from:
+    - Ingham1940.v1.zero_density
+    - GuthMaynard2024.v1.zero_density
+    bridge: IEANTN/Bridges/GuthMaynard2024/ZeroDensity3013.lean
+    note: >-
+      Designated core-compiled Lean bridge proving that Ingham1940.v1.zero_density and
+      GuthMaynard2024.v1.zero_density together imply GuthMaynard2024.v1.zero_density_30_13:
+      absorbs (log T)^5 <= (5 / epsilon)^5 T^epsilon for T >= 2 into Ingham's bound on
+      sigma in [1/2, 7/10], where 3(1 - sigma)/(2 - sigma) <= 30(1 - sigma)/13, and combines with
+      Guth-Maynard's 15(1 - sigma)/(3 + 5 sigma) <= 30(1 - sigma)/13 on sigma in (7/10, 1).
+      Designated so that the dependency report traces zero_density_30_13 directly to its two
+      distinct upstream literature claims (Ingham1940.v1.zero_density and
+      GuthMaynard2024.v1.zero_density), which may acquire independent verification evidence at
+      different times. Imports is [] (imports_status: none) because both premises are recorded on
+      this designated bridge rather than as unchecked challenge binders.
+  - id: guth-maynard-display
+    kind: literature
+    source: GuthMaynard2024
+    locator: "Displayed bound directly after Theorem 1.2 ('Combining this with Ingham's estimate when sigma <= 7/10, we obtain...', equation (1.4), \\label{eq:ZeroDensity}, not a numbered theorem) in arXiv:2405.20552v2 (and identically in arXiv:2405.20552v1)"
+    note: >-
+      Spare literature justification recording the displayed 30/13 bound in Guth and Maynard's
+      introduction (arXiv:2405.20552v1 and arXiv:2405.20552v2, display (1.4) immediately following
+      Theorem 1.2; in the TeX source it carries \label{eq:ZeroDensity} inside an equation
+      environment directly after \end{thrm}, rather than a theorem or corollary header). As with
+      zero_density, the quantifier order "for all epsilon > 0, there exists C > 0, for all sigma, T"
+      reads the paper's o(1) exponent error as uniform in sigma in [1/2, 1). Kept as a second
+      ground alongside the designated Lean bridge from Ingham1940.v1.zero_density and
+      GuthMaynard2024.v1.zero_density.
+  designated: from-ingham-and-zero-density
+
+sources:
+- title: "New large value estimates for Dirichlet polynomials"
+  authors: ["Larry Guth", "James Maynard"]
+  type: "paper"
+  id: "arXiv:2405.20552"
+  location: "arXiv:2405.20552v2 (April 2026; v1 May 2024), Section 1 (Theorem 1.2 and display (1.4)) and Section 12.1"
+  relationship: formalizes
+  note: >-
+    LaTeX source read for both arXiv:2405.20552v1 (LargevaluesDirichlet11.tex) and
+    arXiv:2405.20552v2 (LargevaluesDirichlet17.tex); Theorem 1.2 and the immediately following
+    30/13 display (\label{eq:ZeroDensity}) are identical across both versions.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Transcribed the Theorem 1.2 and 30/13 zero-density statements into IEANTN's Vocabulary
+      conventions, proved the core-compiled Lean bridge from Ingham1940.v1.zero_density and
+      GuthMaynard2024.v1.zero_density, and prepared the metadata under author direction.
+
+review:
+  status: self-assessed
+  reviewers: ["Dmitriy Shultsev"]
+  notes: >-
+    Checked statements against the LaTeX source of arXiv:2405.20552v1 and arXiv:2405.20552v2,
+    including the zetaN' sigma T <= N(sigma, T) domain comparison and the uniform-in-sigma reading
+    of o(1).
+
+limitations:
+- >-
+  GuthMaynard2024.v1.zero_density is a literature claim citing Theorem 1.2 of arXiv:2405.20552v2
+  and does not yet carry a Lean proof of the large-values estimate (Theorem 1.1) or zero-detection
+  reduction.
+- >-
+  Both zero_density and zero_density_30_13 formalize the paper's T^(... + o(1)) bounds uniformly in
+  sigma in [1/2, 1) ("for all epsilon > 0, there exists C > 0, for all sigma, T"), which is the
+  standard uniform reading used in applications though not written out explicitly in Theorem 1.2.

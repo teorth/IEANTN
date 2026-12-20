@@ -1,0 +1,87 @@
+# Node metadata for `Ingham1940.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Ingham1940.v1
+  family: Ingham1940
+  version: v1
+  kind: paper
+  status: active
+
+project:
+  name: "Ingham (1940): zero-density estimate for the Riemann zeta function"
+  description: >-
+    Statement of A. E. Ingham's 1940 zero-density bound N(sigma, T) << T^(3(1 - sigma)/(2 - sigma))
+    (log T)^5 for the Riemann zeta function, transcribed onto IEANTN.zetaN' across sigma in [1/2, 1)
+    and T >= 2. Serves as the low-sigma input to Guth and Maynard's 30/13 zero-density bound at the
+    crossover abscissa sigma = 7/10.
+  authors: ["Dmitriy Shultsev"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Dmitriy Shultsev"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26", "11M06"]
+
+conclusions:
+- id: zero_density
+  declaration: Ingham1940.v1.zero_density
+  challenge: Ingham1940.v1.challenge_zero_density
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: ingham-1940-paper
+    kind: literature
+    source: Ingham1940
+    locator: "Main theorem, Quart. J. Math. Oxford Ser. 11 (1940), pp. 201-202"
+    note: >-
+      Asserted on the authority of Ingham (1940), which establishes N(sigma, T) =
+      O(T^(3(1 - sigma)/(2 - sigma)) (log T)^5) uniformly for 1/2 <= sigma <= 1 as T -> infinity
+      (also recorded in Titchmarsh, The Theory of the Riemann Zeta-Function, 2nd ed., Section 9.19,
+      Theorem 9.19(B)). Because IEANTN.zetaN' sigma T counts zeros in the open rectangle
+      (sigma, 1) x (0, T) (and vanishes for T <= 14 since the first nontrivial ordinate exceeds
+      14.13), adjusting the implied constant C > 0 makes the bound valid for all T >= 2 and
+      1/2 <= sigma < 1, and zetaN' sigma T <= N(sigma, T) makes the bound on zetaN' an immediate
+      consequence of Ingham's bound on N(sigma, T). Imports traced: Ingham's argument combines a
+      zero-detecting mollifier with the fourth-power moment of zeta(1/2 + it), mean-value estimates
+      for Dirichlet polynomials, and Gabriel's two-variable convexity theorem; none of these inputs
+      currently exist as IEANTN nodes.
+  designated: ingham-1940-paper
+
+sources:
+- title: "On the estimation of N(sigma, T)"
+  authors: ["A. E. Ingham"]
+  type: "paper"
+  id: "https://doi.org/10.1093/qmath/os-11.1.201"
+  location: "Quart. J. Math. Oxford Ser. 11 (1940), no. 1, 201-202"
+  relationship: formalizes
+  note: >-
+    Source of record for Ingham's T^(3(1 - sigma)/(2 - sigma)) (log T)^5 zero-density bound. Note
+    that several later bibliographies misprint the pages as 291-292; Oxford University Press DOI
+    10.1093/qmath/os-11.1.201 records Volume os-11, Issue 1, pages 201-202.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Transcribed Ingham's 1940 zero-density statement into IEANTN's Vocabulary conventions and
+      prepared the node metadata under author review. No Lean proof of Ingham's theorem is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Dmitriy Shultsev"]
+  notes: >-
+    Checked exponent 3(1 - sigma)/(2 - sigma), logarithmic power (log T)^5, uniform range
+    sigma in [1/2, 1), T >= 2 (avoiding log T <= 0), and the comparison zetaN' sigma T <= N(sigma, T).
+
+limitations:
+- >-
+  Literature node only: Ingham's zero-density estimate is cited from Quart. J. Math. Oxford Ser. 11
+  (1940), 201-202, and is not yet proved in Lean in this repository.
+- >-
+  Stated with an existential implied constant C > 0 rather than explicit numerical constants.

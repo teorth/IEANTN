@@ -76,11 +76,13 @@ import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
+import IEANTN.Nodes.GuthMaynard2024.v1.Challenge
 import IEANTN.Nodes.HelfgottMajorArcs.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge
 import IEANTN.Nodes.HelfgottTernary.v1.Challenge
 import IEANTN.Nodes.Hiary2016.v1.Challenge
+import IEANTN.Nodes.Ingham1940.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v1.Challenge
