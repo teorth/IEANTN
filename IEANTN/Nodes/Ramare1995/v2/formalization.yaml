@@ -1,0 +1,127 @@
+# Node metadata for `Ramare1995.v2`.  See docs/NODES.md.
+#
+# Ramare1995.v1.theorem_1 and corollary on their own, so they can be proved and verified without
+# Ramare1995.v1.theorem_2, which stays a citation there. A variant of v1, not a replacement.
+version: "v0.4"
+
+node:
+  id: Ramare1995.v2
+  family: Ramare1995
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Six primes for even integers from Ramare's density estimate"
+  description: >-
+    Ramare1995.v1.theorem_1 and Ramare1995.v1.corollary, split out so that they can be proved on
+    their own: every even integer is a sum of at most 6 primes, given the paper's Theorem 2, the
+    even Goldbach verification to 4 x 10^18 and the short intervals containing primes of Ramare and
+    Saouter; and every integer larger than 1 is a sum of at most 7 primes, given the first. Theorem
+    2 stays a citation in Ramare1995.v1.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11B13"]
+
+conclusions:
+- id: theorem_1
+  declaration: Ramare1995.v2.theorem_1
+  challenge: Ramare1995.v2.challenge_theorem_1
+  imports:
+  - node: Ramare1995.v1
+    conclusion: theorem_2
+  - node: OliveiraESilva2014.v1
+    conclusion: even_up_to_4e18
+  - node: RamareSaouter2003.v1
+    conclusion: prime_in_short_interval
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Ramare1995.v2. Stays none-yet until the verification workflow writes a
+      receipt. The proof follows Section 9 with other parameters. The paper applies Theorem 2 as a
+      count of even N; the solution takes it as printed and removes the odd N, each 2 more than a
+      prime, by a bound for the primes between m and 2m from the central binomial coefficient. That
+      lowers the density 1/5 to 0.1793, and five dyadic blocks in place of three, with H = 3,
+      K = 48, sigma = 0.347 and n_0 = 2.004 x 10^30 in place of K = 39, sigma = 0.35 and
+      n_0 = 0.501 x 10^30, make up for it. Theorem 9.1 is proved, with the condition H at least 1
+      added, since the printed statement fails for H = 0. The direct computation of page 704 is
+      redone for these parameters as 49 pairs of primes with Lucas certificates. Even integers up to
+      4 x 10^32 are reached by the greedy argument, with at most three short interval steps.
+  designated: unjustified
+  progress:
+    solution: Solutions/Ramare1995.v2/
+    state: in-progress
+    remaining_holes: 0
+- id: corollary
+  declaration: Ramare1995.v2.corollary
+  challenge: Ramare1995.v2.challenge_corollary
+  imports:
+  - node: Ramare1995.v2
+    conclusion: theorem_1
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Ramare1995.v2 from Theorem 1, by subtracting 3 from an odd integer. Stays
+      none-yet until the verification workflow writes a receipt.
+  designated: unjustified
+
+  progress:
+    solution: Solutions/Ramare1995.v2/
+    state: in-progress
+    remaining_holes: 0
+
+sources:
+- title: "On Snirel'man's constant"
+  authors: ["Olivier Ramare"]
+  type: "paper"
+  id: "http://www.numdam.org/item/ASNSP_1995_4_22_4_645_0/"
+  location: >-
+    Annali della Scuola Normale Superiore di Pisa, Classe di Scienze, 4th series, 22 (1995), no. 4,
+    645-706; Theorem 1 and Corollary, page 645; Section 9, pages 700 to 704
+  relationship: formalizes
+  note: >-
+    The same statements and imports as Ramare1995.v1.theorem_1 and Ramare1995.v1.corollary, with
+    the corollary drawn from this node's own theorem_1.
+- title: "Additive number theory and the Dyson transform"
+  authors: ["Melvyn B. Nathanson"]
+  type: "paper"
+  id: "arXiv:2407.12253"
+  location: "arXiv:2407.12253v4, Sections 3 to 5"
+  relationship: background
+  note: >-
+    The proof of Dyson's theorem, which Section 9 invokes, follows this account.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Made with Claude Code
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    The statements are those of Ramare1995.v1 verbatim; the bridge back is the identity. It is
+    compiled and left undesignated on v1 until this node has a receipt.
+
+limitations:
+- >-
+  Conditional on three cited results. Theorem 2, which carries the analytic work of the paper, is
+  not proved here.
+- >-
+  Superseded constants, as recorded in Ramare1995.v1.
+- >-
+  No novelty is claimed. The argument is Ramare's, with Theorem 9.1 due to Deshouillers.

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.Ramare1995.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Ramare1995.v2.challenge_theorem_1",
+    "Ramare1995.v2.challenge_corollary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

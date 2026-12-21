@@ -1,0 +1,141 @@
+# Node metadata for `Ramare1995.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Ramare1995.v1
+  family: Ramare1995
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Ramare: On Snirel'man's constant"
+  description: >-
+    Every even integer is a sum of at most 6 primes, and every integer larger than 1 is a sum of at
+    most 7. The main input is the paper's Theorem 2: for X at least exp 67, at least X/5 integers
+    in the interval from X to 2X are sums of two primes. Later work of Tao and of Helfgott improves
+    on both constants.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11B13"]
+
+conclusions:
+  - id: theorem_2
+    declaration: Ramare1995.v1.theorem_2
+    challenge: Ramare1995.v1.challenge_theorem_2
+    imports: []
+    imports_status: traced
+    justifications:
+      - id: ramare-paper
+        kind: literature
+        source: ramare-1995
+        locator: "Theorem 2, page 646; proof in Sections 2 to 8"
+        note: >-
+          Recorded on the authority of the paper, whose Sections 2 to 8 prove it. The display is
+          transcribed as printed, over all integers N. The paper's discussion on pages 646 and 652,
+          and its use on page 704, concern even N, which is a stronger claim. The printed form is
+          enough for theorem_1. The inputs, none of them a node: the estimates for primes in
+          arithmetic progressions of Ramare and Rumely, the paper's reference [10], whose constants
+          are in Table 1 and which rest on Rumely's computations of zeros of Dirichlet L-functions
+          to small moduli, reference [15]; the large sieve; and the numerical work of the paper
+          itself, such as Section 4.5.
+    designated: ramare-paper
+
+  - id: theorem_1
+    declaration: Ramare1995.v1.theorem_1
+    challenge: Ramare1995.v1.challenge_theorem_1
+    imports:
+      - node: Ramare1995.v1
+        conclusion: theorem_2
+      - node: OliveiraESilva2014.v1
+        conclusion: even_up_to_4e18
+      - node: RamareSaouter2003.v1
+        conclusion: prime_in_short_interval
+    imports_status: traced
+    justifications:
+      - id: ramare-paper
+        kind: literature
+        source: ramare-1995
+        locator: "Theorem 1, page 645; proof in Section 9, pages 700 to 704"
+        note: >-
+          Section 9 deduces it from Theorem 2 by Theorem 9.1, an effective form of Ostmann's theorem
+          due to Deshouillers and proved there, and a greedy argument for smaller even integers. Two
+          edges stand in for the paper's references. Its even Goldbach input is the check to
+          2 x 10^10 of Granville, van de Lune and te Riele, reference [2], which
+          OliveiraESilva2014.v1.even_up_to_4e18 contains. Its short intervals are from a preprint,
+          reference [9]; the paper with the same title published by Ramare and Saouter in 2003 is
+          used here. One input is not an edge: a direct computation that 40 even numbers
+          near 10^30 are sums of two primes, page 704.
+      - id: proved-v2
+        kind: bridged
+        from: Ramare1995.v2.theorem_1
+        bridge: IEANTN/Bridges/Ramare1995/V2ToV1.lean
+        note: >-
+          The same statement and imports, proved in Solutions/Ramare1995.v2. Not designated: v2 has
+          no receipt yet.
+    designated: ramare-paper
+
+  - id: corollary
+    declaration: Ramare1995.v1.corollary
+    challenge: Ramare1995.v1.challenge_corollary
+    imports:
+      - node: Ramare1995.v1
+        conclusion: theorem_1
+    imports_status: identified
+    justifications:
+      - id: ramare-paper
+        kind: literature
+        source: ramare-1995
+        locator: "Corollary, page 645"
+        note: >-
+          The paper says that it follows immediately from Theorem 1. An odd integer larger than 1 is
+          3 plus an even one.
+      - id: proved-v2
+        kind: bridged
+        from: Ramare1995.v2.corollary
+        bridge: IEANTN/Bridges/Ramare1995/V2ToV1.lean
+        note: >-
+          The same statement, proved in Solutions/Ramare1995.v2 from Theorem 1. Not designated: v2
+          has no receipt yet.
+    designated: ramare-paper
+
+sources:
+  - title: "On Snirel'man's constant"
+    authors: ["Olivier Ramare"]
+    type: "paper"
+    id: "http://www.numdam.org/item/ASNSP_1995_4_22_4_645_0/"
+    location: >-
+      Annali della Scuola Normale Superiore di Pisa, Classe di Scienze, 4th series, 22 (1995),
+      no. 4, 645-706
+    relationship: formalizes
+    note: >-
+      Read from page images of the Numdam scan, since its text layer drops the displays: the
+      statements on pages 645 and 646, Section 2.3 on pages 652 and 653, and Section 9 on pages 700
+      to 704.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+      framework: "Claude Code"
+      role: >-
+        Made with Claude Code
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+
+limitations:
+  - >-
+    Theorem 2 is recorded on citation. Nothing of Sections 2 to 8 is checked here.
+  - >-
+    Superseded constants. Tao's 2012 theorem that every odd integer larger than 1 is a sum of at
+    most five primes gives Theorem 1, and Helfgott's work on the ternary Goldbach conjecture gives
+    four primes for even integers.

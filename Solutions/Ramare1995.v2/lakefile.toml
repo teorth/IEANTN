@@ -1,0 +1,17 @@
+name = "solution_Ramare1995_v2"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+# Section 9 of the paper, ported from the Lean Lab development.
+[[lean_lib]]
+name = "LeanLab"
+globs = ["LeanLab.+"]
