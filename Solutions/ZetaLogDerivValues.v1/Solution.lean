@@ -6,6 +6,8 @@ Authors: Bassem Abi-Farah
 import IEANTN.Nodes.ZetaLogDerivValues.v1.Conclusions
 import Two
 import ThreeHalves
+import NegOne
+import DerivNegOne
 
 /-!
 # Solution: `ZetaLogDerivValues.v1`
@@ -26,11 +28,12 @@ theorem ZetaLogDerivValues.v1.challenge_logDeriv_two : ZetaLogDerivValues.v1.log
 theorem ZetaLogDerivValues.v1.challenge_logDeriv_three_halves : ZetaLogDerivValues.v1.logDeriv_three_halves :=
   ZetaLogDerivValues.v1.ThreeHalves.logDeriv_three_halves
 
-theorem ZetaLogDerivValues.v1.challenge_logDeriv_neg_one : ZetaLogDerivValues.v1.logDeriv_neg_one := by
-  sorry
+theorem ZetaLogDerivValues.v1.challenge_logDeriv_neg_one : ZetaLogDerivValues.v1.logDeriv_neg_one :=
+  ZetaLogDerivValues.v1.NegOne.logDeriv_neg_one
 
-theorem ZetaLogDerivValues.v1.challenge_deriv_logDeriv_neg_one : ZetaLogDerivValues.v1.deriv_logDeriv_neg_one := by
-  sorry
+theorem ZetaLogDerivValues.v1.challenge_deriv_logDeriv_neg_one :
+    ZetaLogDerivValues.v1.deriv_logDeriv_neg_one :=
+  ZetaLogDerivValues.v1.DerivNegOne.deriv_logDeriv_neg_one
 
 theorem ZetaLogDerivValues.v1.challenge_logDeriv_laurent_alternating : ZetaLogDerivValues.v1.logDeriv_laurent_alternating := by
   sorry
