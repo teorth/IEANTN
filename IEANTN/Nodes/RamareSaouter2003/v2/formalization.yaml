@@ -1,0 +1,100 @@
+# Node metadata for `RamareSaouter2003.v2`.  See docs/NODES.md.
+#
+# RamareSaouter2003.v1.prime_in_short_interval, statement unchanged, with two published results as
+# imports. A variant of v1, not a replacement.
+version: "v0.4"
+
+node:
+  id: RamareSaouter2003.v2
+  family: RamareSaouter2003
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Ramare and Saouter's short intervals from a prime gap table and Kadiri and Lumley's Table 2"
+  description: >-
+    RamareSaouter2003.v1.prime_in_short_interval, with the statement unchanged and with imports a
+    proof can use: for every x above 10726905041 the interval (x(1 - 1/28314000), x] contains a
+    prime, given the first row of Table 2 of Kadiri and Lumley from 4 x 10^18 up and the maximal
+    prime gaps of Oliveira e Silva, Herzog and Pardi below it. The part just above the threshold,
+    which the table of maximal gaps does not decide, is computed in the solution.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: prime_in_short_interval
+  declaration: RamareSaouter2003.v2.prime_in_short_interval
+  challenge: RamareSaouter2003.v2.challenge_prime_in_short_interval
+  imports:
+  - node: KadiriLumley.v1
+    conclusion: table_2
+  - node: OliveiraESilva2014.v1
+    conclusion: maximal_prime_gaps
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/RamareSaouter2003.v2. Write D = 28314000. For x at least 4 x 10^18, the
+      first row of Kadiri and Lumley's Table 2 has Delta = 36082898, larger than D. For x from
+      382 D = 10815948000 to 4 x 10^18, the gap after the largest prime p at or below x is at most
+      that of some row (P, g) of the table of maximal gaps with P at most p, and every row has g at
+      most 382 or g D at most P. For x between 10726905041 and 10815948000 the table gives only
+      gaps of at most 382 and the claim needs 378, so the solution has a chain of primes with steps
+      of at most 378, found and checked by the Lean kernel through common factors with a product of
+      small numbers. No native_decide is used.
+      This is not circular. Kadiri and Lumley use the smoothing method of Ramare and Saouter,
+      their reference [16], with its Lemmas 4 and 6, an explicit formula and norms of the smooth
+      weight, and one inequality on its page 16. They quote its results on intervals for comparison
+      only. Their proof does not use the short intervals of Theorem 3. The gap table is a computation.
+  designated: unjustified
+
+  progress:
+    solution: Solutions/RamareSaouter2003.v2/
+    state: in-progress
+    remaining_holes: 0
+sources:
+- title: "Short effective intervals containing primes"
+  authors: ["Olivier Ramare", "Yannick Saouter"]
+  type: "paper"
+  id: "https://doi.org/10.1016/S0022-314X(02)00029-X"
+  location: "J. Number Theory 98 (2003), no. 1, 10-33; Theorem 3, page 13"
+  relationship: formalizes
+  note: >-
+    The same statement as RamareSaouter2003.v1.prime_in_short_interval. Nothing is weakened. The
+    paper's proof is different: its Theorem 2 from 10^20 up, the prime gaps of Nicely and of Young
+    and Potler below 10^15, and its own search over 10^10 to 10^20, page 12.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Made with Claude Code
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+  notes: >-
+    The statement is RamareSaouter2003.v1.prime_in_short_interval verbatim, and the bridge back is
+    the identity.
+
+limitations:
+- >-
+  Conditional on two results that are cited here and not proved. The first row of Kadiri and
+  Lumley's Table 2 rests on a zero-free region, a verification of the Riemann hypothesis and a
+  zero-density bound. The table of maximal gaps is a large computation.
+- >-
+  The route is not the paper's. The paper's own inputs are recorded on RamareSaouter2003.v1.
+- >-
+  No novelty is claimed.

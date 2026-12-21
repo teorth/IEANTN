@@ -1,0 +1,24 @@
+name = "solution_RamareSaouter2003_v2"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "Cert"
+roots = ["Cert"]
+
+[[lean_lib]]
+name = "Ladder"
+roots = ["Ladder"]
+
+[[lean_lib]]
+name = "Chain"
+roots = ["Chain"]

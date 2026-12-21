@@ -13,7 +13,8 @@ project:
   description: >-
     Every even integer between 4 and 4 x 10^18 is a sum of two primes, verified by computation and
     published in 2014. This is the current record for the even Goldbach conjecture and the base
-    case from which every finite odd-Goldbach range in this network is derived.
+    case from which every finite odd-Goldbach range in this network is derived. The same computation
+    gives the maximal prime gaps up to 4 x 10^18, the paper's Table 8.
   authors: ["Terence Tao"]
   license: "Apache-2.0"
   responsible_maintainers: ["Terence Tao"]
@@ -42,6 +43,30 @@ conclusions:
       with independent implementations. Nothing in this network checks it; it is recorded on the
       authority of the paper and of Mathematics of Computation.
   designated: eshp-computation
+- id: maximal_prime_gaps
+  declaration: OliveiraESilva2014.v1.maximal_prime_gaps
+  challenge: OliveiraESilva2014.v1.challenge_maximal_prime_gaps
+  imports: []
+  imports_status: none
+  justifications:
+  - id: eshp-table-8
+    kind: numerical
+    source: oliveira-e-silva-herzog-pardi
+    locator: "Table 8, page 2050, with its description in Section 2.2 on the same page"
+    note: >-
+      A computation, recorded on the authority of the paper. Read from the published article. The
+      caption is 'Record-breaking values of g_k for p_k <= 4 x 10^18', and Section 2.2 says that
+      these are the values of g_k = p_(k+1) - p_k larger than those for all smaller values of k,
+      found up to 4 x 10^18. The bound is stated on p_k, as in the caption. The authors counted gaps
+      with p_(k+1) at most the limit, and the two readings agree here, because the last gap
+      starting below 4 x 10^18 is 150. On checking, pages 2041 and 2042 say that the range up to
+      3 x 10^17 and about 4 percent of the other intervals were run twice, and that prime counts
+      were compared with independent ones over the whole range.
+      The 75 rows were extracted from the text of the PDF. Outside Lean, each row was checked to be
+      a prime followed by a gap of the printed length, the rows up to 42652618343 were found again
+      by a sieve, and all 75 agree with OEIS A002386 and A005250. That no row is missing above
+      that point rests on the paper.
+  designated: eshp-table-8
 
 sources:
 - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4 x 10^18"
@@ -55,7 +80,8 @@ sources:
     as Oliveira e Silva, Herzog and Pardi. This matters: PrimeNumberTheoremAnd's theorem name and
     blueprint text call the third author Piranian, which is wrong, though its own bibliography is
     correct. The paper is not held in this repository's library, so the statement is transcribed
-    from PNT+'s transcription rather than read from the source.
+    from PNT+'s transcription rather than read from the source. That applies to even_up_to_4e18.
+    Table 8 was read from the published article.
 
 related_formalizations:
 - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
@@ -76,6 +102,11 @@ automation:
       Transcribed the statement and wrote this metadata under the direction of the maintainer, and
       confirmed the bibliographic record against Crossref, which is how the third author's name was
       corrected. The computation is the authors'.
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Made with Claude Code
 
 review:
   status: self-assessed
@@ -90,8 +121,8 @@ limitations:
   A computation recorded on citation. It cannot be rerun here and is checked by nothing in this
   network; a consumer trusts the authors and the referees of Math. Comp.
 - >-
-  The Goldbach half only. The paper's prime-gap computation below 4 x 10^18 is not stated, though
-  it is the other half of its title and would be a natural second conclusion.
+  Of the paper's prime-gap data, only the maximal gaps of Table 8 are stated. The first occurrences
+  of Table 9 and the gap counts are not.
 - >-
-  The source is not in the library. docs/SOURCES.md records it as wanted; until then the statement
-  rests on PNT+'s transcription.
+  even_up_to_4e18 was transcribed from PNT+ rather than from the paper. maximal_prime_gaps was read
+  from the published article.
