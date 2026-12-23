@@ -121,6 +121,7 @@ import IEANTN.Nodes.RosserSchoenfeld1962.v1.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v2.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v3.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v4.Challenge
+import IEANTN.Nodes.RosserSchoenfeld1962.v4.Examples
 import IEANTN.Nodes.RosserSchoenfeld1962.v5.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v6.Challenge
 import IEANTN.Nodes.RosserSchoenfeld1962.v7.Challenge
