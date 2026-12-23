@@ -28,6 +28,7 @@ import IEANTN.Bridges.FKS2Numerics.ThetaFloor
 import IEANTN.Bridges.Goldbach.OliveiraESilvaToRichstein
 import IEANTN.Bridges.HelfgottPlatt2013.V2ToV1
 import IEANTN.Bridges.KLN.FromHiary2016
+import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
 import IEANTN.Bridges.LowZeroes.ToPlattZeroSum
