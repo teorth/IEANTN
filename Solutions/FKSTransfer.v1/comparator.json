@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.FKSTransfer.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FKSTransfer.v1.challenge_psi_classical_above_e200000"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

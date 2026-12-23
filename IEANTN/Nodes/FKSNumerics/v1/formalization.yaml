@@ -102,6 +102,19 @@ conclusions:
           the numerical bound A(e^200000) <= 121.0360 with K = 200000. At the printed
           K = 100000 this numerical inequality fails; see Solutions/FKSAsymptotic.v1/audit.py.
           The analytic passage from A to E_psi is still required.
+      - id: bridge-from-transfer
+        kind: bridged
+        from: FKSTransfer.v1.psi_classical_above_e200000
+        bridge: IEANTN/Bridges/FKSNumerics/FromTransfer.lean
+        note: >-
+          FKSTransfer.v1.psi_classical_above_e200000 is this statement verbatim (identical
+          fingerprint), so the bridge is the identity. Its solution proves A = 80 on the whole ray
+          from FKSInputs.v1, MT.v1, ZetaZeroes.v1, LowZeroes.v1 and ZeroCountOpen.v1 without
+          evaluating (5.2), then weakens to 121.0360. NOT designated: FKSInputs.v1.density_bound
+          is none-yet (the Table 8 row falls outside the delta >= 1 hypothesis of FKS Theorem 2.7),
+          and FKSTransfer.v1 has no receipt, so designating this would put an unjustified leaf
+          under the row. The citation stays in force. Re-designating is a one-line change once
+          density_bound is justified and the receipt exists.
     designated: fks-theorem-1-2-row
 
 sources:
@@ -128,6 +141,10 @@ automation:
         5.3, Theorem 1.2 and its table in the LaTeX source of both arXiv versions, stated the two
         claims, and checked the Lemma 5.3 table's internal consistency in 50-digit arithmetic (see
         the review notes). No proof in Lean is claimed, and the paper's computation was not re-run.
+    - method: agent
+      framework: "Claude Code"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      role: "Added the non-designated identity bridge from FKSTransfer.v1 for the upper tail."
 
 review:
   status: self-assessed
