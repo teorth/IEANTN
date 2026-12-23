@@ -162,6 +162,7 @@ import IEANTN.Nodes.ZetaZeroLocations.v1.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v10.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v10.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v11.Challenge
+import IEANTN.Nodes.ZetaZeroLocations.v11.Examples
 import IEANTN.Nodes.ZetaZeroLocations.v2.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v2.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v3.Tables
