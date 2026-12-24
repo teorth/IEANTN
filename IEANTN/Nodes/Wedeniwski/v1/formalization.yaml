@@ -52,6 +52,8 @@ conclusions:
       The useful next step is to make this node unnecessary rather than to shore it up: Platt2017.v1 verifies
       to 3.0610046e10, which exceeds this height, so a bridge would discharge this conclusion from a refereed
       computation without changing any statement.
+      Imports are left `undetermined` because they cannot be traced: ZetaGrid has no paper, so there
+      is no proof to read for what the computation rests on.
   - id: bridge-from-platt2017
     kind: bridged
     from: Platt2017.v1.rh_up_to

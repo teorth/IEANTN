@@ -6,7 +6,9 @@ Authors: Terence Tao
 import IEANTN.Nodes.BKLNW.v1.Conclusions
 import IEANTN.Nodes.Buthe.v1.Conclusions
 import IEANTN.Nodes.Buthe2016.v1.Conclusions
+import IEANTN.Nodes.MT.v1.Conclusions
 import IEANTN.Nodes.PlattTrudgian2021.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v1.Conclusions
 
 /-!
 # Challenge: `BKLNW.v1`
@@ -46,5 +48,10 @@ theorem BKLNW.v1.challenge_theta_error_le_one
     BKLNW.v1.theta_error_le_one := by
   sorry
 
-theorem BKLNW.v1.challenge_thm_1b_table : BKLNW.v1.thm_1b_table := by
+theorem BKLNW.v1.challenge_thm_1b_table
+    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower)
+    (buthe_v1_theorem_2_psi : Buthe.v1.theorem_2_psi)
+    (rosserschoenfeld1962_v1_equation_3_35 : RosserSchoenfeld1962.v1.equation_3_35)
+    (mt_v1_zero_free_region : MT.v1.zero_free_region) :
+    BKLNW.v1.thm_1b_table := by
   sorry

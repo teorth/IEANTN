@@ -37,8 +37,16 @@ conclusions:
 - id: thm_1b_table
   declaration: BKLNW.v4.thm_1b_table
   challenge: BKLNW.v4.challenge_thm_1b_table
-  imports: []
-  imports_status: undetermined
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_theta_lower
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  - node: RosserSchoenfeld1962.v1
+    conclusion: equation_3_35
+  - node: MT.v1
+    conclusion: zero_free_region
+  imports_status: traced
   justifications:
   - id: rounding-asserted
     kind: asserted
@@ -56,9 +64,8 @@ conclusions:
       (10^10, 1.6e11] with about 1.0e-8 to spare, the supremum still at the left limit at
       11467849447. Above 1.6e11 it rests on the paper: the later intervals of Table 13 that feed
       this row all print D_1 below 2.5e-4, and the analytic range is untouched by the refutation.
-      Imports `undetermined`, inherited from BKLNW.v1.thm_1b_table: the route to Table 15 runs
-      through the paper's Theorem 1b, Theorem 2 and their zero-density and zero-free-region inputs,
-      and nobody has traced which of those the tabulated values depend on.
+      Imports: the same as BKLNW.v1.thm_1b_table, since the table is the paper's except for one
+      value. The note there says where the paper uses each and which inputs are not edges.
   designated: rounding-asserted
 
 sources:
@@ -88,6 +95,11 @@ automation:
     role: >-
       Wrote this node from the counterexample in #369 and the paper's Tables 13 and 15, read from
       the arXiv v1 and v2 LaTeX, and ran the core build and network checks. No proof is claimed.
+  - method: agent
+    models: ["Claude Sonnet 5.6 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Copied the imports traced for BKLNW.v1.thm_1b_table. No statement changes.
 
 review:
   status: self-assessed

@@ -30,15 +30,23 @@ conclusions:
     declaration: Platt2016.v1.theorem_10_1
     challenge: Platt2016.v1.challenge_theorem_10_1
     imports: []
-    imports_status: undetermined
+    imports_status: traced
     justifications:
       - id: platt-computation
         kind: numerical
         source: platt2016
         locator: "Theorem 10.1, page 3026"
         note: >-
-          A large rigorous computation, so `numerical` and not `literature`. The analytic inputs of
-          the paper have not been traced here.
+          A large rigorous computation, so `numerical` and not `literature`. Imports, traced from
+          the arXiv:1305.3087 LaTeX source (the published version was not reread for this). None is
+          an edge. Section 3 (Turing's method) takes Booker's formula for N(t) (Artin's conjecture,
+          Turing's method, and the Riemann hypothesis, Section 4) and a bound on the integral of
+          S(t, chi): Rumely's Theorem 2, with Trudgian's revised constants 2.17618 and 0.0679955
+          given as a personal communication. Trudgian2011.v1 states only the bound for the Riemann
+          zeta function, with other constants, so it is not imported. Section 5 (small q) takes
+          Lemmas 5.4, 5.6 and 5.7 of Booker and Rademacher's convexity bound for L(s, chi). Section
+          6 (up-sampling) takes the Whittaker-Shannon sampling theorem and Weiss's aliasing bound.
+          The rest is the paper's own algorithms run in interval arithmetic.
     designated: platt-computation
 
 sources:
@@ -59,6 +67,11 @@ automation:
       role: >-
         Transcribed the statements from the sources and wrote this metadata under the direction of
         the maintainer.
+    - method: agent
+      models: ["Claude Sonnet 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Traced the paper's inputs from the arXiv source. No statement changes.
 
 review:
   status: self-assessed

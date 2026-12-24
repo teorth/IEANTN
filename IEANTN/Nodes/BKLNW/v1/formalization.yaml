@@ -259,8 +259,16 @@ conclusions:
 - id: thm_1b_table
   declaration: BKLNW.v1.thm_1b_table
   challenge: BKLNW.v1.challenge_thm_1b_table
-  imports: []
-  imports_status: undetermined
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_theta_lower
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  - node: RosserSchoenfeld1962.v1
+    conclusion: equation_3_35
+  - node: MT.v1
+    conclusion: zero_free_region
+  imports_status: traced
   justifications:
   - id: bklnw-paper-table-15
     kind: literature
@@ -281,10 +289,23 @@ conclusions:
       required, which excludes the table's first row: the paper's claim at `b = 0` is for `x > 1` and is
       harmless, but `log 1 = 0` makes the bound junk at `x = 1` in Lean and the statement false rather
       than vacuous. PNT+ guards it the same way.
-      `undetermined` imports: the paper's route to Table 15 runs through its Theorem 1b, Theorem 2 and
-      the zero-density and zero-free-region inputs behind them, and nobody has traced which of those the
-      tabulated values depend on. Several are already nodes, so this is worth doing, but saying the inputs
-      are known would overstate it.
+      Imports, traced from arXiv:2002.11068v2, Section 3 (the proof of Theorem 1b) and Table 15's
+      construction. Buthe.v1.theorem_2_theta_lower is Buthe's (1.7), theta(x) < x to 10^19: it gives
+      M_k = 0 in the small range, x_1 = 10^19 in Proposition 4 (the bound on theta(sqrt x)), and the
+      constant 1 + 1.93378e-8 of Corollary 2.1 inside a_2. Buthe.v1.theorem_2_psi is Buthe's (1.5),
+      the row c = C = 0.94, v = 10^19, used by Corollary 9.1 (C_{b,k}) for the lower bound on [7 *
+      10^11, 10^19). RosserSchoenfeld1962.v1.equation_3_35 is c_0 = 1.03883, psi(x) < c_0 x, in the
+      same corollary. MT.v1.zero_free_region is R = 5.573412 in Corollary 7.1's large range A_k(b).
+      Inputs that are not edges. The middle range B_k(b, b') reads eps(b) from Table 8, which is
+      this node's own table8_psi_bound and table8_psi_bound_above and so is not an import; their
+      inputs are drawn and described there. Costa Pereira's Theorem 1, psi - theta <= psi(x^{1/2}) +
+      psi(x^{1/3}) + psi(x^{1/5}), has no node. The lower bounds below 7 * 10^11 are BKLNW's own
+      computation (Lemma 10, Table 13). The large range is quoted from Platt-Trudgian, Theorem 1,
+      with details in Appendix A (Corollary thetaxlargeABC), which uses the constants c_1, c_2 of
+      the Kadiri-Lumley-Ng zero-density estimate; KLN.v1.zero_density only asserts that such
+      constants exist. No edge to PlattTrudgian2021.v1.theorem_1_classical is drawn: its table stops
+      at X = 10000, and that row gives about 1.6e-44 at x = e^25000 for k = 1, weaker than the
+      7.5635e-45 that Table 15 prints there.
   designated: bklnw-paper-table-15
   refuted:
     corrected: BKLNW.v4.thm_1b_table
@@ -328,6 +349,12 @@ automation:
     role: >-
       Traced the b >= 2500 rows of Table 8 to Theorem 13, compared them with Platt-Trudgian's
       Table 1 and FKS's classical bound in Arb, and wrote the note on table8_psi_bound_above. No
+      statement changes.
+  - method: agent
+    models: ["Claude Sonnet 5.6 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Traced the imports of thm_1b_table through the proof of Theorem 1b in arXiv:2002.11068v2. No
       statement changes.
 
 review:
