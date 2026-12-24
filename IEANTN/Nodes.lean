@@ -35,6 +35,7 @@ import IEANTN.Nodes.CH2.v1.Challenge
 import IEANTN.Nodes.CH2.v2.Challenge
 import IEANTN.Nodes.CH2.v3.Challenge
 import IEANTN.Nodes.Chebyshev.v1.Challenge
+import IEANTN.Nodes.Chebyshev.v1.Examples
 import IEANTN.Nodes.ChebyshevNumerics.v1.Challenge
 import IEANTN.Nodes.ChebyshevNumerics.v1.Examples
 import IEANTN.Nodes.ChebyshevNumerics.v2.Challenge
