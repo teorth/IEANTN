@@ -10,7 +10,7 @@ node:
   family: Buthe
   version: v3
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe's Lemma 3 with the sign of A corrected"
@@ -75,7 +75,10 @@ conclusions:
       Deliberately not `literature`. The paper does not print this statement, and a citation may only
       claim what its source claims.
       The solution awaits verification.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
@@ -112,7 +115,8 @@ automation:
     models: ["Claude Opus 5.5 (Anthropic)"]
     framework: "Claude Code"
     role: >-
-      Found that the paper's integral bound (6.14) is false as printed, located the slip in its proof, and
+      Found that the paper's integral bound (6.14) is false as printed, located the slip in its proof,
+      and
       computed the figures recorded about it here. No change to the statement.
   - method: agent
     models: ["OpenAI ChatGPT"]
