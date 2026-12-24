@@ -6,7 +6,7 @@ node:
   family: HelfgottMajorArcs
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Helfgott: Major arcs for Goldbach's problem, Theorem 1.1"
@@ -53,12 +53,10 @@ conclusions:
 
       The paper counts zeros by its displays 4.25 and 4.26; the proof uses display 3.95 of the
       author's later book in their place. Every input is an edge, hence identified.
-  designated: unjustified
-  progress:
-    solution: Solutions/HelfgottMajorArcs.v2/
-    state: in-progress
-    remaining_holes: 0
-
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 sources:
 - title: "Major arcs for Goldbach's problem"
   authors: ["H. A. Helfgott"]

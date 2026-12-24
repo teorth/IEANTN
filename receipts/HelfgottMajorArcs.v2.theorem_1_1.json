@@ -1,0 +1,31 @@
+{
+  "challenge": "HelfgottMajorArcs.v2.challenge_theorem_1_1",
+  "conclusion": "HelfgottMajorArcs.v2.theorem_1_1",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "1ccb8c7f4bedbfb815d3aefa4a09886ced79d1b8"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:27:13Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/HelfgottMajorArcs.v2"
+  },
+  "statement": {
+    "HelfgottMajorArcs.v2.theorem_1_1": "9059a2d16f2942e38ad1a11f082b234082b96bd036f1623c9173638ec135c3f6",
+    "HelfgottTernary.v1.zero_count_3_95": "add137b61f0a7b865fd20fd6b270fdabc54a1c1325f8554fe2b5fd3facf3190d",
+    "Platt2016.v1.theorem_10_1": "e6c29c1ba05d439e34dc5b90a6ac170c44873cf3694bf8139e8586f16b64ebf4"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
