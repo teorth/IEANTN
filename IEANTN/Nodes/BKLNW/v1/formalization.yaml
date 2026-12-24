@@ -173,6 +173,21 @@ conclusions:
       table. Reclassified from `identified` to `traced`: two of the three inputs are edges and the third,
       the algorithm of Buthe 2018's Theorem 1, can never be one. `traced` is the value for that, and it
       lets `identified` mean simply that the arrows tell the whole story.
+      The b >= 2500 rows do not come from Platt-Trudgian's Theorem 1 itself, though Theorem 2's text
+      cites [37, Theorem 1] as quoted above. Appendix B.1 of
+      arXiv:2002.11068v2 says they 'are computed as in Theorem 13 using the method of Platt-Trudgian
+      [37]', and Table 8 heads those columns 'Computed as in Theorem 13'. Theorem 13 (Appendix A.2.1)
+      is BKLNW's own version of the argument: it bounds psi on each [e^b1, e^b2] separately, splits
+      the zeros at 1 - delta and the heights into [T/lambda^(k+1), T/lambda^k], and takes c1, c2 from
+      its Table 7, which is KLN's Table 1, computed with a1 = 0.63 rather than the corrected 0.77
+      (see KLN.v1). Platt-Trudgian's printed Theorem 1 is 1.4 to 9.8 times weaker at the eight b the
+      two tables share, 3000 to 10000 (at 3000, 4.51e-13 against 4.59972e-14; BKLNW's own prose gives
+      4.60e-14 there for 'the method from [37]'), so it cannot produce these rows. An edge to a
+      statement of Theorem 13 would record this; none is drawn. No conclusion changes: FKS's classical
+      bound 121.096 (b/R)^(3/2) exp(-2 sqrt(b/R)), R = 5.5666305, is at most 0.498 times eps(b) on
+      every row from 2500 to 25000 (0.498 at 2500, under 0.031 from 23000 on), and it decreases in
+      x, so FKSNumerics.v1.psi_classical_mid_range covers each of those intervals with room.
+      BKLNWTable8LastRow.v1 already takes that route for the last row. Checked in Arb.
   - id: from-v2
     kind: bridged
     from: BKLNW.v2.table8_psi_bound_above
@@ -302,6 +317,13 @@ automation:
       definition of f at its equation (2.4), read off the rendered page because the
       plain-text extraction was unusable -- and recorded what each rests on, under the
       direction of the maintainer. No proof is claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Traced the b >= 2500 rows of Table 8 to Theorem 13, compared them with Platt-Trudgian's
+      Table 1 and FKS's classical bound in Arb, and wrote the note on table8_psi_bound_above. No
+      statement changes.
 
 review:
   status: self-assessed
@@ -322,6 +344,9 @@ limitations:
   The Table 8 conclusions import Buthe2016.v1 and PlattTrudgian2021.v1, but the third input -- the algorithm
   of Buthe 2018's Theorem 1 -- is not a proposition and can never be an edge. The tabulated values are
   what those algorithms output, so the edges understate the dependency.
+- >-
+  The b >= 2500 rows of Table 8 come from BKLNW's own Theorem 13, not from Platt-Trudgian's Theorem 1,
+  which is weaker at every b the two share. See the note on table8_psi_bound_above.
 - >-
   theta_error_le_one is transcribed from FKS2's use of Tables 13 and 14, not read off those tables directly.
 - >-
