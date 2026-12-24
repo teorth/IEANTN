@@ -86,6 +86,7 @@ import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v2.Challenge
+import IEANTN.Nodes.KadiriLumley.v2.Examples
 import IEANTN.Nodes.KadiriLumley60.v1.Challenge
 import IEANTN.Nodes.Lcm.v1.Challenge
 import IEANTN.Nodes.Lcm.v1.Examples
