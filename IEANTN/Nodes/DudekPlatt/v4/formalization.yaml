@@ -66,8 +66,8 @@ conclusions:
       Both edges are now `identified`. DudekPlatt.v3.criterion is itself Lean-comparator verified
       already (imports none). DudekPlattNumerics.v3.pi_two_sided_footnote supplies M_a = 3250.488,
       m_a = -3010.333 at x_a = exp(9400); the threshold condition the criterion assumes was checked
-      in Lean at those constants before this node was written, clearing by approximately 21.06 at
-      log x = 9401 -- a large margin compared to DudekPlatt.v2's 0.4989 at its own threshold, and in
+      in Lean at those constants before this node was written, clearing by approximately 21.10 at
+      log x = 9401 (21.06 with the 364/log x term dropped, as the Lean proof does) -- a large margin compared to DudekPlatt.v2's 0.4989 at its own threshold, and in
       sharp contrast to the SAME condition FAILING by about 0.89 at DudekPlattNumerics.v1's parameters
       at DudekPlatt.v1's printed threshold.
   - id: comparator
@@ -127,7 +127,7 @@ review:
     implied by omitting a `reviewers` field -- that review is pending ordinary pull-request review.
     exp(9401) was checked against the issue's own target exp(9658) (257 log-units of margin) and
     against DudekPlatt.v1's printed exp(9658) (implied by monotonicity, exp(9401) < exp(9658)). The
-    threshold condition's slack (~21.06) was independently recomputed, not merely taken from the
+    threshold condition's slack (~21.10) was independently recomputed, not merely taken from the
     numerics node's own note, before writing the solution's Lean proof.
 
 limitations:
