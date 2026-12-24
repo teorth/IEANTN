@@ -71,7 +71,16 @@ conclusions:
       into the other because it is a different claim, not a special case: on 0 < t <= 280 the general
       bound (1/5) log t + 2 exceeds 2 and is far weaker than the truth, and CH2 use the strict bound
       exactly where the general one would be too lossy. The strictness is the source's.
-  designated: ch2-b1
+  - id: from-v2
+    kind: bridged
+    from: ZeroCount.v2.rvm_error_small
+    bridge: IEANTN/Bridges/ZeroCount/V2ToV1.lean
+    note: >-
+      Designated. ZeroCount.v2.rvm_error_small is this statement over the same zetaNClosed and
+      rvmMain, and it carries a receipt (run 50516293746). It imports only
+      ZetaZeroLocations.v1.located_0_1000 and unique_0_1000, both verified, so the bridge leaves
+      this conclusion with no unverified leaf. The Lemma B.1 citation stays as a spare.
+  designated: from-v2
 
 sources:
 - title: "Optimal bounds for sums of non-negative arithmetic functions"
@@ -94,6 +103,12 @@ automation:
       Read Appendix B, transcribed Lemma B.1, and established that the network's existing
       HasRvMBound could not be used for it, under the direction of the maintainer. No proof is
       claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found that ZeroCount.v2 had a receipt but no bridge back, wrote the identity bridge
+      from it and designated it.
 
 review:
   status: self-assessed
