@@ -34,7 +34,6 @@ classification:
 
 conclusions:
 - id: theorem_1
-  issue: 56
   declaration: Buthe2016.v3.theorem_1
   challenge: Buthe2016.v3.challenge_theorem_1
   imports: []
