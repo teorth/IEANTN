@@ -1,0 +1,377 @@
+# Node metadata for `Johnston.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Johnston.v1
+  family: Johnston
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Johnston: improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+  description: >-
+    Schoenfeld's bounds for psi, theta, pi* and pi under (9.06 / log log x) sqrt(x / log x) <= T, where
+    the Riemann hypothesis is verified to height T, hence up to x = 1.101e26; weaker bounds
+    a sqrt(x) (log x)^2 and a sqrt(x) log x for a = 1 to 1e7; and Ramanujan's inequality on
+    [38358837683, e^103]. The pi* bound as printed, from x = 59, is false just below 97.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26", "11Y35"]
+
+conclusions:
+  - id: theorem_3_2_psi
+    declaration: Johnston.v1.theorem_3_2_psi
+    challenge: Johnston.v1.challenge_theorem_3_2_psi
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+      - node: Buthe2016.v1
+        conclusion: theorem_2_psi
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 3.2, the psi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Proposition 3.1 is
+          Buthe's Theorem 2 at T = 3e12, which gives every x <= 2.169e25 whatever T the reader has, so
+          PlattTrudgian.v1 is an input of this conditional statement. Above that, the proof reruns Buthe's
+          method iteratively: Buthe 2018 Proposition 2 (the explicit formula), Buthe 2016 Propositions 3, 4
+          and 5 and Lemma 3. None of these five is stated by a node, so none is an edge. Buthe's theorem
+          starts strictly above 59; x = 59 is direct.
+    designated: johnston-paper
+
+  - id: theorem_3_2_theta
+    declaration: Johnston.v1.theorem_3_2_theta
+    challenge: Johnston.v1.challenge_theorem_3_2_theta
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: BKLNW.v1
+        conclusion: corollary_5_1
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 3.2, the theta line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Buthe's theta line
+          up to 2.169e25, and above it the sharper psi estimate sqrt(x) log x (log x - C) / (8 pi) from the
+          proof, minus psi - theta by BKLNW Corollary 5.1. That sharper estimate is internal to the proof;
+          theorem_3_2_psi stands for it as an edge.
+    designated: johnston-paper
+
+  - id: theorem_3_2_li_minus_riemann_pi
+    declaration: Johnston.v1.theorem_3_2_li_minus_riemann_pi
+    challenge: Johnston.v1.challenge_theorem_3_2_li_minus_riemann_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 3.2, the Pi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. The proof takes x <= 2.169e25 from Proposition 3.1,
+          which is Buthe's equation (7.1), and above that uses partial summation on the psi estimate.
+          Buthe2016.v1.theorem_2_li_minus_riemann_pi is refuted and is what carries the failure here; it is
+          left out as an edge so that no reroute is queued for a conclusion that is itself refuted.
+    designated: johnston-paper
+    refuted:
+      issue: 284
+      counterexample: >-
+        x = 96.9 satisfies x >= 59, and (9.06 / log log x) sqrt(x / log x) = 27.4298, so the statement
+        applies given the Riemann hypothesis up to height 30. The prime powers up to 96.9 give pi*(96.9) =
+        24 + 4/2 + 2/3 + 2/4 + 1/5 + 1/6 = 413/15 = 27.5333333, and li(96.9) = 29.4506852, so |pi*(x) -
+        li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802.
+      note: >-
+        Faithful to the paper and false in the paper, for non-integer x only. It is the defect of Buthe's
+        (7.1), restated with x >= 59. On a direct check at both one-sided limits of every prime power up to
+        1e8 the only failure from 59 on is just below 97, on (96.2870, 97). At x = 96.9 the normalised and
+        standard functions agree, so the convention does not matter.
+
+  - id: theorem_3_2_li_minus_pi
+    declaration: Johnston.v1.theorem_3_2_li_minus_pi
+    challenge: Johnston.v1.challenge_theorem_3_2_li_minus_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_theta
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+      - node: Buthe2016.v1
+        conclusion: theorem_2_li_minus_pi
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 3.2, the pi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Buthe's (7.2) up
+          to 2.169e25, and above it partial summation from 5000 on the estimate sqrt(x) log x (log x - 2) / (8
+          pi) for theta, internal to the proof, for which theorem_3_2_theta stands as an edge. Buthe's theorem
+          starts strictly above 2657; x = 2657 is direct. The threshold is sharp: the bound fails on (2653.55,
+          2657).
+    designated: johnston-paper
+
+  - id: corollary_3_3_psi
+    declaration: Johnston.v1.corollary_3_3_psi
+    challenge: Johnston.v1.challenge_corollary_3_3_psi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Corollary 3.3, the psi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
+          3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
+    designated: johnston-paper
+
+  - id: corollary_3_3_theta
+    declaration: Johnston.v1.corollary_3_3_theta
+    challenge: Johnston.v1.challenge_corollary_3_3_theta
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_theta
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Corollary 3.3, the theta line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
+          3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
+    designated: johnston-paper
+
+  - id: corollary_3_3_li_minus_riemann_pi
+    declaration: Johnston.v1.corollary_3_3_li_minus_riemann_pi
+    challenge: Johnston.v1.challenge_corollary_3_3_li_minus_riemann_pi
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Corollary 3.3, the Pi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Theorem 3.2 at T = 3e12.
+          theorem_3_2_li_minus_riemann_pi is refuted, so it is not drawn as an edge.
+    designated: johnston-paper
+    refuted:
+      issue: 284
+      counterexample: >-
+        x = 96.9 lies in [59, 1.101e26]. pi*(96.9) = 413/15 = 27.5333333 and li(96.9) = 29.4506852, so
+        |pi*(x) - li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802.
+      note: >-
+        The same failure as theorem_3_2_li_minus_riemann_pi, on (96.2870, 97), with no hypothesis left to
+        supply.
+
+  - id: corollary_3_3_li_minus_pi
+    declaration: Johnston.v1.corollary_3_3_li_minus_pi
+    challenge: Johnston.v1.challenge_corollary_3_3_li_minus_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_li_minus_pi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Corollary 3.3, the pi line"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
+          3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
+    designated: johnston-paper
+
+  - id: theorem_4_1_psi
+    declaration: Johnston.v1.theorem_4_1_psi
+    challenge: Johnston.v1.challenge_theorem_4_1_psi
+    imports:
+      - node: Johnston.v1
+        conclusion: corollary_3_3_psi
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 4.1, the psi line, with Table 2"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks
+          the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above
+          1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
+          2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
+          writes out a = 1 only and calls the other rows essentially identical.
+    designated: johnston-paper
+
+  - id: theorem_4_1_theta
+    declaration: Johnston.v1.theorem_4_1_theta
+    challenge: Johnston.v1.challenge_theorem_4_1_theta
+    imports:
+      - node: Johnston.v1
+        conclusion: corollary_3_3_theta
+      - node: Johnston.v1
+        conclusion: theorem_4_1_psi
+      - node: BKLNW.v1
+        conclusion: corollary_5_1
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 4.1, the theta line, with Table 2"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks
+          the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above
+          1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
+          2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
+          writes out a = 1 only and calls the other rows essentially identical. theta is obtained from psi as
+          in Theorem 3.2.
+    designated: johnston-paper
+
+  - id: theorem_4_1_li_minus_riemann_pi
+    declaration: Johnston.v1.theorem_4_1_li_minus_riemann_pi
+    challenge: Johnston.v1.challenge_theorem_4_1_li_minus_riemann_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_4_1_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+      - node: Buthe2016.v2
+        conclusion: theorem_2_li_minus_riemann_pi
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 4.1, the Pi line, with Table 2"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks
+          the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above
+          1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
+          2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
+          writes out a = 1 only and calls the other rows essentially identical. The paper's route below
+          1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times
+          larger and is not affected. Buthe2016.v2's form of (7.1), from 97 on, is drawn in place of the
+          refuted one; below 97 it is a direct check.
+    designated: johnston-paper
+
+  - id: theorem_4_1_li_minus_pi
+    declaration: Johnston.v1.theorem_4_1_li_minus_pi
+    challenge: Johnston.v1.challenge_theorem_4_1_li_minus_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: corollary_3_3_li_minus_pi
+      - node: Johnston.v1
+        conclusion: theorem_4_1_theta
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 4.1, the pi line, with Table 2"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks
+          the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above
+          1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
+          2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
+          writes out a = 1 only and calls the other rows essentially identical.
+    designated: johnston-paper
+
+  - id: theorem_5_1
+    declaration: Johnston.v1.theorem_5_1
+    challenge: Johnston.v1.challenge_theorem_5_1
+    imports:
+      - node: Johnston.v1
+        conclusion: corollary_3_3_li_minus_pi
+      - node: Johnston.v1
+        conclusion: theorem_4_1_li_minus_pi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: johnston-paper
+        kind: literature
+        source: Johnston
+        locator: "Theorem 5.1"
+        note: >-
+          Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Up to e^43 it is
+          Theorem 3 of Axler, Estimates for pi(x) for large values of x and Ramanujan's prime counting
+          inequality, which has no node. From e^43 to e^103 the paper compares li-based bounds on a grid in
+          log x, using Theorem 3.2 up to e^59 and then Theorem 4.1 with each a of Table 2. The grid
+          computation is not an edge.
+    designated: johnston-paper
+
+sources:
+  - title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+    authors: ["Daniel R. Johnston"]
+    type: "paper"
+    id: "arXiv:2109.02249v2; Ramanujan J. 59 (2022)"
+    location: "Ramanujan J. 59 (2022); preprint arXiv:2109.02249"
+    relationship: formalizes
+    note: >-
+      Every statement was read from the arXiv v2 LaTeX source. The published version was not consulted,
+      so its numbering, constants or thresholds may differ; docs/SOURCES.md lists the library copy
+      Johnston2022-partial-verification.pdf.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Sonnet 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Transcribed the statements from the arXiv source, traced what their proofs rest on, and ran the
+        direct checks behind the refuted blocks and the thresholds. No proof of any conclusion is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    The statements are for the standard prime counting functions, which Section 2 of the paper says
+    Theorems 3.2 and 4.1 also hold for. Theorem 5.1 is stated with the same functions; its proof goes
+    through li bounds that hold for either convention.
+
+limitations:
+  - >-
+    Every conclusion rests on the paper; none is proved in Lean here, including the negations behind
+    the two refuted blocks, which are numerical.
+  - >-
+    The arXiv v2 text was read, not the journal version.
+  - >-
+    Proposition 3.1's two sharper internal estimates and the table of constants for larger T in
+    Section 4.1 are not stated.
+  - >-
+    No corrected version of the refuted pi* line is stated. It passes the direct check from 97 up to
+    1e8, but the paper does not state that threshold.
+  - >-
+    No novelty is claimed. The results are Johnston's.
