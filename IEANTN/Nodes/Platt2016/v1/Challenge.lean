@@ -3,6 +3,7 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Steve Hubbard
 -/
+import IEANTN.Nodes.Brown1967.v1.Conclusions
 import IEANTN.Nodes.Platt2016.v1.Conclusions
 
 /-!
@@ -16,5 +17,7 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem Platt2016.v1.challenge_theorem_10_1 : Platt2016.v1.theorem_10_1 := by
+theorem Platt2016.v1.challenge_theorem_10_1
+    (brown1967_v1_theorem_1 : Brown1967.v1.theorem_1) :
+    Platt2016.v1.theorem_10_1 := by
   sorry

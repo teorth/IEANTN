@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Teddy Tennant
 -/
 import IEANTN.Nodes.BKLNW.v4.Conclusions
+import IEANTN.Nodes.Buthe.v1.Conclusions
+import IEANTN.Nodes.MT.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v1.Conclusions
 
 /-!
 # Challenge: `BKLNW.v4`
@@ -16,5 +19,10 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem BKLNW.v4.challenge_thm_1b_table : BKLNW.v4.thm_1b_table := by
+theorem BKLNW.v4.challenge_thm_1b_table
+    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower)
+    (buthe_v1_theorem_2_psi : Buthe.v1.theorem_2_psi)
+    (rosserschoenfeld1962_v1_equation_3_35 : RosserSchoenfeld1962.v1.equation_3_35)
+    (mt_v1_zero_free_region : MT.v1.zero_free_region) :
+    BKLNW.v4.thm_1b_table := by
   sorry

@@ -53,8 +53,16 @@ conclusions:
       `Solutions/Dusart2018Prop54.v1/` and awaits Comparator verification.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516303187'
+    note: >-
+      Comparator accepted the solution. Run:
+      https://github.com/teorth/IEANTN/actions/runs/50516303187
+      Imports, as used in Solutions/Dusart2018Prop54.v1/LargeRange.lean rather than in Dusart's
+      paper (whose route is recorded on Dusart2018.v1): ButheNumerics.v1.eq_6_2 on [1.1e8, e^24],
+      BKLNW.v2.table8_psi_bound_above on [e^24, e^24999] and FKS.v3.psi_classical_bound above
+      e^24999. Below the first range the solution checks a prime ladder in the kernel, so there is
+      no other external input.
   designated: comparator
+  imports_status: identified
 
 sources:
 - title: "Explicit estimates of some functions over primes"
@@ -76,6 +84,12 @@ automation:
       Completed by Gemini in TEHarness (discovered via ToolsEnabled HALO). Constructed the
       smooth-predecessor Pocklington prime ladder on `[89693, 1.1e8]`, proved the analytic
       Chebyshev-to-prime-gap bounds above `1.1e8`, and verified all Lean 4 proofs locally.
+  - method: agent
+    models: ["Claude Sonnet 5.6 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Checked the solution's inputs against the import list and set imports_status. No statement
+      changes.
 
 review:
   status: self-assessed
