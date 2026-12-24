@@ -76,9 +76,17 @@ conclusions:
       A005250), every maximal gap in [360653, 4e18] is at most 0.638 of x/ln^3 x (worst at the record 112
       after 370261); and a direct sieve finds no failure on [89693, 400000]. The threshold is sharp: the gap
       from 89689 to 89753 fails for x just below 89693, and at x = 89693 it uses 0.992 of the allowance.
-      Of all these inputs only MT.v1.zero_free_region is a node. Gourdon's height is exceeded by
-      PlattTrudgian.v1.rh_up_to (3e12), which could stand in for it, but that is not what Dusart cites and
-      is not drawn. So `traced`.
+      Ramare's estimate as printed is wrong: his eq. (1.1) has 4.9 (3T)^(8(1-sigma)/3) (log T)^(5-2sigma),
+      and Kadiri, Lumley and Ng (arXiv:2101.12263, the footnote to their statement of Ramare's bound) give
+      965 in place of 4.9, from a corrected proof Ramare sent them. Dusart's own correction notice for
+      Table 1 evaluates the term with 9.8 = 2 x 4.9 and 103 = 2 x 51.5, so the printed constant is the one
+      used. BKLNW (arXiv:2002.11068v2, its footnote on Dusart's 2018 bounds) says Theorems 3.2, 3.3, Table
+      1 and so Theorem 4.2 are 'likely affected'. Re-optimising that correction notice's formula with 965
+      moves eps by under 1% for log x <= 50, near x_0 = 4e18; it is a float recomputation, not a check of
+      the published table. The statement here does not depend on it: bridge-from-prop54 below proves it
+      without Ramare. Of all these inputs only MT.v1.zero_free_region is a node. Gourdon's height is
+      exceeded by PlattTrudgian.v1.rh_up_to (3e12), which could stand in for it, but that is not what
+      Dusart cites and is not drawn. So `traced`.
   - id: bridge-from-prop54
     kind: bridged
     from: Dusart2018Prop54.v1.proposition_5_4
@@ -91,7 +99,8 @@ conclusions:
       rests on more unproved leaves than the paper does (the RH heights, zero-free regions and zero
       density behind BKLNW.v2 and FKS.v3), so designating it would grow the leaf set, which `diff`
       forbids. Its value is independence from the paper's unpublished Gourdon height and unshown
-      computer check: if the citation is ever disputed, re-designating here is a one-line change.
+      computer check, and from Ramare's erroneous density constant (see dusart-paper): if the citation
+      is ever disputed, re-designating here is a one-line change.
   designated: dusart-paper
 
 sources:
