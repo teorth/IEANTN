@@ -33,7 +33,6 @@ conclusions:
 - id: theorem_1
   declaration: Brown1967.v1.theorem_1
   challenge: Brown1967.v1.challenge_theorem_1
-  issue: 373
   imports: []
   imports_status: none
   justifications:

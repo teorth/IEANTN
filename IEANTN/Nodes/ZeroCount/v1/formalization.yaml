@@ -35,7 +35,6 @@ classification:
 
 conclusions:
 - id: rvm_error_bound
-  issue: 64
   declaration: ZeroCount.v1.rvm_error_bound
   challenge: ZeroCount.v1.challenge_rvm_error_bound
   imports: []
@@ -56,7 +55,6 @@ conclusions:
       Imports `none`, and that is a real none: this is a fact about zeta with no network input.
   designated: ch2-b1
 - id: rvm_error_small
-  issue: 64
   declaration: ZeroCount.v1.rvm_error_small
   challenge: ZeroCount.v1.challenge_rvm_error_small
   imports: []
