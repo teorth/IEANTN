@@ -1,0 +1,133 @@
+# Node metadata for `FKSInputs.v1`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: FKSInputs.v1
+  family: FKSInputs
+  version: v1
+  kind: paper
+  status: active
+
+project:
+  name: "Perron and zero density for the FKS upper tail"
+  description: >-
+    Two inputs to §3 of Fiori, Kadiri and Swidinsky, independent of the mesh.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+  - id: perron
+    declaration: FKSInputs.v1.perron
+    challenge: FKSInputs.v1.challenge_perron
+    imports: []
+    imports_status: traced
+    justifications:
+      - id: chj-majorant
+        kind: literature
+        source: Cully-Hugill and Johnston
+        locator: arXiv:2111.10001v5, Theorem 1.2 (1.5), §§2-5, Table 4, first row
+        note: >-
+          Use the explicit formula at a smaller fixed height, not FKS Proposition 3.4.
+          No node gives this formula with its explicit remainder. CHJ §1.1 sums over
+          n <= x, including at prime powers (v(0) = 1 in §2; see also the extra log x
+          on p. 15). Set L = log x >= 200000 and U = 2T/5.
+          Then max(51,L) < 6L/5 < U < 2 sqrt(x)/15 < (sqrt(x)-2)/2. Take the Table 4
+          row (log x_M, alpha, lambda, M) = (40, 1/2, 0.48, 6.431), not the smaller
+          5.03 in the example after (1.5). See the check below for this range.
+
+          Divide by x and take absolute values termwise. In (4.5) a zero of order m
+          contributes the residue -m x^rho/rho. Nontrivial zeros are nonreal and
+          conjugation preserves order, giving twice the sum over 0 < gamma <= U
+          of m exp((beta-1)L)/|rho|. Replace |rho| by gamma and enlarge this
+          nonnegative sum to 0 < gamma < T. Bounded-height sums are finite by the
+          strip and isolated zeros. Even a zero at U is included; no limit at T.
+          The remaining error is 6.431 L/U = 16.0775 L/T <= 2 L^2/T.
+    designated: chj-majorant
+  - id: density_bound
+    issue: 52
+    declaration: FKSInputs.v1.density_bound
+    challenge: FKSInputs.v1.challenge_density_bound
+    imports:
+      - node: KLN.v1
+        conclusion: subconvexity_bound
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: unchecked-instance
+        kind: none-yet
+        note: >-
+          Target from FKS Corollary 2.9 (2.17), Table 8, last row with a1 = 0.77.
+          At T = exp u >= exp 35 > H0 = 3e12 we use only 0.99 <= sigma < 1,
+          count beta > sigma rather than beta >= sigma, and relax 2.1675 to the
+          2.9089 used below (5.1). The edges supply the corrected subconvexity
+          bound and H0. KLN.v1.zero_density gives only existential constants.
+
+          FKS gives an argument: for fixed admissible parameters, maximize each
+          coefficient at the endpoints (exponential C1, affine C2). Theorem 2.7 as
+          FKS state it requires delta >= 1, and this row uses 0.3105, but that is a
+          slip in the restatement: KLN's own Lemma 4.14 (arXiv:2101.12263, the
+          lemma defNsigTlem) assumes only delta > 0, and KLN compute with delta =
+          0.3. KLN state the lemma with H0 = 3.0610046e10 and conditions on
+          U(alpha,k,T); FKS move it to H0 = 3e12. Evaluated in ball arithmetic at
+          H0 = 3e12, a1 = 0.77 and this row's parameters, with the lemma's
+          conditions checked, c1 at sigma = 1 is 17.41928 <= 17.4194 (the
+          certificate code in #490, kln_arb.py). That is with KLN's full C8, so
+          it does not settle the C8/2 in (2.16) or 2.1675, and FKS's move of H0 is
+          taken as given. Neither step is supplied by the two imports. Hence
+          none-yet for this instance, not a claim that the source omits an argument.
+    designated: unchecked-instance
+
+sources:
+  - title: "Sharper bounds for the Chebyshev function psi(x)"
+    authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127426"
+    location: "arXiv:2204.02588v3, Theorem 2.7, Corollary 2.9, §3.1, §5, Table 8"
+    relationship: formalizes
+  - title: "On the error term in the explicit formula of Riemann-von Mangoldt"
+    authors: ["Michaela Cully-Hugill", "Daniel R. Johnston"]
+    type: "paper"
+    id: "https://doi.org/10.1142/S1793042123500598"
+    location: "arXiv:2111.10001v5, Theorem 1.2, Table 4"
+    relationship: adapts
+  - title: "Explicit zero density for the Riemann zeta function"
+    authors: ["Habiba Kadiri", "Allysa Lumley", "Nathan Ng"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2018.04.071"
+    location: "arXiv:2101.12263v1, Lemma 4.14"
+    relationship: background
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "Wizard"
+      role: >-
+        Compared the statements with the paper and wrote the node as part of the
+        reduction of the upper tail to cumulative counts and a mesh estimate.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    Perron is CHJ v5 Theorem 1.2 at alpha = 1/2 with the first row of Table 4
+    (M = 6.431), applied at U = 2T/5. For log x >= 200000 the height and range
+    conditions hold and 6.431 L/U = 16.0775 L/T <= 2 L^2/T. FKS Theorem 3.2
+    cites CHJ v1, whose nearby-height version would also suffice.
+
+limitations:
+  - >-
+    The CHJ derivation is on paper, not checked in Lean. It concerns the positive
+    majorant only, not the signed sum at the original cutoff in FKS Proposition 3.4.
+  - >-
+    The density parameter mismatch concerns the application of a theorem, not a
+    counterexample. Separately, we have not recomputed Table 8 with rigorous rounding.

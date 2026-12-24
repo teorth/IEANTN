@@ -1,0 +1,108 @@
+# Node metadata for `FKSTransfer.v1`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: FKSTransfer.v1
+  family: FKSTransfer
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "The FKS upper tail from cumulative zero counts"
+  description: >-
+    Proves FKSNumerics.v1.psi_classical_above_e200000, the row log x0 = 200000 (A = 121.0360) of
+    the table of FKS Theorem 1.2, from a Perron majorant, a zero-density estimate and four network
+    inputs, without evaluating (5.2). The proof gives A = 80 on the whole ray and weakens it.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+  - id: psi_classical_above_e200000
+    issue: 52
+    declaration: FKSTransfer.v1.psi_classical_above_e200000
+    challenge: FKSTransfer.v1.challenge_psi_classical_above_e200000
+    imports:
+      - node: FKSInputs.v1
+        conclusion: perron
+      - node: FKSInputs.v1
+        conclusion: density_bound
+      - node: MT.v1
+        conclusion: zero_free_region_sharpened
+      - node: ZetaZeroes.v1
+        conclusion: zeroes_off_axis_in_strip
+      - node: LowZeroes.v1
+        conclusion: no_zeroes_below_first_ordinate
+      - node: ZeroCountOpen.v1
+        conclusion: rvm_error_bound_open
+    imports_status: identified
+    justifications:
+      - id: unjustified
+        kind: none-yet
+        note: >-
+          A complete solution is at Solutions/FKSTransfer.v1 and awaits Comparator verification.
+          It uses only propext, Classical.choice and Quot.sound. It proves the classical bound with
+          A = 80 for every x >= e^200000 from the six imports, without (5.2) or any mesh, and
+          weakens 80 to 121.0360. The same statement as FKSNumerics.v1's (identical fingerprint).
+    designated: unjustified
+
+sources:
+  - title: "Sharper bounds for the Chebyshev function psi(x)"
+    authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127426"
+    location: "arXiv:2204.02588v3, Theorem 1.2 and its table, (2.17), Proposition 3.4, (3.5), Table 8"
+    relationship: formalizes
+    note: >-
+      The statement is the paper's row log x0 = 200000. The route is not the paper's: FKS evaluate
+      (5.2), whose Table 6 column already gives about 79.67 at log x = 200000. The coefficient 80
+      on the whole ray comes from counting weight layers, not from the paper.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "Wizard"
+      role: >-
+        Developed the weight argument, selected the nine thresholds and wrote the Lean proof of
+        the A = 80 bound.
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Restated the conclusion as FKSNumerics.v1's row, added the weakening from 80 to 121.0360
+        and the identity bridge, and removed the auxiliary conclusions, under the direction of
+        the author.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    For a zero beta + i gamma put R = 5.5666305, L = sqrt(log x / R), u = RL(1-beta)
+    and y = log(gamma)/L. The zero-free region gives uy >= 1. A normalized weight
+    exp(L(2-u-y)) above exp(-L(w-1)^2/w) forces both u and y strictly below w.
+    Each layer can therefore be charged to a single open rectangle of the density
+    estimate. The proof counts with multiplicity and never subtracts upper bounds
+    for cumulative counts. At beta <= 0.99 the total count alone suffices. The nine
+    layers sum to 39.810706 L^3, bounded by 39.999 L^3 with the tail. The zeros with
+    beta <= 0.99 and the truncation error cost at most 3 exp(-2L), which is 3/L^3 in the
+    coefficient, so 2 * 39.999 + 3/180^3 <= 80.
+
+limitations:
+  - >-
+    Rests on both FKSInputs.v1 conclusions, neither checked in Lean: perron is derived on paper
+    from Cully-Hugill and Johnston Theorem 1.2, and density_bound is the Table 8 row, whose
+    delta = 0.3105 is outside FKS Theorem 2.7's delta >= 1 but inside KLN Lemma 4.14's delta > 0
+    (see the FKSInputs.v1 note). A receipt would check
+    the implication only, so the bridge to FKSNumerics.v1 stays undesignated while density_bound
+    is none-yet.
+  - >-
+    Covers only log x >= 200000. It does not evaluate (5.2) and says nothing about the middle range.
