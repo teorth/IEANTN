@@ -47,7 +47,7 @@ conclusions:
       It awaits verification.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516177833'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51632972020'
   designated: comparator
 
 - id: unique_1000_2000
@@ -65,7 +65,7 @@ conclusions:
       Solutions/ZetaZeroLocations.v2 awaits verification, as for located_1000_2000.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516177833'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51632972020'
   designated: comparator
 
 - id: count_1000_2000
@@ -84,7 +84,7 @@ conclusions:
       Solutions/ZetaZeroLocations.v2 awaits verification, as for located_1000_2000.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516177833'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51632972020'
   designated: comparator
 
 sources:
