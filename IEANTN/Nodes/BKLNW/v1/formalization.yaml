@@ -292,13 +292,15 @@ conclusions:
       Imports, traced from arXiv:2002.11068v2, Section 3 (the proof of Theorem 1b) and Table 15's
       construction. Buthe.v1.theorem_2_theta_lower is Buthe's (1.7), theta(x) < x to 10^19: it gives
       M_k = 0 in the small range, x_1 = 10^19 in Proposition 4 (the bound on theta(sqrt x)), and the
-      constant 1 + 1.93378e-8 of Corollary 2.1 inside a_2. Buthe.v1.theorem_2_psi is Buthe's (1.5),
+      constant 1 + 1.93378e-8 of Corollary 2.1 inside a_2, with Table 8's eps(19 log 10). Buthe.v1.theorem_2_psi is Buthe's (1.5),
       the row c = C = 0.94, v = 10^19, used by Corollary 9.1 (C_{b,k}) for the lower bound on [7 *
       10^11, 10^19). RosserSchoenfeld1962.v1.equation_3_35 is c_0 = 1.03883, psi(x) < c_0 x, in the
       same corollary. MT.v1.zero_free_region is R = 5.573412 in Corollary 7.1's large range A_k(b).
-      Inputs that are not edges. The middle range B_k(b, b') reads eps(b) from Table 8, which is
-      this node's own table8_psi_bound and table8_psi_bound_above and so is not an import; their
-      inputs are drawn and described there. Costa Pereira's Theorem 1, psi - theta <= psi(x^{1/2}) +
+      Inputs that are not edges. The middle range B_k(b, b') (Corollary 8.1) reads eps(b) from
+      Table 8 and a_1(b), a_2(b) from Corollary 5.1, and the large range's A' (Corollary
+      thetaxlargeABC) uses Corollary 5.1 again. Those are this node's own table8_psi_bound,
+      corollary_5_1 and corollary_5_1_above, so as elsewhere in this node they are not imports;
+      their inputs are drawn there. Costa Pereira's Theorem 1, psi - theta <= psi(x^{1/2}) +
       psi(x^{1/3}) + psi(x^{1/5}), has no node. The lower bounds below 7 * 10^11 are BKLNW's own
       computation (Lemma 10, Table 13). The large range is quoted from Platt-Trudgian, Theorem 1,
       with details in Appendix A (Corollary thetaxlargeABC), which uses the constants c_1, c_2 of
