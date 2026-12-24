@@ -42,7 +42,7 @@ Mossinghoff–Trudgian's title, and BKLNW's own proof contradicts its displayed 
 | `Buthe2016.v1` | Büthe, *Estimating π(x) … under partial RH assumptions* | [arXiv:1410.7015](https://arxiv.org/abs/1410.7015) | `Buthe2016-pi-under-partial-RH.pdf` |
 | `Hiary2016.v1` | Hiary, *An explicit van der Corput estimate for ζ(1/2+it)* | [arXiv:1507.01261](https://arxiv.org/abs/1507.01261) | `Hiary2016-van-der-Corput.pdf` |
 | `HiaryPatelYang.v1` | Hiary–Patel–Yang, *An improved explicit estimate for ζ(1/2+it)* | [arXiv:2207.02366](https://arxiv.org/abs/2207.02366); published as [doi:10.1016/j.jnt.2023.09.003](https://doi.org/10.1016/j.jnt.2023.09.003), *J. Number Theory* **256** (2024) 195–217 | `HiaryPatelYang2022-improved-zeta-half.pdf` |
-| — | Johnston–Yang, *Some explicit estimates for the error term in the PNT* | [arXiv:2204.01980](https://arxiv.org/abs/2204.01980) | `JohnstonYang2023-error-term-PNT.pdf` |
+| `JohnstonYang.v1` | Johnston–Yang, *Some explicit estimates for the error term in the PNT* | [arXiv:2204.01980](https://arxiv.org/abs/2204.01980); published as [doi:10.1016/j.jmaa.2023.127460](https://doi.org/10.1016/j.jmaa.2023.127460), *J. Math. Anal. Appl.* **527** (2023) 127460 | `JohnstonYang2023-error-term-PNT.pdf` |
 | — | Johnston, *Improving bounds … by partial verification of RH* | [arXiv:2109.02249](https://arxiv.org/abs/2109.02249) | `Johnston2022-partial-verification.pdf` |
 | `FKBJ.v1` | Franke–Kleinjung–Büthe–Jost, *A practical analytic method for calculating π(x)* | Math. Comp. **86** (2017) no. 308, 2889–2909 | `FKBJ-practical-analytic-pi.pdf` |
 | `Platt2017.v1` | Platt, *Isolating some non-trivial zeros of zeta* | Math. Comp. **86** (2017) 2449–2467 | `Platt2017-isolating-zeros.pdf` |

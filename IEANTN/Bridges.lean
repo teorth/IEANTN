@@ -30,6 +30,8 @@ import IEANTN.Bridges.Goldbach.OliveiraESilvaToRichstein
 import IEANTN.Bridges.GuthMaynard2024.ZeroDensity3013
 import IEANTN.Bridges.HelfgottPlatt2013.V2ToV1
 import IEANTN.Bridges.HiaryPatelYang.ToHiary2016
+import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
+import IEANTN.Bridges.JohnstonYang.FromFKS
 import IEANTN.Bridges.KLN.FromHiary2016
 import IEANTN.Bridges.KadiriLumley.V2ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
