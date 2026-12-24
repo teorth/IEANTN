@@ -53,10 +53,14 @@ conclusions:
       R = 6.455, which the network does not hold. `traced` rather than `none` for exactly that reason --
       the input is known and written down but is not yet a node. If it becomes one, this conclusion
       gains an edge and may become derivable rather than asserted.
-      The printed m_a and M_a round toward the stronger bound: formulas (M) and (m) at a = 3223 and
-      x_a = exp(9656.8) give M_a = 3343.4840... and m_a = -3103.3337.... The stated constants still
-      follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with
-      a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and m_a ~ -3100.15 (issue #323).
+      The printed M_a rounds toward the stronger bound: formula (M) at a = 3223 and x_a =
+      exp(9656.8) gives M_a = 3343.4840.... Formula (m) as printed has -1792/log^2 x_a where the
+      derivation gives -1792a/log^2 x_a (the -a times integral of dt/log^7 t term, the same 1792a as in
+      (M)). Printed it gives m_a = -3103.3337...; corrected, -3103.3957..., so the printed -3103.33
+      is about 0.066 stronger than the method gives at a = 3223. The stated constants still follow,
+      with room: the paper's inequality for x_a already holds at exp(9656.8) with a = 3219.82
+      (R = 6.455), giving M_a ~ 3340.30 and, with the corrected (m), m_a ~ -3100.22 (issue #323 has
+      -3100.15, from (m) as printed).
   - id: bridge-from-v5
     kind: bridged
     from: DudekPlattNumerics.v5.pi_two_sided_route_a
