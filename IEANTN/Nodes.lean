@@ -153,6 +153,7 @@ import IEANTN.Nodes.RosserYoheSchoenfeld.v1.Challenge
 import IEANTN.Nodes.Saouter1998.v1.Challenge
 import IEANTN.Nodes.Saouter1998.v1.Examples
 import IEANTN.Nodes.Saouter1998.v2.Challenge
+import IEANTN.Nodes.Saouter1998.v2.Examples
 import IEANTN.Nodes.Schoenfeld1976.v1.Challenge
 import IEANTN.Nodes.Schoenfeld1976.v2.Challenge
 import IEANTN.Nodes.Schoenfeld1976.v2.Examples
