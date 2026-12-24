@@ -1,0 +1,31 @@
+{
+  "challenge": "RamareSaouter2003.v2.challenge_prime_in_short_interval",
+  "conclusion": "RamareSaouter2003.v2.prime_in_short_interval",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "30fa28ddce243936b04f024151a162ed5046bff5"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:30:16Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/RamareSaouter2003.v2"
+  },
+  "statement": {
+    "KadiriLumley.v1.table_2": "c30034ec034443ae1f7901506558fd235fbf62fd1159916ef718754c017c17a7",
+    "OliveiraESilva2014.v1.maximal_prime_gaps": "391eb03e74831be82f3d9700ddb894b25e8dbdfd5ad28b3a9077724916f7273f",
+    "RamareSaouter2003.v2.prime_in_short_interval": "1bfd23448d1a70572236ce2e9838ef48ee0ced9118a31c45ebd57ee7f43af462"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

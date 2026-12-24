@@ -9,7 +9,7 @@ node:
   family: RamareSaouter2003
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Ramare and Saouter's short intervals from a prime gap table and Kadiri and Lumley's Table 2"
@@ -56,12 +56,11 @@ conclusions:
       their reference [16], with its Lemmas 4 and 6, an explicit formula and norms of the smooth
       weight, and one inequality on its page 16. They quote its results on intervals for comparison
       only. Their proof does not use the short intervals of Theorem 3. The gap table is a computation.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
-  progress:
-    solution: Solutions/RamareSaouter2003.v2/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Short effective intervals containing primes"
   authors: ["Olivier Ramare", "Yannick Saouter"]
