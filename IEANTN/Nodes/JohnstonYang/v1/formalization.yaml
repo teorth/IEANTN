@@ -1,0 +1,363 @@
+# Node metadata for `JohnstonYang.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: JohnstonYang.v1
+  family: JohnstonYang
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Johnston-Yang: some explicit estimates for the error term in the prime number theorem"
+  description: >-
+    Classical-shape bounds |psi(x) - x| <= 9.39 x (log x)^1.515 exp(-0.8274 sqrt(log x)) for x >= 2,
+    with a table of sharper constants for log x >= X up to X = 1e10, the matching theta and pi - li
+    bounds, Vinogradov-Korobov-shape bounds from x = 23, and Ramanujan's inequality for x >= e^3361.
+    The theta and pi - li lines of the Vinogradov-Korobov theorem are false as printed for small x.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+  - id: theorem_1_1
+    declaration: JohnstonYang.v1.theorem_1_1
+    challenge: JohnstonYang.v1.challenge_theorem_1_1
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_psi
+      - node: BKLNW.v1
+        conclusion: table8_psi_bound
+      - node: MT.v1
+        conclusion: zero_free_region_sharpened
+      - node: Hiary2016.v1
+        conclusion: zeta_half_line_bound
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.1, equation (1.3)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. Section 3.1
+          covers 2 <= x <= 59 by direct computation, 59 < x <= e^50 by Lemma 2.2 (Buthe's Theorem 2 at
+          T = H, where H = 3 000 175 332 800 is Lemma 2.1, PlattTrudgian.v1.rh_up_to_exact),
+          e^50 < x <= e^2000 by BKLNW Table 8, and e^2000 < x <= e^2488 by Lemma 2.3. Above e^2488 it
+          uses Section 3.2: Lemma 2.7 is MT's classical region with R0 = 5.5666305, which is
+          MT.v1.zero_free_region_sharpened, and Lemma 2.6 is a zero-density estimate recomputed by the
+          authors from KLN's method with Hiary's corrected 0.77 (Hiary2016.v1.zeta_half_line_bound).
+          Inputs that are not edges: Lemma 2.3, an unpublished rerun of Buthe's Section 6 at c = 33.6,
+          epsilon = 1.12e-11; Lemma 2.4, the explicit Riemann-von Mangoldt formula of Cully-Hugill and
+          Johnston, no node; Lemma 2.5, the reciprocal zero sum of Saouter-Trudgian-Demichel and
+          Brent-Platt-Trudgian, no node; the zero-density table itself (Appendix B), which uses
+          Theorem 2 of Cully-Hugill and Trudgian's Two explicit divisor sums and differs from
+          KLN.v1.zero_density; and the computation below 59.
+      - id: from-fks
+        kind: bridged
+        from: FKS.v3.psi_bound_all_x
+        bridge: IEANTN/Bridges/JohnstonYang/FromFKS.lean
+        note: >-
+          9.22022 L^1.5 exp(-0.8476836 sqrt L) <= 9.39 L^1.515 exp(-0.8274 sqrt L) for L >= 1/2, since
+          L^0.015 >= 1 + 0.015 log L >= 0.9896. FKS covers x > 2; at x = 2, psi(2) = log 2 and the
+          bound is checked directly. Not designated: an independent route, not the paper's.
+    designated: jy-paper
+
+  - id: theorem_1_1_table_classical
+    declaration: JohnstonYang.v1.theorem_1_1_table_classical
+    challenge: JohnstonYang.v1.challenge_theorem_1_1_table_classical
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_psi
+      - node: BKLNW.v1
+        conclusion: table8_psi_bound
+      - node: MT.v1
+        conclusion: zero_free_region_sharpened
+      - node: Hiary2016.v1
+        conclusion: zeta_half_line_bound
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.1, equation (1.4), with Table 1
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source; the fifteen rows were copied from the table
+          environment, leaving out the commented-out rows. Asserted on the paper's authority. Rows up to
+          X = 10000 use Section 3.2 as for theorem_1_1; rows from X = 1e5 use Section 3.3, with the zero-free
+          region of Lemma 2.9 in place of MT's. Lemma 2.9 is derived from Lemma 2.8, Ford's Theorem 3 with
+          Ford's (1.6) replaced by Hiary's 0.77, and Ford's paper has no node. Other inputs as for theorem_1_1, plus the
+          bounds on t0 and T in Appendix A.
+    designated: jy-paper
+
+  - id: theorem_1_1_table_numerical
+    declaration: JohnstonYang.v1.theorem_1_1_table_numerical
+    challenge: JohnstonYang.v1.challenge_theorem_1_1_table_numerical
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_psi
+      - node: BKLNW.v1
+        conclusion: table8_psi_bound
+      - node: MT.v1
+        conclusion: zero_free_region_sharpened
+      - node: Hiary2016.v1
+        conclusion: zeta_half_line_bound
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.1, the epsilon_0 column of Table 1
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. The paper
+          gives no separate argument for the epsilon_0 column. It is the largest value of the classical
+          bound of the same row on log x >= X: for the first row that is the maximum at
+          log x = (2B/C)^2, about 13.41, and from X = 3000 on, where the bound is decreasing, it is the
+          value at x = e^X rounded up.
+          Inputs as for theorem_1_1_table_classical.
+    designated: jy-paper
+
+  - id: corollary_1_2
+    declaration: JohnstonYang.v1.corollary_1_2
+    challenge: JohnstonYang.v1.challenge_corollary_1_2
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: theorem_1_1_table_classical
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: BKLNW.v1
+        conclusion: corollary_5_1
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Corollary 1.2, equation (1.5)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. Section 4.1:
+          direct computation for 2 <= x <= 599, Lemma 2.2's theta line (Buthe's Theorem 2 at T = H) for
+          599 < x <= e^58, and above e^58 BKLNW's Corollary 5.1, psi(x) - theta(x) < a1 x^(1/2) + a2 x^(1/3)
+          with a1 = 1 + 1.93378e-8 and a2 = 1.01718, added to Theorem 1.1. The computation below 599 is not
+          an edge.
+    designated: jy-paper
+
+  - id: corollary_1_3
+    declaration: JohnstonYang.v1.corollary_1_3
+    challenge: JohnstonYang.v1.challenge_corollary_1_3
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: corollary_1_2
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: Buthe2016.v1
+        conclusion: theorem_2_li_minus_pi
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Corollary 1.3, equation (1.6)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. Section 4.2:
+          direct computation for 2 <= x <= 2657, Lemma 2.2's pi line (Buthe's (7.2) at T = H) for
+          2657 < x <= e^58, and above e^58 partial summation against Corollary 1.2's first row
+          (A1 = 9.40), with the integral of |theta(t) - t| / (t log^2 t) split at 599 and e^58: the
+          first piece is a direct computation (<= 5.43), the second uses Lemma 2.2's theta line. Against
+          li, the integral from 0, as the paper defines it. The two computations are not edges.
+    designated: jy-paper
+
+  - id: theorem_1_4_psi
+    declaration: JohnstonYang.v1.theorem_1_4_psi
+    challenge: JohnstonYang.v1.challenge_theorem_1_4_psi
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: theorem_1_1
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_psi
+      - node: BKLNW.v1
+        conclusion: table8_psi_bound
+      - node: Hiary2016.v1
+        conclusion: zeta_half_line_bound
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.4, equation (1.7)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. Section 5.1:
+          direct computation for 23 <= x < 59, Lemma 2.2 and BKLNW Table 8 for 59 <= x < e^59,
+          Theorem 1.1 (which is smaller) for e^59 <= x <= e^(2.8e10), and above that the argument of
+          Section 3.3 with Ford's Vinogradov-Korobov region (Lemma 2.10, Ford's Theorem 5, c = 57.54, no
+          node) and the recomputed zero-density estimate. Other inputs as for theorem_1_1. A direct check
+          at both one-sided limits of every prime power up to 1e8 passes; the closest approach is just
+          below 29, by 0.750.
+    designated: jy-paper
+
+  - id: theorem_1_4_theta
+    declaration: JohnstonYang.v1.theorem_1_4_theta
+    challenge: JohnstonYang.v1.challenge_theorem_1_4_theta
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: theorem_1_4_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: BKLNW.v1
+        conclusion: corollary_5_1
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.4, equation (1.8)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Section 5.2 says only that the proof is
+          Corollary 1.2's with (1.7) in place of (1.3), so the range 23 <= x <= 599 rests on a direct
+          computation like Corollary 1.2's, which for this bound fails.
+    designated: jy-paper
+    refuted:
+      issue: 284
+      counterexample: >-
+        x = 28 satisfies x >= 23. The primes up to 28 are the primes up to 23, whose product is 223092870,
+        so theta(28) = 19.2230987 and |theta(28) - 28| = 8.7769013, while
+        0.027 * 28 * (log 28)^1.801 * exp(-0.1853 (log 28)^(3/5) / (log log 28)^(1/5)) = 4.5740419.
+        At the threshold itself, |theta(23) - 23| = 3.7769013 against 3.3993492. A Lean proof of the
+        negation at x = 28 is in the pull request that added this node: primorial 28 = 223092870 by kernel evaluation, so
+        theta(28) <= 27.75 log 2, and the right side is at most 0.756 (log 28)^2 < 8.55 even with the
+        exponential factor dropped.
+      note: >-
+        Faithful to the paper and false in the paper, for small x only. It fails on [23, 31),
+        (31.4621, 41), (41.4796, 43), (46.7601, 47), (52.2541, 53) and (58.0085, 59), that is at
+        every integer in 23-30, 32-40 and 42, and just below the primes 47, 53 and 59. From 59 on it
+        passes a direct check at both one-sided limits of every prime up to 1e8. Section 5.2 gives no
+        computation of its own for this range; it defers to the proof of Corollary 1.2. The psi line,
+        theorem_1_4_psi, passes the same check from 23.
+
+  - id: theorem_1_4_pi
+    declaration: JohnstonYang.v1.theorem_1_4_pi
+    challenge: JohnstonYang.v1.challenge_theorem_1_4_pi
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: Buthe2016.v1
+        conclusion: theorem_2_li_minus_pi
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.4, equation (1.9), proved as (5.1)
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. The paper prints the left side of (1.9) as
+          |pi(x) - x|; it is stated here with li, which is what Section 5.3 proves as (5.1) and what the
+          abstract and Section 1 describe. Section 5.3 uses "a simple computation" and Lemma 2.2 up to
+          e^58, and above e^58 the partial summation of Section 4.2 with (1.8), A1 = 0.027. Only (1.8)
+          above e^58 is used, which the refutation of theorem_1_4_theta does not touch. It is left out as
+          an edge so that no reroute is queued for a conclusion that is itself refuted; the part above
+          e^58 is not a conclusion of its own.
+    designated: jy-paper
+    refuted:
+      issue: 284
+      counterexample: >-
+        x = 23 satisfies x >= 23. pi(23) = 9 and li(23) = 10.8835471, so |pi(23) - li(23)| = 1.8835471,
+        while 0.028 * 23 * (log 23)^0.801 * exp(-0.1853 (log 23)^(3/5) / (log log 23)^(1/5)) = 1.1243047.
+        A Lean proof of the negation at x = 28.9 is in the pull request that added this node: pi(28.9) = 9, li(28.9) >= Li(28.9) and
+        the midpoint rule on eight blocks gives Li(28.9) > 11.54, while the right side is below 2.34
+        (true values li(28.9) = 12.6974 and 1.4782).
+      note: >-
+        Faithful to the paper, reading |pi(x) - x| as the typo it is, and false in the paper for small
+        x only. It fails on [23, 61), (62.8790, 67) and (68.7057, 71), that is at every integer in 23-60,
+        63-66, 69 and 70. From 71 on it passes a direct check at both one-sided limits of every prime up
+        to 1e8. The literal |pi(x) - x| form is false for every x >= 23.
+
+  - id: theorem_1_5
+    declaration: JohnstonYang.v1.theorem_1_5
+    challenge: JohnstonYang.v1.challenge_theorem_1_5
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: corollary_1_2
+    imports_status: traced
+    justifications:
+      - id: jy-paper
+        kind: literature
+        source: JohnstonYang
+        locator: Theorem 1.5
+        note: >-
+          Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. The paper's
+          whole argument is one sentence: substitute Corollary 1.2's X = 3000 row into the equations on
+          page 879 of Platt-Trudgian, The error term in the prime number theorem (Math. Comp. 90 (2021)).
+          That argument is PlattTrudgian2021's Theorem 2, which PlattTrudgian2021.v1 does not state, so it
+          is not an edge.
+      - id: from-dudekplatt
+        kind: bridged
+        from: DudekPlatt.v5.ramanujan_inequality_3159
+        bridge: IEANTN/Bridges/JohnstonYang/FromDudekPlatt.lean
+        note: >-
+          The same inequality for x > e^3159, which contains x >= e^3361. Not designated: an independent
+          route, not the paper's.
+    designated: jy-paper
+
+sources:
+  - title: "Some explicit estimates for the error term in the prime number theorem"
+    authors: ["Daniel R. Johnston", "Andrew Yang"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127460"
+    location: "J. Math. Anal. Appl. 527 (2023), 127460; preprint arXiv:2204.01980"
+    relationship: formalizes
+    note: >-
+      Every statement was read from the arXiv v2 LaTeX source. The published version was not consulted,
+      so its constants or thresholds may differ; docs/SOURCES.md lists the library copy
+      JohnstonYang2023-error-term-PNT.pdf.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the
+        two bridges in IEANTN/Bridges/JohnstonYang/, ran the direct checks behind the two refuted blocks,
+        and ported the Lean proofs of their negations. No proof of any conclusion is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    Table 1 was copied from the LaTeX table environment, not retyped. The pi lines are against li, as
+    the paper defines it, so they are written out rather than put in the Epi shape, which is against Li.
+
+limitations:
+  - >-
+    Every conclusion rests on the paper; none is proved in Lean here. Several inputs are named in the
+    notes but are not edges: an unpublished rerun of Buthe's Section 6, Cully-Hugill and Johnston's
+    explicit formula, Ford's zero-free regions, and the authors' recomputed zero-density table.
+  - >-
+    The arXiv v2 text was read, not the journal version. If the journal corrected Theorem 1.4, the two
+    refuted conclusions describe the preprint only.
+  - >-
+    No corrected versions of the two refuted lines are stated. The thresholds 59 for theta and 71 for
+    pi - li pass the direct check up to 1e8, but the paper does not state them.
+  - >-
+    No novelty is claimed. The results are Johnston and Yang's.

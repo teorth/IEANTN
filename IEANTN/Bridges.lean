@@ -27,6 +27,8 @@ import IEANTN.Bridges.FKS2Numerics.PiFloor
 import IEANTN.Bridges.FKS2Numerics.ThetaFloor
 import IEANTN.Bridges.Goldbach.OliveiraESilvaToRichstein
 import IEANTN.Bridges.HelfgottPlatt2013.V2ToV1
+import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
+import IEANTN.Bridges.JohnstonYang.FromFKS
 import IEANTN.Bridges.KLN.FromHiary2016
 import IEANTN.Bridges.KadiriLumley.V2ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
