@@ -97,8 +97,8 @@ limitations:
   unit of versioning; renaming it would orphan v1.
 - >-
   The constant is not sharp. 1.11 is what Chebyshev.v1.psi_upper_clean uses; the true supremum of
-  psi(x)/x is psi(113)/113 = 1.0388206..., which the source rounds up to 1.03883 and proves. This node is a
-  convenience statement at the consumer's constant, not an improvement on the literature.
+  psi(x)/x is psi(113)/113 = 1.0388206..., which the source rounds up to 1.03883 and proves. This
+  node is a convenience statement at the consumer's constant, not an improvement on the literature.
 - >-
   No consumer imports this yet. Chebyshev.v1.psi_upper_clean still imports v1, deliberately:
   strengthening a conclusion a consumer assumes gives that consumer a stronger premise and so a
