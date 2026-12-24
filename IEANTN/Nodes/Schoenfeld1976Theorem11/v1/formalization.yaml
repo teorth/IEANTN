@@ -57,7 +57,7 @@ conclusions:
       FKS.v3.psi_classical_bound.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
 - id: theta_theorem_11
   issue: 335
@@ -84,7 +84,7 @@ conclusions:
       FKS2.v1.corollary_14 covers the tail.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
 - id: psi_upper_theorem_11
   issue: 335
@@ -110,7 +110,7 @@ conclusions:
       following the low-range method from issue #335 (attributed to ha123-png).
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
 
 sources:

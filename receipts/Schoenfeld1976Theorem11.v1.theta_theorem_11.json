@@ -6,11 +6,11 @@
     "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
   },
   "repository": {
-    "commit": "607b3e22a0366e437c7e3d7f33fe93bf13d45f98"
+    "commit": "51622529fe7b67a45ae4e00396d58532a57343f1"
   },
   "run": {
-    "recorded_at": "2026-12-19T18:05:35Z",
-    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516293746"
+    "recorded_at": "2026-12-24T20:26:46Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
   },
   "schema": 2,
   "solution": {
@@ -18,10 +18,9 @@
     "project": "Solutions/Schoenfeld1976Theorem11.v1"
   },
   "statement": {
-    "BKLNW.v2.corollary_5_1": "95f3e65a79eef0254a99508e1fbbaa6086c44edaf609cd539fb3e18e294b2dde",
-    "Buthe.v1.theorem_2_theta": "e34587a37c532c4c8fc0691782b26f3d7f9825f62cb0e04ef7f11a221bac3fab",
-    "Buthe.v1.theorem_2_theta_lower": "35ce365b117b8b012e43d64b94970b2b5b9f3e259ddaec8ae8aea60725583f0e",
+    "ButheTheorem2.v1.theorem_2_psi": "447800284eca373b603b7a9eeaaf2698f358b3e38e08f28e2be4a4b6266f2816",
     "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b",
+    "RosserSchoenfeld1962.v4.equation_3_36": "af8b020b85f068c0ded97cb3348704d7dd07c5578816a93f144245a15286ac16",
     "Schoenfeld1976Numerics.v1.psi_error_b23": "f5b5b91426cd753d4d0681903e1a215cfe095c47c9f438f6196ac220a219cbe5",
     "Schoenfeld1976Theorem11.v1.theta_theorem_11": "b8531d98d8b27da54fc7f1ebbcc4d9a412393cd039b1b7d7a6763f66e2487a28"
   },
