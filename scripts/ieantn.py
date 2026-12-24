@@ -3600,6 +3600,7 @@ def housekeeping() -> bool:
         if (designated_kind(conclusion) in {"none-yet", "literature", "asserted",
                                             NONCOMPLIANT_KIND}
             or f"{node_id}.{conclusion.get('id')}" in point_evaluations)
+        and not conclusion.get("refuted")
         and isinstance(conclusion.get("issue"), int)
     }
     stale_issues = closed_issues({n for n in outstanding if isinstance(n, int)})
@@ -3639,13 +3640,17 @@ def housekeeping() -> bool:
             if import_status(conclusion) == "undetermined":
                 tasks.append(
                     f"imports   {node_id}.{conclusion.get('id')}  (not yet traced to its sources)")
-            if kind == "none-yet":
-                tasks.append(f"justify   {node_id}.{conclusion.get('id')}  [{claim}]")
-            elif kind in {"literature", "asserted"}:
-                tasks.append(f"formalize {node_id}.{conclusion.get('id')}  ({kind}) [{claim}]")
-            elif kind == NONCOMPLIANT_KIND:
-                tasks.append(f"certify   {node_id}.{conclusion.get('id')}  "
-                             f"(Lean proof, no receipt available) [{claim}]")
+            # Not for a refuted conclusion: there is no proof to find. Its own entries below say
+            # what to do instead, the same reasoning as `point_evaluations` above.
+            if not conclusion.get("refuted"):
+                if kind == "none-yet":
+                    tasks.append(f"justify   {node_id}.{conclusion.get('id')}  [{claim}]")
+                elif kind in {"literature", "asserted"}:
+                    tasks.append(
+                        f"formalize {node_id}.{conclusion.get('id')}  ({kind}) [{claim}]")
+                elif kind == NONCOMPLIANT_KIND:
+                    tasks.append(f"certify   {node_id}.{conclusion.get('id')}  "
+                                 f"(Lean proof, no receipt available) [{claim}]")
             # A refuted conclusion stays in the network deliberately -- it records a fact about
             # the literature -- so nothing here forces its removal. What is queued is the work it
             # creates: every consumer eventually wants a route that does not pass through a false
