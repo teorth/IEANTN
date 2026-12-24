@@ -50,7 +50,7 @@ conclusions:
       not the conversion, its BKLNW inputs or the numerical estimates at exp 30.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
   imports_status: identified
 - id: corollary_22
@@ -90,7 +90,7 @@ conclusions:
       FKS2.v2.theorem_3 to convert Corollary 14 to a bound on E_pi.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
 - id: corollary_23
   declaration: FKS2.v1.corollary_23
@@ -152,7 +152,7 @@ conclusions:
       benefit from that per-row work.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
   imports_status: identified
 - id: corollary_26
@@ -201,7 +201,7 @@ conclusions:
       is no longer needed and has been dropped.
   - id: comparator
     kind: lean-comparator
-    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46348897523'
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
   designated: comparator
 
   imports_status: identified
