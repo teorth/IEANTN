@@ -9,6 +9,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`BKLNW.v1`](BKLNW-v1.md) | paper | 6 | refuted |
 | [`BKLNW.v2`](BKLNW-v2.md) | pipeline | 2 | verified |
 | [`BKLNW.v3`](BKLNW-v3.md) | pipeline | 1 | verified |
+| [`BKLNW.v4`](BKLNW-v4.md) | paper | 1 | asserted |
 | [`BKLNWNumerics.v1`](BKLNWNumerics-v1.md) | computation | 3 | computation |
 | [`BKLNWTable8LastRow.v1`](BKLNWTable8LastRow-v1.md) | pipeline | 1 | verified |
 | [`Brown1967.v1`](Brown1967-v1.md) | paper | 1 | cited |
@@ -70,11 +71,15 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`GammaAsymptotics.v1`](GammaAsymptotics-v1.md) | standard | 1 | verified |
 | [`GammaAsymptotics.v2`](GammaAsymptotics-v2.md) | standard | 1 | verified |
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
+| [`GuthMaynard2024.v1`](GuthMaynard2024-v1.md) | paper | 2 | cited |
 | [`HelfgottMajorArcs.v1`](HelfgottMajorArcs-v1.md) | paper | 1 | cited |
 | [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | computation |
 | [`HelfgottPlatt2013.v2`](HelfgottPlatt2013-v2.md) | paper | 1 | verified |
 | [`HelfgottTernary.v1`](HelfgottTernary-v1.md) | paper | 1 | asserted |
 | [`Hiary2016.v1`](Hiary2016-v1.md) | paper | 1 | verified |
+| [`HiaryPatelYang.v1`](HiaryPatelYang-v1.md) | paper | 1 | cited |
+| [`Ingham1940.v1`](Ingham1940-v1.md) | paper | 1 | cited |
+| [`JohnstonYang.v1`](JohnstonYang-v1.md) | paper | 9 | refuted |
 | [`KLN.v1`](KLN-v1.md) | paper | 2 | cited |
 | [`Kadiri2005.v1`](Kadiri2005-v1.md) | paper | 1 | cited |
 | [`KadiriLumley.v1`](KadiriLumley-v1.md) | paper | 3 | cited |
