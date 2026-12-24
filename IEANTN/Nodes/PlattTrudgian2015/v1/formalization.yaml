@@ -1,0 +1,166 @@
+# Node metadata for `PlattTrudgian2015.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: PlattTrudgian2015.v1
+  family: PlattTrudgian2015
+  version: v1
+  kind: paper
+  status: stub
+
+project:
+  name: "Platt-Trudgian: an improved explicit bound on zeta on the critical line"
+  description: >-
+    The bound |zeta(1/2 + it)| <= 0.732 t^(1/6) log t for t >= 2, the computational lemma that gives it
+    up to 5.867e9, the version with |4.678 + it| in place of t for all real t, and the resulting bound
+    on S(T).
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11Y35"]
+
+conclusions:
+  - id: lemma_small_t
+    declaration: PlattTrudgian2015.v1.lemma_small_t
+    challenge: PlattTrudgian2015.v1.challenge_lemma_small_t
+    imports: []
+    imports_status: traced
+    justifications:
+      - id: pt-paper
+        kind: literature
+        source: PlattTrudgian2015
+        locator: Lemma 4, in the section proving Theorem 1 for small t
+        note: >-
+          Read from the arXiv:1402.3953v2 LaTeX source. Asserted on the paper's authority. On [2, 230]
+          the authors checked the bound with their own interval-arithmetic Euler-Maclaurin summation on
+          pieces of length 1/1024. From there to 5.867e9 it follows from their (1.2),
+          |zeta(1/2 + it)| <= 4 (2 pi)^(-1/4) t^(1/4), which is Lehman's Lemma 2 for t >= 128 pi and,
+          according to the paper, a direct computation for 0.2 <= t < 128 pi. The right side of (1.2)
+          is below 0.732 t^(1/6) log t between t = 226.709 and t = 5.8674e9. Neither the computation nor
+          Lehman's bound is a node.
+    designated: pt-paper
+
+  - id: theorem_1
+    declaration: PlattTrudgian2015.v1.theorem_1
+    challenge: PlattTrudgian2015.v1.challenge_theorem_1
+    imports: []
+    imports_status: none
+    justifications:
+      - id: from-hpy-and-small-t
+        kind: bridged
+        from:
+          - HiaryPatelYang.v1.zeta_half_line_bound
+          - PlattTrudgian2015.v1.lemma_small_t
+        bridge: IEANTN/Bridges/PlattTrudgian2015/FromHiaryPatelYang.lean
+        note: >-
+          For t >= 3, HiaryPatelYang.v1 gives 0.618 <= 0.732 and t^(1/6) log t >= 0. For 2 <= t < 3 the
+          paper's lemma_small_t applies. Designated because it does not use the paper's large-t argument,
+          which rests on Cheng and Graham's erroneous Lemma 3. Imports is [] because both premises are
+          recorded on this bridge.
+      - id: pt-paper
+        kind: literature
+        source: PlattTrudgian2015
+        locator: Theorem 1
+        note: >-
+          Read from the arXiv:1402.3953v2 LaTeX source. Below 5.867e9 the paper uses its Lemma 4
+          (lemma_small_t). Above that it uses its Lemma 3, an approximate functional equation, and two
+          exponential sum lemmas taken from Cheng and Graham: Lemma 1, whose proof begins 'This is Lemma
+          3 in [Cheng] with three slight adjustments', and Lemma 2, their Lemma 5. Cheng and Graham's
+          Lemma 3 is erroneous (ChengGraham2004.v1). The note on Platt2017.v1 records that Patel
+          (arXiv:2009.00769, footnote 3) says that for this reason the 0.732 bound 'may no longer be
+          valid', and the note on HiaryPatelYang.v1 that the Hiary-Patel-Yang proof absorbs a 2/pi
+          correction to Cheng-Graham's Lemma 2. Not designated: the statement is covered without that
+          argument by the bridge.
+    designated: from-hpy-and-small-t
+
+  - id: corollary_q
+    declaration: PlattTrudgian2015.v1.corollary_q
+    challenge: PlattTrudgian2015.v1.challenge_corollary_q
+    imports:
+      - node: PlattTrudgian2015.v1
+        conclusion: theorem_1
+      - node: PlattTrudgian2015.v1
+        conclusion: lemma_small_t
+    imports_status: traced
+    justifications:
+      - id: pt-paper
+        kind: literature
+        source: PlattTrudgian2015
+        locator: Corollary 2, at the end of the section for small t
+        note: >-
+          Read from the arXiv:1402.3953v2 LaTeX source. Asserted on the paper's authority. For |t| >= 2
+          the paper cites Lemma 4; above 5.867e9 that needs Theorem 1 too, and |Q + it| > |t| gives the
+          strict inequality. Negative t follows by conjugation. For |t| < 2 the paper uses that
+          |zeta(1/2 + it)| is largest at t = 0, which it does not prove and which is not a node. The
+          condition on Q is tight: |zeta(1/2)| = 1.4603545, while 0.732 Q^(1/6) log Q is 1.4605530 at
+          Q = 4.678 and 1.4602985 at Q = 4.677 (equality near Q = 4.677220).
+    designated: pt-paper
+
+  - id: corollary_1
+    declaration: PlattTrudgian2015.v1.corollary_1
+    challenge: PlattTrudgian2015.v1.challenge_corollary_1
+    imports:
+      - node: PlattTrudgian2015.v1
+        conclusion: theorem_1
+      - node: PlattTrudgian2015.v1
+        conclusion: corollary_q
+    imports_status: traced
+    justifications:
+      - id: pt-paper
+        kind: literature
+        source: PlattTrudgian2015
+        locator: Corollary 1
+        note: >-
+          Read from the arXiv:1402.3953v2 LaTeX source. Asserted on the paper's authority. The proof puts
+          (k1, k2, k3) = (0.732, 1/6, 1) from Theorem 1 into (4.8) of Trudgian, An improved upper bound
+          for the argument of the Riemann zeta-function on the critical line II, J. Number Theory 134
+          (2014) (arXiv:1208.5846), with Q0 = 5, eta = 0.064 and r = 2.032. Trudgian's paper is not a
+          node. Its arXiv source states the constants 0.111, 0.275, 2.450, not the published 2.510 that
+          Platt and Trudgian quote, so the published (4.8) was not checked, and the constants of this
+          corollary were not recomputed. In the arXiv argument the critical-line bound is needed in
+          terms of |Q0 + 1/2 + it| for all t, which corollary_q gives at Q0 = 5, so both are drawn as
+          edges. Stated only away from ordinates of zeros, where zetaS
+          agrees with -S.
+    designated: pt-paper
+
+sources:
+  - title: "An improved explicit bound on |zeta(1/2 + it)|"
+    authors: ["David J. Platt", "Timothy S. Trudgian"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1402.3953"
+    location: "J. Number Theory 147 (2015), 842-851; preprint arXiv:1402.3953"
+    relationship: formalizes
+    note: >-
+      Statements were read from the arXiv v2 LaTeX source. The journal text was not compared.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Sonnet 5.6 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the
+        bridge in IEANTN/Bridges/PlattTrudgian2015/, and recomputed the two crossover points and the
+        values at Q = 4.678 with mpmath. No proof of the paper's computation or analysis is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    Statements keep the paper's constants and ranges, except that corollary_1 excludes ordinates of
+    zeros.
+
+limitations:
+  - >-
+    lemma_small_t rests on the paper's computation; nothing here reruns it in Lean.
+  - >-
+    corollary_1 says nothing at ordinates of zeros, where zetaS lacks the paper's averaging convention.
+    Its other input, Trudgian's inequality, is not a node.
+  - >-
+    No novelty is claimed. The results are Platt and Trudgian's.

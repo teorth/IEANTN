@@ -42,6 +42,7 @@ import IEANTN.Bridges.Platt.P2017ToWedeniwski
 import IEANTN.Bridges.Platt.PlattTrudgianExactToRounded
 import IEANTN.Bridges.Platt.PlattTrudgianToHistoric
 import IEANTN.Bridges.Platt.PlattTrudgianToLower
+import IEANTN.Bridges.PlattTrudgian2015.FromHiaryPatelYang
 import IEANTN.Bridges.PlattTrudgian2021.FromFKS
 import IEANTN.Bridges.RosserSchoenfeld.FromSchoenfeld1976
 import IEANTN.Bridges.RosserSchoenfeld.ToClassical
