@@ -35,7 +35,6 @@ classification:
 
 conclusions:
 - id: corollary_1
-  issue: 63
   declaration: MT.v2.corollary_1
   challenge: MT.v2.challenge_corollary_1
   imports:

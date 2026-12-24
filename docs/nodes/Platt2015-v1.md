@@ -64,6 +64,7 @@ Recorded by the node itself, not derived.
 
 - The node states only the consequence that no zero below the height lies off the critical line. The computation's real output is a list of isolated zeros; a consumer needing those -- Buthe's algorithm does -- needs more than the node says.
 - The node states 3.06e10 where the paper states 3.0610046e10, because 3.06e10 is what MT selects and this node exists to serve MT. Platt2017.v1 states the sharper height, and the bridge between them makes the implication explicit.
+- This is the computation Platt2017.v1 reports, so the same caveat applies: its Lemma A.10 used Platt-Trudgian's 0.732, which rests on Cheng and Graham's erroneous Lemma 3 and is covered by HiaryPatelYang.v1's 0.618. The version of that lemma in this paper's arXiv source cites Cheng and Graham's 3 t^(1/6) log t directly (arXiv:1203.5712, Lemma f_bound), which 0.618 also covers.
 - Imports are undetermined: what a zero-verification rests on -- the rigorous interval arithmetic and the zeta evaluation method -- has not been traced.
 - No novelty is claimed.
 

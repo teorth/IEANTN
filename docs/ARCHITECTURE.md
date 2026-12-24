@@ -172,9 +172,9 @@ designated one goes stale. Designating exactly one is what keeps two things work
 - **The dependency report answers with one chain.** "What does this rest on" must have a single
   answer, not a disjunction over every chain that happens to exist. That report is the repository's
   whole output.
-- **The transport check stays a plain acyclicity check.** Designation is a function, so the
-  designated-transport graph has out-degree at most one; ordinary acyclicity is then exactly the
-  right condition. Without designation the question becomes "is there *some* acyclic selection",
+- **The transport check stays a plain acyclicity check.** Designation fixes which sources to
+  follow alongside a conclusion's imports. A bridge may have several sources, all required.
+  Without designation the question becomes "is there *some* acyclic selection",
   a least-fixed-point computation whose answer nobody chose and nobody reviewed.
 
 The kinds are:
@@ -434,8 +434,9 @@ So there are three relations with three different rules:
 
 The third condition is not optional. Without it `Lcm.v1` could borrow its justification from
 `Lcm.v2` while `Lcm.v2` borrows from `Lcm.v1`: both bridges check, the import graph stays acyclic,
-and neither conclusion is justified by anything at all. `check-graph` therefore requires every
-chain of *designated* `bridged` justifications to terminate at a primitive one.
+and neither conclusion is justified by anything at all. `check-graph` checks the **union** of
+imports and designated transport. Checking them separately would miss a verified proof of `A`
+assuming `B` paired with a bridge justifying `B` from `A`. Neither edge alone is a cycle.
 
 Non-designated bridges are exempt, and safely so: they carry no trust, so they cannot participate
 in a circular justification. A node may list a bridge in both directions between two versions —
@@ -645,7 +646,7 @@ The tooling commands:
 # checks -- `check` runs all of these in --check mode except the fingerprints, which need Lean
 python scripts/ieantn.py check            # everything below, non-destructively
 python scripts/ieantn.py check-closure    # import discipline, and the no-`sorry` rules
-python scripts/ieantn.py check-graph      # metadata, referential integrity, both acyclicities
+python scripts/ieantn.py check-graph      # metadata, referential integrity, acyclicity of trust
 python scripts/ieantn.py check-pins       # the verification toolchain against `lean-toolchain`
 python scripts/ieantn.py check-receipts   # every receipt names a real run of `verify.yml`
 

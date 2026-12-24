@@ -25,12 +25,13 @@ with `a₁ = 0.63`, attributed to Hiary. `FKS` (J. Math. Anal. Appl. **527** (20
 that this value rests on an erroneous explicit version of the Cheng–Graham second derivative test,
 that the corrected constant is `0.77`, and that the error "would render many results concerning the
 prime number theorem unreliable" — `FKS` names four such papers. It then redoes its own work with
-`0.77`. A later preprint of Hiary, Patel and Yang announces `0.618`, better than either.
+`0.77`. Hiary, Patel and Yang have since proved `0.618` (`HiaryPatelYang.v1`, Theorem 1.1),
+better than either, so the printed `0.63` holds after all, by a different proof.
 
-**The conclusion below states `0.77`, not the printed `0.63`.** A node stating a value known to be
-wrong has no legitimate consumer: nothing may soundly import it, and its presence works directly
-against what the network is for. Keeping a faithful-to-print `v1` and a corrected `v2` would leave
-`v1` with no valid use at all, so the correction is made in place and recorded here.
+**The conclusion below states `0.77`, not the printed `0.63`.** When this node was written `0.63`
+had no valid proof, so the correction was made in place. It stays now that `0.63` holds again,
+because five conclusions consume this statement as it is; a faithful `0.63` statement would be a
+`KLN.v2` importing `HiaryPatelYang.v1`.
 
 Note what the error does *not* touch. `a₁` enters this paper as an **input**, quoted from
 elsewhere; the density method and the structure of Theorem 1.1 are unaffected. What changes is
@@ -41,12 +42,9 @@ which numerical values come out the other end.
 **Theorem 1.1 itself, and the numerical density tables.** The theorem's constants `C₁` and `C₂` are
 defined by long expressions in §4 depending on seven parameters, and its published numerical
 instances — `N(0.90, T) < 11.499 (log T)^{16/5} T^{4/15} + 3.186 (log T)²`, and the tables of §5 —
-are computed *with* `a₁ = 0.63`. Nobody has published the recomputed values: `FKS` redid its own
-estimates rather than reissuing this paper's tables.
-
-So those numbers cannot be corrected here, only recomputed, which is work for someone with the
-method in hand. Transcribing them as printed would reintroduce exactly the unreliability this node
-exists to avoid.
+are computed *with* `a₁ = 0.63` and `a₂ = 2.851`. Hiary, Patel and Yang's `0.618` covers the
+`a₁` input; the `a₂` input, and a gap in the paper's proof of (3.3), are in the limitations. The
+tables are still not stated here.
 -/
 
 namespace KLN.v1

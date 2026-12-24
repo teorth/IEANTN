@@ -41,11 +41,11 @@ def theorem_2_psi : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`BKLNW.v1.table8_psi_bound_above`](BKLNW-v1.md#table8_psi_bound_above), [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound) |
+| Assumed by | [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`BKLNW.v1.table8_psi_bound_above`](BKLNW-v1.md#table8_psi_bound_above), [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`JohnstonYang.v1.theorem_1_1`](JohnstonYang-v1.md#theorem_1_1), [`JohnstonYang.v1.theorem_1_1_table_classical`](JohnstonYang-v1.md#theorem_1_1_table_classical), [`JohnstonYang.v1.theorem_1_1_table_numerical`](JohnstonYang-v1.md#theorem_1_1_table_numerical), [`JohnstonYang.v1.theorem_1_4_psi`](JohnstonYang-v1.md#theorem_1_4_psi) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, the psi estimate
 
-> Asserted on the authority of the paper, transcribed from arXiv:1410.7015v4. Imports none, and this is a real `none` rather than an untraced `undetermined`: Theorem 2 is stated as a conditional, universally quantified in the height T with the verification as a hypothesis, so a consumer supplies it rather than this node importing one. The paper notes that Platt's verification (T about 3.061e10) instantiates it, which is Platt2015.v1 -- but that is an instantiation a consumer makes, not a dependency of the statement.
+> Asserted on the authority of the paper, transcribed from arXiv:1410.7015v4. Imports none, and this is a real `none` rather than an untraced `undetermined`: Theorem 2 is stated as a conditional, universally quantified in the height T with the verification as a hypothesis, so a consumer supplies it rather than this node importing one. The paper notes that Platt's verification (T about 3.061e10) instantiates it, which is Platt2015.v1 -- but that is an instantiation a consumer makes, not a dependency of the statement. The paper proves this estimate on [e^18, e^44] with its own Theorem 1, at y_n = e^{n/4} for 72 <= n <= 175, c = n/8 + 5 and T = 2 sqrt(y_n) or 4 sqrt(y_n / log y_n). See Buthe2016.v3.theorem_1 about Theorem 1's E2 term. The printed E2 is proved at all 105 of those points (ratio at most 0.959436, Buthe2016/v3/e2/PROOF.md). The rest of each application was not rechecked.
 
 ### `theorem_2_theta`
 
@@ -68,7 +68,7 @@ def theorem_2_theta : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`MT.v3.corollary_1`](MT-v3.md#corollary_1) |
+| Assumed by | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v1.corollary_1_3`](JohnstonYang-v1.md#corollary_1_3), [`JohnstonYang.v1.theorem_1_4_pi`](JohnstonYang-v1.md#theorem_1_4_pi), [`JohnstonYang.v1.theorem_1_4_theta`](JohnstonYang-v1.md#theorem_1_4_theta), [`MT.v3.corollary_1`](MT-v3.md#corollary_1) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, the theta estimate
 
@@ -126,7 +126,7 @@ def theorem_2_li_minus_pi : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`JohnstonYang.v1.corollary_1_3`](JohnstonYang-v1.md#corollary_1_3), [`JohnstonYang.v1.theorem_1_4_pi`](JohnstonYang-v1.md#theorem_1_4_pi) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, equation (7.2)
 
@@ -162,7 +162,7 @@ def theorem_1_table1 : Prop :=
 
 **Justification `buthe2016-table1`** — **designated** — numerical, Theorem 1, via Table 1
 
-> The tabulated output of Theorem 1 at heights up to 3.061e10, transcribed from arXiv:1410.7015. Kind `numerical` because each delta_0 is a computed upper bound for e^{alpha epsilon}(E1+E2+E3), not a closed-form argument. Imports none: the verification height T is a hypothesis on each row, the same shape as this node's Theorem 2. The Logan-kernel statement of Theorem 1 is not recorded here -- the table is the part that can be stated without new Vocabulary. margin 0 is a site on the computed constants.
+> The tabulated output of Theorem 1 at heights up to 3.061e10, transcribed from arXiv:1410.7015. Kind `numerical` because each delta_0 is a computed upper bound for e^{alpha epsilon}(E1+E2+E3), not a closed-form argument. Imports none: the verification height T is a hypothesis on each row, the same shape as this node's Theorem 2. The Logan-kernel statement of Theorem 1 is not recorded here -- the table is the part that can be stated without new Vocabulary. margin 0 is a site on the computed constants. Theorem 1's proof as printed does not give its E2 term (see Buthe2016.v3.theorem_1): the proposition it cites has an extra factor log(3c). With E2 multiplied by log(3c), every delta_0 in Table 1 would be too small, by 0.2% (e^50) to 9.9% (e^80). The printed E2 does hold at this table's (c, T): a direct proof checked in Arb (Buthe2016/v3/e2/PROOF.md) puts the tail at 0.960524 to 0.963748 of it, so no row changes here.
 
 ### `theorem_1_table2`
 
@@ -187,7 +187,7 @@ def theorem_1_table2 : Prop :=
 
 **Justification `buthe2016-table2`** — **designated** — numerical, Theorem 1, via Table 2
 
-> Same claim as theorem_1_table1, at the paper's Table 2 heights (up to 2.445e12). The paper attributes that height to Gourdon (2004). The network has no node for that computation, so the verification remains a hypothesis and the import status is `traced` rather than `none`: the input is known and named, but is not yet an edge.
+> Same claim as theorem_1_table1, at the paper's Table 2 heights (up to 2.445e12). The paper attributes that height to Gourdon (2004). The network has no node for that computation, so the verification remains a hypothesis and the import status is `traced` rather than `none`: the input is known and named, but is not yet an edge. The note on theorem_1_table1 about E2 applies here too. With E2 multiplied by log(3c), every row but e^55 would be too small, by 1.2% (e^60) to 15.2% (e^75). At e^55, the row KadiriLumley60.v1 uses, c = 39 makes E2 smaller than 10^-15 and the row holds either way. The same proof puts the tail at 0.967563 to 0.968582 of the printed E2 at this table's (c, T).
 
 ## Limitations
 
