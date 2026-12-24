@@ -1,0 +1,143 @@
+# Node metadata for `JohnstonYang.v2`.  See docs/NODES.md.
+#
+# The corrected forms of JohnstonYang.v1.theorem_1_4_theta and theorem_1_4_pi, which are refuted.
+# No source prints these thresholds, so both are `asserted`. A variant of JohnstonYang.v1, not a
+# successor: that node's other conclusions are not refuted.
+version: "v0.4"
+
+node:
+  id: JohnstonYang.v2
+  family: JohnstonYang
+  version: v2
+  kind: paper
+  status: awaiting-solution
+
+project:
+  name: "Johnston-Yang Theorem 1.4, theta and pi - li lines with thresholds that work"
+  description: >-
+    |theta(x) - x| <= 0.027 x (log x)^1.801 exp(-0.1853 (log x)^{3/5} (log log x)^{-1/5}) for
+    x >= 59, and |pi(x) - li(x)| <= 0.028 x (log x)^0.801 times the same exponential for x >= 71.
+    These are equations (1.8) and (1.9) of Johnston and Yang with the thresholds raised from the
+    printed 23, where both are false. The new thresholds rest on a direct check, not on a published
+    restatement.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+  - id: theorem_1_4_theta
+    declaration: JohnstonYang.v2.theorem_1_4_theta
+    challenge: JohnstonYang.v2.challenge_theorem_1_4_theta
+    imports:
+      - node: JohnstonYang.v1
+        conclusion: theorem_1_4_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: BKLNW.v1
+        conclusion: corollary_5_1
+    imports_status: traced
+    justifications:
+      - id: threshold-asserted
+        kind: asserted
+        note: >-
+          `asserted` because no source prints this threshold. The constants and the shape are Johnston
+          and Yang's (arXiv:2204.01980v2, equation (1.8)); they print x >= 23, which is false. Section
+          5.2 says the proof is Corollary 1.2's with (1.7) in place of (1.3). That proof has a direct
+          computation for x <= 599, Lemma 2.2's theta line (Buthe's Theorem 2 at T = H) for
+          599 < x <= e^58, and BKLNW's Corollary 5.1 added to the psi bound above e^58. So x > 599
+          rests on the paper's argument and [59, 599] on the direct check.
+          The check takes every cell between consecutive primes up to 1e8, at both one-sided limits,
+          and bisects where needed so that every real x in [59, 1e8] is covered, using that the right
+          side is increasing. It was run in long double arithmetic, and the tightest points found up
+          to 1e7 were recomputed with mpmath at 40 digits. The smallest margin is 2.0368, as x -> 61
+          from below (left side 11.99, right side 14.03). At x = 59 the margin is 3.3995.
+          The last failure interval is (58.0085, 59). The range is closed, 59 <= x, because theta has
+          already jumped at 59.
+    designated: threshold-asserted
+
+  - id: theorem_1_4_pi
+    declaration: JohnstonYang.v2.theorem_1_4_pi
+    challenge: JohnstonYang.v2.challenge_theorem_1_4_pi
+    imports:
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to_exact
+      - node: Buthe2016.v1
+        conclusion: theorem_2_theta
+      - node: Buthe2016.v1
+        conclusion: theorem_2_li_minus_pi
+      - node: JohnstonYang.v2
+        conclusion: theorem_1_4_theta
+    imports_status: traced
+    justifications:
+      - id: threshold-asserted
+        kind: asserted
+        note: >-
+          `asserted` because no source prints this threshold. The constants and the shape are Johnston
+          and Yang's (arXiv:2204.01980v2, equation (1.9), proved as (5.1) with li); they print x >= 23,
+          which is false. Section 5.3 uses "a simple computation" and Lemma 2.2 up to e^58, without
+          saying where the computation stops, and Lemma 2.2's pi line starts at x > 2657. Above e^58 it
+          is the partial summation of Section 4.2 with (1.8), A1 = 0.027. So x > 2657 rests on the
+          paper's argument and [71, 2657] on the direct check. Section 5.3 uses (1.8) only above e^58,
+          where this node's theorem_1_4_theta states it, so that conclusion is the edge.
+          The check is the same as for theorem_1_4_theta, over [71, 1e8]. The smallest margin is
+          0.2832, as x -> 73 from below (left side 4.064, right side 4.348). At x = 71 the margin is
+          0.6150.
+          The last failure interval is (68.7057, 71). The range is closed, 71 <= x, because pi has
+          already jumped at 71.
+    designated: threshold-asserted
+
+sources:
+  - title: "Some explicit estimates for the error term in the prime number theorem"
+    authors: ["Daniel R. Johnston", "Andrew Yang"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jmaa.2023.127460"
+    location: "arXiv:2204.01980v2, Theorem 1.4, equations (1.8) and (1.9), Sections 5.2 and 5.3"
+    relationship: adapts
+    note: >-
+      `adapts` because the estimates are the paper's and the thresholds are not. JohnstonYang.v1 states
+      them as printed and carries the counterexamples. The arXiv v2 LaTeX source was read; the
+      published version was not consulted.
+
+related_formalizations:
+  - id: "https://github.com/teorth/IEANTN"
+    relationship: supersedes
+    note: >-
+      A consumer should import these in place of JohnstonYang.v1.theorem_1_4_theta and theorem_1_4_pi.
+      It does not supersede the node: the other conclusions of JohnstonYang.v1 are unaffected.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Sonnet 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Stated the two bounds with the raised thresholds, read Sections 4 and 5 of the arXiv source for
+        what rests on what, and wrote and ran the direct checks. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    The statements are JohnstonYang.v1's with the thresholds changed and nothing else. The margins were
+    recomputed for this node.
+
+limitations:
+  - >-
+    Asserted, not proved. Below 599 for theta and 2657 for pi - li the only support is a numerical
+    check, and above it the paper's argument.
+  - >-
+    The check is floating point, not interval arithmetic.
+  - >-
+    The thresholds are not claimed to be optimal as real numbers. 59 and 71 are the primes that close
+    the last failure intervals found.
+  - >-
+    No novelty is claimed. The estimates are Johnston and Yang's.
