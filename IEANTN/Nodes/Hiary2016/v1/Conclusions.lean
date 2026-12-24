@@ -27,15 +27,15 @@ So `0.77` is stated here, for the reason `KLN.v1` states it: a node carrying a v
 wrong is worse than no node, and the correction restores the whole chain rather than breaking it.
 The docstring is where the discrepancy with the printed paper lives.
 
-`FKS` also notes that Hiary, Patel and Yang have since recovered and improved the constant to
-`0.618` (`HiaryPatelYang` is held but has no node). That would sharpen everything downstream, and
-is the obvious thing to revisit when the chain is re-run.
+Hiary, Patel and Yang have since recovered and improved the constant to `0.618`. That is
+`HiaryPatelYang.v1`, and `IEANTN/Bridges/HiaryPatelYang/ToHiary2016.lean` derives this
+conclusion from it. The bridge is a spare: this conclusion has its own Comparator receipt.
 
 ## What is not stated
 
 Theorem 1.1 has a second half — `|ζ(1/2 + it)| ≤ 1.461` for `0 ≤ t ≤ 3` — which nothing in the
-network consumes. Whether it is affected by the same correction has not been checked, which is
-itself a reason not to state it here on the strength of a guess.
+network consumes. It is not touched by the correction: the paper proves it in its Lemma
+"Computational bound" by Euler–Maclaurin in interval arithmetic, with no Cheng–Graham input.
 -/
 
 namespace Hiary2016.v1

@@ -45,6 +45,30 @@ conclusions:
       for |t| >= 2 and sigma >= 1 - 1/(5.558691 log|t|). The abstract states the same pair of
       constants. The proof uses the Platt-Trudgian verification of RH up to 3e12 and the Jang-Kwon
       smoothing; neither is an edge yet. Asserted on the paper's authority.
+      The proof as printed has a gap (issue #487), so for now this rests on the paper's authority
+      alone. Section 9 runs Mossinghoff-Trudgian's method (lines 1127-1137), and that method bounds
+      C(eta) by C(eta1) for every zero with eta1 <= eta <= eta0 (MT arXiv:1410.3926, line 293). The
+      C_4 part of C(eta1) has Poisson integrals of U_0 centred at b = k T0 (MT lines 415-437). But
+      eta = 1/(r log gamma0) ties eta to the zero's height, so the zeros this covers reach height
+      exp(1/(r eta1)), about e^237 here, and the integral grows like log b. The step comes from
+      Kadiri 2005 (main.tex 2151-2154), who shows the term decreases in t with eta = 1/(r log t) and
+      then fixes only the height at k T0. At fixed eta the term increases with the height. With the
+      integrals at the right height and nothing else changed, the same optimisation gives 5.5587114,
+      not 5.558691, and the same when started from R = 5.7 (Kadiri's region) instead of MT's
+      5.573412, which has the same gap. Run as printed, with eta1 solved exactly, it gives 5.5586857.
+      The paper's 5.5586905 comes from MT's search for eta1, which stops once the two branches agree
+      to 1e-3 (MT line 303): at the paper's tabulated eta1 the same code gives 5.5603156 for the first
+      row and 5.5586904 for the last, as tabulated. Solving exactly only lowers R0, so 5.5587114 is the
+      best this method gives. Retuning theta does not help: at six values from 1.1330 to 1.13544, one
+      step from R = 5.558691 gives at least 5.5587116, smallest at MTY's 1.13489. A second, independent implementation agrees with these runs to about 4e-7, and the
+      integrals were also enclosed with Arb. No counterexample is known, and the statement may well
+      be true. 5.5587114 is still enough for every consumer: MT.v1's 5.5666305 and 5.573412,
+      Kadiri2005.v1's 5.69693, RosserSchoenfeld.v3 (which uses it only above t = 1000, against
+      9.6459), and the splice in Theorem Main (see korobov_vinogradov_region). Nor is 5.558691 the
+      best constant in the literature any more: Bellotti, Trudgian and Yang (arXiv:2603.21490, 2026)
+      prove sigma > 1 - 1/(4.896 log t) for t >= 3 without this step. Their inputs are RH up to 3e12,
+      any classical region with constant below 6 above that height (Kadiri's 5.69693 serves), and
+      Yang's explicit Littlewood region above exp(76.463).
   designated: mty-classical
 - id: korobov_vinogradov_region
   declaration: MTY.v1.korobov_vinogradov_region
@@ -62,6 +86,10 @@ conclusions:
       printed. Asserted on the paper's authority. The argument uses a trigonometric polynomial,
       intermediate regions, and a verified height; those inputs are named in the preprint's
       discussion of Theorem Main and are not drawn as edges.
+      For 3e12 <= t < exp(8928) the proof uses thmClassical, via 1/(5.558691 log t) >= nu(t). That
+      constant has lost its proof (see classical_zero_free_region and issue #487). With the corrected
+      5.5587114 the inequality still holds up to log t = 8928.09, so this splice survives, with
+      little room.
   designated: mty-korobov
 - id: intermediate_zero_free_region
   declaration: MTY.v1.intermediate_zero_free_region
@@ -107,6 +135,13 @@ automation:
       Created this stub and transcribed its bibliographic record from the PNT+
       bibliography, under the direction of the maintainer. No mathematical claim is
       made and no statement has been transcribed from the paper.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Found that the C_4 term in section 9's proof of thmClassical is taken at height k T0,
+      redid the optimisation with it at the right height, and wrote the notes about it here. No
+      change to any statement.
 
 review:
   status: self-assessed
@@ -122,5 +157,10 @@ limitations:
   no explicit threshold, and a made-up cutoff would not be the theorem.
 - >-
   Only positive t is quantified, as in ClassicalZeroFreeRegion. The preprint writes |t|.
+- >-
+  classical_zero_free_region is not proved by the paper as printed: the C_4 term of the error is
+  taken at height k T0 instead of at the zero's height. Done correctly, the same method gives
+  5.5587114 rather than 5.558691. Every consumer still follows from 5.5587114. See the note on the
+  conclusion and issue #487.
 - >-
   No novelty is claimed. The results are the cited authors'.

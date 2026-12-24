@@ -65,9 +65,16 @@ conclusions:
       on a lattice and counting sign changes. External inputs, none of which is currently an edge: Theorem
       4.2 is Trudgian's, not this paper's; Theorem 4.4 is Weiss's; Whittaker-Shannon is classical; and
       Lemma A.10 uses an explicit subconvexity bound for zeta on the critical line -- the authors' own
-      0.732, which Platt-Trudgian later note could have been Hiary's, now Hiary2016.v1. Any of these could
-      become a node; none is one yet, which is why this is `traced` and not `identified`. One of those
-      inputs is now an edge. Theorem 4.2 is attributed to Trudgian with the proof 'This is Theorem 2.2
+      0.732, Platt-Trudgian, J. Number Theory 147 (2015), Theorem 1. That bound is proved from Cheng and
+      Graham's Lemma 3 (arXiv:1402.3953, proof of Lemma 1: 'This is Lemma 3 in [Cheng] with three slight
+      adjustments'), the erroneous lemma ChengGraham2004.v1 records, and Patel (arXiv:2009.00769, footnote
+      3) says that for this reason it 'may no longer be valid'. Hiary2016.v1 does not cover the printed
+      0.732, since it states 0.77. HiaryPatelYang.v1 does: 0.618 for t >= 3, and Lemma A.10 applies the
+      bound only at heights above exp(e) > 3 (its precursor, Platt arXiv:1203.5712, takes t0 > exp(e)).
+      The verified heights are not in question; the term is a Gaussian-window truncation error, and a valid
+      citation for it now exists. It is not drawn as an edge because the paper cites 0.732, not
+      HiaryPatelYang. None of these inputs was a node when this was first traced, which is why it is
+      `traced` and not `identified`. One of them is now an edge. Theorem 4.2 is attributed to Trudgian with the proof 'This is Theorem 2.2
       of [27]', and that is now Trudgian2011.v1.integral_S_bound. Theorem 4.4 is Weiss's aliasing bound;
       Brown1967.v1 exists for it but states nothing, because the result worth stating is Brown's own stronger
       Theorem 1 and encoding it correctly needs Fourier vocabulary the network lacks and a symmetric limit
@@ -127,6 +134,10 @@ limitations:
   Its relationship to Platt2015.v1 is one computation reported in two papers, established from both sources
   rather than assumed. This node's 3.0610046e10 implies that node's 3.06e10, and IEANTN/Bridges/Platt/P2017ToP2015.lean
   discharges it.
+- >-
+  Lemma A.10's 0.732 rests on Cheng and Graham's erroneous Lemma 3 (see the justification note). The
+  printed 0.732 is covered by HiaryPatelYang.v1, which is not drawn as an edge because the paper cites
+  0.732, not HiaryPatelYang.
 - >-
   Imports are undetermined: what a zero-verification rests on -- the rigorous arithmetic and the zeta
   evaluation method -- has not been traced.

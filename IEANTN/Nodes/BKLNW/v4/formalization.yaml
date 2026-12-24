@@ -1,0 +1,110 @@
+# Node metadata for `BKLNW.v4`.  See docs/NODES.md.
+#
+# The corrected form of BKLNW.v1.thm_1b_table, which is refuted (#369). The repair is not
+# published, so this node is `asserted`. A variant of BKLNW.v1, not a successor: that node has five
+# other conclusions and only this one is refuted.
+version: "v0.4"
+
+node:
+  id: BKLNW.v4
+  family: BKLNW
+  version: v4
+  kind: paper
+  status: awaiting-solution
+
+project:
+  name: "BKLNW Table 15 with the log 10^10 row rounded up"
+  description: >-
+    Theorem 1b of Broadbent, Kadiri, Lumley, Ng and Wilk in the form of their Table 15, with M_1 in
+    the row b = log 10^10 raised from 3.7787e-4 to 3.7788e-4 and nothing else changed. The printed
+    row is false: (x - theta(x)) log x / x tends to 3.7787000056e-4 as x tends to the prime
+    11467849447 from below, and the lower bound fails by 0.0028 there. The paper's Table 13 prints
+    that supremum as 3.77870e-4, six figures that hide the excess, and Table 15 rounds that up to
+    3.7787e-4. BKLNW.v1 records the printed table with a counterexample; this node states it with
+    that one value rounded up from the true supremum, the way the rest of the table is rounded.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: thm_1b_table
+  declaration: BKLNW.v4.thm_1b_table
+  challenge: BKLNW.v4.challenge_thm_1b_table
+  imports: []
+  imports_status: undetermined
+  justifications:
+  - id: rounding-asserted
+    kind: asserted
+    note: >-
+      `asserted`, not `literature`, because no source prints 3.7788e-4: the journal and arXiv v2 print
+      3.7787e-4 in Table 15, and arXiv v1 has no log 10^10 row. Everything else is the paper's,
+      including how the value is chosen. M_1 in this row is Table 13's D_1(10^10, 2 * 10^10) =
+      3.77870e-4, and Table 15 otherwise rounds Table 13 up at five figures: D_2 = 8.75253e-3 in the
+      same row becomes 8.7526e-3, D_3 = 2.02733e-1 becomes 2.0274e-1, and D_1 = 1.85559e-4 in the row
+      log(5 * 10^10) becomes 1.8556e-4. Applied to the true supremum 3.7787000056e-4 that gives
+      3.7788e-4.
+      What it rests on below 1.6e11: two independent sieves in #369, one in quad precision and one
+      with a rigorous error bound on theta, checked every row with e^b < 1.6e11, all five values and
+      both sides, at both one-sided limits of every prime in range. This row at 3.7788e-4 holds on
+      (10^10, 1.6e11] with about 1.0e-8 to spare, the supremum still at the left limit at
+      11467849447. Above 1.6e11 it rests on the paper: the later intervals of Table 13 that feed
+      this row all print D_1 below 2.5e-4, and the analytic range is untouched by the refutation.
+      Imports `undetermined`, inherited from BKLNW.v1.thm_1b_table: the route to Table 15 runs
+      through the paper's Theorem 1b, Theorem 2 and their zero-density and zero-free-region inputs,
+      and nobody has traced which of those the tabulated values depend on.
+  designated: rounding-asserted
+
+sources:
+- title: "Sharper bounds for the Chebyshev function theta(x)"
+  authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3643"
+  location: "Math. Comp. 90 (2021), no. 331, 2281-2315, Table 15 with Table 13; arXiv:2002.11068v2"
+  relationship: adapts
+  note: >-
+    `adapts` rather than `formalizes`: the table is the paper's except for one value. BKLNW.v1 is the
+    node that formalizes what is printed, and it carries the counterexample.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: supersedes
+  note: >-
+    Supersedes BKLNW.v1.thm_1b_table in the sense that a consumer should import this instead. It
+    does not supersede the node: BKLNW.v1's other conclusions are unaffected, and the refuted
+    statement stays as a record of what the paper prints.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Wrote this node from the counterexample in #369 and the paper's Tables 13 and 15, read from
+      the arXiv v1 and v2 LaTeX, and ran the core build and network checks. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    The statement is BKLNW.v1.thm_1b_table's word for word, and table15 is BKLNW.v1.table15 with
+    List.set at index 9, so only the one value can differ; checked in Lean that index 9 of the v1
+    table is the log 10^10 row with 3.7787e-4. The limit 3.7787000056e-4 and the 0.0028 shortfall
+    were recomputed at 40 digits from theta(11467849447-) = 11467662364.529177650591.
+
+limitations:
+- >-
+  Asserted, on a rounding argument and a numerical check rather than on a citation. Above 1.6e11
+  nothing is rechecked and the row rests on the paper's computation and argument.
+- >-
+  No Lean proof exists of this or of the refutation of the printed row, because both need theta
+  near 1.1e10.
+- >-
+  No novelty is claimed. The table is the paper's; only the rounding of one value is this
+  repository's.
