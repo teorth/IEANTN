@@ -5,7 +5,7 @@ node:
   family: ButheTheorem2Pi
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Buthe (1.9) by inverse partial summation"
@@ -45,7 +45,10 @@ conclusions:
       (li - pi) log x - (x - theta) the jumps cancel. Integrate (li - pi)/x up to 10^7,
       then return to (6.17) and bound prime powers using (6.2). The leading coefficient
       in the large range can be reduced to 1.942.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "An analytic method for bounding psi(x)"
