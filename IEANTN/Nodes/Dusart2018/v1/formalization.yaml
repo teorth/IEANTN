@@ -74,8 +74,9 @@ conclusions:
       there is nothing to draw. (iii) An unshown computer check of [89693, 360653]. Rechecked for this
       trace: 2 eta_3/(1 + eta_3/ln^3(4e18)) = 0.997994; against the OEIS record-gap tables (A002386,
       A005250), every maximal gap in [360653, 4e18] is at most 0.638 of x/ln^3 x (worst at the record 112
-      after 370261); and a direct sieve finds no failure on [89693, 400000]. The threshold is sharp: the gap
-      from 89689 to 89753 fails for x just below 89693, and at x = 89693 it uses 0.992 of the allowance.
+      after 370261); and a direct sieve finds no failure on [89693, 400000]. The threshold is sharp over the
+      integers: the gap from 89689 to 89753 fails for every x in [89689, 89692.526), x = 89692 included, and at
+      x = 89693 it uses 0.992 of the allowance.
       Ramare's estimate as printed is wrong: his eq. (1.1) has 4.9 (3T)^(8(1-sigma)/3) (log T)^(5-2sigma),
       and Kadiri, Lumley and Ng (arXiv:2101.12263, the footnote to their statement of Ramare's bound) give
       965 in place of 4.9, from a corrected proof Ramare sent them. Dusart's own correction notice for
