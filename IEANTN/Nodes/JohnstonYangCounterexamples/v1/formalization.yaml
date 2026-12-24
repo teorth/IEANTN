@@ -1,0 +1,98 @@
+# Node metadata for `JohnstonYangCounterexamples.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: JohnstonYangCounterexamples.v1
+  family: JohnstonYangCounterexamples
+  version: v1
+  kind: computation
+  status: awaiting-verification
+
+project:
+  name: Counterexamples to two lines of Johnston and Yang's Theorem 1.4
+  description: >-
+    Lean 4 proofs that the theta and pi - li lines of Johnston and Yang's Theorem 1.4 are false as
+    stated. Each negates a conclusion another node marks refuted.
+  authors:
+  - Teddy Tennant
+  license: Apache-2.0
+  responsible_maintainers:
+  - Teddy Tennant
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+  - 11Y35
+
+conclusions:
+- id: theorem_1_4_theta_false
+  issue: 284
+  declaration: JohnstonYangCounterexamples.v1.theorem_1_4_theta_false
+  challenge: JohnstonYangCounterexamples.v1.challenge_theorem_1_4_theta_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/JohnstonYangCounterexamples.v1 from primorial 28 = 223092870 by kernel
+      evaluation,
+      with the exponential factor on the right side dropped.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+- id: theorem_1_4_pi_false
+  issue: 284
+  declaration: JohnstonYangCounterexamples.v1.theorem_1_4_pi_false
+  challenge: JohnstonYangCounterexamples.v1.challenge_theorem_1_4_pi_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/JohnstonYangCounterexamples.v1 from pi(28.9) = 9 and a midpoint-rule lower
+      bound
+      for Li(28.9), using li >= Li.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+
+sources:
+- title: Some explicit estimates for the error term in the prime number theorem
+  authors:
+  - Daniel R. Johnston
+  - Andrew Yang
+  type: paper
+  id: arXiv:2204.01980v2
+  location: Theorem 1.4, equations (1.8) and (1.9)
+  relationship: adapts
+  note: >-
+    Refutes both lines for small x. The pi line is read with li, as in JohnstonYang.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Sonnet 5.6 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Packaged existing Lean proofs of these negations into this node and its solution and
+      wrote this metadata. Every inequality is checked by Lean's kernel with only the three
+      standard axioms.
+
+review:
+  status: self-assessed
+  reviewers:
+  - Teddy Tennant
+  notes: >-
+    Each conclusion is the negation of the source node's declaration, unaltered.
+
+limitations:
+- >-
+  Each conclusion says only that the printed statement is false. No corrected bound is stated
+  here.
+- >-
+  Comparator and NanoDa verification require the maintainer-approved Linux workflow.
