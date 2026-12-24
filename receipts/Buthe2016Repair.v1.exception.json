@@ -1,0 +1,29 @@
+{
+  "challenge": "Buthe2016Repair.v1.challenge_exception",
+  "conclusion": "Buthe2016Repair.v1.exception",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "959fc7d3c557b88abd228bfcdbd54db12a146a23"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:29:18Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Buthe2016Repair.v1"
+  },
+  "statement": {
+    "Buthe2016Repair.v1.exception": "8aad410f88cf91a7d8e3ef0e26524c04e15bc2092630e531338831d47d149f6f"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

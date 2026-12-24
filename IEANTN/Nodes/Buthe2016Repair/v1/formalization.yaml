@@ -5,7 +5,7 @@ node:
   family: Buthe2016Repair
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The cutoff at 97 in Buthe2016.v2"
@@ -37,7 +37,10 @@ conclusions:
       Check the failure interval reported in #284 on [59, 5000]. The left endpoint
       is specified by equality, not by rounding the numerical estimate in the issue.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 - id: optimal
   declaration: Buthe2016Repair.v1.optimal
   challenge: Buthe2016Repair.v1.challenge_optimal
@@ -50,7 +53,10 @@ conclusions:
       The failures in #284 approach 97 from below within range for T = 1000,
       ruling out every smaller cutoff for Buthe2016.v2.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 - id: refutation
   declaration: Buthe2016Repair.v1.refutation
   challenge: Buthe2016Repair.v1.challenge_refutation
@@ -65,7 +71,10 @@ conclusions:
       Use x = 96.9 from #284 to refute Buthe2016.v1.theorem_2_li_minus_riemann_pi.
       The solution separately excludes real zeros in the open critical strip.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 - id: repaired
   declaration: Buthe2016Repair.v1.repaired
   challenge: Buthe2016Repair.v1.challenge_repaired
@@ -80,7 +89,10 @@ conclusions:
       Exactly Buthe2016.v2.theorem_2_li_minus_riemann_pi. Combine the finite check
       through 3000 with partial summation using (7.3) above 5000.
       Solution in Solutions/Buthe2016Repair.v1, pending Comparator.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "Estimating pi(x) and related functions under partial RH assumptions"
