@@ -1,0 +1,32 @@
+{
+  "challenge": "Ramare1995.v2.challenge_theorem_1",
+  "conclusion": "Ramare1995.v2.theorem_1",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "b1740f4e43a408230cb3e38ae0182357e69eeb57"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:27:19Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Ramare1995.v2"
+  },
+  "statement": {
+    "OliveiraESilva2014.v1.even_up_to_4e18": "e5728da5a26ab582bbf9818708868a140d2f511cbaab6db69c4f43826a8bb214",
+    "Ramare1995.v1.theorem_2": "d413498ff0db45642b09f53ee63d0392d7fb776314fe6c34cf25ff1b5b3afcab",
+    "Ramare1995.v2.theorem_1": "83b6609dd6dd319f357d212ec787090d9948e54175c9e9eaba9b9472374e0e9c",
+    "RamareSaouter2003.v1.prime_in_short_interval": "1bfd23448d1a70572236ce2e9838ef48ee0ced9118a31c45ebd57ee7f43af462"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

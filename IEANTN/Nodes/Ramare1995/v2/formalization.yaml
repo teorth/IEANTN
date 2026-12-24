@@ -9,7 +9,7 @@ node:
   family: Ramare1995
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Six primes for even integers from Ramare's density estimate"
@@ -56,11 +56,10 @@ conclusions:
       added, since the printed statement fails for H = 0. The direct computation of page 704 is
       redone for these parameters as 49 pairs of primes with Lucas certificates. Even integers up to
       4 x 10^32 are reached by the greedy argument, with at most three short interval steps.
-  designated: unjustified
-  progress:
-    solution: Solutions/Ramare1995.v2/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 - id: corollary
   declaration: Ramare1995.v2.corollary
   challenge: Ramare1995.v2.challenge_corollary
@@ -74,12 +73,10 @@ conclusions:
     note: >-
       Proved in Solutions/Ramare1995.v2 from Theorem 1, by subtracting 3 from an odd integer. Stays
       none-yet until the verification workflow writes a receipt.
-  designated: unjustified
-
-  progress:
-    solution: Solutions/Ramare1995.v2/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "On Snirel'man's constant"
