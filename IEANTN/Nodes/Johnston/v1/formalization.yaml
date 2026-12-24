@@ -47,7 +47,8 @@ conclusions:
           PlattTrudgian.v1 is an input of this conditional statement. Above that, the proof reruns Buthe's
           method iteratively: Buthe 2018 Proposition 2 (the explicit formula), Buthe 2016 Propositions 3, 4
           and 5 and Lemma 3. None of these five is stated by a node, so none is an edge. Buthe's theorem
-          starts strictly above 59; x = 59 is direct.
+          starts strictly above 59 and is non-strict, while Johnston's Proposition 3.1 and Theorem 3.2
+          are strict; x = 59 is direct.
     designated: johnston-paper
 
   - id: theorem_3_2_theta
@@ -72,7 +73,8 @@ conclusions:
           Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Buthe's theta line
           up to 2.169e25, and above it the sharper psi estimate sqrt(x) log x (log x - C) / (8 pi) from the
           proof, minus psi - theta by BKLNW Corollary 5.1. That sharper estimate is internal to the proof;
-          theorem_3_2_psi stands for it as an edge.
+          theorem_3_2_psi stands for it as an edge. Buthe's theta line starts strictly above 599; x = 599
+          is direct.
     designated: johnston-paper
 
   - id: theorem_3_2_li_minus_riemann_pi
@@ -105,7 +107,8 @@ conclusions:
       note: >-
         Faithful to the paper and false in the paper, for non-integer x only. It is the defect of Buthe's
         (7.1), restated with x >= 59. On a direct check at both one-sided limits of every prime power up to
-        1e8 the only failure from 59 on is just below 97, on (96.2870, 97). At x = 96.9 the normalised and
+        1e8 the only failure from 59 on is just below 97, on (96.2870, 97). It nearly fails just below 67 as
+        well, with slack 0.0007, which matters for any restatement. At x = 96.9 the normalised and
         standard functions agree, so the convention does not matter.
 
   - id: theorem_3_2_li_minus_pi
