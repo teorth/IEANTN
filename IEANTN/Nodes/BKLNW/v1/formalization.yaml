@@ -124,6 +124,10 @@ conclusions:
       split visible in the table. Reclassified from `identified` to `traced`: two of the three inputs
       are edges and the third, the algorithm of Buthe 2018's Theorem 1, can never be one. `traced` is
       the value for that, and it lets `identified` mean simply that the arrows tell the whole story.
+      One more input is not drawn. The appendix section 'Bounding psi(x) using Buthe's methods'
+      restates Buthe 2016's Theorem 1, with its printed E2 term, and uses that method to compute
+      values of eps(b) that Buthe did not tabulate. An edge to Buthe2016.v3.theorem_1 would record
+      this; none is drawn here. See the note there about E2.
   - id: from-v2
     kind: bridged
     from: BKLNW.v2.table8_psi_bound_above
