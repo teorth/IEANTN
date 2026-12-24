@@ -1,0 +1,35 @@
+{
+  "challenge": "FKSTransfer.v1.challenge_psi_classical_above_e200000",
+  "conclusion": "FKSTransfer.v1.psi_classical_above_e200000",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "be5c76e9eafb70ddcc6193d062bbf812983ea3bb"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:28:38Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/FKSTransfer.v1"
+  },
+  "statement": {
+    "FKSInputs.v1.density_bound": "564a574baf9c77bef67ddd362832d34e8e6b08b05b8e192353285bcd2063bd85",
+    "FKSInputs.v1.perron": "223c9a18bc9a1622ff02ac3de880e49a9f74605722986de0db92a54e7e658771",
+    "FKSTransfer.v1.psi_classical_above_e200000": "a65b2f543776da2016852e786bc67500a199cf7a5987851b25b025a148ba157e",
+    "LowZeroes.v1.no_zeroes_below_first_ordinate": "39e4043005c040b8bc69082f99b7593cbbcad9a1fbde2d5b072a302aa5a6c86f",
+    "MT.v1.zero_free_region_sharpened": "b7f4a534c49cc453a82558ecb2ec6cd721ef7f76b0317127e033b82161c5455f",
+    "ZeroCountOpen.v1.rvm_error_bound_open": "304fa79288a73894cd0444a8d5913e969ccdbfc693221d3663b604c2d534aefc",
+    "ZetaZeroes.v1.zeroes_off_axis_in_strip": "6735853d24d496f4e7a6c64fbaeb3a5a7df155f0c794350cb042cc1e9e7edc2e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
