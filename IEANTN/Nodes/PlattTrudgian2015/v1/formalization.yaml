@@ -108,6 +108,8 @@ conclusions:
     imports:
       - node: PlattTrudgian2015.v1
         conclusion: theorem_1
+      - node: PlattTrudgian2015.v1
+        conclusion: corollary_q
     imports_status: traced
     justifications:
       - id: pt-paper
@@ -122,8 +124,8 @@ conclusions:
           node. Its arXiv source states the constants 0.111, 0.275, 2.450, not the published 2.510 that
           Platt and Trudgian quote, so the published (4.8) was not checked, and the constants of this
           corollary were not recomputed. In the arXiv argument the critical-line bound is needed in
-          terms of |Q0 + 1/2 + it| for all t, which corollary_q gives at Q0 = 5; the edge drawn is to
-          Theorem 1, as the paper cites it. Stated only away from ordinates of zeros, where zetaS
+          terms of |Q0 + 1/2 + it| for all t, which corollary_q gives at Q0 = 5, so both are drawn as
+          edges. Stated only away from ordinates of zeros, where zetaS
           agrees with -S.
     designated: pt-paper
 

@@ -29,6 +29,7 @@ theorem PlattTrudgian2015.v1.challenge_corollary_q
   sorry
 
 theorem PlattTrudgian2015.v1.challenge_corollary_1
-    (platttrudgian2015_v1_theorem_1 : PlattTrudgian2015.v1.theorem_1) :
+    (platttrudgian2015_v1_theorem_1 : PlattTrudgian2015.v1.theorem_1)
+    (platttrudgian2015_v1_corollary_q : PlattTrudgian2015.v1.corollary_q) :
     PlattTrudgian2015.v1.corollary_1 := by
   sorry
