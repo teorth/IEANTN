@@ -100,7 +100,8 @@ limitations:
   - >-
     Rests on both FKSInputs.v1 conclusions, neither checked in Lean: perron is derived on paper
     from Cully-Hugill and Johnston Theorem 1.2, and density_bound is the Table 8 row, whose
-    parameters fall outside the delta >= 1 hypothesis of FKS Theorem 2.7. A receipt would check
+    delta = 0.3105 is outside FKS Theorem 2.7's delta >= 1 but inside KLN Lemma 4.14's delta > 0
+    (see the FKSInputs.v1 note). A receipt would check
     the implication only, so the bridge to FKSNumerics.v1 stays undesignated while density_bound
     is none-yet.
   - >-

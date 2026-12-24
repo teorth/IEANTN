@@ -72,13 +72,17 @@ conclusions:
           bound and H0. KLN.v1.zero_density gives only existential constants.
 
           FKS gives an argument: for fixed admissible parameters, maximize each
-          coefficient at the endpoints (exponential C1, affine C2). But Theorem
-          2.7 requires delta >= 1 and this row uses 0.3105. This blocks the printed
-          deduction. KLN Lemma 4.14 permits delta > 0, but fixes a different
-          H0 and imposes conditions on U(alpha,k,T). Checking applicability with
-          H0 = 3e12, a1 = 0.77 and the C8/2 modification in (2.16) remains open
-          here. Separately, the numerical endpoint bounds, in particular 17.4194,
-          still need checking. Neither step is supplied by the two imports. Hence
+          coefficient at the endpoints (exponential C1, affine C2). Theorem 2.7 as
+          FKS state it requires delta >= 1, and this row uses 0.3105, but that is a
+          slip in the restatement: KLN's own Lemma 4.14 (arXiv:2101.12263, the
+          lemma defNsigTlem) assumes only delta > 0, and KLN compute with delta =
+          0.3. KLN state the lemma with H0 = 3.0610046e10 and conditions on
+          U(alpha,k,T); FKS move it to H0 = 3e12. Evaluated in ball arithmetic at
+          H0 = 3e12, a1 = 0.77 and this row's parameters, with the lemma's
+          conditions checked, c1 at sigma = 1 is 17.41928 <= 17.4194 (the
+          certificate code in #490, kln_arb.py). That is with KLN's full C8, so
+          it does not settle the C8/2 in (2.16) or 2.1675, and FKS's move of H0 is
+          taken as given. Neither step is supplied by the two imports. Hence
           none-yet for this instance, not a claim that the source omits an argument.
     designated: unchecked-instance
 
