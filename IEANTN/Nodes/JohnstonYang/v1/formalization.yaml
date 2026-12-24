@@ -236,6 +236,7 @@ conclusions:
           computation like Corollary 1.2's, which for this bound fails.
     designated: jy-paper
     refuted:
+      corrected: JohnstonYang.v2.theorem_1_4_theta
       issue: 284
       counterexample: >-
         x = 28 satisfies x >= 23. The primes up to 28 are the primes up to 23, whose product is 223092870,
@@ -279,6 +280,7 @@ conclusions:
           e^58 is not a conclusion of its own.
     designated: jy-paper
     refuted:
+      corrected: JohnstonYang.v2.theorem_1_4_pi
       issue: 284
       counterexample: >-
         x = 23 satisfies x >= 23. pi(23) = 9 and li(23) = 10.8835471, so |pi(23) - li(23)| = 1.8835471,
@@ -357,7 +359,7 @@ limitations:
     The arXiv v2 text was read, not the journal version. If the journal corrected Theorem 1.4, the two
     refuted conclusions describe the preprint only.
   - >-
-    No corrected versions of the two refuted lines are stated. The thresholds 59 for theta and 71 for
-    pi - li pass the direct check up to 1e8, but the paper does not state them.
+    The corrected forms of the two refuted lines, from 59 for theta and 71 for pi - li, are in
+    JohnstonYang.v2. The paper does not state those thresholds.
   - >-
     No novelty is claimed. The results are Johnston and Yang's.
