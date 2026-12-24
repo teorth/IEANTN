@@ -244,7 +244,8 @@ conclusions:
         At the threshold itself, |theta(23) - 23| = 3.7769013 against 3.3993492. The Lean proof of the
         negation is at x = 28: primorial 28 = 223092870 by kernel evaluation, so
         theta(28) <= 27.75 log 2, and the right side is at most 0.756 (log 28)^2 < 8.55 even with the
-        exponential factor dropped. Formally refuted in Solutions/Refutations.v1.
+        exponential factor dropped. Lean proof of the negation:
+        JohnstonYangCounterexamples.v1.theorem_1_4_theta_false.
       note: >-
         Faithful to the paper and false in the paper, for small x only. It fails on [23, 31),
         (31.4621, 41), (41.4796, 43), (46.7601, 47), (52.2541, 53) and (58.0085, 59), that is at
@@ -285,7 +286,8 @@ conclusions:
         while 0.028 * 23 * (log 23)^0.801 * exp(-0.1853 (log 23)^(3/5) / (log log 23)^(1/5)) = 1.1243047.
         The Lean proof of the negation is at x = 28.9: pi(28.9) = 9, li(28.9) >= Li(28.9) and
         the midpoint rule on eight blocks gives Li(28.9) > 11.54, while the right side is below 2.34
-        (true values li(28.9) = 12.6974 and 1.4782). Formally refuted in Solutions/Refutations.v1.
+        (true values li(28.9) = 12.6974 and 1.4782). Lean proof of the negation:
+        JohnstonYangCounterexamples.v1.theorem_1_4_pi_false.
       note: >-
         Faithful to the paper, reading |pi(x) - x| as the typo it is, and false in the paper for small
         x only. It fails on [23, 61), (62.8790, 67) and (68.7057, 71), that is at every integer in 23-60,

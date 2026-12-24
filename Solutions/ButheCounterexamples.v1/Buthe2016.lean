@@ -18,8 +18,9 @@ Büthe, *Estimating `π(x)` and related functions under partial RH assumptions*,
 `4.92 √(x / log x) ≤ T`, given the Riemann hypothesis up to height `T`.
 
 At `x = 96.9` we have `π*(x) = 413/15 ≈ 27.533`, `li(x) ≈ 29.451` and `√x log x / (8π) ≈ 1.791`,
-so the bound misses by `0.126`. The range condition needs only `T ≥ 24`, well inside the verified
-range, so the node's statement fails for `T = 30`.
+so the bound misses by `0.126`. The range condition needs the Riemann hypothesis up to height 22.65
+(Büthe's `4.92 √(x / log x)`), which comes from `PlattTrudgian.v1.rh_up_to`. The proof takes
+`T = 30`.
 
 The proof bounds `li 96.9 = li 2 + Li 96.9` from below:
 
@@ -34,7 +35,7 @@ The proof bounds `li 96.9 = li 2 + Li 96.9` from below:
 
 open Real MeasureTheory Set Filter Topology
 
-namespace Refutations.v1.Buthe2016
+namespace ButheCounterexamples.v1.Buthe2016
 
 open ButheNumerics.v2.Dev
 
@@ -361,4 +362,4 @@ theorem not_theorem_2_li_minus_riemann_pi (h : IEANTN.RiemannHypothesisUpTo 30) 
   have := hn 30 h 96.9 (by norm_num) withinRange_30
   linarith [li_counterexample]
 
-end Refutations.v1.Buthe2016
+end ButheCounterexamples.v1.Buthe2016

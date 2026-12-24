@@ -25,6 +25,7 @@ import IEANTN.Nodes.Buthe2016.v1.Challenge
 import IEANTN.Nodes.Buthe2016.v2.Challenge
 import IEANTN.Nodes.Buthe2016.v3.Tables
 import IEANTN.Nodes.Buthe2016.v3.Challenge
+import IEANTN.Nodes.ButheCounterexamples.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge
@@ -97,6 +98,7 @@ import IEANTN.Nodes.HiaryPatelYang.v1.Challenge
 import IEANTN.Nodes.Ingham1940.v1.Challenge
 import IEANTN.Nodes.JohnstonYang.v1.Tables
 import IEANTN.Nodes.JohnstonYang.v1.Challenge
+import IEANTN.Nodes.JohnstonYangCounterexamples.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v1.Challenge
@@ -131,7 +133,6 @@ import IEANTN.Nodes.PrimesBetweenCubes.v1.Challenge
 import IEANTN.Nodes.PrimesBetweenCubes.v1.Examples
 import IEANTN.Nodes.RamareSaouter2003.v1.Challenge
 import IEANTN.Nodes.RamareSaouter2003.v1.Examples
-import IEANTN.Nodes.Refutations.v1.Challenge
 import IEANTN.Nodes.Richstein2001.v1.Challenge
 import IEANTN.Nodes.Richstein2001.v1.Examples
 import IEANTN.Nodes.Rosser1941.v1.Challenge

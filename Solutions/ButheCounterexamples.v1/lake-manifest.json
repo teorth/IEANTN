@@ -120,7 +120,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "solution_Refutations_v1",
+  "name": "solution_ButheCounterexamples_v1",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

@@ -19,7 +19,7 @@ so `ϑ(x) < 1952 log 2 < 1353.03`, and `x − ϑ(x) > 73.87`, while `1.95 √x <
 The bound fails on all of `(1426.47, 1427)`; it holds at every integer.
 -/
 
-namespace Refutations.v1.ButheTheta
+namespace ButheCounterexamples.v1.ButheTheta
 
 open ButheNumerics.v2.Dev
 
@@ -50,4 +50,4 @@ theorem not_theorem_2_theta : ¬ Buthe.v1.theorem_2_theta := by
   have := h 1426.9 (by norm_num) (by norm_num)
   linarith [theta_counterexample]
 
-end Refutations.v1.ButheTheta
+end ButheCounterexamples.v1.ButheTheta

@@ -17,7 +17,7 @@ import IEANTN.Nodes.JohnstonYang.v1.Conclusions
 
 open Real MeasureTheory Set ButheNumerics.v2.Dev
 
-namespace Refutations.v1.JohnstonYang
+namespace JohnstonYangCounterexamples.v1.JohnstonYang
 
 /-! ### The `θ` line, (1.8), at `x = 28` -/
 
@@ -208,4 +208,4 @@ theorem not_theorem_1_4_pi : ¬ JohnstonYang.v1.theorem_1_4_pi := by
   have := neg_abs_le ((9 : ℝ) - IEANTN.li 28.9)
   linarith [Li_28_9_gt, rhs_28_9_lt]
 
-end Refutations.v1.JohnstonYang
+end JohnstonYangCounterexamples.v1.JohnstonYang
