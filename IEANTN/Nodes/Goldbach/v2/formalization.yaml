@@ -5,7 +5,7 @@ node:
   family: Goldbach
   version: v2
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The full odd Goldbach range of Kadiri and Lumley"
@@ -43,7 +43,10 @@ conclusions:
       x = 36082898 H, which exceeds exp(60). The row at 60 then suffices. Both ends are open,
       so the even remainder is in [4, H]. Only those two rows are used, but the hypothesis is
       the entire table, a literature input, not a verification of either row.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "Short effective intervals containing primes"
