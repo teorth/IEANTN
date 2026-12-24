@@ -97,7 +97,14 @@ conclusions:
       Büthe treats [2, 10] separately in the proof of Lemma 5.3. The Rosser-Schoenfeld
       citation appears in the ensuing application, Corollary 5.3, to establish the
       small-x theta hypothesis. See the note on Buthe.v1.theorem_2_li_gt_pi.
-  designated: unjustified
+  - id: from-v6
+    kind: bridged
+    from: Buthe.v6.lemma_3_positivity
+    bridge: IEANTN/Bridges/Buthe/V6ToV2.lean
+    note: >-
+      Designated. Buthe.v6.lemma_3_positivity is the same statement, imports nothing, and
+      carries a receipt, so this conclusion has no unverified leaf.
+  designated: from-v6
 
 sources:
 - title: "An analytic method for bounding psi(x)"
@@ -120,6 +127,12 @@ automation:
       Read the paper's proof of Theorem 2 to find which of its equations are derived rather than
       computed, identified Lemma 3 as the vehicle for both, and stated the lemma's two parts for
       arbitrary parameters, under the direction of the maintainer. No proof is claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the identity bridge from the verified Buthe.v6.lemma_3_positivity and designated
+      it.
 
 review:
   status: self-assessed

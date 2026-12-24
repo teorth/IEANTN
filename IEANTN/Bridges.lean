@@ -7,6 +7,7 @@ import IEANTN.Bridges.BKLNW.ThetaErrorLeOne
 import IEANTN.Bridges.BKLNW.V2ToV1
 import IEANTN.Bridges.BKLNWNumerics.ThetaErrorLeOne
 import IEANTN.Bridges.Buthe.Theorem2LiGtPi
+import IEANTN.Bridges.Buthe.V6ToV2
 import IEANTN.Bridges.ButheNumerics.V2ToV1
 import IEANTN.Bridges.ChebyshevNumerics.FromEquation335
 import IEANTN.Bridges.ChebyshevNumerics.V2FromEquation335
@@ -42,6 +43,7 @@ import IEANTN.Bridges.PlattTrudgian2021.FromFKS
 import IEANTN.Bridges.RosserSchoenfeld.FromSchoenfeld1976
 import IEANTN.Bridges.RosserSchoenfeld.ToClassical
 import IEANTN.Bridges.Saouter1998.V2ToV1
+import IEANTN.Bridges.ZeroCount.V2ToV1
 import IEANTN.Bridges.ZeroFree.ClassicalMono
 import IEANTN.Bridges.ZetaZeroLocations.ToLowZeroes
 
