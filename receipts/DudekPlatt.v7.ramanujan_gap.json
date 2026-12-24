@@ -1,0 +1,31 @@
+{
+  "challenge": "DudekPlatt.v7.challenge_ramanujan_gap",
+  "conclusion": "DudekPlatt.v7.ramanujan_gap",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "1000afce70c6070c9b7cdd2910593b8dfc15306e"
+  },
+  "run": {
+    "recorded_at": "2026-12-24T20:27:32Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51630767015"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/DudekPlatt.v7"
+  },
+  "statement": {
+    "DudekPlatt.v7.ramanujan_gap": "2b344cd4ffdd4479e95562f5996b390d9996de68ebd9cc83056ac10460fbc346",
+    "FKSNumerics.v1.psi_classical_above_e200000": "a65b2f543776da2016852e786bc67500a199cf7a5987851b25b025a148ba157e",
+    "FKSNumerics.v1.psi_classical_mid_range": "1b5e1649cd4b4a67136691317d5abca0f92c4c9843c05c46fe1bf78ed8a06f03"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

@@ -6,7 +6,7 @@ node:
   family: DudekPlatt
   version: v7
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "An explicit remainder for Ramanujan's prime counting inequality"
@@ -46,7 +46,10 @@ conclusions:
       apply partial summation, and bound the errors at x and x/e separately in
       units of y / log(y)^8. Comparing with seven terms of Li(y) by differentiation
       leaves two polynomial inequalities over the entire ray.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 - id: ramanujan_inequality_3158_442
   declaration: DudekPlatt.v7.ramanujan_inequality_3158_442
   challenge: DudekPlatt.v7.challenge_ramanujan_inequality_3158_442
@@ -67,7 +70,10 @@ conclusions:
     note: >-
       The gap estimate implies strict positivity by polynomial comparison.
       Proved in Solutions/DudekPlatt.v7, pending Comparator.
-  designated: axler
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "On Ramanujan's prime counting inequality"
