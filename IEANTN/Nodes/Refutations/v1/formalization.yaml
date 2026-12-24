@@ -1,0 +1,146 @@
+# Node metadata for `Refutations.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Refutations.v1
+  family: Refutations
+  version: v1
+  kind: computation
+  status: active
+
+project:
+  name: Formal refutations of published explicit prime-counting inequalities
+  description: >-
+    Lean 4 proofs that four published inequalities are false as stated: Buthe's (1.6) and (7.1),
+    and the theta and pi - li lines of Johnston and Yang's Theorem 1.4. Each negates a conclusion
+    another node marks refuted.
+  authors:
+  - Teddy Tennant
+  license: Apache-2.0
+  responsible_maintainers:
+  - Teddy Tennant
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+  - 11Y35
+
+conclusions:
+- id: buthe_theorem_2_theta_false
+  issue: 283
+  declaration: Refutations.v1.buthe_theorem_2_theta_false
+  challenge: Refutations.v1.challenge_buthe_theorem_2_theta_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Refutations.v1: the product of the primes up to 1426 is at most
+      2^1952 by kernel evaluation.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+- id: buthe2016_theorem_2_li_minus_riemann_pi_false
+  issue: 284
+  declaration: Refutations.v1.buthe2016_theorem_2_li_minus_riemann_pi_false
+  challenge: Refutations.v1.challenge_buthe2016_theorem_2_li_minus_riemann_pi_false
+  imports:
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Refutations.v1 from a midpoint-rule lower bound for li(96.9) and a
+      count of prime powers. The import is used only for the Riemann hypothesis up to height
+      30, which the statement being negated takes as a hypothesis.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+- id: johnston_yang_theorem_1_4_theta_false
+  issue: 284
+  declaration: Refutations.v1.johnston_yang_theorem_1_4_theta_false
+  challenge: Refutations.v1.challenge_johnston_yang_theorem_1_4_theta_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Refutations.v1 from primorial 28 = 223092870 by kernel evaluation,
+      with the exponential factor on the right side dropped.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+- id: johnston_yang_theorem_1_4_pi_false
+  issue: 284
+  declaration: Refutations.v1.johnston_yang_theorem_1_4_pi_false
+  challenge: Refutations.v1.challenge_johnston_yang_theorem_1_4_pi_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/Refutations.v1 from pi(28.9) = 9 and a midpoint-rule lower bound
+      for Li(28.9), using li >= Li.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  designated: unjustified
+
+sources:
+- title: An analytic method for bounding psi(x)
+  authors:
+  - Jan Buthe
+  type: paper
+  id: https://doi.org/10.1090/mcom/3264
+  location: Theorem 2, equation (1.6)
+  relationship: adapts
+  note: >-
+    Refutes the printed inequality for non-integer x just below 1427.
+- title: Estimating pi(x) and related functions under partial RH assumptions
+  authors:
+  - Jan Buthe
+  type: paper
+  id: arXiv:1410.7015v4
+  location: Theorem 2, equation (7.1)
+  relationship: adapts
+  note: >-
+    Refutes the printed inequality for non-integer x just below 97.
+- title: Some explicit estimates for the error term in the prime number theorem
+  authors:
+  - Daniel R. Johnston
+  - Andrew Yang
+  type: paper
+  id: arXiv:2204.01980v2
+  location: Theorem 1.4, equations (1.8) and (1.9)
+  relationship: adapts
+  note: >-
+    Refutes both lines for small x. The pi line is read with li, as in JohnstonYang.v1.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Sonnet 5.6 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Packaged existing Lean proofs of the four negations into this node and its solution and
+      wrote this metadata. Every inequality is checked by Lean's kernel with only the three
+      standard axioms.
+
+review:
+  status: self-assessed
+  reviewers:
+  - Teddy Tennant
+  notes: >-
+    Each conclusion is the negation of the source node's declaration, unaltered.
+
+limitations:
+- >-
+  Each conclusion says only that the printed statement is false. No corrected bound is stated
+  here.
+- >-
+  Comparator and NanoDa verification require the maintainer-approved Linux workflow.

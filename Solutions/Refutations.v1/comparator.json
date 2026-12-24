@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.Refutations.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Refutations.v1.challenge_buthe_theorem_2_theta_false",
+    "Refutations.v1.challenge_buthe2016_theorem_2_li_minus_riemann_pi_false",
+    "Refutations.v1.challenge_johnston_yang_theorem_1_4_theta_false",
+    "Refutations.v1.challenge_johnston_yang_theorem_1_4_pi_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

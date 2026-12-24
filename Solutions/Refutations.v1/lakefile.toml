@@ -1,0 +1,31 @@
+name = "solution_Refutations_v1"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Nothing else: Mathlib and the kernel do all of it.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Primes"
+roots = ["Primes"]
+
+[[lean_lib]]
+name = "LogIntegral"
+roots = ["LogIntegral"]
+
+[[lean_lib]]
+name = "ButheTheta"
+roots = ["ButheTheta"]
+
+[[lean_lib]]
+name = "Buthe2016"
+roots = ["Buthe2016"]
+
+[[lean_lib]]
+name = "JohnstonYang"
+roots = ["JohnstonYang"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
