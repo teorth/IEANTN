@@ -50,7 +50,9 @@ conclusions:
       the statement. 
       The paper proves this estimate on [e^18, e^44] with its own Theorem 1, at y_n = e^{n/4} for
       72 <= n <= 175, c = n/8 + 5 and T = 2 sqrt(y_n) or 4 sqrt(y_n / log y_n). See
-      Buthe2016.v3.theorem_1 about Theorem 1's E2 term. Those applications were not rechecked.
+      Buthe2016.v3.theorem_1 about Theorem 1's E2 term. The printed E2 is proved at all 105 of
+      those points (ratio at most 0.959436, Buthe2016/v3/e2/PROOF.md). The rest of each
+      application was not rechecked.
   designated: buthe2016-paper
 - id: theorem_2_theta
   declaration: Buthe2016.v1.theorem_2_theta
@@ -141,9 +143,9 @@ conclusions:
       the computed constants.
       Theorem 1's proof as printed does not give its E2 term (see Buthe2016.v3.theorem_1): the
       proposition it cites has an extra factor log(3c). With E2 multiplied by log(3c), every delta_0
-      in Table 1 would be too small, by 0.2% (e^50) to 9.9% (e^80). A direct estimate of
-      the tail E2 bounds, not rigorous, puts it at 0.961 to 0.964 of the printed E2 at this table's
-      (c, T), so no row changes here.
+      in Table 1 would be too small, by 0.2% (e^50) to 9.9% (e^80). The printed E2 does hold at
+      this table's (c, T): a direct proof checked in Arb (Buthe2016/v3/e2/PROOF.md) puts the tail at
+      0.960524 to 0.963748 of it, so no row changes here.
   designated: buthe2016-table1
 - id: theorem_1_table2
   declaration: Buthe2016.v1.theorem_1_table2
@@ -163,7 +165,7 @@ conclusions:
       The note on theorem_1_table1 about E2 applies here too. With E2 multiplied by log(3c), every row
       but e^55 would be too small, by 1.2% (e^60) to 15.2% (e^75). At e^55, the row
       KadiriLumley60.v1 uses, c = 39 makes E2 smaller than 10^-15 and the row holds either way. The
-      direct estimate puts the tail at 0.968 to 0.969 of the printed E2 at this table's (c, T).
+      same proof puts the tail at 0.967563 to 0.968582 of the printed E2 at this table's (c, T).
   designated: buthe2016-table2
 sources:
 - title: Estimating pi(x) and related functions under partial RH assumptions

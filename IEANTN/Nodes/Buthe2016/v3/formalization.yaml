@@ -60,13 +60,21 @@ conclusions:
       log(c/eps), and the proof takes it from Proposition 3, the bound (e:rem1) on the sum over zeros
       with |Im rho| > c/eps. That bound carries an extra factor log(3c), which is 4.32 to 4.76 at the
       c of Tables 1 and 2, so E2 as printed does not follow from what the proof cites. The factor is
-      in all four arXiv versions, and the 2018 paper (Buthe.v1) restates the proposition with it. A
-      direct estimate of that tail, integrating |ell_{c,eps}| against the zero density with the
-      N(T) error term of Hasanalizade, Shen and Wong and a bound for zeros off the line above c/eps,
-      puts it at 0.961 to 0.969 of the printed E2 at every (c, T) in the two tables, and at 0.80 to
-      0.93 at three other spot checks. So the printed E2 appears to hold there. That estimate is
-      mpmath quadrature, cross-checked against Odlyzko's zeros, not interval arithmetic and not a
-      proof. The statement here is what the paper prints and is unchanged.
+      in all four arXiv versions, and the 2018 paper (Buthe.v1) restates the proposition with it.
+      The printed E2 does hold where the paper uses it. e2/PROOF.md in this directory bounds the
+      tail directly (its Lemma A), with no RH above c/eps, using only ZeroCount.v1.rvm_error_bound,
+      0 < beta < 1, the symmetries of the zeros and lambda_{c,eps} >= 1. e2/tail_bound.py evaluates
+      the resulting closed form in Arb ball arithmetic; e2/tail_bound.out is its output. The tail,
+      the -1 terms of the explicit formula above c/eps included, is at most 0.963748 of the printed
+      E2 at every (c, T) of Table 1, 0.968582 in Table 2, and 0.959436 at the 105 points where the
+      proof of Theorem 2 (Buthe2016.v1) applies Theorem 1. At those ratios any x0 >= 61 is enough,
+      inside the hypothesis x0 >= 100. For c >= 1 and T >= 10^4 c^3 it holds whenever x0 >= 446.
+      So the tables hold as printed even though the Proposition 3 the paper cites does not give
+      them. Over the rest of Theorem 1's range the gap stays: the bound for zeros off the line is
+      too crude once c^2 eps is near 1. E1, the explicit formula and the E3 values were not
+      rechecked. No edge to ZeroCount.v1 is drawn, since the designated justification is the paper
+      and its argument does not use that bound. The statement here is what the paper prints and is
+      unchanged.
   designated: buthe2016-paper
 - id: table1_theorem_1_output
   issue: 56
@@ -135,8 +143,9 @@ automation:
     models: ["Claude Opus 5.5 (Anthropic)"]
     framework: "Claude Code"
     role: >-
-      Found that the tail bound the proof of Theorem 1 cites carries a factor log(3c) that E2 lacks,
-      and computed the figures recorded about it on theorem_1. No change to any statement.
+      Found that the tail bound the proof of Theorem 1 cites carries a factor log(3c) that E2 lacks.
+      Wrote the proof in e2/PROOF.md that the printed E2 holds at the tables' parameters, and the Arb
+      check in e2/tail_bound.py. No change to any statement.
 
 review:
   status: self-assessed
@@ -164,7 +173,8 @@ limitations:
   written. It is a direct instantiation of theorem_1 at eps = c/T, x0 = e^{b - alpha eps}.
 - >-
   Theorem 1's proof as printed does not give its E2: the tail bound it cites has an extra factor
-  log(3c). A direct estimate that is not rigorous indicates the printed E2 still holds at the
-  tables' parameters, so no row and no consumer changes. See the note on theorem_1.
+  log(3c). e2/PROOF.md proves the printed E2 at every (c, T) of Tables 1 and 2 and at the points
+  Theorem 2 uses, checked in Arb, and for c >= 1, T >= 10^4 c^3, x0 >= 446, but not over all of
+  Theorem 1's range. That proof is not in Lean. See the note on theorem_1.
 - >-
   No novelty is claimed. The results are Buthe's.
