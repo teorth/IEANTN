@@ -6,11 +6,11 @@
     "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
   },
   "repository": {
-    "commit": "0653b9f7886000490fbc7dae5bf8de6e60430c00"
+    "commit": "072cb62cec3e7670e0350a05553abe6384992cac"
   },
   "run": {
-    "recorded_at": "2026-12-19T23:27:51Z",
-    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/50516177833"
+    "recorded_at": "2026-12-24T22:24:44Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51632972020"
   },
   "schema": 2,
   "solution": {
