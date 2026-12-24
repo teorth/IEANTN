@@ -6,10 +6,11 @@ node:
   family: KadiriLumley60
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
-  name: "Kadiri-Lumley (2014) Table 2 row log x0 = 60 from Buthe2016, PlattTrudgian, Rosser-Schoenfeld (3.36), and PrimeInterval"
+  name: "Kadiri-Lumley (2014) Table 2 row log x0 = 60 from Buthe2016, PlattTrudgian, Rosser-Schoenfeld
+    (3.36), and PrimeInterval"
   description: >-
     Pipeline proof of Kadiri and Lumley's Theorem 1.1, Table 2 row log x0 = 60 (Integers 14 (2014),
     Paper No. A61): for every real x >= exp 60 there is a prime p with
@@ -57,7 +58,10 @@ conclusions:
       (1.2e-10) (exp 55), and PrimeInterval.v1.numericalBound_hasPrimeInInterval on
       (x (1 - 1 / 1966196911), x - 1] gives the prime. The same argument as KadiriLumley60.v1 with
       (3.36) in place of BKLNW.v2.corollary_5_1.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51630767015'
+  designated: comparator
 
 sources:
 - title: "Short effective intervals containing primes"
@@ -102,6 +106,7 @@ review:
 limitations:
 - >-
   Derives the log x0 = 60 row from Buthe2016.v1.theorem_1_table2, PlattTrudgian.v1.rh_up_to,
-  RosserSchoenfeld1962.v4.equation_3_36, and PrimeInterval.v1.numericalBound_hasPrimeInInterval rather than
+  RosserSchoenfeld1962.v4.equation_3_36, and PrimeInterval.v1.numericalBound_hasPrimeInInterval rather
+  than
   reproducing Kadiri and Lumley's 2014 zero-density proof.
 - "No novelty is claimed. The statement is Kadiri and Lumley's."
