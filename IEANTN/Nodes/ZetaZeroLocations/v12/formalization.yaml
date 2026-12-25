@@ -48,6 +48,10 @@ conclusions:
       It awaits verification.
   designated: integration-pending
 
+  progress:
+    solution: Solutions/ZetaZeroLocations.v12/
+    state: in-progress
+    remaining_holes: 0
 - id: unique_8000_8500
   issue: 214
   declaration: ZetaZeroLocations.v12.unique_8000_8500
@@ -63,6 +67,10 @@ conclusions:
       Solutions/ZetaZeroLocations.v12 awaits verification, as for located_8000_8500.
   designated: integration-pending
 
+  progress:
+    solution: Solutions/ZetaZeroLocations.v12/
+    state: in-progress
+    remaining_holes: 0
 - id: count_8000_8500
   issue: 214
   declaration: ZetaZeroLocations.v12.count_8000_8500
@@ -79,6 +87,10 @@ conclusions:
       Solutions/ZetaZeroLocations.v12 awaits verification, as for located_8000_8500.
   designated: integration-pending
 
+  progress:
+    solution: Solutions/ZetaZeroLocations.v12/
+    state: in-progress
+    remaining_holes: 0
 sources:
 - title: "Kernel-checked locations of the zeros of the Riemann zeta function up to height 10 000"
   authors: ["Harald Helfgott"]
