@@ -74,6 +74,17 @@ conclusions:
       9.645908800268, below the stated R = 9.645908801, which is all the last line of the proof needs;
       and A = 1894438.512244, log A = 14.45443305299. The cubic on p. 250 was not rechecked. Of all these
       inputs only (i) is a node, and it is not drawn, so `traced`.
+  - id: from-v3
+    kind: bridged
+    from: RosserSchoenfeld.v3.zero_free_region
+    bridge: IEANTN/Bridges/RosserSchoenfeld/V3ToV1.lean
+    note: >-
+      RosserSchoenfeld.v3.zero_free_region is this statement verbatim (identical fingerprint) and
+      holds a Comparator receipt (run 50516293746) deriving it from Comparator-verified
+      ZetaZeroLocations.v1.located_0_1000 on [21, 1000] and MTY.v1.classical_zero_free_region
+      above 1000. The bridge is the identity. Not designated: replacing the paper leaf with MTY.v1
+      would add an external unproved assumption to this node and downstream FKS.v2, which `diff`
+      forbids.
   designated: rs-paper
 - id: zero_free_region_classical
   declaration: RosserSchoenfeld.v1.zero_free_region_classical
@@ -120,6 +131,12 @@ automation:
     role: >-
       Traced what Theorem 1 rests on from the published paper and recomputed its constants with
       mpmath; see the zero_free_region note.
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Added the core-compiled spare identity bridge from Comparator-verified
+      RosserSchoenfeld.v3.zero_free_region.
 
 review:
   status: self-assessed

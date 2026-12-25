@@ -51,6 +51,17 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-theorem11
+    kind: bridged
+    from: Schoenfeld1976Theorem11.v1.psi_theorem_11
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976Theorem11.v1.psi_theorem_11 is this statement verbatim (identical fingerprint)
+      and holds a Comparator receipt (run 50516293746) resting on Buthe.v1.theorem_2_psi,
+      Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23, and Comparator-verified
+      FKS.v3.psi_classical_bound, with a kernel-checked finite range [17, 35). Not designated:
+      transitively this route rests on more unproved leaves than the single paper citation, which
+      `diff` forbids.
   designated: schoenfeld-paper
 - id: theta_theorem_11
   declaration: Schoenfeld1976.v1.theta_theorem_11
@@ -75,6 +86,15 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-theorem11
+    kind: bridged
+    from: Schoenfeld1976Theorem11.v1.theta_theorem_11
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976Theorem11.v1.theta_theorem_11 is this statement verbatim (identical
+      fingerprint) and holds a Comparator receipt (run 50516293746). Not designated: transitively
+      this route rests on more unproved leaves than the single paper citation (and awaits
+      rerouting off refuted Buthe.v1.theorem_2_theta onto Buthe.v4).
   designated: schoenfeld-paper
 - id: psi_upper_theorem_11
   declaration: Schoenfeld1976.v1.psi_upper_theorem_11
@@ -99,6 +119,16 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-theorem11
+    kind: bridged
+    from: Schoenfeld1976Theorem11.v1.psi_upper_theorem_11
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976Theorem11.v1.psi_upper_theorem_11 is this statement verbatim (identical
+      fingerprint) and holds a Comparator receipt (run 50516293746) combining psi_theorem_11 for
+      x >= 17, Mathlib's Chebyshev.theta_le_psi, and the kernel-checked low-range inequality
+      10^n * lcm(1..n) < 27^n on [1, 17) from issue #335. Not designated: transitively this route
+      rests on more unproved leaves than the single paper citation, which `diff` forbids.
   designated: schoenfeld-paper
 - id: psi_log_5_5a
   declaration: Schoenfeld1976.v1.psi_log_5_5a
@@ -123,6 +153,14 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-psilog
+    kind: bridged
+    from: Schoenfeld1976PsiLog.v1.psi_log_5_5a
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976PsiLog.v1.psi_log_5_5a is this statement verbatim (identical fingerprint) and
+      holds a Comparator receipt (run 50516293746). Not designated: transitively this route rests
+      on more unproved leaves than the single paper citation.
   designated: schoenfeld-paper
 - id: psi_log_lower_5_5b
   declaration: Schoenfeld1976.v1.psi_log_lower_5_5b
@@ -147,6 +185,14 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-psilog
+    kind: bridged
+    from: Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b is this statement verbatim (identical
+      fingerprint) and holds a Comparator receipt (run 50516293746). Not designated: transitively
+      this route rests on more unproved leaves than the single paper citation.
   designated: schoenfeld-paper
 - id: theta_log_5_6
   declaration: Schoenfeld1976.v1.theta_log_5_6
@@ -195,6 +241,14 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-v2
+    kind: bridged
+    from: Schoenfeld1976.v2.theta_log_upper_5_6a
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976.v2.theta_log_upper_5_6a is this statement verbatim (identical fingerprint)
+      and holds a Comparator receipt (run 50516293746). Not designated: transitively this route
+      rests on more unproved leaves than the single paper citation.
   designated: schoenfeld-paper
 - id: psi_theta_log_5_6b
   declaration: Schoenfeld1976.v1.psi_theta_log_5_6b
@@ -219,6 +273,14 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-v2
+    kind: bridged
+    from: Schoenfeld1976.v2.psi_theta_log_5_6b
+    bridge: IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean
+    note: >-
+      Schoenfeld1976.v2.psi_theta_log_5_6b is this statement verbatim (identical fingerprint) and
+      holds a Comparator receipt (run 50516293746). Not designated: transitively this route rests
+      on more unproved leaves than the single paper citation.
   designated: schoenfeld-paper
 
 sources:
@@ -248,6 +310,12 @@ automation:
     role: >-
       Drafted the node from the transcription of the paper checked against the scan, under the
       maintainer's direction. No proof is integrated.
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "Antigravity"
+    role: >-
+      Added core-compiled spare identity bridges from Comparator-verified
+      Schoenfeld1976Theorem11.v1, Schoenfeld1976PsiLog.v1, and Schoenfeld1976.v2.
 
 review:
   status: self-assessed
