@@ -1,0 +1,129 @@
+# Node metadata for `DudekPlatt.v7`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: DudekPlatt.v7
+  family: DudekPlatt
+  version: v7
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "An explicit remainder for Ramanujan's prime counting inequality"
+  description: >-
+    For L = log x >= 3157.9 the difference (e x / L) pi(x/e) - pi(x)^2 lies within
+    31631600000 x^2 / L^9 of x^2 (1/L^6 + 14/L^7 + 145/L^8). The lower bound is
+    strictly positive throughout, giving in particular Axler's Theorem 1.1.
+    Only two estimates for psi on the tail x >= exp(2100) are needed. Neither the
+    small-range input of FKS.v3 nor any FKS2 estimate for theta or pi is used.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: ramanujan_gap
+  declaration: DudekPlatt.v7.ramanujan_gap
+  challenge: DudekPlatt.v7.challenge_ramanujan_gap
+  imports:
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_mid_range
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_above_e200000
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Explicit refinement of the first three nonzero terms of Hassani's expansion,
+      proved in Solutions/DudekPlatt.v7, pending Comparator. Convert psi to theta,
+      apply partial summation, and bound the errors at x and x/e separately in
+      units of y / log(y)^8. Comparing with seven terms of Li(y) by differentiation
+      leaves two polynomial inequalities over the entire ray.
+  designated: unjustified
+- id: ramanujan_inequality_3158_442
+  declaration: DudekPlatt.v7.ramanujan_inequality_3158_442
+  challenge: DudekPlatt.v7.challenge_ramanujan_inequality_3158_442
+  imports:
+  - node: DudekPlatt.v7
+    conclusion: ramanujan_gap
+  imports_status: identified
+  justifications:
+  - id: axler
+    kind: asserted
+    source: Axler2022
+    locator: "Theorem 1.1, arXiv:2207.02486v2, p. 3"
+    note: >-
+      Source for the statement only. See liqsweep, section 7.3, for the reported
+      problem with the application of Dudek and Platt's Lemma 2.1 in Axler's proof.
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      The gap estimate implies strict positivity by polynomial comparison.
+      Proved in Solutions/DudekPlatt.v7, pending Comparator.
+  designated: axler
+
+sources:
+- title: "On Ramanujan's prime counting inequality"
+  authors: ["Christian Axler"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2207.02486v2"
+  location: "Theorem 1.1, p. 3"
+  relationship: formalizes
+  note: >-
+    Source for the second conclusion, not for the explicit remainder.
+- title: "Sharper bounds for the Chebyshev function ψ(x)"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: "paper"
+  id: "https://arxiv.org/abs/2204.02588v3"
+  location: "Proof of Lemma 5.3; Theorem 1.2 and Table 6"
+  relationship: background
+  note: >-
+    The two imported bounds on psi are the last two ranges used in FKS.v3.
+- title: "Remarks on Ramanujan's inequality concerning the prime counting function"
+  authors: ["Mehdi Hassani"]
+  type: "paper"
+  id: "https://doi.org/10.2478/cm-2021-0014"
+  location: "Communications in Mathematics 29 (2021), no. 3, 473-482, Corollary 1"
+  relationship: background
+  note: >-
+    Asymptotic expansion of the gap, including the coefficients 1, 14 and 145
+    after reversing the sign. The explicit error and range are not attributed to Hassani.
+- title: >-
+    Ramanujan's prime counting inequality holds for all x >= 38,358,837,683:
+    ranges from the zeros, a spectral barrier, and trade-offs
+  authors: ["liqsweep"]
+  type: "paper"
+  id: "https://github.com/blueberryvertigo/ramanujan-prime-inequality-and-missing-factor"
+  location: "95d9acb, Proposition 3.5, Lemma 3.7, Remark 4.3(c), Theorem C and section 7.3"
+  relationship: background
+  note: >-
+    Direct gap comparison, threshold exp(3157.94) from printed FKS bounds, lower
+    thresholds with other inputs, and discussion of the proof in Axler.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Developed the argument, selected and checked the rational bounds, and wrote the node
+      and Lean proofs. Partial summation adapts Terence Tao's FKS2.v2 solution;
+      the exponential comparison adapts Rahim Iqbal's DudekPlatt.v5 solution.
+
+review:
+  status: self-assessed
+  notes: >-
+    Checked locally, including the standalone Lean solution, challenge type and axioms.
+    Pending human review and Comparator verification.
+
+limitations:
+- >-
+  Conditional on both FKSNumerics.v1 inputs. Neither the mid-range computation
+  nor the large-x estimate is proved here. No claim of an optimal threshold is made.

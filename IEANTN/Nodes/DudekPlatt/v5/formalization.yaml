@@ -66,6 +66,14 @@ conclusions:
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516156937'
+  - id: bridge-from-v7
+    kind: bridged
+    from: DudekPlatt.v7.ramanujan_inequality_3158_442
+    bridge: IEANTN/Bridges/DudekPlatt/V7ToV5.lean
+    note: >-
+      An alternative via the quantitative gap of DudekPlatt.v7. It uses only the
+      two tail bounds of FKSNumerics.v1, without the sign criterion or FKS2.
+      The direct Comparator receipt remains designated.
   designated: comparator
 
 sources:
