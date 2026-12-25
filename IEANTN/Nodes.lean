@@ -117,6 +117,7 @@ import IEANTN.Nodes.MontgomeryVaughan1973.v1.Examples
 import IEANTN.Nodes.OliveiraESilva2014.v1.Challenge
 import IEANTN.Nodes.OliveiraESilva2014.v1.Examples
 import IEANTN.Nodes.Patel2020.v1.Challenge
+import IEANTN.Nodes.Patel2020.v1.Examples
 import IEANTN.Nodes.Platt2015.v1.Challenge
 import IEANTN.Nodes.Platt2015.v1.Examples
 import IEANTN.Nodes.Platt2016.v1.Challenge
