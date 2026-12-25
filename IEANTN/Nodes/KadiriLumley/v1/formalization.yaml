@@ -99,6 +99,13 @@ conclusions:
       This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59)
       row is needed to reach it. Imports traced as for the exp(59) row, with the same two edges; this
       row also runs at sigma_0 = 0.93.
+  - id: proved-row60-v2
+    kind: bridged
+    from: KadiriLumley60.v2.prime_in_interval_above_exp_60
+    bridge: IEANTN/Bridges/KadiriLumley/Row60ToV1.lean
+    note: >-
+      The same statement, proved as KadiriLumley60.v2 with Rosser and Schoenfeld's (3.36) in place
+      of BKLNW Corollary 5.1. Not designated until KadiriLumley60.v2 has a receipt.
   designated: kadiri-lumley-paper-row60
 - id: table_2
   declaration: KadiriLumley.v1.table_2

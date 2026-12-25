@@ -33,6 +33,7 @@ import IEANTN.Bridges.HiaryPatelYang.ToHiary2016
 import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
 import IEANTN.Bridges.JohnstonYang.FromFKS
 import IEANTN.Bridges.KLN.FromHiary2016
+import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
 import IEANTN.Bridges.LowZeroes.ToPlattZeroSum
