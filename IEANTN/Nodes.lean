@@ -211,6 +211,7 @@ import IEANTN.Nodes.ZetaZeroLocations.v8.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v9.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v9.Challenge
 import IEANTN.Nodes.ZetaZeroes.v1.Challenge
+import IEANTN.Nodes.ZetaZeroes.v1.Examples
 
 /-!
 # The node network
