@@ -1,8 +1,7 @@
 name = "solution_FKS2_v1"
 defaultTargets = ["Solution", "Support", "Dawson", "Corollary14", "Corollary22", "Corollary23", "Corollary26"]
 
-# The core library. The analysis that used to live here moved to Solutions/FKS2.v2 along with the
-# conclusions it proves; this solution takes those two pipelines as hypotheses instead.
+# The core library.
 [[require]]
 name = "IEANTN"
 path = "../.."

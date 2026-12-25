@@ -128,14 +128,9 @@ theorem corollary_22_dominates_row2 {x : ℝ} (hx : exp 20000 ≤ x) :
 Three ranges, and only the last is analysis. -/
 theorem corollary_23
     (hpsi : FKS.v1.psi_classical_bound)
-    (hconv : BKLNW.v1.corollary_5_1)
-    (hsmall : BKLNW.v1.theta_error_le_one)
-    (hnu : FKS2NuAsymp.v1.nu_asymp_e30_le)
-    (hthfloor : FKS2Numerics.v1.theta_asymp_ge_one_below_e30)
     (hmid22 : FKS2Numerics.v1.corollary_22_mid_range)
     (hfloor : FKS2Numerics.v1.table6_row2_floor)
     (hmid23 : FKS2Numerics.v1.corollary_23_mid_range)
-    (hprop13 : FKS2.v2.proposition_13)
     (hthm3 : FKS2.v2.theorem_3) :
     FKS2.v1.corollary_23 := by
   intro x hx
@@ -149,7 +144,7 @@ theorem corollary_23
       simp only [IEANTN.margin, pow_zero, one_mul] at hm
       exact hm
     · have h20k' : exp 20000 ≤ x := le_of_not_ge h20k
-      have h22 := corollary_22 hpsi hconv hsmall hnu hthfloor hmid22 hprop13 hthm3
+      have h22 := corollary_22 hpsi hmid22 hthm3
       exact le_trans (h22 x (by
         have : (2 : ℝ) ≤ exp 20000 := by nlinarith [Real.add_one_le_exp (20000 : ℝ)]
         linarith)) (corollary_22_dominates_row2 h20k')

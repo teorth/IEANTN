@@ -18,24 +18,14 @@ through those pipelines.
 
 This node exports four of the outputs. They are the results a downstream node can use without
 knowing anything about how the paper works, which is what makes them the obvious things to state
-first. All four are `lean-comparator` verified: the step from their imports to their statements is
-proved in Lean at `Solutions/FKS2.v1` and was accepted by Comparator.
+first. The conditional proofs are in `Solutions/FKS2.v1`.
 
 ## The two pipelines live on `FKS2.v2`
 
-**Proposition 13** (`Eψ → Eθ`) and **Theorem 3** (`Eθ → Eπ`) are the paper's reusable content, and
-the corollaries below are instances of them. They were briefly stated here and have moved to
-`FKS2.v2`, the pipeline variant — see `docs/NODES.md` on versions as variants rather than a
-succession.
-
-The move is not cosmetic. Verification here is per node and all-or-nothing — `record-receipt`
-refuses unless `comparator.json` covers every conclusion — so keeping the pipelines here would have
-held them hostage to the numerical inputs below, which they have nothing to do with and which
-neither this project nor `PrimeNumberTheoremAnd` has formalized. Those inputs are now imported from
-`FKS2Numerics.v1`, where they are asserted rather than proved, which is what lets the corollaries
-below be verified as *conditional* theorems.
-
-The corollaries now **import** them, which is what the network is for.
+The paper uses **Proposition 13** (`Eψ → Eθ`) and **Theorem 3** (`Eθ → Eπ`). The solution
+here bypasses Proposition 13 by bounding `ψ - θ` directly. Thus Corollary 14 needs only the
+FKS bound on `Eψ`. The remaining corollaries use Theorem 3 and numerical inputs from
+`FKS2Numerics.v1`.
 
 **Tables 6 and 7** are data. Corollary 23 asserts an admissible classical bound for every row of
 Table 6 and Corollary 24 a bound for every row of Table 7; this node states the single row of
