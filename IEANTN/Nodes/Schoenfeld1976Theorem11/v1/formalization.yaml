@@ -17,9 +17,9 @@ project:
     x eps0(x) for x >= 101, and (7.4) theta(x) - x <= psi(x) - x < x eps0(x) for x >= 1, each
     retaining the explicit premise RiemannHypothesisUpTo 1894438.5122. All three statements have
     canonical statement fingerprints identical to Schoenfeld1976.v1 and are proved in
-    Solutions/Schoenfeld1976Theorem11.v1/ from Buthe.v1, Comparator-verified
-    Schoenfeld1976Numerics.v1.psi_error_b23, BKLNW.v2.corollary_5_1, FKS.v3.psi_classical_bound,
-    and FKS2.v1.corollary_14 together with kernel-checked finite ranges.
+    Solutions/Schoenfeld1976Theorem11.v1/ from Buthe.v1, ButheTheorem2.v1,
+    Schoenfeld1976Numerics.v1.psi_error_b23, RosserSchoenfeld1962.v4.equation_3_36,
+    FKS.v3.psi_classical_bound, and FKS2.v1.corollary_14 together with kernel-checked finite ranges.
   authors: ["Joshua Pinckard"]
   license: "Apache-2.0"
   responsible_maintainers: ["Joshua Pinckard"]
@@ -64,14 +64,12 @@ conclusions:
   declaration: Schoenfeld1976Theorem11.v1.theta_theorem_11
   challenge: Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11
   imports:
-  - node: Buthe.v1
-    conclusion: theorem_2_theta
-  - node: Buthe.v1
-    conclusion: theorem_2_theta_lower
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
   - node: Schoenfeld1976Numerics.v1
     conclusion: psi_error_b23
-  - node: BKLNW.v2
-    conclusion: corollary_5_1
   - node: FKS2.v1
     conclusion: corollary_14
   imports_status: identified
@@ -79,14 +77,11 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      A COMPLETE SOLUTION EXISTS at Solutions/Schoenfeld1976Theorem11.v1, awaiting Comparator
-      verification. Complete, uses only propext, Classical.choice and Quot.sound, and matches the
-      challenge type under pp.all. Covers [101, 1423) using Buthe.v1.theorem_2_theta_lower for the
-      upper side and a kernel-checked prime-log lower-bound table (decide, zero native_decide) for
-      the lower side; [1423, exp 23] via Buthe.v1.theorem_2_theta and theorem_2_theta_lower;
-      [exp 23, exp 500] via Comparator-verified Schoenfeld1976Numerics.v1.psi_error_b23 and
-      BKLNW.v2.corollary_5_1 at b = 23; and [exp 500, infinity) via Comparator-verified
-      FKS2.v1.corollary_14.
+      The solution avoids the refuted Buthe.v1.theorem_2_theta (#283). Up to exp 23, use
+      ButheTheorem2.v1.theorem_2_psi and theta <= psi for the upper side. For the lower side
+      check a prime-log table on [101, 250), then combine the same psi bound with (3.36) of
+      Rosser and Schoenfeld (1962). On [exp 23, exp 576], use psi_error_b23 and (3.36).
+      FKS2.v1.corollary_14 covers the tail.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746'
@@ -145,6 +140,12 @@ automation:
       Created Schoenfeld1976Theorem11.v1 and proved all three challenge theorems in
       Solutions/Schoenfeld1976Theorem11.v1, verified locally with lake build, #print axioms,
       pp.all type match, and scripts/ieantn.py check.
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Rerouted (7.3) through the psi bound and Rosser and Schoenfeld (1962), shortened the
+      finite check and updated the challenge imports.
 
 review:
   status: self-assessed
@@ -156,6 +157,7 @@ review:
 limitations:
 - "Awaiting maintainer-side Comparator verification and receipt recording."
 - >-
-  Derives Theorem 11 from Buthe.v1, Schoenfeld1976Numerics.v1, BKLNW.v2, FKS.v3, and FKS2.v1
+  Derives Theorem 11 from Buthe.v1, ButheTheorem2.v1, Schoenfeld1976Numerics.v1,
+  RosserSchoenfeld1962.v4, FKS.v3, and FKS2.v1
   rather than reproducing Schoenfeld's 1976 proof directly from RosserSchoenfeld.v1.
 - "No novelty is claimed. The statements are Schoenfeld's Theorem 11 (and its 1976 corrigendum)."

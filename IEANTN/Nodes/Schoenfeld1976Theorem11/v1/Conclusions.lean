@@ -24,9 +24,9 @@ Theorem 7*. All three definitions reuse `Schoenfeld1976.v1.epsilon0` and keep th
 `Schoenfeld1976.v1` identically.
 
 The proof in `Solutions/Schoenfeld1976Theorem11.v1/` combines kernel-checked finite ranges
-(`[1, 17)`, `[17, 35)`, and `[101, 1423)`) with `Buthe.v1`, Comparator-verified
+(`[1, 17)`, `[17, 35)`, and `[101, 250)`) with `Buthe.v1`, `ButheTheorem2.v1`,
 `Schoenfeld1976Numerics.v1.psi_error_b23` (which consumes the `RiemannHypothesisUpTo 1894438.5122`
-premise), Comparator-verified `BKLNW.v2.corollary_5_1`, and Comparator-verified
+premise), `RosserSchoenfeld1962.v4.equation_3_36`,
 `FKS.v3.psi_classical_bound` and `FKS2.v1.corollary_14`.
 -/
 
@@ -46,8 +46,8 @@ def psi_theorem_11 : Prop :=
 `1894438.5122`.
 
 Identical to `Schoenfeld1976.v1.theta_theorem_11`, proved in `Solutions/Schoenfeld1976Theorem11.v1/`
-from `Buthe.v1.theorem_2_theta`, `Buthe.v1.theorem_2_theta_lower`,
-`Schoenfeld1976Numerics.v1.psi_error_b23`, `BKLNW.v2.corollary_5_1`, and
+from `ButheTheorem2.v1.theorem_2_psi`, `RosserSchoenfeld1962.v4.equation_3_36`,
+`Schoenfeld1976Numerics.v1.psi_error_b23`, and
 `FKS2.v1.corollary_14`. -/
 def theta_theorem_11 : Prop :=
   IEANTN.RiemannHypothesisUpTo 1894438.5122 → ∀ x : ℝ, 101 ≤ x →

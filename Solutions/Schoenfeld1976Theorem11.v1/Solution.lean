@@ -1,12 +1,13 @@
 /-
 Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joshua Pinckard
+Authors: Joshua Pinckard, Teddy Tennant
 -/
-import IEANTN.Nodes.BKLNW.v2.Conclusions
 import IEANTN.Nodes.Buthe.v1.Conclusions
+import IEANTN.Nodes.ButheTheorem2.v1.Conclusions
 import IEANTN.Nodes.FKS.v3.Conclusions
 import IEANTN.Nodes.FKS2.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v4.Conclusions
 import IEANTN.Nodes.Schoenfeld1976Numerics.v1.Conclusions
 import IEANTN.Nodes.Schoenfeld1976Theorem11.v1.Conclusions
 import Mathlib.Analysis.Complex.ExponentialBounds
@@ -28,15 +29,13 @@ Proof outline:
      attributed to `ha123-png`).
    - `[17, 35)`: `2309^(n+1) < 1000^(n+1) · lcm(1, …, n)` and `lcm(1, …, n) < 3^n` give
      `|ψ(x) - x| < x ε₀(x)`.
-   - `[101, 1423)`: `Buthe.v1.theorem_2_theta_lower` gives `θ(x) < x`, while a 224-prime rational
-     `log p` lower-bound table (verified against `exp(q/1000) ≤ p` via `Real.exp_bound`) proves
-     `x(1 - ε₀(x)) < θ(x)` on `[101, 150)`, `[150, 250)`, and `[250, 1423)`.
-3. Medium range `[35, e^23]` (`ψ`) and `[1423, e^23]` (`θ`): `Buthe.v1.theorem_2_psi`,
-   `Buthe.v1.theorem_2_theta`, and `Buthe.v1.theorem_2_theta_lower`, discharged in one shot by
-   monotonicity of `√x · ε₀(x)`.
-4. Mid-high range `[e^23, e^576]`: Comparator-verified `Schoenfeld1976Numerics.v1.psi_error_b23`
-   (consuming the explicit `IEANTN.RiemannHypothesisUpTo 1894438.5122` premise) together with
-   Comparator-verified `BKLNW.v2.corollary_5_1` at `b = 23`.
+   - `[101, 250)`: a rational `log p` lower-bound table (verified against `exp(q/1000) ≤ p`
+     via `Real.exp_bound`) gives `x(1 - ε₀(x)) < θ(x)`.
+3. Up to `e^23`, Büthe's (1.5) gives the `ψ` bound from `35` and therefore the upper `θ` bound.
+   For the lower `θ` bound from `250`, use Rosser and Schoenfeld (1962), (3.36):
+   `x - θ(x) < (0.94 + 1.42620)√x`. This avoids Büthe's refuted (1.6) entirely (#283).
+4. On `[e^23, e^576]`, combine `Schoenfeld1976Numerics.v1.psi_error_b23` (consuming the
+   explicit `IEANTN.RiemannHypothesisUpTo 1894438.5122` premise) with the same (3.36).
 5. Tail range `[e^576, ∞)`: Comparator-verified `FKS.v3.psi_classical_bound` and
    `FKS2.v1.corollary_14`, discharged uniformly via monotonicity of `u³ exp(-0.5256 u)` for `u ≥ 24`.
 -/
@@ -300,13 +299,6 @@ private lemma epsilon0_gt_at_250 : (0.157 : ℝ) < Schoenfeld1976.v1.epsilon0 25
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [emTable]) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-private lemma epsilon0_gt_at_1423 : (0.150 : ℝ) < Schoenfeld1976.v1.epsilon0 1423 :=
-  epsilon0_gt_of_params (Lhi := 7.261) (Xhi := 0.8677) (Ehi := 2.382) (SqrLo := 0.9315) (m := 1)
-    (r := 0.3677) (by norm_num)
-    (log_le_of_nat_taylor (n := 7) (r := 0.261) (by norm_num) (by norm_num) (by norm_num) (by norm_num))
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num [emTable]) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
 private lemma epsilon0_gt_at_exp576 :
     (0.00045 : ℝ) < Schoenfeld1976.v1.epsilon0 (Real.exp 576) :=
   epsilon0_gt_of_params (Lhi := 576) (Xhi := 7.728) (Ehi := 2272) (SqrLo := 2.779) (m := 15)
@@ -314,7 +306,7 @@ private lemma epsilon0_gt_at_exp576 :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num [emTable]) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
-/-! ### Section 2: Kernel-checked finite ranges (`[1, 17)`, `[17, 35)`, `[101, 1423)`) -/
+/-! ### Section 2: Kernel-checked finite ranges (`[1, 17)`, `[17, 35)`, `[101, 250)`) -/
 
 private def fastLcm : ℕ → ℕ
   | 0 => 1
@@ -440,23 +432,13 @@ private lemma psi_abs_lt_of_17_35 {x : ℝ} (hx17 : 17 ≤ x) (hx35 : x < 35) :
   · have h1 : Chebyshev.psi x < (11 / 10 : ℝ) * x := by nlinarith
     nlinarith
 
-/-! #### 224-prime lower-bound table for `θ(x)` on `[101, 1423)` -/
+/-! #### 53-prime lower-bound table for `θ(x)` on `[101, 250)` -/
 
 private def primeLogTable : List (ℕ × ℕ) := [
   (2, 693), (3, 1098), (5, 1609), (7, 1945), (11, 2397), (13, 2564), (17, 2833), (19, 2944), (23, 3135), (29, 3367), (31, 3433), (37, 3610), (41, 3713), (43, 3761), (47, 3849), (53, 3969),
   (59, 4077), (61, 4110), (67, 4204), (71, 4262), (73, 4290), (79, 4369), (83, 4418), (89, 4488), (97, 4574), (101, 4614), (103, 4634), (107, 4672), (109, 4691), (113, 4727), (127, 4843), (131, 4874),
   (137, 4919), (139, 4934), (149, 5003), (151, 5017), (157, 5056), (163, 5093), (167, 5117), (173, 5153), (179, 5187), (181, 5198), (191, 5252), (193, 5262), (197, 5283), (199, 5293), (211, 5351), (223, 5406),
-  (227, 5424), (229, 5433), (233, 5450), (239, 5476), (241, 5484), (251, 5525), (257, 5548), (263, 5572), (269, 5594), (271, 5601), (277, 5623), (281, 5638), (283, 5645), (293, 5680), (307, 5726), (311, 5739),
-  (313, 5746), (317, 5758), (331, 5801), (337, 5819), (347, 5849), (349, 5854), (353, 5866), (359, 5883), (367, 5905), (373, 5921), (379, 5937), (383, 5947), (389, 5963), (397, 5983), (401, 5993), (409, 6013),
-  (419, 6037), (421, 6042), (431, 6065), (433, 6070), (439, 6084), (443, 6093), (449, 6106), (457, 6124), (461, 6133), (463, 6137), (467, 6146), (479, 6171), (487, 6188), (491, 6196), (499, 6212), (503, 6220),
-  (509, 6232), (521, 6255), (523, 6259), (541, 6293), (547, 6304), (557, 6322), (563, 6333), (569, 6343), (571, 6347), (577, 6357), (587, 6374), (593, 6384), (599, 6394), (601, 6398), (607, 6408), (613, 6418),
-  (617, 6424), (619, 6427), (631, 6446), (641, 6462), (643, 6465), (647, 6472), (653, 6481), (659, 6490), (661, 6493), (673, 6511), (677, 6517), (683, 6526), (691, 6537), (701, 6552), (709, 6563), (719, 6577),
-  (727, 6588), (733, 6596), (739, 6605), (743, 6610), (751, 6621), (757, 6629), (761, 6634), (769, 6644), (773, 6650), (787, 6668), (797, 6680), (809, 6695), (811, 6698), (821, 6710), (823, 6712), (827, 6717),
-  (829, 6720), (839, 6732), (853, 6748), (857, 6753), (859, 6755), (863, 6760), (877, 6776), (881, 6780), (883, 6783), (887, 6787), (907, 6809), (911, 6814), (919, 6823), (929, 6833), (937, 6842), (941, 6846),
-  (947, 6853), (953, 6859), (967, 6873), (971, 6878), (977, 6884), (983, 6890), (991, 6898), (997, 6904), (1009, 6916), (1013, 6920), (1019, 6926), (1021, 6928), (1031, 6937), (1033, 6939), (1039, 6945), (1049, 6955),
-  (1051, 6957), (1061, 6966), (1063, 6968), (1069, 6974), (1087, 6990), (1091, 6994), (1093, 6996), (1097, 7000), (1103, 7005), (1109, 7011), (1117, 7018), (1123, 7023), (1129, 7028), (1151, 7048), (1153, 7049), (1163, 7058),
-  (1171, 7065), (1181, 7073), (1187, 7079), (1193, 7084), (1201, 7090), (1213, 7100), (1217, 7103), (1223, 7108), (1229, 7113), (1231, 7115), (1237, 7120), (1249, 7129), (1259, 7137), (1277, 7152), (1279, 7153), (1283, 7156),
-  (1289, 7161), (1291, 7163), (1297, 7167), (1301, 7170), (1303, 7172), (1307, 7175), (1319, 7184), (1321, 7185), (1327, 7190), (1361, 7215), (1367, 7220), (1373, 7224), (1381, 7230), (1399, 7243), (1409, 7250), (1423, 7260)]
+  (227, 5424), (229, 5433), (233, 5450), (239, 5476), (241, 5484)]
 
 private def checkNoDiv (p d fuel : ℕ) : Bool :=
   match fuel with
@@ -596,7 +578,7 @@ private lemma log_ge_of_checkLogEntry {p q : ℕ} (h : checkLogEntry (p, q) = tr
   linarith
 
 private def coeffFor (n : ℕ) : ℕ :=
-  if n < 150 then 841 else if n < 250 then 843 else 850
+  if n < 150 then 841 else 843
 
 private def checkPrefixStep : ℕ → ℕ → ℕ → List (ℕ × ℕ) → Bool
   | 0, _, _, _ => true
@@ -672,7 +654,7 @@ private lemma checkPrefixStep_sound :
 
 set_option maxRecDepth 100000 in
 private lemma primeLogTable_prefix_ok :
-    checkPrefixStep 1423 0 0 primeLogTable = true := by
+    checkPrefixStep 250 0 0 primeLogTable = true := by
   decide
 
 private lemma list_map_log_sum_eq_toFinset (L : List (ℕ × ℕ))
@@ -722,13 +704,13 @@ private lemma list_sum_log_le_theta (n : ℕ) :
     exact Real.log_nonneg (by exact_mod_cast hp.2.one_lt.le)
   linarith
 
-private lemma theta_lower_101_1423 {x : ℝ} (hx101 : 101 ≤ x) (hx1423 : x < 1423) :
+private lemma theta_lower_101_250 {x : ℝ} (hx101 : 101 ≤ x) (hx250 : x < 250) :
     x * (1 - Schoenfeld1976.v1.epsilon0 x) < Chebyshev.theta x := by
   set n := ⌊x⌋₊
   have hn101 : 101 ≤ n := (Nat.le_floor_iff (by linarith)).mpr hx101
-  have hn1423 : n < 1423 := (Nat.floor_lt (by linarith)).mpr hx1423
+  have hn250 : n < 250 := (Nat.floor_lt (by linarith)).mpr hx250
   have hlt_succ : x < (n : ℝ) + 1 := Nat.lt_floor_add_one x
-  have hpref_raw := checkPrefixStep_sound 1423 0 0 primeLogTable primeLogTable_prefix_ok
+  have hpref_raw := checkPrefixStep_sound 250 0 0 primeLogTable primeLogTable_prefix_ok
     primeLogTable_nodup (fun _ _ => Nat.zero_le _) n (Nat.zero_le n) (by omega) hn101
   simp only [zero_add] at hpref_raw
   have hpwL : ((primeLogTable.filter (fun pq => decide (pq.1 ≤ n))).map Prod.fst).Pairwise (· < ·) := by
@@ -761,24 +743,14 @@ private lemma theta_lower_101_1423 {x : ℝ} (hx101 : 101 ≤ x) (hx1423 : x < 1
     rw [hcf] at hpref_r
     have h1 : (0.841 : ℝ) * ((n : ℝ) + 1) < Chebyshev.theta x := by linarith
     nlinarith
-  · by_cases h250 : n < 250
-    · have hx250 : x ≤ 250 := by
-        have : (n : ℝ) + 1 ≤ 250 := by exact_mod_cast h250
-        linarith
-      have heps : (0.157 : ℝ) < Schoenfeld1976.v1.epsilon0 x :=
-        lt_of_lt_of_le epsilon0_gt_at_250 (epsilon0_antitone (by linarith) hx250)
-      have hcf : (coeffFor n : ℝ) = 843 := by unfold coeffFor; simp [h150, h250]
-      rw [hcf] at hpref_r
-      have h1 : (0.843 : ℝ) * ((n : ℝ) + 1) < Chebyshev.theta x := by linarith
-      nlinarith
-    · have heps : (0.150 : ℝ) < Schoenfeld1976.v1.epsilon0 x :=
-        lt_of_lt_of_le epsilon0_gt_at_1423 (epsilon0_antitone (by linarith) hx1423.le)
-      have hcf : (coeffFor n : ℝ) = 850 := by unfold coeffFor; simp [h150, h250]
-      rw [hcf] at hpref_r
-      have h1 : (0.850 : ℝ) * ((n : ℝ) + 1) < Chebyshev.theta x := by linarith
-      nlinarith
+  · have heps : (0.157 : ℝ) < Schoenfeld1976.v1.epsilon0 x :=
+      lt_of_lt_of_le epsilon0_gt_at_250 (epsilon0_antitone (by linarith) hx250.le)
+    have hcf : (coeffFor n : ℝ) = 843 := by unfold coeffFor; simp [h150]
+    rw [hcf] at hpref_r
+    have h1 : (0.843 : ℝ) * ((n : ℝ) + 1) < Chebyshev.theta x := by linarith
+    nlinarith
 
-/-! ### Section 3: Middle range (`Buthe.v1`, `Schoenfeld1976Numerics.v1`, `BKLNW.v2`) and Tail (`FKS`) -/
+/-! ### Section 3: Middle range (`Buthe.v1`, `Schoenfeld1976Numerics.v1`, `RosserSchoenfeld1962.v4`) and Tail (`FKS`) -/
 
 private lemma exp_23_le_1e19 : Real.exp 23 ≤ (10 : ℝ) ^ (19 : ℕ) := by
   have h1 : Real.exp 1 < 3 := by linarith [Real.exp_one_lt_d9]
@@ -803,104 +775,21 @@ private lemma sqrt_mul_eps0_gt_094 {x : ℝ} (hx : 35 ≤ x) :
     have hsq : (5.9 : ℝ) < Real.sqrt 35 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
     nlinarith [epsilon0_gt_at_35])
 
-private lemma sqrt_mul_eps0_gt_195 {x : ℝ} (hx : 1423 ≤ x) :
-    (1.95 : ℝ) * Real.sqrt x < x * Schoenfeld1976.v1.epsilon0 x :=
-  sqrt_mul_eps0_gt_of (a := 1423) (by norm_num) hx (by
-    have hsq : (37 : ℝ) < Real.sqrt 1423 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
-    nlinarith [epsilon0_gt_at_1423])
-
-private lemma bklnw_f_le_floor {z : ℝ} (hz : 1 ≤ z) :
-    BKLNW.v2.f z ≤ (⌊Real.log z / Real.log 2⌋₊ : ℝ) := by
-  unfold BKLNW.v2.f
-  have hterm : ∀ k ∈ Finset.Icc 3 ⌊Real.log z / Real.log 2⌋₊,
-      z ^ ((1 : ℝ) / (k : ℝ) - 1 / 3) ≤ 1 := by
-    intro k hk
-    have hk3 : (3 : ℝ) ≤ (k : ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hk).1
-    have hexp : (1 : ℝ) / (k : ℝ) - 1 / 3 ≤ 0 := by
-      have hdiv : (1 : ℝ) / (k : ℝ) ≤ 1 / 3 := one_div_le_one_div_of_le (by norm_num) hk3
-      linarith
-    calc z ^ ((1 : ℝ) / (k : ℝ) - 1 / 3) ≤ z ^ (0 : ℝ) := Real.rpow_le_rpow_of_exponent_le hz hexp
-      _ = 1 := Real.rpow_zero z
-  calc ∑ k ∈ Finset.Icc 3 ⌊Real.log z / Real.log 2⌋₊, z ^ ((1 : ℝ) / (k : ℝ) - 1 / 3)
-      ≤ ∑ _k ∈ Finset.Icc 3 ⌊Real.log z / Real.log 2⌋₊, (1 : ℝ) := Finset.sum_le_sum hterm
-    _ = ((Finset.Icc 3 ⌊Real.log z / Real.log 2⌋₊).card : ℝ) := by simp
-    _ ≤ (⌊Real.log z / Real.log 2⌋₊ : ℝ) := by
-        rw [Nat.card_Icc]
-        have hnat : ⌊Real.log z / Real.log 2⌋₊ + 1 - 3 ≤ ⌊Real.log z / Real.log 2⌋₊ := by omega
-        exact_mod_cast hnat
-
-private lemma log_two_gt_069 : (0.69 : ℝ) < Real.log 2 := by
-  rw [Real.lt_log_iff_exp_lt (by norm_num)]
-  have h := exp_le_of_em_check 0.69 1 0.19 (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-  norm_num [emTable] at h
-  linarith
-
-private lemma bklnw_a2_23_le : BKLNW.v2.a₂ 23 ≤ 36 := by
-  unfold BKLNW.v2.a₂
-  have hlog2 : (0.69 : ℝ) < Real.log 2 := log_two_gt_069
-  have hlog2_pos : (0 : ℝ) < Real.log 2 := by linarith
-  have hfl23 : ⌊(23 : ℝ) / Real.log 2⌋₊ ≤ 33 := by
-    have hlt : (23 : ℝ) / Real.log 2 < 34 := by
-      rw [div_lt_iff₀ hlog2_pos]; linarith
-    have hle : ⌊(23 : ℝ) / Real.log 2⌋₊ < 34 :=
-      (Nat.floor_lt (by positivity)).mpr hlt
-    omega
-  have hf1 : BKLNW.v2.f (Real.exp 23) ≤ 34 := by
-    have h1 := bklnw_f_le_floor (z := Real.exp 23) (by
-      have := Real.add_one_le_exp (23 : ℝ); linarith)
-    rw [Real.log_exp] at h1
-    have h2 : (⌊(23 : ℝ) / Real.log 2⌋₊ : ℝ) ≤ 33 := by exact_mod_cast hfl23
-    linarith
-  have hf2 : BKLNW.v2.f ((2 : ℝ) ^ (⌊(23 : ℝ) / Real.log 2⌋₊ + 1)) ≤ 34 := by
-    set N := ⌊(23 : ℝ) / Real.log 2⌋₊ + 1
-    have hpow_ge : (1 : ℝ) ≤ (2 : ℝ) ^ N := one_le_pow₀ (by norm_num)
-    have h1 := bklnw_f_le_floor hpow_ge
-    have hlog_pow : Real.log ((2 : ℝ) ^ N) / Real.log 2 = (N : ℝ) := by
-      rw [Real.log_pow, mul_div_cancel_right₀ _ hlog2_pos.ne']
-    rw [hlog_pow, Nat.floor_natCast] at h1
-    have hN : (N : ℝ) ≤ 34 := by exact_mod_cast Nat.add_le_add_right hfl23 1
-    linarith
-  have hmax : max (BKLNW.v2.f (Real.exp 23))
-      (BKLNW.v2.f ((2 : ℝ) ^ (⌊(23 : ℝ) / Real.log 2⌋₊ + 1))) ≤ 34 := max_le hf1 hf2
-  nlinarith
+-- From x = 250 onwards the combined ψ and ψ - θ errors fit under x ε₀(x).
+private lemma sqrt_mul_eps0_gt_combined {x : ℝ} (hx : 250 ≤ x) :
+    (0.94 + 1.42620 : ℝ) * Real.sqrt x < x * Schoenfeld1976.v1.epsilon0 x :=
+  sqrt_mul_eps0_gt_of (a := 250) (by norm_num) hx (by
+    have hsq : (15.8 : ℝ) < Real.sqrt 250 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+    nlinarith [epsilon0_gt_at_250])
 
 private lemma psi_sub_theta_lt_of_exp23 {x : ℝ} (hx : Real.exp 23 ≤ x)
-    (hcor : BKLNW.v2.corollary_5_1) : Chebyshev.psi x - Chebyshev.theta x < 0.0001 * x := by
-  have hlog10 : (2 : ℝ) ≤ Real.log 10 := by
-    rw [Real.le_log_iff_exp_le (by norm_num)]
-    have h := exp_le_of_em_check 2 4 0 (by norm_num) le_rfl (by norm_num) (by norm_num)
-    norm_num [emTable] at h; linarith
-  have hbound := hcor 23 (by norm_num) (by linarith) x hx
-  have ha2 : BKLNW.v2.a₂ 23 ≤ 36 := bklnw_a2_23_le
-  have hx_pos : 0 < x := lt_of_lt_of_le (Real.exp_pos 23) hx
-  have hxp12 : x ^ ((1 : ℝ) / 2) = x * x ^ (-(1 : ℝ) / 2) := by
-    rw [← Real.rpow_one_add' hx_pos.le (by norm_num)]; congr 1; norm_num
-  have hxp13 : x ^ ((1 : ℝ) / 3) = x * x ^ (-(2 : ℝ) / 3) := by
-    rw [← Real.rpow_one_add' hx_pos.le (by norm_num)]; congr 1; norm_num
-  have hpow12 : x ^ (-(1 : ℝ) / 2) ≤ Real.exp (-11.5 : ℝ) := by
-    calc x ^ (-(1 : ℝ) / 2) ≤ (Real.exp 23) ^ (-(1 : ℝ) / 2) :=
-          Real.rpow_le_rpow_of_nonpos (Real.exp_pos 23) hx (by norm_num)
-      _ = Real.exp (-11.5 : ℝ) := by rw [← Real.exp_mul]; congr 1; norm_num
-  have hpow23 : x ^ (-(2 : ℝ) / 3) ≤ Real.exp (-15 : ℝ) := by
-    calc x ^ (-(2 : ℝ) / 3) ≤ (Real.exp 23) ^ (-(2 : ℝ) / 3) :=
-          Real.rpow_le_rpow_of_nonpos (Real.exp_pos 23) hx (by norm_num)
-      _ = Real.exp (23 * (-(2 : ℝ) / 3)) := by rw [← Real.exp_mul]
-      _ ≤ Real.exp (-15 : ℝ) := Real.exp_le_exp.mpr (by norm_num)
-  have hexp115 : Real.exp (-11.5 : ℝ) ≤ 0.00002 := by
-    rw [Real.exp_neg]
-    have h1 : (50000 : ℝ) ≤ Real.exp 11.5 := by
-      rw [show (11.5 : ℝ) = (11 : ℕ) + 0.5 by norm_num, Real.exp_add]
-      have hmul := mul_le_mul (exp_nat_ge 11) (by linarith [Real.add_one_le_exp (0.5 : ℝ)] : (1.5 : ℝ) ≤ Real.exp 0.5) (by norm_num) (Real.exp_pos _).le
-      norm_num at hmul; linarith
-    linarith [inv_anti₀ (by norm_num) h1]
-  have hexp15 : Real.exp (-15 : ℝ) ≤ 0.000001 := by
-    rw [Real.exp_neg]
-    have h1 : (1000000 : ℝ) ≤ Real.exp 15 := by have h15 := exp_nat_ge 15; norm_num at h15; linarith
-    have := inv_anti₀ (by norm_num) h1; norm_num at this ⊢; linarith
-  have hterm1 : x ^ ((1 : ℝ) / 2) ≤ 0.00002 * x := by rw [hxp12]; nlinarith
-  have hterm2 : x ^ ((1 : ℝ) / 3) ≤ 0.000001 * x := by rw [hxp13]; nlinarith
-  have hnn13 : 0 ≤ x ^ ((1 : ℝ) / 3) := Real.rpow_nonneg hx_pos.le _
-  nlinarith
+    (hRS : RosserSchoenfeld1962.v4.equation_3_36) :
+    Chebyshev.psi x - Chebyshev.theta x < 0.0002 * x := by
+  have hx₀ := (Real.exp_pos 23).trans_le hx
+  have hsq : (10000 : ℝ) ≤ Real.sqrt x := by
+    rw [Real.le_sqrt (by norm_num) hx₀.le]
+    exact le_trans (by norm_num) ((exp_nat_ge 23).trans (by norm_num; exact hx))
+  nlinarith [hRS x hx₀, Real.sq_sqrt hx₀.le]
 
 private lemma tail_cube_exp_antitone {u₁ u₂ : ℝ} (hu₁ : 24 ≤ u₁) (hle : u₁ ≤ u₂) :
     u₂ ^ 3 * Real.exp (-0.5256 * u₂) ≤ u₁ ^ 3 * Real.exp (-0.5256 * u₁) := by
@@ -1026,51 +915,35 @@ theorem Schoenfeld1976Theorem11.v1.challenge_psi_theorem_11
         exact (div_lt_iff₀ hx_pos).mp hlt |> fun h => by linarith
 
 theorem Schoenfeld1976Theorem11.v1.challenge_theta_theorem_11
-    (buthe_v1_theorem_2_theta : Buthe.v1.theorem_2_theta)
-    (buthe_v1_theorem_2_theta_lower : Buthe.v1.theorem_2_theta_lower)
+    (buthetheorem2_v1_theorem_2_psi : ButheTheorem2.v1.theorem_2_psi)
+    (rosserschoenfeld1962_v4_equation_3_36 : RosserSchoenfeld1962.v4.equation_3_36)
     (schoenfeld1976numerics_v1_psi_error_b23 : Schoenfeld1976Numerics.v1.psi_error_b23)
-    (bklnw_v2_corollary_5_1 : BKLNW.v2.corollary_5_1)
     (fks2_v1_corollary_14 : FKS2.v1.corollary_14) :
     Schoenfeld1976Theorem11.v1.theta_theorem_11 := by
   intro hRH x hx101
-  by_cases hx1423 : x < 1423
-  · have hup := buthe_v1_theorem_2_theta_lower x (by linarith) (by linarith [exp_23_le_1e19])
-    have hsq_pos : 0 < Real.sqrt x := Real.sqrt_pos.mpr (by linarith)
-    have hlo := theta_lower_101_1423 hx101 hx1423
-    have heps_nn : 0 ≤ Schoenfeld1976.v1.epsilon0 x := by
-      unfold Schoenfeld1976.v1.epsilon0; positivity
+  have hx_pos : 0 < x := by linarith
+  have hth_le := Chebyshev.theta_le_psi x
+  by_cases hx23 : x ≤ Real.exp 23
+  · have hpsi := buthetheorem2_v1_theorem_2_psi x (by linarith) (hx23.trans exp_23_le_1e19)
+    rw [abs_le] at hpsi
     rw [abs_lt]
-    constructor <;> nlinarith
-  · push Not at hx1423
-    by_cases hx23 : x ≤ Real.exp 23
-    · have hup := buthe_v1_theorem_2_theta x hx1423 (hx23.trans exp_23_le_1e19)
-      have hlo := buthe_v1_theorem_2_theta_lower x (by linarith) (hx23.trans exp_23_le_1e19)
-      have hsq_pos : 0 < Real.sqrt x := Real.sqrt_pos.mpr (by linarith)
-      have habs : |Chebyshev.theta x - x| ≤ 1.95 * Real.sqrt x := by
-        rw [abs_le]
-        constructor <;> linarith
-      exact lt_of_le_of_lt habs (sqrt_mul_eps0_gt_195 hx1423)
-    · push Not at hx23
-      by_cases hx576 : x ≤ Real.exp 576
-      · have hsch := schoenfeld1976numerics_v1_psi_error_b23 hRH x hx23.le
-        have hdiff := psi_sub_theta_lt_of_exp23 hx23.le bklnw_v2_corollary_5_1
-        have hth_le := Chebyshev.theta_le_psi x
-        have heps : (0.00045 : ℝ) < Schoenfeld1976.v1.epsilon0 x :=
-          lt_of_lt_of_le epsilon0_gt_at_exp576 (epsilon0_antitone (by linarith) hx576)
-        have hx_pos : 0 < x := by linarith
-        have htri : |Chebyshev.theta x - x| ≤
-            |Chebyshev.psi x - x| + (Chebyshev.psi x - Chebyshev.theta x) := by
-          have h1 := abs_sub_le (Chebyshev.theta x) (Chebyshev.psi x) x
-          rw [abs_sub_comm (Chebyshev.theta x) (Chebyshev.psi x),
-              abs_of_nonneg (sub_nonneg.mpr hth_le)] at h1
-          linarith
-        nlinarith
-      · push Not at hx576
-        have hx_pos : 0 < x := by linarith
-        have hfks := fks2_v1_corollary_14 x (by linarith)
-        have hlt := lt_of_le_of_lt hfks (fks_bound_lt_epsilon0 hx576.le)
-        unfold Eθ at hlt
-        exact (div_lt_iff₀ hx_pos).mp hlt |> fun h => by linarith
+    constructor
+    · rcases lt_or_ge x 250 with hx | hx
+      · linarith [theta_lower_101_250 hx101 hx]
+      · linarith [rosserschoenfeld1962_v4_equation_3_36 x hx_pos, sqrt_mul_eps0_gt_combined hx]
+    · linarith [sqrt_mul_eps0_gt_094 (show 35 ≤ x by linarith)]
+  · push Not at hx23
+    by_cases hx576 : x ≤ Real.exp 576
+    · have hsch := schoenfeld1976numerics_v1_psi_error_b23 hRH x hx23.le
+      have hdiff := psi_sub_theta_lt_of_exp23 hx23.le rosserschoenfeld1962_v4_equation_3_36
+      have heps := lt_of_lt_of_le epsilon0_gt_at_exp576 (epsilon0_antitone (by linarith) hx576)
+      rw [abs_lt] at hsch ⊢
+      constructor <;> linarith [mul_lt_mul_of_pos_left heps hx_pos]
+    · push Not at hx576
+      have hfks := fks2_v1_corollary_14 x (by linarith)
+      have hlt := lt_of_le_of_lt hfks (fks_bound_lt_epsilon0 hx576.le)
+      unfold Eθ at hlt
+      exact (div_lt_iff₀ hx_pos).mp hlt |> fun h => by linarith
 
 theorem Schoenfeld1976Theorem11.v1.challenge_psi_upper_theorem_11
     (buthe_v1_theorem_2_psi : Buthe.v1.theorem_2_psi)
