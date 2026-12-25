@@ -10,7 +10,7 @@ node:
   family: Buthe
   version: v3
   kind: pipeline
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "Buthe's Lemma 3 with the sign of A corrected"
@@ -23,8 +23,8 @@ project:
     printed, with a counterexample; this node states the lemma the proof gives. It imports nothing --
     every input arrives as a hypothesis -- so a Lean proof is its whole justification. The paper's own
     route to it does not work: its integral bound (6.14) is false as printed for x below about
-    1.92 * 10^14. The repair is Buthe.v5, with 1 + 8/log x in place of 1 + 5/log x. See the note
-    on the conclusion.
+    1.92 * 10^14. Buthe.v5 uses 1 + 8/log x instead. The solution here keeps 5 by
+    exploiting cancellation in the weighted prime sum.
   authors: ["Terence Tao"]
   license: "Apache-2.0"
   responsible_maintainers: ["Terence Tao"]
@@ -46,7 +46,7 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      Open, but the paper's route does not prove it. That route rearranges (6.17) to
+      The paper's route does not prove it. That route rearranges (6.17) to
       li(x) - pi(x) = (x - theta(x))/log x + I - A, bounds I with (6.14), and divides by
       sqrt x / log x. (6.17) is correct, but (6.14),
       int_a^x dt/(sqrt t log^2 t) <= 2 sqrt x/log^2 x (1 + 5/log x) for a >= 12 and x >= 10^7, is false.
@@ -66,18 +66,15 @@ conclusions:
       rose at every step of a 20000-point log grid between them. The integrand is positive, so a
       larger a only shrinks the integral. The repair is Buthe.v5, which replaces 1 + 5/log x by
       1 + 8/log x and nothing else, and has a lean-comparator receipt since #338.
-      This does not refute the conclusion, and no counterexample is known. (6.14) is only needed when
-      (t - theta(t))/sqrt t stays near C or c over most of [a, x], which is not expected in the range where
-      it fails. But ruling that out takes information about theta that is not among the hypotheses, so
-      the conclusion is not self-contained in the way its empty import list suggests. A larger constant
-      avoids this: at a = 12 the smallest that works in place of 5 at x = 10^7 is about 7.32, and 8 works
-      for all x >= 10^7. (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not
-      compared.
+      This does not refute the conclusion. The solution uses the definition of theta to show
+      that neither endpoint of the assumed enclosure can be approached closely enough on average
+      to exhaust the integral bound. No bound on theta beyond the stated hypotheses is imported.
+      (6.14) and its proof were read in arXiv:1511.02032v2; the journal text was not compared.
       Negating the A term weakens the upper bound and strengthens the lower one, so Buthe.v2's upper
       conjunct was the false one and its lower conjunct was true but wasteful.
       Deliberately not `literature`. The paper does not print this statement, and a citation may only
-      claim what its source claims. It is also not `asserted`: nobody's authority stands behind it, so
-      `none-yet` is the honest state.
+      claim what its source claims.
+      The solution awaits verification.
   designated: unjustified
 
 sources:
@@ -117,6 +114,12 @@ automation:
     role: >-
       Found that the paper's integral bound (6.14) is false as printed, located the slip in its proof, and
       computed the figures recorded about it here. No change to the statement.
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Developed the weighted cancellation argument and the arithmetic certificates, and
+      formalized the solution without changing the statement.
 
 review:
   status: self-assessed
@@ -130,8 +133,8 @@ review:
 
 limitations:
 - >-
-  Not proved, and the paper's route does not prove it, because (6.14) is false as printed on the range
-  the lemma needs. See the note on the conclusion.
+  The solution bypasses (6.14). It does not establish that integral inequality, which is false
+  as printed.
 - >-
   Correcting the sign does not restore the paper's own derivation of (1.9) at the bottom of its range.
   Buthe gets (1.9) on [10^7, 10^19] from this lemma at a = 1500 with C = 1.95 and checks x <= 10^7
