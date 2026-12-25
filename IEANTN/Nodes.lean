@@ -181,6 +181,7 @@ import IEANTN.Nodes.ZeroCount.v1.Challenge
 import IEANTN.Nodes.ZeroCount.v2.Challenge
 import IEANTN.Nodes.ZeroCountOpen.v1.Challenge
 import IEANTN.Nodes.ZeroFreeHeight.v1.Challenge
+import IEANTN.Nodes.ZeroFreeHeight.v1.Examples
 import IEANTN.Nodes.ZetaGoodHeights.v1.Challenge
 import IEANTN.Nodes.ZetaHadamard.v1.Challenge
 import IEANTN.Nodes.ZetaLogDeriv.v1.Challenge
