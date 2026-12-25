@@ -87,6 +87,7 @@ import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
 import IEANTN.Nodes.Goldbach.v1.Examples
 import IEANTN.Nodes.GuthMaynard2024.v1.Challenge
+import IEANTN.Nodes.GuthMaynard2024.v1.Examples
 import IEANTN.Nodes.HelfgottMajorArcs.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v1.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge
