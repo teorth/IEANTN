@@ -13,6 +13,7 @@ import IEANTN.Nodes.BKLNWNumerics.v1.Challenge
 import IEANTN.Nodes.BKLNWTable8LastRow.v1.Challenge
 import IEANTN.Nodes.BKLNWTable8LastRow.v1.Examples
 import IEANTN.Nodes.Brown1967.v1.Challenge
+import IEANTN.Nodes.Brown1967.v1.Examples
 import IEANTN.Nodes.Buthe.v1.Tables
 import IEANTN.Nodes.Buthe.v1.Challenge
 import IEANTN.Nodes.Buthe.v2.Challenge
