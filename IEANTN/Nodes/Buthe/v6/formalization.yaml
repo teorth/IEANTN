@@ -74,9 +74,9 @@ related_formalizations:
   relationship: adapts
   note: >-
     Same statement as Buthe.v2.lemma_3_positivity (identical canonical statement fingerprint).
-    Once verified by Comparator, Buthe.v2.lemma_3_positivity can bridge to this node, unlocking
-    designation of the existing bridge IEANTN/Bridges/Buthe/Theorem2LiGtPi.lean for
-    Buthe.v1.theorem_2_li_gt_pi. The solution reuses the principal-value li, Padé quartic,
+    Buthe.v2.lemma_3_positivity designates the bridge from this node,
+    IEANTN/Bridges/Buthe/V6ToV2.lean, and that is what let Buthe.v1.theorem_2_li_gt_pi designate
+    IEANTN/Bridges/Buthe/Theorem2LiGtPi.lean. The solution reuses the principal-value li, Padé quartic,
     midpoint-rule, and Stieltjes partial-summation lemmas from Solutions/ButheNumerics.v3 and
     Solutions/Buthe.v5 (which in turn draws the Stieltjes identity from Solutions/FKS2.v2).
 
