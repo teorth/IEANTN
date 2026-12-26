@@ -1,0 +1,28 @@
+name = "solution_MontgomeryVaughan1973_v1"
+defaultTargets = ["WheelSmallY", "WeightedLargeSieve", "CertTable", "LargeSieveBrunTitchmarsh", "Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "WheelSmallY"
+roots = ["WheelSmallY"]
+
+[[lean_lib]]
+name = "WeightedLargeSieve"
+roots = ["WeightedLargeSieve"]
+
+[[lean_lib]]
+name = "LargeSieveBrunTitchmarsh"
+roots = ["LargeSieveBrunTitchmarsh"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "CertTable"
+roots = ["CertTable"]
