@@ -40,10 +40,11 @@ a bounded region are finite, so there is an `s < t` with `N_Ioc(s) = N_Ioo(t)` e
 and letting `s ↑ t`, with the main term and the bound both continuous, gives the open-interval form
 with **no loss of constant**.
 
-So the two are equivalent, and stating the source's convention here costs a consumer only a lemma
-nobody has yet written. The clean shape for that is the `ZeroFreeHeight` pattern — keep both
-conventions and let a node or bridge record the passage between them — rather than forcing one
-convention on Vocabulary.
+So the two are equivalent, and stating the source's convention here costs a consumer only a lemma.
+`ZeroCountOpen.v1` is that lemma: `ioc_bound_to_ioo` makes the passage, and `rvm_error_bound_open`
+and `hasRvMBound` restate the bound in the open convention. That is the `ZeroFreeHeight` pattern —
+keep both conventions and let a node or bridge record the passage between them — rather than
+forcing one convention on Vocabulary.
 
 ## A note on the sum
 
