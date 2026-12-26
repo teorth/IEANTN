@@ -6,7 +6,7 @@ node:
   family: ZetaZeroLocations
   version: v4
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: "The zeros of the Riemann zeta function with 3000 < Im s <= 4000"
@@ -45,12 +45,11 @@ conclusions:
       pinning zeta-zero-locations at 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2 on branch
       ieantn-pin, which ports the proof to the core's Lean v4.34.0-rc2 and Mathlib 71a80585.
       It awaits verification.
-  designated: integration-pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987546662'
+  designated: comparator
 
-  progress:
-    solution: Solutions/ZetaZeroLocations.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: unique_3000_4000
   issue: 214
   declaration: ZetaZeroLocations.v4.unique_3000_4000
@@ -64,12 +63,11 @@ conclusions:
       The statement `unique` of challenge/Zeros3000to4000.lean in Garald1/zeta-zero-locations,
       with `s ∈ zetaZeroes` for `riemannZeta s = 0`. Proved there; the solution in
       Solutions/ZetaZeroLocations.v4 awaits verification, as for located_3000_4000.
-  designated: integration-pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987546662'
+  designated: comparator
 
-  progress:
-    solution: Solutions/ZetaZeroLocations.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: count_3000_4000
   issue: 214
   declaration: ZetaZeroLocations.v4.count_3000_4000
@@ -84,12 +82,11 @@ conclusions:
       with zetaZeroesIn Set.univ (Set.Ioc 3000 4000) for zerosBetween 3000 4000 (equal sets).
       Proved there by the argument principle; the solution in
       Solutions/ZetaZeroLocations.v4 awaits verification, as for located_3000_4000.
-  designated: integration-pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987546662'
+  designated: comparator
 
-  progress:
-    solution: Solutions/ZetaZeroLocations.v4/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Kernel-checked locations of the zeros of the Riemann zeta function up to height 10 000"
   authors: ["Harald Helfgott"]
