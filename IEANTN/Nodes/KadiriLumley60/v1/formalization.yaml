@@ -94,7 +94,7 @@ review:
     zero warnings, standard axioms.
 
 limitations:
-- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Proved, with a Comparator receipt (run 50516293746)."
 - >-
   Derives the log x0 = 60 row from Buthe2016.v1.theorem_1_table2, PlattTrudgian.v1.rh_up_to,
   BKLNW.v2.corollary_5_1, and PrimeInterval.v1.numericalBound_hasPrimeInInterval rather than
