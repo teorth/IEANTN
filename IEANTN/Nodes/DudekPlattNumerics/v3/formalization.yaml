@@ -39,8 +39,10 @@ conclusions:
   issue: 63
   declaration: DudekPlattNumerics.v3.pi_two_sided_footnote
   challenge: DudekPlattNumerics.v3.challenge_pi_two_sided_footnote
-  imports: []
-  imports_status: traced
+  imports:
+  - node: MT.v2
+    conclusion: corollary_1
+  imports_status: identified
   justifications:
   - id: dudek-platt-footnote-computation
     kind: numerical
@@ -92,15 +94,13 @@ conclusions:
       announced. This is at least as well-attested provenance as DudekPlattNumerics.v1's own R = 6.455,
       which traces to Trudgian solo (arXiv:1401.2689) -- fetched and checked directly this session,
       p. 2: "Let the Riemann hypothesis be true up to height H: by Platt [15] we have H = 3.061e10",
-      the very same established height, for an analogous conversion -- and to a paper this network does
-      not hold as a node at all.
+      the very same established height, for an analogous conversion -- now Trudgian2016.v1.
 
-      `traced`, not `identified`, for the same reason v1's R = 6.455 isn't an edge either: MT.v1 states
-      only its Theorem 1 and the Section 6.1 sharpened form, not Corollary 1, and even if it did, the
-      theta(x)-x -> pi(x) partial-summation conversion actually used here (the paper's own eq. (8)-(9))
-      is not itself represented as a node. Do not cite MT.v1 as an import for this reason -- it would be
-      a numeral match, not an earned edge. A future MT.v2 stating Corollary 1 would upgrade this half of
-      the provenance to `identified`; the partial-summation half would still need its own node.
+      Corollary 1 is MT.v2.corollary_1, drawn as the import. MT.v1 is not imported directly: it states
+      only Theorem 1 and the Section 6.1 form, and MT.v2 already imports Theorem 1. The theta(x)-x ->
+      pi(x) partial summation is the paper's own eq. (8)-(9), and README.md's version of it needs only
+      theta(t) <= t log t besides Corollary 1, so every input is drawn and the status is `identified`.
+      DudekPlattNumerics.v4 proves this statement in Lean from that one import.
   - id: bridge-from-v4
     kind: bridged
     from: DudekPlattNumerics.v4.pi_two_sided_footnote
@@ -112,10 +112,9 @@ conclusions:
       Section 7 Corollary 1) rather than from certificate.py's numerical check -- see
       DudekPlattNumerics.v4's own formalization.yaml for that solution's own justification chain and
       what MT.v2.corollary_1 itself still rests on. The bridge only equates the two mainTerm spellings
-      and is compiled by the core build, so it cannot silently stop being a proof. Not designated: it
-      still bottoms out in an explicit, unproved literature premise rather than in nothing, so the
-      direct numerical certificate above stays the ground of record; this entry records that a
-      literature-grounded alternative now exists and is machine-checked to imply the same statement.
+      and is compiled by the core build, so it cannot silently stop being a proof. Not yet designated.
+      DudekPlattNumerics.v4 holds a Comparator receipt (run 36206201094), and MT.v2.corollary_1 is
+      now this node's one import, so designating it removes this node's own leaf and adds none.
   designated: dudek-platt-footnote-computation
 
 sources:
@@ -236,12 +235,9 @@ limitations:
   is stronger than an asserted evaluation but not a Lean proof or a Comparator receipt. Rests, like v1,
   on Trudgian-style explicit theta error terms rather than on arithmetic over a finite window.
 - >-
-  R = 6.315 is not yet a drawable graph edge to MT.v1, even though it is now precisely traced to that
-  paper's own Section 7 Corollary 1 (built unconditionally on MT.v1.zero_free_region): MT.v1 does not
-  currently state Corollary 1, and the theta-to-pi partial-summation conversion this node applies is
-  itself not a node. This is the SAME structural gap DudekPlattNumerics.v1 has for its own R = 6.455 --
-  if anything this node's R is better attested, since v1's traces to a paper (Trudgian solo,
-  arXiv:1401.2689) that is not held in this network at all.
+  R = 6.315 is Mossinghoff-Trudgian's Section 7 Corollary 1, built on MT.v1.zero_free_region, and is
+  drawn as an edge to MT.v2.corollary_1. DudekPlattNumerics.v1's R = 6.455 is drawn the same way, to
+  Trudgian2016.v1.theorem_1_theta.
 - >-
   The published Dudek-Platt footnote's exact wording is transcribed from the maintainer's own reading
   of the paywalled Exp. Math. version, recorded independently in DudekPlattNumerics.v1, DudekPlatt.v1
