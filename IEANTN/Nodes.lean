@@ -28,6 +28,7 @@ import IEANTN.Nodes.Buthe2016.v3.Tables
 import IEANTN.Nodes.Buthe2016.v3.Challenge
 import IEANTN.Nodes.Buthe2016Psi.v1.Challenge
 import IEANTN.Nodes.Buthe2016Repair.v1.Challenge
+import IEANTN.Nodes.ButheCounterexamples.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v1.Challenge
 import IEANTN.Nodes.ButheNumerics.v2.Challenge
 import IEANTN.Nodes.ButheNumerics.v3.Challenge
@@ -113,6 +114,7 @@ import IEANTN.Nodes.Johnston.v1.Challenge
 import IEANTN.Nodes.JohnstonYang.v1.Tables
 import IEANTN.Nodes.JohnstonYang.v1.Challenge
 import IEANTN.Nodes.JohnstonYang.v2.Challenge
+import IEANTN.Nodes.JohnstonYangCounterexamples.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
 import IEANTN.Nodes.KadiriLumley.v1.Challenge

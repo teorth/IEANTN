@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.ButheCounterexamples.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ButheCounterexamples.v1.challenge_theorem_2_theta_false",
+    "ButheCounterexamples.v1.challenge_theorem_2_li_minus_riemann_pi_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

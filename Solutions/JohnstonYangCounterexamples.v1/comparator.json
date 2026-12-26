@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.JohnstonYangCounterexamples.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JohnstonYangCounterexamples.v1.challenge_theorem_1_4_theta_false",
+    "JohnstonYangCounterexamples.v1.challenge_theorem_1_4_pi_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
