@@ -40,7 +40,7 @@ def subconvexity_bound : Prop :=
 |---|---|
 | Lean name | `KLN.v1.subconvexity_bound` |
 | Challenge | `KLN.v1.challenge_subconvexity_bound` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KLN/v1/Conclusions.lean#L65) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KLN/v1/Conclusions.lean#L63) |
 | Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
@@ -48,7 +48,7 @@ def subconvexity_bound : Prop :=
 
 **Justification `kln-paper`** — literature, Lemma 3.2, equation (3.2), with the constant corrected
 
-> The paper prints a1 = 0.63 and this node states 0.77. FKS (J. Math. Anal. Appl. 527 (2023) 127426) reports that 0.63 rests on an erroneous explicit version of the Cheng-Graham second derivative test, gives 0.77 as the corrected value, and says the error 'would render many results concerning the prime number theorem unreliable'; it then redoes its own work with 0.77. Stating the printed value would put a knowably false claim in the network, which nothing could soundly import -- so the correction is made in place rather than by keeping a faithful-to-print version that would have no valid consumer. The bound itself is Hiary's, quoted by KLN in the form its density argument uses. A later preprint of Hiary, Patel and Yang announces 0.618, which would be a strict improvement and is the natural content of a future version of this node. Audited against both sources 2026-08-26 and confirmed exact. KLN's Lemma 3.2 (3.2) is '\|zeta(1/2 + it)\| <= a1 t^(1/6) log t for all t >= 3' with a1 = 0.63; FKS Remark 1.5(2) gives the same shape and states 'after accounting for this correction, the constant, a1, changes to 0.77', and FKS's Tables 7 and 8 record that they are computed with a1 = 0.77. Shape, range and corrected constant therefore all check out. Imports: KLN's LaTeX source settles it -- 'Statement (3.2) is [Hiary, Theorem 1.1]', and its introduction lists among its ingredients 'the most recent explicit subconvexity bound for the Riemann zeta function (due to Hiary)'. So this conclusion is a quotation of Hiary2016.v1.zeta_half_line_bound, and the two statements are deliberately identical: this node records that KLN uses it, that one records where it comes from and carries the correction's provenance.
+> The paper prints a1 = 0.63 and this node states 0.77. FKS (J. Math. Anal. Appl. 527 (2023) 127426) reports that 0.63 rests on an erroneous explicit version of the Cheng-Graham second derivative test, gives 0.77 as the corrected value, and says the error 'would render many results concerning the prime number theorem unreliable'; it then redoes its own work with 0.77. When this node was written 0.63 had no valid proof, so the correction was made in place. Hiary, Patel and Yang have since proved 0.618 (HiaryPatelYang.v1, Theorem 1.1), so the printed 0.63 holds too. 0.77 stays because five conclusions consume this statement as it is; a faithful 0.63 statement would be a KLN.v2 importing HiaryPatelYang.v1. The bound itself is Hiary's, quoted by KLN in the form its density argument uses. Audited against both sources 2026-08-26 and confirmed exact. KLN's Lemma 3.2 (3.2) is '\|zeta(1/2 + it)\| <= a1 t^(1/6) log t for all t >= 3' with a1 = 0.63; FKS Remark 1.5(2) gives the same shape and states 'after accounting for this correction, the constant, a1, changes to 0.77', and FKS's Tables 7 and 8 record that they are computed with a1 = 0.77. Shape, range and corrected constant therefore all check out. Imports: KLN's LaTeX source settles it -- 'Statement (3.2) is [Hiary, Theorem 1.1]', and its introduction lists among its ingredients 'the most recent explicit subconvexity bound for the Riemann zeta function (due to Hiary)'. So this conclusion is a quotation of Hiary2016.v1.zeta_half_line_bound, and the two statements are deliberately identical: this node records that KLN uses it, that one records where it comes from and carries the correction's provenance.
 
 **Justification `from-hiary2016`** — **designated** — bridged
   
@@ -97,7 +97,7 @@ def zero_density : Prop :=
 |---|---|
 | Lean name | `KLN.v1.zero_density` |
 | Challenge | `KLN.v1.challenge_zero_density` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KLN/v1/Conclusions.lean#L95) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KLN/v1/Conclusions.lean#L93) |
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
@@ -112,15 +112,16 @@ def zero_density : Prop :=
 Recorded by the node itself, not derived.
 
 - The stated constant is not the paper's. It is FKS's correction of an input the paper quotes from elsewhere; see the conclusion's note and the Conclusions module docstring.
-- The paper's Theorem 1.1 and its numerical density tables are deliberately not stated. Their constants are computed with the erroneous a1 = 0.63, and nobody has published recomputed values -- FKS redid its own estimates rather than reissuing this paper's tables. Correcting them is a recomputation, not a transcription, and wants someone with the method in hand.
+- Lemma 3.2 has a second part, (3.3): max over \|t\| <= T of \|zeta(1/2 + it)\| is at most a1 T^(1/6) log T + a2 for T > 0, with a1 = 0.63 and a2 = 2.851. It is not stated, but the tables use it: the lemma bounding F_X(1/2, T) for every T > 0 applies it to the integral of \|zeta M_X\|^2, and a3 = a2 - 6 a1/e is its minimum. KLN's proof of (3.3) has a gap. It says a1 t^(1/6) log t + a2 >= 1.461, Hiary's bound on [0, 3], but the minimum, at t = e^-6, is 2.851 - 3.78/e = 1.460416, so the step fails for T in (0.002079, 0.002945). a2 = 2.852 repairs the argument (minimum 1.461415). (3.3) holds as printed anyway: on that range max \|zeta(1/2+it)\| is \|zeta(1/2)\| = 1.4603545, a margin of about 6e-5. In Arb, 3000 balls covering t in [0, 0.002945] give \|zeta(1/2+it)\| < 1.4603546, and conjugation covers negative t. Outside that range the right side is at least 1.461; for T >= 3 it also needs a1 = 0.63 on [3, T], which Hiary-Patel-Yang's 0.618 gives. Hiary's 1.461 is a separate interval-arithmetic computation (his Lemma 'Computational bound') with no Cheng-Graham input. So the tables are unaffected by the gap. With the corrected a1 = 0.77, a2 = 2.851 would not do: the minimum is 1.1514.
+- The paper's Theorem 1.1 and its numerical density tables are deliberately not stated. Their constants are computed with a1 = 0.63 and a2 = 2.851. Hiary's 2016 proof of 0.63 does not survive the Cheng-Graham correction, but Hiary, Patel and Yang's Theorem 1.1 gives 0.618 for t >= 3 (HiaryPatelYang.v1), and they say themselves that this leaves intact the works that used Hiary's bound. So the a1 input to the tables is sound again, and the a2 input is covered by the previous item. The tables themselves are still not stated or recomputed here.
 - The error is in an input, not in the method: a1 enters this paper quoted from Hiary, and the structure of Theorem 1.1 is unaffected by it.
 - zero_density is the simplified form of Theorem 1.1, as Platt-Trudgian state it. The paper's own theorem is sharper and much more heavily parameterised; nothing consumes that generality yet.
-- Lemma 3.2 has a second part, (3.3): max over \|t\| <= T of \|zeta(1/2 + it)\| is at most a1 T^(1/6) log T + a2, with a2 = 2.851. It is not stated. If it is added, a1 needs the same 0.63 -> 0.77 correction, and whether a2 also moves has not been checked.
 - No novelty is claimed. The results are Kadiri, Lumley and Ng's, and the subconvexity bound is Hiary's.
 
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Transcribed Lemma 3.2 from the arXiv preprint 2101.12263v1, applied FKS's correction to the constant it quotes from Hiary, and stated Platt-Trudgian's simplified form of Theorem 1.1, under the direction of the maintainer. No proof is claimed.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Updated the notes on 0.63 and (3.3) after Hiary-Patel-Yang, found the gap in KLN's proof of (3.3), and checked the small-T range in Arb. No statement changes.
 
 ---
 

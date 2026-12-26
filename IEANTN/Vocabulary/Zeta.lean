@@ -59,12 +59,18 @@ noncomputable def zetaN (T : ℝ) : ℝ := zetaZeroesSum Set.univ (Set.Ioo 0 T) 
 counted with multiplicity.  The quantity bounded by a zero-density estimate. -/
 noncomputable def zetaN' (σ T : ℝ) : ℝ := zetaZeroesSum (Set.Ioo σ 1) (Set.Ioo 0 T) fun _ ↦ 1
 
-/-- `zetaS t`, the function `S(t)` of Turing's method:
-`S(t) = (1/π) Im ∫_{1/2}^{∞} (ζ'/ζ)(σ + it) dσ`.
+/-- `zetaS t`, the function `S(t)` of Turing's method, **up to sign**: this is
+`(1/π) Im ∫_{1/2}^{∞} (ζ'/ζ)(σ + it) dσ = -S(t)`, where `S(t) = (1/π) arg ζ(1/2 + it)`.
 
 The quantity whose integral Turing's method bounds, and the reason a zero count can be confirmed
-complete.  `Platt` defines it exactly this way, and `Trudgian`'s bound on its integral is what makes
-the method explicit.
+complete.  `Trudgian`'s bound on its integral is what makes the method explicit.
+
+**The sign.**  `log ζ(1/2 + it) = -∫_{1/2}^{∞} (ζ'/ζ)(σ + it) dσ`, so the integral as written here
+is `-π S(t)`.  `Platt` integrates from `∞` down to `1/2`, which gives `+S(t)`.  At `t = 20`,
+`S(t) = -0.3778` and this definition gives `+0.3778`.  The only consumer,
+`Trudgian2011.v1.integral_S_bound`, bounds `|∫ S(t) dt|`, which the sign does not change.  The
+definition is left as it is because changing it would change that conclusion's fingerprint, and it
+has a dependant.  Anything that uses `zetaS` without an absolute value has to negate it.
 
 **Two traps, and both are about the same measure-zero set.**  The definition is stated for `t` that
 is not the ordinate of a zero or pole; the papers extend it by the right limit

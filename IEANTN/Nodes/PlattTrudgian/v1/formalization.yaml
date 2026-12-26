@@ -138,6 +138,11 @@ limitations:
   Rests entirely on the cited computation. Nothing downstream of it is unconditional in any stronger sense
   than that computation is correct.
 - >-
+  The computation uses the algorithm of Platt2017.v1 ('We used the algorithm described in [Platt]'),
+  including its Lemma A.10, whose explicit bound on zeta on the critical line was the authors' own 0.732.
+  That bound rests on Cheng and Graham's erroneous Lemma 3; HiaryPatelYang.v1's 0.618 covers it. See the
+  note on Platt2017.v1.
+- >-
   The height is recorded as the round 3 x 10^12 that downstream papers quote. A node needing the sharper
   height implied by the first 10^13 zeros should state it separately.
 - >-

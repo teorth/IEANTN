@@ -69,14 +69,20 @@ def rvm_error_small : Prop :=
 | Lean name | `ZeroCount.v1.rvm_error_small` |
 | Challenge | `ZeroCount.v1.challenge_rvm_error_small` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZeroCount/v1/Conclusions.lean#L94) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi) |
 
-**Justification `ch2-b1`** — **designated** — literature, Lemma B.1, first bound
+**Justification `ch2-b1`** — literature, Lemma B.1, first bound
 
 > Asserted on the authority of the same lemma. Stated as a separate conclusion rather than folded into the other because it is a different claim, not a special case: on 0 < t <= 280 the general bound (1/5) log t + 2 exceeds 2 and is far weaker than the truth, and CH2 use the strict bound exactly where the general one would be too lossy. The strictness is the source's.
+
+**Justification `from-v2`** — **designated** — bridged
+  
+  Bridged from ZeroCount.v2.rvm_error_small via `IEANTN/Bridges/ZeroCount/V2ToV1.lean`.
+
+> Designated. ZeroCount.v2.rvm_error_small is this statement over the same zetaNClosed and rvmMain, and it carries a receipt (run 50516293746). It imports only ZetaZeroLocations.v1.located_0_1000 and unique_0_1000, both verified, so the bridge leaves this conclusion with no unverified leaf. The Lemma B.1 citation stays as a spare.
 
 ## Limitations
 
@@ -91,6 +97,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Read Appendix B, transcribed Lemma B.1, and established that the network's existing HasRvMBound could not be used for it, under the direction of the maintainer. No proof is claimed.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Found that ZeroCount.v2 had a receipt but no bridge back, wrote the identity bridge from it and designated it.
 
 ---
 

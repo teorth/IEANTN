@@ -46,7 +46,7 @@ def table8_psi_bound : Prop :=
 
 **Justification `bklnw-table8`** — **designated** — numerical, Table 8, read as its Corollary 8.1 reads it
 
-> Same statement as BKLNW.v1.table8_psi_bound, over the same rows: this node imports BKLNW.v1.Tables rather than carrying a second copy of Table 8, so the two cannot drift apart. The tabulated ε(b) are the output of Buthe 2016 Theorem 2, Platt–Trudgian 2021 Theorem 1, and the algorithm of Buthe 2018 Theorem 1 (not an importable proposition). zip/tail covers the 57 consecutive intervals up to e^25000; the final row's interval [e^25000, e^26000] is stated separately as table8_last_row.
+> Same statement as BKLNW.v1.table8_psi_bound, over the same rows: this node imports BKLNW.v1.Tables rather than carrying a second copy of Table 8, so the two cannot drift apart. The tabulated ε(b) are the output of Buthe 2016 Theorem 2, Platt–Trudgian 2021 Theorem 1, and the algorithm of Buthe 2018 Theorem 1 (not an importable proposition). zip/tail covers the 57 consecutive intervals up to e^25000; the final row's interval [e^25000, e^26000] is stated separately as table8_last_row. The rows with b >= 2500 are not Platt-Trudgian's Theorem 1 itself. Appendix B.1 says they are "computed as in Theorem 13 using the method of Platt-Trudgian", and Theorem 13 (Appendix A.2.1) is BKLNW's own interval-by-interval form of that argument, with c1, c2 from KLN's Table 1, which KLN computed with a1 = 0.63 rather than the corrected 0.77. Platt-Trudgian's printed Theorem 1 is 1.4 to 9.8 times weaker at the eight b the two tables share (3000 to 10000), so it cannot produce these rows. An edge to a statement of Theorem 13 would record this; none is drawn. Nothing downstream is affected: FKS's classical bound, 121.096 (b/R)^(3/2) exp(-2 sqrt(b/R)) with R = 5.5666305, is at most 0.498 times eps(b) on every row from 2500 to 25000, so FKSNumerics.v1.psi_classical_mid_range covers those intervals, as BKLNWTable8LastRow.v1 does for the last one. See BKLNW.v1.
 
 ### `table8_last_row`
 
@@ -79,7 +79,7 @@ def table8_last_row : Prop :=
 
 **Justification `bklnw-table8-last-row`** — **designated** — numerical, Appendix B.1, Table 8, last row (b = 25000)
 
-> Appendix B.1 (p. 26 of arXiv:2002.11068v2) states above Table 8: "Here b' is the entry following b in the table below. The result in the last row is valid in the interval [e^25000, e^26000]." Values for b in {2500, ..., 25000} are computed as in BKLNW Theorem 13 using the method of Platt-Trudgian (2021) and Wedeniwski's RH verification H₀ = 2,445,999,556,030 (matching the traced import convention of table8_psi_bound). Stated separately from table8_psi_bound so existing fingerprints remain unchanged.
+> Appendix B.1 (p. 26 of arXiv:2002.11068v2) states above Table 8: "Here b' is the entry following b in the table below. The result in the last row is valid in the interval [e^25000, e^26000]." Values for b in {2500, ..., 25000} are computed as in BKLNW Theorem 13 using the method of Platt-Trudgian (2021) and Wedeniwski's RH verification H₀ = 2,445,999,556,030 (matching the traced import convention of table8_psi_bound). Stated separately from table8_psi_bound so existing fingerprints remain unchanged. The Platt-Trudgian edge names the method; their own Theorem 1 does not give this row (see table8_psi_bound).
 
 ### `theta_error_le_one`
 
@@ -124,6 +124,7 @@ Recorded by the node itself, not derived.
 
 - **manual** — Split the table-driven claims off BKLNW.v1 onto a computation node. Statements copied; no independent numerical verification.
 - **agent** (Gemini (Google)) — Verified the last-row interval [e^25000, e^26000] from the arXiv:2002.11068v2 LaTeX source (Appendix B.1, p. 26) and added table8_last_row without modifying existing conclusions, under human direction.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Traced the b >= 2500 rows of Table 8 to BKLNW's Theorem 13 and compared them with Platt-Trudgian's Table 1 and FKS's classical bound in Arb, for the notes on the two Table 8 conclusions. No statement changes.
 
 ---
 

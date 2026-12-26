@@ -298,11 +298,11 @@ conclusions:
     bridge: IEANTN/Bridges/Buthe/Theorem2LiGtPi.lean
     note: >-
       Direct Lean bridge from Büthe's (1.7) (Buthe.v1.theorem_2_theta_lower) and the positivity
-      clause of Lemma 3 (Buthe.v2.lemma_3_positivity) at T = 10^19. Not designated:
-      Buthe.v2.lemma_3_positivity is still none-yet, and designating this bridge would replace
-      the literature leaf with an unverified one. Designate it once Buthe.v2.lemma_3_positivity
-      is verified.
-  designated: buthe-paper
+      clause of Lemma 3 (Buthe.v2.lemma_3_positivity) at T = 10^19. Designated now that
+      Buthe.v2.lemma_3_positivity bridges from the verified Buthe.v6.lemma_3_positivity: the
+      paper citation was the only leaf this conclusion added beyond (1.7) and FKBJ.v1, so the
+      bridge removes it and adds nothing.
+  designated: from-theta-lower-and-lemma-3
 - id: table_1_interval_bounds
   declaration: Buthe.v1.table_1_interval_bounds
   challenge: Buthe.v1.challenge_table_1_interval_bounds
@@ -379,6 +379,12 @@ automation:
     role: >-
       Rerouted theorem_2_li_minus_pi onto Buthe.v4 and Buthe.v3 and computed the crossovers recorded in
       its note. No proof is claimed.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Designated the existing Theorem2LiGtPi bridge for theorem_2_li_gt_pi once
+      Buthe.v2.lemma_3_positivity was bridged from a verified node.
 review:
   status: self-assessed
   reviewers:

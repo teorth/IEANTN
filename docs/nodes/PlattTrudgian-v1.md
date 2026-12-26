@@ -77,7 +77,7 @@ def rh_up_to_exact : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`CH2.v1.corollary_1_3_lambda_sum`](CH2-v1.md#corollary_1_3_lambda_sum), [`CH2.v1.corollary_1_3_psi`](CH2-v1.md#corollary_1_3_psi), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
+| Assumed by | [`CH2.v1.corollary_1_3_lambda_sum`](CH2-v1.md#corollary_1_3_lambda_sum), [`CH2.v1.corollary_1_3_psi`](CH2-v1.md#corollary_1_3_psi), [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v1.corollary_1_3`](JohnstonYang-v1.md#corollary_1_3), [`JohnstonYang.v1.theorem_1_1`](JohnstonYang-v1.md#theorem_1_1), [`JohnstonYang.v1.theorem_1_1_table_classical`](JohnstonYang-v1.md#theorem_1_1_table_classical), [`JohnstonYang.v1.theorem_1_1_table_numerical`](JohnstonYang-v1.md#theorem_1_1_table_numerical), [`JohnstonYang.v1.theorem_1_4_pi`](JohnstonYang-v1.md#theorem_1_4_pi), [`JohnstonYang.v1.theorem_1_4_psi`](JohnstonYang-v1.md#theorem_1_4_psi), [`JohnstonYang.v1.theorem_1_4_theta`](JohnstonYang-v1.md#theorem_1_4_theta), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
 
 **Justification `platttrudgian-theorem-1`** — **designated** — literature, Theorem 1
 
@@ -88,6 +88,7 @@ def rh_up_to_exact : Prop :=
 Recorded by the node itself, not derived.
 
 - Rests entirely on the cited computation. Nothing downstream of it is unconditional in any stronger sense than that computation is correct.
+- The computation uses the algorithm of Platt2017.v1 ('We used the algorithm described in [Platt]'), including its Lemma A.10, whose explicit bound on zeta on the critical line was the authors' own 0.732. That bound rests on Cheng and Graham's erroneous Lemma 3; HiaryPatelYang.v1's 0.618 covers it. See the note on Platt2017.v1.
 - The height is recorded as the round 3 x 10^12 that downstream papers quote. A node needing the sharper height implied by the first 10^13 zeros should state it separately.
 - No novelty is claimed.
 
