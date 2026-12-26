@@ -143,7 +143,7 @@ Note that `f` is required holomorphic at `s = 1` — the corner of the region �
 Dirichlet series has its pole there must remove it first. That is no restriction in practice:
 `CH2.v2.IsPoleFreePart` already works with `G s = A s - 1/(s-1)`.
 
-Imports nothing. -/
+Imports `ContourIntegration.v1.residue_theorem_rectangle`, the residue theorem on a rectangle. -/
 def contour_shift : Prop :=
   ∀ (T r : ℝ) (w : ℂ) (P : Finset ℂ) (f : ℂ → ℂ),
     0 < T → 0 < r → w.re ≤ 1 → w.im ∈ Set.Ioo 0 T →
