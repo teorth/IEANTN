@@ -1,0 +1,26 @@
+solution: Solutions/HelfgottMajorArcs.v2/
+state: complete, not verified
+source: >-
+  sthubbar/goldbach-lean at e8165b5, entries/helfgottmajor. The target is
+  LeanLab.HelfgottMajor.SplitGaussian123.major_arcs_of_book_zero_count, ported with the import
+  closure of its module, 341 modules under LeanLab/, from Lean and Mathlib v4.35.0-rc3 down to the
+  core's v4.34.0-rc2 and Mathlib 71a80585.
+targets:
+  - theorem: HelfgottMajorArcs.v2.challenge_theorem_1_1
+    upstream: LeanLab.HelfgottMajor.SplitGaussian123.major_arcs_of_book_zero_count
+    match: >-
+      The same statement up to the conversions below, all proved in Solution.lean.
+conversions:
+  - Platt2016.v1.theorem_10_1 gives the verification that the paper quotes in Section 1.2.
+  - HelfgottTernary.v1.zero_count_3_95 is the zero count of the development, a finsum in the node and a finite sum in the development.
+  - The one-sided weight of the development gives the sum and the transform of the node.
+third_party:
+  - LeanLab/PNTPort/StrongPNT is ported from PrimeNumberTheoremAnd, commit c39a751, Apache-2.0, by its contributors.
+  - LeanLab/PNTSieve holds sieve files by Arend Mellendijk, Apache-2.0.
+  - One file is by Michael Stoll, and the linear_combination tactic file is by Abby J. Goldberg, Mario Carneiro and Heather Macbeth. Each file keeps its header.
+port_changes:
+  - The files keep the Lean module syntax of the source.
+  - 36 modules are taken in the form that Solutions/KadiriLumley.v2 already ported, with the module header added.
+  - LeanLab/Compat holds seven lemmas that this Mathlib lacks; ZetaFE.lean and LogSum.lean are from Solutions/KadiriLumley.v2, and Arctan.lean and Backport.lean are new.
+  - After convert with a using depth, a step closes the instance goals that this Mathlib leaves, by with_reducible_and_instances rfl.
+  - A few proofs have a higher heartbeat limit.

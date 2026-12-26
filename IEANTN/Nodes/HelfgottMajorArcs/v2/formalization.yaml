@@ -1,0 +1,110 @@
+# Node metadata for `HelfgottMajorArcs.v2`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: HelfgottMajorArcs.v2
+  family: HelfgottMajorArcs
+  version: v2
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Helfgott: Major arcs for Goldbach's problem, Theorem 1.1"
+  description: >-
+    An explicit bound for the sum of Lambda(n) chi(n) e(delta n/x) against the one-sided Gaussian
+    weight, for x >= 10^8, primitive characters of modulus q <= 300 000 and |delta| <= 1 200 000/q.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11P32", "11L20", "11M26"]
+
+conclusions:
+- id: theorem_1_1
+  declaration: HelfgottMajorArcs.v2.theorem_1_1
+  challenge: HelfgottMajorArcs.v2.challenge_theorem_1_1
+  imports:
+  - node: Platt2016.v1
+    conclusion: theorem_10_1
+  - node: HelfgottTernary.v1
+    conclusion: zero_count_3_95
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      A solution is in Solutions/HelfgottMajorArcs.v2, and this stays none-yet until the
+      verification workflow writes a receipt. The proof follows section 4 of the paper, with
+      repairs that change no constant of the theorem. Lemma 4.1 omits a term eta(0) log x from the
+      residue at s = 0 when chi is even, q > 1 and eta(0) is not 0; this weight has eta(0) = 1. In
+      the proof of Proposition 4.6 two norms of the weight are interchanged, and the factor
+      1 + 5|delta| becomes 1 + 6|delta|. The slack in the final numerical step absorbs both.
+
+      The decreasing case of Lemma 4.3 drops a boundary term in its proof on page 38, and with that
+      term kept the proof of Lemma 4.5 does not reach its bound. The zeros above T_0 are bounded by
+      another route to the same constant, with Theorem 15.1 of Part IV of the author's later book
+      for the zeros whose ordinate has the sign opposite to delta. That bound is proved in the
+      solution.
+
+      The paper counts zeros by its displays 4.25 and 4.26; the proof uses display 3.95 of the
+      author's later book in their place. Every input is an edge, hence identified.
+  designated: unjustified
+  progress:
+    solution: Solutions/HelfgottMajorArcs.v2/
+    state: in-progress
+    remaining_holes: 0
+
+sources:
+- title: "Major arcs for Goldbach's problem"
+  authors: ["H. A. Helfgott"]
+  type: "preprint"
+  id: "arXiv:1305.2897"
+  location: "version 4, 14 April 2014, Theorem 1.1, page 3"
+  relationship: formalizes
+  note: >-
+    Superseded by the author's book, The ternary Goldbach problem.
+- title: "On the proof of Theorem 1.1 of Helfgott's Major arcs for Goldbach's problem"
+  authors: ["Steve Hubbard"]
+  type: "preprint"
+  id: "https://doi.org/10.5281/zenodo.25163290"
+  relationship: background
+  note: >-
+    The repairs described in the justification, by the maintainer of this node. Drafted with AI
+    tools and not refereed.
+
+related_formalizations:
+- id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-15-000064&version=1"
+  relationship: other
+  note: >-
+    Theorem 1.1 proved from Platt's verification, in the range the paper quotes, and display (3.95)
+    of the book, by the same maintainer.
+- id: "https://github.com/calr3/ternary-goldbach"
+  relationship: other
+  note: >-
+    The formalization of the ternary Goldbach theorem by Charlie Reams and Harald Helfgott, after
+    arXiv:1501.05438. Its major arc estimates use weights that vanish at 0.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Made with Claude Code
+
+review:
+  status: self-assessed
+  reviewers: ["Steve Hubbard"]
+
+limitations:
+- >-
+  The zero count it imports is asserted by its source and not proved there.
+- >-
+  Theorems 1.2 and 1.4 and Corollary 1.3 of the paper, for other weights, are not recorded.
+- >-
+  No novelty is claimed. The argument is Helfgott's, from the paper and his book, with the repairs.

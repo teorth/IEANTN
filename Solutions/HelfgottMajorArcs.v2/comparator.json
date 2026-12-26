@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.HelfgottMajorArcs.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HelfgottMajorArcs.v2.challenge_theorem_1_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

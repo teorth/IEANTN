@@ -42,13 +42,15 @@ conclusions:
         note: >-
           The statement is as printed, with the transform read as that of the one-sided weight.
 
-          Two steps of the printed proof need repair, and neither changes a constant of the theorem.
+          Some steps of the printed proof need repair, and none changes a constant of the theorem.
           Lemma 4.1 omits a term eta(0) log x from the residue at s = 0 when chi is even, q > 1 and
           eta(0) is not 0, since the integrand then has a double pole there; this weight has
           eta(0) = 1. In the proof of Proposition 4.6 two norms of the weight are interchanged, and
           the factor 1 + 5|delta| becomes 1 + 6|delta|. The slack in the final numerical step
           absorbs both. The weights used in the proof of the ternary Goldbach conjecture vanish at 0,
-          so the first point does not arise there.
+          so the first point does not arise there. The decreasing case of Lemma 4.3 drops a boundary
+          term, which affects the proof of Lemma 4.5; HelfgottMajorArcs.v2 records the route used in
+          its place.
 
           Deviation in the imports: the paper counts zeros by its displays (4.25) and (4.26), the
           two-sided count with error 0.5 log(qT) + 17.7 from Rosser and McCurley. The repaired
@@ -56,8 +58,15 @@ conclusions:
 
           A Lean proof of the theorem from the two imports, with the repairs, is the Palomar entry
           listed below. The entry's hypotheses and conclusion, in its own notation, were checked in
-          Lean to match this node and the two it imports. It is on Lean and Mathlib v4.35.0-rc3,
-          newer than this repository's pin, so it is not offered as a solution here yet.
+          Lean to match this node and the two it imports. It is on Lean and Mathlib v4.35.0-rc3;
+          HelfgottMajorArcs.v2 carries a port of it to this repository's pin.
+      - id: proved-v2
+        kind: bridged
+        from: HelfgottMajorArcs.v2.theorem_1_1
+        bridge: IEANTN/Bridges/HelfgottMajorArcs/V2ToV1.lean
+        note: >-
+          The same statement from the same two imports, proved in Solutions/HelfgottMajorArcs.v2.
+          Not designated: that node is still none-yet. Designate it once the receipt exists.
     designated: helfgott-paper
 
 sources:
