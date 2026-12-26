@@ -45,8 +45,9 @@ eats into it directly. That thinness is not accidental — `exp(3914)` was chose
 ## Not a bounded-range check
 
 Like `v1`, and unlike `ButheNumerics.v1`, this quantifies over an unbounded range and rests on
-analysis rather than on arithmetic over a finite window. It is `numerical` because its constants are
-the output of a computation, not because the claim is a finite check.
+analysis rather than on arithmetic over a finite window. It was first `numerical` because its
+constants are the output of a computation, not because the claim is a finite check. Both halves are
+now proved in Lean from `FKS2.v1.corollary_14`.
 -/
 
 namespace DudekPlattNumerics.v2

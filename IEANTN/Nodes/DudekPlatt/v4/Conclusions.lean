@@ -15,8 +15,8 @@ import IEANTN.Vocabulary.PrimeCounting
 A **variant** of `DudekPlatt.v1` and `.v2`, not a successor — all four coexist:
 
 * `DudekPlatt.v1` is the paper's own printed threshold, `exp(9658)`, on citation.
-* `DudekPlatt.v2` is `PrimeNumberTheoremAnd`'s threshold, `exp(3915)`, far sharper but resting on
-  an unverified Lean development's literal bounds.
+* `DudekPlatt.v2` is `PrimeNumberTheoremAnd`'s threshold, `exp(3915)`, far sharper; its `π` bounds
+  are PNT+'s literals, proved by `DudekPlattNumerics.v2` from `FKS2.v1.corollary_14`.
 * `DudekPlatt.v3` is the repaired pipeline itself, parameter-free.
 * this node evaluates that pipeline at the paper's *own* footnote-improved parameters, giving
   `exp(9401)` — strictly stronger than `.v1` (`exp(9401) < exp(9658)`), unconditional, and not
