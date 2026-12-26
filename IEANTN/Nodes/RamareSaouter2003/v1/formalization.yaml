@@ -54,6 +54,14 @@ conclusions:
       course of no use' (p. 12). Also an algorithmic prime-gap search and a sieve, which are
       computations rather than propositions. Transcribed from PrimeNumberTheoremAnd, where it is
       `TMEEMT.RamareSaouter2003.has_prime_in_interval` and carries a `sorry`.
+  - id: proved-v2
+    kind: bridged
+    from: RamareSaouter2003.v2.prime_in_short_interval
+    bridge: IEANTN/Bridges/RamareSaouter2003/V2ToV1.lean
+    note: >-
+      The same statement, proved in Solutions/RamareSaouter2003.v2 from Kadiri and Lumley's Table 2
+      and the maximal prime gaps up to 4 x 10^18, in place of the paper's own argument. Not
+      designated: v2 has no receipt yet.
   designated: ramare-saouter-paper
 
 sources:

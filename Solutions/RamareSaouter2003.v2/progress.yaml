@@ -1,0 +1,20 @@
+solution: Solutions/RamareSaouter2003.v2/
+state: complete, not verified
+targets:
+  - theorem: RamareSaouter2003.v2.challenge_prime_in_short_interval
+    match: The statement of RamareSaouter2003.v1.prime_in_short_interval, unchanged.
+file_layout:
+  - Cert.lean defines the chain of primes and proves that one evaluation of it is enough.
+  - Ladder.lean has sixteen evaluations, 10726905041 to 10821009889, by decide +kernel.
+  - Chain.lean joins them.
+  - Solution.lean has the three ranges and the compared theorem.
+statement_audit:
+  - Theorem 3 of Ramare and Saouter was read on page 13 of the published article.
+  - >-
+    Table 2 of Kadiri and Lumley was read in arXiv:1407.7902v1, page 13. Its first row is
+    log(4 x 10^18) with Delta = 36 082 898, and the caption says for all x at least x_0.
+  - Table 8 of Oliveira e Silva, Herzog and Pardi was read on page 2050 of the published article.
+  - >-
+    A sieve outside Lean, from 10^10 to 4.3 x 10^10, found one gap g ending at q with 28314000 g
+    larger than q. It is the gap of 382 from 10726904659 to 10726905041, which gives the threshold
+    of Theorem 3.

@@ -18,3 +18,6 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 
 theorem OliveiraESilva2014.v1.challenge_even_up_to_4e18 : OliveiraESilva2014.v1.even_up_to_4e18 := by
   sorry
+
+theorem OliveiraESilva2014.v1.challenge_maximal_prime_gaps : OliveiraESilva2014.v1.maximal_prime_gaps := by
+  sorry
