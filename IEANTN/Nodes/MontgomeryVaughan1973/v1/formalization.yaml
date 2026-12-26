@@ -9,7 +9,7 @@ node:
   family: MontgomeryVaughan1973
   version: v1
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Montgomery and Vaughan 1973: the Brun-Titchmarsh inequality with constant 2"
@@ -61,12 +61,11 @@ conclusions:
       Abel summation (LargeSieveBrunTitchmarsh.lean). Locally: the solution builds on the core's
       Lean v4.34.0-rc2 and Mathlib with zero sorryAx, matching types under pp.all, and only the
       three standard axioms propext, Classical.choice and Quot.sound.
-  designated: montgomery-vaughan-paper
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987535310'
+  designated: comparator
 
-  progress:
-    solution: Solutions/MontgomeryVaughan1973.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "The large sieve"
   authors: ["Hugh L. Montgomery", "Robert C. Vaughan"]
