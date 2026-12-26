@@ -1,0 +1,30 @@
+{
+  "challenge": "ButheCounterexamples.v1.challenge_theorem_2_li_minus_riemann_pi_false",
+  "conclusion": "ButheCounterexamples.v1.theorem_2_li_minus_riemann_pi_false",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "3cbba0095f0afda59bb3178a14ae83c2d253f727"
+  },
+  "run": {
+    "recorded_at": "2026-12-26T18:35:32Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/51987518536"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ButheCounterexamples.v1"
+  },
+  "statement": {
+    "ButheCounterexamples.v1.theorem_2_li_minus_riemann_pi_false": "20f0ffd5729cc568291cca19b6f13752c762038c878c64839083edf3cd8fee2a",
+    "PlattTrudgian.v1.rh_up_to": "73439a92990285f0e57e065923c3ab443344e83550d452c73fba5467776160eb"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

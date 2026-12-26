@@ -6,7 +6,7 @@ node:
   family: ButheCounterexamples
   version: v1
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: Counterexamples to two printed inequalities of Buthe
@@ -43,7 +43,10 @@ conclusions:
       Proved in Solutions/ButheCounterexamples.v1: the product of the primes up to 1426 is at most
       2^1952 by kernel evaluation.
       Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987518536'
+  designated: comparator
 - id: theorem_2_li_minus_riemann_pi_false
   issue: 284
   declaration: ButheCounterexamples.v1.theorem_2_li_minus_riemann_pi_false
@@ -61,7 +64,10 @@ conclusions:
       count of prime powers. The import is used only for the Riemann hypothesis up to height
       30, which the statement being negated takes as a hypothesis.
       Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/51987518536'
+  designated: comparator
 
 sources:
 - title: An analytic method for bounding psi(x)
