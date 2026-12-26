@@ -186,7 +186,7 @@ review:
     WHAT IS NOT HERE, deliberately. The monotonicity |zeta'/zeta(t)| <= |zeta'/zeta(2)| for real
     t >= 2 is ordinary Lean work from Mathlib and belongs in a solution, not here. Values of zeta
     itself, of zeta' alone, and the Stieltjes constants are different computations and belong
-    wherever they are needed. Lemma B.5 of CH2 (`lem:badabook`), whose interval-arithmetic step is
+    wherever they are needed. Lemma A.6 of CH2 (`lem:badabook`), whose interval-arithmetic step is
     of the same character, is absent because the route this network takes through lem:moruno does
     not use it.
     NOT PUT ON ZetaLogDeriv.v1, which states the functional equation and is verified: verification
