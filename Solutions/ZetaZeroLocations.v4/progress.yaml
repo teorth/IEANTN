@@ -1,0 +1,51 @@
+# Port plan for ZetaZeroLocations.v4, from Garald1/zeta-zero-locations.
+#
+# Best-practice file, not a schema CI enforces -- see docs/SOLUTIONS.md. `remaining_holes` lives
+# on the node's formalization.yaml and is derived by `ieantn.py progress --write`.
+# The port itself, and the reasoning behind this layout, are in
+# Solutions/ZetaZeroLocations.v1/progress.yaml; only what differs for this range is recorded here.
+
+solution: Solutions/ZetaZeroLocations.v4/
+state: awaiting-verification
+source: >-
+  Garald1/zeta-zero-locations, branch ieantn-pin @ 607b2f2 (1 December 2026): main cb923ae ported
+  to the core's Lean v4.34.0-rc2 and Mathlib 71a8058, for the whole default build (every range
+  and Count10000). PORTING-IEANTN.md on that branch lists every change, file by file; nothing
+  under challenge/ changed.
+
+targets:
+  - conclusion: located_3000_4000
+    upstream: Zeros3000to4000.located   # solution/Zeros3000to4000Solution.lean
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary, as for v1. zetaZeroesIn Set.univ (Set.Ioc 3000 4000) is
+      zerosBetween 3000 4000 by unfolding; zetaOrder s = 1 follows from analyticOrderAt riemannZeta
+      s = 1 because zeta is analytic away from 1 and 3000 < Im s; ordinates_3000_4000 is
+      ordinates by rfl.
+  - conclusion: unique_3000_4000
+    upstream: Zeros3000to4000.unique
+    upstream_state: proved
+    statement_match: >-
+      Exact up to vocabulary: s in zetaZeroes is riemannZeta s = 0 by definition.
+  - conclusion: count_3000_4000
+    upstream: Zeros3000to4000.count
+    upstream_state: proved
+    statement_match: Exact, through the set equality above (1005 zeros).
+
+bridge: >-
+  Solution.lean is v1's, with the range, the names and one line changed: `0 < Im s` is obtained
+  from `3000 < Im s` by lt_trans rather than read off the hypothesis.
+
+checks_before_build: >-
+  Tables.lean agrees with the lists ord0, ord1, ... of challenge/Zeros3000to4000.lean at 607b2f2
+  chunk by chunk (300, 300, 300, 105), so ordinates_eq is the same `rfl` as in v1; the manifest is v1's
+  with ZetaCert's rev moved to 607b2f2.
+
+results:
+  build: >-
+    `lake build` succeeds against ZetaCert @ 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2 on Lean
+    v4.34.0-rc2 and Mathlib 71a80585.
+  precheck: >-
+    docs/NODES.md step 4 on the three challenge theorems: the types are identical under pp.all,
+    and each depends on propext, Classical.choice and Quot.sound only. `ieantn.py progress`:
+    remaining_holes 0 on all three conclusions.
