@@ -59,6 +59,16 @@ conclusions:
       the dependency -- the algorithm consumes the tabulated zeros themselves, and a table is not a proposition.
       `traced` is the value for exactly that, so the understatement is now visible in the graph rather
       than only in this note.
+  - id: bridge-from-pipeline
+    kind: bridged
+    from: ButheTheorem2.v1.theorem_2_psi
+    bridge: IEANTN/Bridges/Buthe/VerifiedToV1.lean
+    note: >-
+      Spare. ButheTheorem2.v1.theorem_2_psi is this statement verbatim (identical fingerprint) with a
+      lean-comparator receipt. ButheTheorem2.v1 proves (1.5) from table_1_interval_bounds and
+      ButheNumerics.v1.eq_6_2, with a kernel check on (11, 100). Not designated: the import
+      FKBJ.v1.rh_up_to stays a leaf either way, so designating would take this conclusion from 2
+      unproved leaves to 3 and change the leaf sets of the 8 conclusions that rest on it.
   designated: buthe-paper
 - id: theorem_2_theta
   declaration: Buthe.v1.theorem_2_theta
@@ -130,6 +140,16 @@ conclusions:
       the dependency -- the algorithm consumes the tabulated zeros themselves, and a table is not a proposition.
       `traced` is the value for exactly that, so the understatement is now visible in the graph rather
       than only in this note.
+  - id: bridge-from-pipeline
+    kind: bridged
+    from: ButheTheorem2.v1.theorem_2_theta_lower
+    bridge: IEANTN/Bridges/Buthe/VerifiedToV1.lean
+    note: >-
+      Spare. ButheTheorem2.v1.theorem_2_theta_lower is this statement verbatim (identical fingerprint)
+      with a lean-comparator receipt. ButheTheorem2.v1 proves (1.7) from (1.5), table_1_interval_bounds
+      and ButheNumerics.v1.eq_6_2, with a kernel check on [1, 1600). Not designated: the import
+      FKBJ.v1.rh_up_to stays a leaf either way, so designating would take this conclusion from 2
+      unproved leaves to 3 and change the leaf sets of the 28 conclusions that rest on it.
   designated: buthe-paper
 - id: theorem_2_li_minus_riemann_pi
   declaration: Buthe.v1.theorem_2_li_minus_riemann_pi
@@ -161,6 +181,16 @@ conclusions:
       above says it understates the dependency -- the algorithm consumes the tabulated zeros themselves,
       and a table is not a proposition. `traced` is the value for exactly that, so the understatement
       is now visible in the graph rather than only in this note.
+  - id: bridge-from-pipeline
+    kind: bridged
+    from: ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi
+    bridge: IEANTN/Bridges/Buthe/VerifiedToV1.lean
+    note: >-
+      Spare. ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi is this statement verbatim
+      (identical fingerprint) with a lean-comparator receipt. ButheTheorem2RiemannPi.v1 proves (1.8)
+      from table_1_interval_bounds, ButheNumerics.v1.eq_6_2 and
+      ButheNumerics.v1.li_minus_riemann_pi_below_1e7. Not designated: the import FKBJ.v1.rh_up_to
+      stays a leaf either way, so designating would take this conclusion from 2 unproved leaves to 4.
   designated: buthe-paper
 - id: theorem_2_li_minus_pi
   declaration: Buthe.v1.theorem_2_li_minus_pi
@@ -224,6 +254,17 @@ conclusions:
       1 + 8/log x makes the middle term 3.88/log x + 31.04/(log x)^2, and with C = 1.94 that route
       reaches (1.9) as printed only from about x = 2.144 * 10^14. So this conclusion now rests on an
       open lemma instead of a false one; the paper's route to Buthe.v3 fails at (6.14), see its note.
+  - id: bridge-from-pipeline
+    kind: bridged
+    from: ButheTheorem2Pi.v2.theorem_2_li_minus_pi
+    bridge: IEANTN/Bridges/Buthe/VerifiedToV1.lean
+    note: >-
+      Spare. ButheTheorem2Pi.v2.theorem_2_li_minus_pi is this statement verbatim (identical fingerprint)
+      with a lean-comparator receipt. ButheTheorem2Pi.v2 proves (1.9) from table_1_interval_bounds,
+      ButheNumerics.v1.eq_6_2 and ButheNumericsPi.v1, which is itself proved from eq_6_2.
+      ButheTheorem2Pi.v1 proves it too, but through BKLNW.v2 and Buthe.v4, so v2 is the shorter route.
+      Not designated: this node's own imports stay leaves either way, so designating would take this
+      conclusion from 4 unproved leaves to 5.
   designated: buthe-paper
 - id: theorem_2_li_gt_pi
   declaration: Buthe.v1.theorem_2_li_gt_pi
@@ -350,6 +391,15 @@ conclusions:
       row on its own [x, 2x] gives 0.75710, and all 62 entries hold, the tightest by 0.0029. So Table 2
       still follows from (6.2) and Table 1. The A term is -A log t / sqrt t with A(100) = -0.29976.
       Checked on all of [x, 2x] by branch and bound in mpmath at 30 digits, not interval arithmetic.
+  - id: bridge-from-pipeline
+    kind: bridged
+    from: ButheTable2.v1.table_2_interval_bounds
+    bridge: IEANTN/Bridges/Buthe/VerifiedToV1.lean
+    note: >-
+      Spare. ButheTable2.v1.table_2_interval_bounds is this statement verbatim (identical fingerprint)
+      with a lean-comparator receipt. ButheTable2.v1 proves the Table 2 reading from
+      table_1_interval_bounds and ButheNumerics.v1.eq_6_2. Not designated: that would take this
+      conclusion from 1 unproved leaf to 2.
   designated: buthe-paper
 sources:
 - title: An analytic method for bounding psi(x)
@@ -395,7 +445,11 @@ review:
 
 limitations:
 - >-
-  Every conclusion rests on the cited paper; none is proved in Lean here.
+  The cited paper is the designated ground of every conclusion except theorem_2_li_gt_pi, which is
+  designated on the from-theta-lower-and-lemma-3 bridge. Five have spare identity bridges from
+  pipeline nodes proved in Lean from table_1_interval_bounds and ButheNumerics.v1.eq_6_2 (plus
+  ButheNumerics.v1.li_minus_riemann_pi_below_1e7 for (1.8)): theorem_2_psi, theorem_2_theta_lower,
+  theorem_2_li_minus_riemann_pi, theorem_2_li_minus_pi and table_2_interval_bounds.
 - >-
   (1.8), (1.9) and (1.10) are stated against li rather than Li, and (1.8) against the Riemann prime-counting
   function pi* rather than pi. A node consuming them alongside FKS2, which works with Li and pi, must
