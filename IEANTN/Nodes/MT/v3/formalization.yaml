@@ -73,8 +73,8 @@ related_formalizations:
   relationship: adapts
   note: >-
     Identical statement to MT.v2.corollary_1 (same canonical statement fingerprint). MT.v2 stays
-    paper-faithful; once verified by Comparator, MT.v2.corollary_1 can record a cycle-free bridge
-    from MT.v3.corollary_1.
+    paper-faithful and records this conclusion as its spare justification bridge-from-v3, through
+    IEANTN/Bridges/MT/V3ToV2.lean.
 
 automation:
   methods:

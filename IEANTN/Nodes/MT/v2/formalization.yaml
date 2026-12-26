@@ -61,6 +61,17 @@ conclusions:
       which already imports Platt2015.v1.rh_up_to (T0 = 3.06e10) -- so "unconditional" here means
       that height is established, exactly as already recorded on MT.v1 itself, not that no
       finite-height input was used.
+  - id: bridge-from-v3
+    kind: bridged
+    from: MT.v3.corollary_1
+    bridge: IEANTN/Bridges/MT/V3ToV2.lean
+    note: >-
+      Spare. MT.v3.corollary_1 is this statement verbatim (identical fingerprint) with a
+      lean-comparator receipt, proved from Buthe2016.v1, PlattTrudgian.v1, BKLNW.v2 and FKS2.v1 plus
+      a kernel check on [149, 599], with no use of the zero-free-region-to-theta conversion. Not
+      designated: the import MT.v1.zero_free_region stays a leaf either way, so designating would
+      take this conclusion's unproved leaves from 6 to 18, and the same for DudekPlattNumerics.v4
+      and v5 and DudekPlatt.v6, which rest on it.
   designated: mt-paper-corollary-1
 
 sources:
@@ -118,7 +129,8 @@ limitations:
   conversion argument Corollary 1's own proof performs (citing Trudgian's solo paper's recipe) is
   not formalized by any node in this network, so a consumer of this conclusion trusts that argument,
   not a Lean derivation of it -- exactly as a consumer of MT.v1's own two conclusions trusts
-  Mossinghoff-Trudgian's zero-free-region proofs.
+  Mossinghoff-Trudgian's zero-free-region proofs. MT.v3 proves the same statement in Lean by a
+  different route, recorded here as the spare bridge-from-v3.
 - >-
   Imports only MT.v1.zero_free_region directly. Platt2015.v1.rh_up_to (the T0 = 3.06e10 height) is
   not re-listed here since it is already an import of MT.v1.zero_free_region and arrives
