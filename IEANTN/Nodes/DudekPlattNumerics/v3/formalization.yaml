@@ -62,7 +62,10 @@ conclusions:
       m_a DOWN to -3010.333, both safe directions for an upper/lower bound coefficient respectively).
       The same formula, evaluated instead at the paper's own printed a = 3223, y_a = 9656.8, reproduces
       the paper's own printed M_a = 3343.48, m_a = -3103.33 to stated precision -- a check that the
-      formula's arithmetic is transcribed faithfully. That evaluation alone is NOT a certified
+      formula's arithmetic is transcribed faithfully. The m_a formula as printed has a slip: the
+      derivation gives -1792a/y_a^2, not -1792/y_a^2 (see DudekPlattNumerics.v1). Corrected, it gives
+      m_a = -3010.396 here, so -3010.333 is not a safe rounding of eq. (9); it is still implied by
+      README.md's bound -2990.501. That evaluation alone is NOT a certified
       derivation: eq. (8)-(9) apply a theta-error bound valid only above x_a inside a partial-summation
       integral starting at t = 2, and an earlier draft of this note additionally used a mis-normalized
       crossing function (subtracting log(a) instead of the correct log(C/(a R^(1/4))), C = sqrt(8/17pi))

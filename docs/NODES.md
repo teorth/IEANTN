@@ -421,7 +421,7 @@ incomplete.
 3. Every `Challenge.lean` matches what the generator would emit from Conclusions + yaml, and so do
    `IEANTN/Nodes.lean` and `IEANTN/Bridges.lean`.
 4. Every `formalization.yaml` passes Palomar's current validator.
-5. The import graph is acyclic, and so is justification transport along *designated* bridges.
+5. The union of conclusion imports and justification transport along *designated* bridges is acyclic.
 6. Every conclusion's statement fingerprint matches its node's `fingerprints.json`. `STATE.md`,
    `GRAPH.md` and `docs/nodes/` are not checked on a branch: CI regenerates them on `main`, and a
    branch that changes them fails instead.

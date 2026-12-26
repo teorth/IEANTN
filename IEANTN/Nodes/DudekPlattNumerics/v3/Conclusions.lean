@@ -36,14 +36,17 @@ evaluates at `a = 3223`), evaluated here at `a = 3130`, `xₐ = exp(9400)`:
 
 ```
 Mₐ = 120 + a + (a+720)/yₐ + (1792a+1290240)/yₐ² + ((5040+7a)/log⁸2)·yₐ⁶/√xₐ
-mₐ = 120 − a − a/yₐ − 1792/yₐ² − 2A·yₐ⁶/xₐ − (7a·yₐ⁶)/(log⁸2·√xₐ),  A = Σₖ₌₁⁵ k!/log^{k+1}2
+mₐ = 120 − a − a/yₐ − 1792/yₐ² − 2A·yₐ⁶/xₐ − (7a·yₐ⁶)/(log⁸2·√xₐ),  A = Σₖ₌₁⁵ k!/log^{k+1}2  (as printed)
 ```
 
 with `yₐ = log xₐ = 9400`. The last two terms of each (carrying `xₐ` or `√xₐ` in the denominator)
 are of order `exp(−9400)`/`exp(−4700)`, utterly negligible next to a three-decimal rounding, and
 the same formula evaluated instead at the paper's own printed `a = 3223`, `yₐ = 9656.8` reproduces
 the paper's own printed `Mₐ = 3343.48`, `mₐ = −3103.33` to stated precision — a check that the
-formula's *arithmetic* is transcribed faithfully. It is **not**, by itself, a certified derivation:
+formula's *arithmetic* is transcribed faithfully. The `mₐ` formula is the paper's as printed, and it
+has a slip: the derivation gives `−1792a/yₐ²`, not `−1792/yₐ²` (see `DudekPlattNumerics.v1`). With the
+correction it gives `mₐ = −3010.396` here, not `−3010.333`; the stated `−3010.333` is still implied
+by the README's bound `−2990.501` below. It is **not**, by itself, a certified derivation:
 eq. (8)–(9) apply a θ-error bound valid only above `xₐ` inside a partial-summation integral that
 starts at `t = 2`, and merely evaluating the printed formula does not bound that missing `[2, xₐ]`
 range at a new `(a, R)` pair. [`README.md`](README.md) supplies that bound, working from

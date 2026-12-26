@@ -122,6 +122,22 @@ class TestTheQueueAsksForRerouting(unittest.TestCase):
                 else:
                     self.assertIn(ask, self.printed)
 
+    def test_no_refuted_conclusion_is_queued_for_a_proof(self) -> None:
+        """`justify`, `formalize`, `certify` and `prove` all send someone after a proof, and a
+        refuted statement has none. `Buthe.v2.lemma_3_bounds` designates `none-yet` and was
+        queued as `justify`; `Buthe.v1.theorem_2_theta` designates `literature` and was queued as
+        `formalize`."""
+        nodes = ieantn.load_nodes()
+        refuted = [f"{node_id}.{c.get('id')}"
+                   for node_id, node in nodes.items()
+                   for c in ieantn.conclusions_of(node) if c.get("refuted")]
+        self.assertIn("Buthe.v2.lemma_3_bounds", refuted)
+        self.assertIn("Buthe.v1.theorem_2_theta", refuted)
+        for key in refuted:
+            for verb in ("justify  ", "formalize", "certify  ", "prove    "):
+                with self.subTest(conclusion=key, verb=verb):
+                    self.assertNotIn(f"{verb} {key}  ", self.printed)
+
     def test_the_corrected_version_is_the_true_inequality(self) -> None:
         """The forwarding address points at `-A(10) > 0.1`, the sign (6.17) gives."""
         self.assertEqual(

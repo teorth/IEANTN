@@ -98,14 +98,20 @@ def lemma_3_positivity : Prop :=
 | Lean name | `Buthe.v2.lemma_3_positivity` |
 | Challenge | `Buthe.v2.challenge_lemma_3_positivity` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v2/Conclusions.lean#L115) |
-| Evidence | unjustified (`none-yet`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`Buthe.v1.theorem_2_li_gt_pi`](Buthe-v1.md#theorem_2_li_gt_pi) |
 
-**Justification `unjustified`** — **designated** — none-yet
+**Justification `unjustified`** — none-yet
 
 > Büthe applies (6.17) at a = 10 in the proof of this clause. For 10 <= x <= T, x - theta(x) > 0 makes the endpoint term positive and the integral nonnegative. The constant enters as -A(10), whose corrected sign is recorded in ButheNumerics.v3.neg_lemma_3_constant_gt_at_10 (#260). On p. 81 of his dissertation Büthe treats [2, 10] separately in the proof of Lemma 5.3. The Rosser-Schoenfeld citation appears in the ensuing application, Corollary 5.3, to establish the small-x theta hypothesis. See the note on Buthe.v1.theorem_2_li_gt_pi.
+
+**Justification `from-v6`** — **designated** — bridged
+  
+  Bridged from Buthe.v6.lemma_3_positivity via `IEANTN/Bridges/Buthe/V6ToV2.lean`.
+
+> Designated. Buthe.v6.lemma_3_positivity is the same statement, imports nothing, and carries a receipt, so this conclusion has no unverified leaf.
 
 ## Limitations
 
@@ -119,6 +125,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Read the paper's proof of Theorem 2 to find which of its equations are derived rather than computed, identified Lemma 3 as the vehicle for both, and stated the lemma's two parts for arbitrary parameters, under the direction of the maintainer. No proof is claimed.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Wrote the identity bridge from the verified Buthe.v6.lemma_3_positivity and designated it.
 
 ---
 

@@ -57,7 +57,7 @@ def integral_S_bound : Prop :=
 Recorded by the node itself, not derived.
 
 - The conclusion rests on the cited paper; it is not proved in Lean here.
-- It is stated with the Vocabulary's zetaS, which omits the right-limit convention the papers use at the ordinates of zeroes. Harmless here because the statement integrates over t; not harmless for any conclusion that would evaluate S at a point.
+- It is stated with the Vocabulary's zetaS, which omits the right-limit convention the papers use at the ordinates of zeroes. Harmless here because the statement integrates over t; not harmless for any conclusion that would evaluate S at a point. zetaS is also -S(t), not S(t) (see its docstring); harmless here because the statement bounds the absolute value of the integral.
 - Imports traced, not drawn: Lehman 1970 (Lemmas 1 and 8 and the critical-line bound), Booker 2006's Lemma 4.4 in a form extended without proof, Phragmen-Lindelof, the Hadamard product, and an unrecorded numerical evaluation. None is a node. The trace was made from the arXiv version, not the published one.
 - No novelty is claimed. The result is Trudgian's.
 

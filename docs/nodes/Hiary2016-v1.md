@@ -43,7 +43,7 @@ def zeta_half_line_bound : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`KLN.v1.subconvexity_bound`](KLN-v1.md#subconvexity_bound) |
+| Assumed by | [`JohnstonYang.v1.theorem_1_1`](JohnstonYang-v1.md#theorem_1_1), [`JohnstonYang.v1.theorem_1_1_table_classical`](JohnstonYang-v1.md#theorem_1_1_table_classical), [`JohnstonYang.v1.theorem_1_1_table_numerical`](JohnstonYang-v1.md#theorem_1_1_table_numerical), [`JohnstonYang.v1.theorem_1_4_psi`](JohnstonYang-v1.md#theorem_1_4_psi), [`KLN.v1.subconvexity_bound`](KLN-v1.md#subconvexity_bound) |
 
 **Justification `hiary-paper`** — literature, Theorem 1.1, the t >= 3 half, with the constant corrected from 0.63 to 0.77
 
@@ -53,18 +53,25 @@ def zeta_half_line_bound : Prop :=
 
 > Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/50516293746
 
+**Justification `from-hpy`** — bridged
+  
+  Bridged from HiaryPatelYang.v1.zeta_half_line_bound via `IEANTN/Bridges/HiaryPatelYang/ToHiary2016.lean`.
+
+> Hiary, Patel and Yang's Theorem 1.1 is the same bound with 0.618, and t^(1/6) log t >= 0 for t >= 3. Their introduction (main.tex:95-99) also prints the corrected 0.77 for Hiary's bound, a second printed source for the correction next to Patel's footnote. Not designated: the Comparator receipt outranks a citation.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
 
 - The conclusion rests on the cited paper as corrected by a third one; it is not proved in Lean here, and the correction has not been verified against Patel's footnote.
 - Its inputs are named but not drawn. ChengGraham2004.v1 exists and states nothing on purpose; Platt-Trudgian's 2015 bound has no node. Neither can become an edge until the corrected second-derivative test is available.
-- Hiary, Patel and Yang have since recovered and improved the constant to 0.618, per FKS. That paper is held and has no node; adopting it would sharpen the whole chain.
+- Hiary, Patel and Yang have since recovered and improved the constant to 0.618. That is HiaryPatelYang.v1, bridged here as a spare. Nothing downstream is re-run with 0.618; the 0.77 statement stays.
 - No novelty is claimed. The result is Hiary's.
 
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Transcribed the statement from the paper's LaTeX source and applied the correction FKS documents, under the direction of the maintainer. No proof is claimed.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Added the bridge from HiaryPatelYang.v1 and the notes pointing to it. No statement changes.
 
 ---
 

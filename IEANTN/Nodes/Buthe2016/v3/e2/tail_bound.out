@@ -1,0 +1,25 @@
+== Tables 1 and 2 of arXiv:1410.7015v4 (one line per distinct (c, T))
+T1 first row e^45            c=25.0000  T=3.50000e+9     B<=3.378375149  target>=3.517219721  B/target<=0.960524  [N-err 4.6e-7, off-line 1.5e-6]  OK
+T1 first row e^50            c=30.0000  T=3.06100e+10    B<=3.723511227  target>=3.863605157  B/target<=0.963740  [N-err 7.0e-8, off-line 3.2e-7]  OK
+T1 first row e^60            c=28.0000  T=3.06100e+10    B<=3.723511163  target>=3.863573799  B/target<=0.963748  [N-err 6.5e-8, off-line 2.6e-7]  OK
+T1 first row e^90            c=29.0000  T=3.06100e+10    B<=3.723511194  target>=3.863589478  B/target<=0.963744  [N-err 6.7e-8, off-line 2.9e-7]  OK
+T2 first row e^55            c=39.0000  T=8.50000e+11    B<=4.252527510  target>=4.395092350  B/target<=0.967563  [N-err 3.8e-9, off-line 2.9e-8]  OK
+T2 first row e^60            c=33.0000  T=2.44500e+12    B<=4.420684877  target>=4.564078987  B/target<=0.968582  [N-err 1.1e-9, off-line 6.4e-9]  OK
+T2 first row e^75            c=32.0000  T=2.44500e+12    B<=4.420684876  target>=4.564076914  B/target<=0.968582  [N-err 1.1e-9, off-line 5.8e-9]  OK
+worst table ratio <= 0.968582
+== Theorem 2's applications of Theorem 1 (ppnt.tex l.136): y_n = e^{n/4}, c = n/8 + 5
+n=72 T=2 sqrt(y)             c=14.0000  T=16206.2        B<=1.480174095  target>=1.676853044  B/target<=0.882709  [N-err 0.031, off-line 0.026]  OK
+n=100 T=2 sqrt(y)            c=17.5000  T=5.36675e+5     B<=1.983989756  target>=2.147011050  B/target<=0.924071  [N-err 0.0014, off-line 0.0020]  OK
+n=129 T=2 sqrt(y)            c=21.1250  T=2.01386e+7     B<=2.557646108  target>=2.699912307  B/target<=0.947307  [N-err 5.5e-5, off-line 0.00012]  OK
+n=129 T=4 sqrt(y/log y)      c=21.1250  T=7.09241e+6     B<=2.391843438  target>=2.538180363  B/target<=0.942346  [N-err 0.00015, off-line 0.00032]  OK
+n=150 T=4 sqrt(y/log y)      c=23.7500  T=9.07958e+7     B<=2.797210273  target>=2.937052802  B/target<=0.952387  [N-err 1.5e-5, off-line 4.1e-5]  OK
+n=175 T=4 sqrt(y/log y)      c=26.8750  T=1.91321e+9     B<=3.282250933  target>=3.421019829  B/target<=0.959436  [N-err 9.1e-7, off-line 3.3e-6]  OK
+Theorem 2 points: 105 checked, failures: [], worst ratio <= 0.959436
+== general range c >= 1, T >= 1e4 c^3: corners (the proof is analytic, PROOF.md section 5)
+corner                       c=1.00000  T=10000.0        B<=1.348695398  target>=1.484154638  B/target<=0.908730  [N-err 0.0016, off-line 0.00045]  OK
+corner                       c=3.00000  T=2.70000e+5     B<=1.871583178  target>=2.009207618  B/target<=0.931503  [N-err 0.00030, off-line 8.4e-5]  OK
+corner                       c=40.0000  T=6.40000e+8     B<=3.107994971  target>=3.247960740  B/target<=0.956907  [N-err 4.2e-6, off-line 3.0e-5]  OK
+corner                       c=1000.00  T=1.00000e+13    B<=4.644905178  target>=4.790452433  B/target<=0.969617  [N-err 1.4e-8, off-line 4.4e-5]  OK
+corner                       c=1.00000  T=1.00000e+40    B<=14.53949155  target>=14.73654460  B/target<=0.986628  [N-err 8.1e-39, off-line 4.7e-39]  OK
+corner                       c=1.00000e+6 T=1.00000e+22    B<=7.943147559  target>=8.105157074  B/target<=0.980012  [N-err 3.8e-14, off-line 7.6e-5]  OK
+ALL OK

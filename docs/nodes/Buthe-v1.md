@@ -170,20 +170,20 @@ def theorem_2_li_gt_pi : Prop :=
 | Lean name | `Buthe.v1.theorem_2_li_gt_pi` |
 | Challenge | `Buthe.v1.challenge_theorem_2_li_gt_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Buthe/v1/Conclusions.lean#L74) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`Buthe.v2.lemma_3_positivity`](Buthe-v2.md#lemma_3_positivity), [`ButheNumerics.v3.neg_lemma_3_constant_gt_at_10`](ButheNumerics-v3.md#neg_lemma_3_constant_gt_at_10) |
 | Assumed by | nothing yet |
 
-**Justification `buthe-paper`** — **designated** — literature, Theorem 2, equation (1.10)
+**Justification `buthe-paper`** — literature, Theorem 2, equation (1.10)
 
 > Asserted on the authority of the paper, transcribed from arXiv:1511.02032v2. Note the estimate is against li, the un-offset logarithmic integral, not Li; the two differ by li(2) = 1.045..., which is far from negligible at this precision. Imports: Buthe states that the algorithm 'has been implemented and used to calculate analytic bounds for x <= 10^19, using the zeros with imaginary part up to 10^11, whose calculation has been reported in [5]' -- Franke, Kleinjung, Buthe and Jost, recorded as FKBJ.v1. That is the only external input Theorem 2 has; the analytic method is the paper's own. The edge understates the dependency, because the algorithm consumes the tabulated zeros themselves and the network can only state their consequence; see FKBJ.v1's limitations. Audited against arXiv:1511.02032v2 on 2026-08-26 and confirmed exact: all six equations of Theorem 2 match in constant, threshold and strictness, and the vocabulary matches the paper's own (1.4) -- li is the principal-value integral from 0, pi* is the Riemann prime-counting function. Reclassified from `identified` to `traced`: the edge to FKBJ.v1 is real, but as the note above says it understates the dependency -- the algorithm consumes the tabulated zeros themselves, and a table is not a proposition. `traced` is the value for exactly that, so the understatement is now visible in the graph rather than only in this note. DERIVATION, read from the paper's own proof: "The bound (1.10) follows from (1.7) and [14, Theorem 19]." Not computed either. (1.7) is recorded as an import. Reference [14] is Rosser and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6 (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1 is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The 1962 paper still has no node. WHICH THEOREM OF IT, checked against the paper itself (#322). The proof of Corollary 5.3 in Buthe's dissertation (p. 81) cites (5.6) on p. 78. Corollary 5.1 gives theta(x) < x from 10^8 through 10^19, and (5.6) supplies 0 < x <= 10^8, which together complete the hypothesis of the positivity implication in Lemma 5.3. Buthe labels (5.6) [RS62, Theorem 19] -- but its constant 2.05282, its range and its upper bound theta(x) < x are Rosser and Schoenfeld (1962), p. 72, Theorem 18, equation (4.5). Theorem 19 there is a lower bound on theta(x) over two intervals and cannot serve. So the label is off by one theorem; the statement being used is (4.5). See Buthe's dissertation at https://hdl.handle.net/20.500.11811/6448. AND WHY IT IS NOT AN EDGE. In arXiv:1511.02032v2, (1.7) gives x - theta(x) > 0.05 sqrt(x) on [1, 10^19], including the range below 10^7 checked directly on p. 15; applying the positivity clause of Lemma 3 at T = 10^19 then gives (1.10) on [2, 10^19]. The citation to [14, Theorem 19] on p. 17 is therefore redundant in this deduction, and RS1962 needs no node for this conclusion's sake. The inequality that step does need is ButheNumerics.v3.neg_lemma_3_constant_gt_at_10, 0.1 < li(10) - pi(10) - (10 - theta(10))/log 10; the version the paper prints, ButheNumerics.v1.lemma_3_constant_gt_at_10, has the constant's sign flipped and is refuted (#260). The Lean form of the route is the from-theta-lower-and-lemma-3 justification below. SO `imports_status` HERE IS `identified`, not the `traced` the shared paragraph above argues for: every input of *this* conclusion is a node. That paragraph is inherited from the Theorem 2 conclusions that rest directly on the zero tables, where a table is not a proposition and `traced` is the honest value; the route to (1.10) does not touch them.
 
-**Justification `from-theta-lower-and-lemma-3`** — bridged
+**Justification `from-theta-lower-and-lemma-3`** — **designated** — bridged
   
   Bridged from Buthe.v1.theorem_2_theta_lower, Buthe.v2.lemma_3_positivity via `IEANTN/Bridges/Buthe/Theorem2LiGtPi.lean`.
 
-> Direct Lean bridge from Büthe's (1.7) (Buthe.v1.theorem_2_theta_lower) and the positivity clause of Lemma 3 (Buthe.v2.lemma_3_positivity) at T = 10^19. Not designated: Buthe.v2.lemma_3_positivity is still none-yet, and designating this bridge would replace the literature leaf with an unverified one. Designate it once Buthe.v2.lemma_3_positivity is verified.
+> Direct Lean bridge from Büthe's (1.7) (Buthe.v1.theorem_2_theta_lower) and the positivity clause of Lemma 3 (Buthe.v2.lemma_3_positivity) at T = 10^19. Designated now that Buthe.v2.lemma_3_positivity bridges from the verified Buthe.v6.lemma_3_positivity: the paper citation was the only leaf this conclusion added beyond (1.7) and FKBJ.v1, so the bridge removes it and adds nothing.
 
 ### `table_1_interval_bounds`
 
@@ -267,6 +267,7 @@ Recorded by the node itself, not derived.
 
 - **agent** (Claude Opus 5 (Anthropic)) — Transcribed four parts of Theorem 2 from the preprint into the network's vocabulary and wrote this metadata, under the direction of the maintainer. No proof is claimed.
 - **agent** (Claude Opus 5.5 (Anthropic)) — Rerouted theorem_2_li_minus_pi onto Buthe.v4 and Buthe.v3 and computed the crossovers recorded in its note. No proof is claimed.
+- **agent** (Claude Opus 5.5 (Anthropic)) — Designated the existing Theorem2LiGtPi bridge for theorem_2_li_gt_pi once Buthe.v2.lemma_3_positivity was bridged from a verified node.
 
 ---
 

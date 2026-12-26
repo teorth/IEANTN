@@ -425,6 +425,64 @@ class TestGraphChecks(FixtureRepo):
         self.write_node("A.v2", bridged("A.v1.main"))
         self.assertTrue(ieantn.check_graph())
 
+    def test_designating_a_bridge_back_to_a_conditional_proof_closes_a_cycle(self) -> None:
+        """Comparator checked B implies A, not A. A bridge proving B from A can be kept
+        as a spare, but designating it would leave neither conclusion grounded.
+        """
+        self.write_bridge(
+            "import IEANTN.Nodes.A.v1.Conclusions\nimport IEANTN.Nodes.B.v1.Conclusions\n"
+            "theorem from_a (h : A.v1.main) : B.v1.main := h\n")
+        body = bridged("A.v1.main").replace(
+            "  designated: bridge",
+            "    - id: paper\n      kind: literature\n      note: Independent proof.\n"
+            "  designated: paper")
+        a = self.write_node("A.v1", importing("B.v1").replace("none-yet", "lean-comparator"))
+        b = self.write_node("B.v1", body)
+        statement = {"A.v1.main": "a", "B.v1.main": "b"}
+        for directory, key in ((a, "A.v1.main"), (b, "B.v1.main")):
+            (directory / "fingerprints.json").write_text(
+                json.dumps({key: statement[key]}), encoding="utf-8")
+        ieantn.RECEIPTS.mkdir()
+        ieantn.receipt_path("A.v1.main").write_text(json.dumps({
+            "conclusion": "A.v1.main", "statement": statement,
+            "environment": ieantn.current_environment(),
+        }), encoding="utf-8")
+        conclusion = ieantn.index_conclusions(ieantn.load_nodes())["A.v1.main"][1]
+        self.assertEqual(ieantn.receipt_state("A.v1.main", conclusion)[0], "green")
+        self.assertTrue(ieantn.check_graph())
+
+        self.write_node("B.v1", body.replace("designated: paper", "designated: bridge"))
+        # Before check-graph runs, each view must retain B as a premise, even
+        # when the back edge lands on A (the verified *implication*).
+        index = ieantn.index_conclusions(ieantn.load_nodes())
+        graph = ieantn.state_at(None)["conclusions"]
+        for start in ("A.v1.main", "B.v1.main"):
+            self.assertEqual(ieantn.graph_leaves(graph, start), ["B.v1.main"])
+            self.assertEqual(ieantn.unjustified_leaves(index, start), ["B.v1.main"])
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertTrue(ieantn.report())
+        self.assertNotIn("fully verified in Lean", printed.getvalue())
+
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertFalse(ieantn.check_graph())
+        self.assertIn("combined import and designated-bridge cycle: A.v1.main -> B.v1.main "
+                      "-> A.v1.main", printed.getvalue())
+
+    def test_pure_cycles_are_reported_once_each_by_kind(self) -> None:
+        self.write_bridge()
+        self.write_node("A.v1", importing("B.v1"))
+        self.write_node("B.v1", importing("A.v1"))
+        self.write_node("C.v1", bridged("C.v2.main"))
+        self.write_node("C.v2", bridged("C.v1.main"))
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            self.assertFalse(ieantn.check_graph())
+        self.assertIn("import cycle:", printed.getvalue())
+        self.assertIn("justification-transport cycle:", printed.getvalue())
+        self.assertEqual(printed.getvalue().count(" cycle:"), 2)
+
     def test_missing_bridge_file_fails(self) -> None:
         self.write_node("A.v1", LITERATURE)
         self.write_node("A.v2", bridged("A.v1.main"))
