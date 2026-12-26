@@ -123,7 +123,7 @@ review:
 
 limitations:
 - >-
-  Proved from its two imports, but not yet verified: a receipt requires a Comparator run.
+  Proved from its two imports, with a Comparator receipt (run 46359731920).
 - >-
   What it is proved FROM matters more than that it is proved. The step from
   DudekPlatt.v3.criterion and DudekPlattNumerics.v2.pi_two_sided_pnt to this conclusion is Lean; the

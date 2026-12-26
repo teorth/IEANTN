@@ -155,9 +155,7 @@ review:
 
 limitations:
 - >-
-  Proved from its one import (MT.v2.corollary_1), but not yet verified: a receipt requires a
-  Comparator run, which has not been dispatched (external to this change; requires a maintainer's
-  approval of the verification environment per SECURITY.md).
+  Proved from its one import (MT.v2.corollary_1), with a Comparator receipt (run 36206201094).
 - >-
   What it is proved FROM matters more than that it is proved. MT.v2.corollary_1 is `literature`,
   asserted on Mossinghoff-Trudgian's authority; its own zero-free-region-to-theta conversion argument

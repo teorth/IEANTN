@@ -132,9 +132,7 @@ review:
 
 limitations:
 - >-
-  Proved from its two imports, but not yet verified: a receipt requires a Comparator run, which has
-  not been dispatched (external to this change; requires a maintainer's approval of the verification
-  environment per SECURITY.md).
+  Proved from its two imports, with a Comparator receipt (run 36205434681).
 - >-
   What it is proved FROM matters more than that it is proved. DudekPlatt.v3.criterion is itself
   Lean-comparator verified. DudekPlattNumerics.v3.pi_two_sided_footnote is `numerical`, but its
