@@ -100,6 +100,4 @@ limitations:
 - >-
   Only the case k = l = 1 of Theorem 2 is stated; the general coprime arithmetic-progression case
   pi(x + y; k, l) - pi(x; k, l) < 2y / (phi(k) log(y / k)) is not included here.
-- >-
-  The solution has not yet been through Comparator, so the designated justification stays on the
-  literature entry until a verification receipt is recorded.
+- "The Lean solution has a Comparator receipt (run 51987535310)."
