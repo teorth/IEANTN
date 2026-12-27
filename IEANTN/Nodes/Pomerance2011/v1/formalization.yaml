@@ -6,7 +6,7 @@ node:
   family: Pomerance2011
   version: v1
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Pomerance: an explicit Polya-Vinogradov inequality"
@@ -26,101 +26,98 @@ classification:
   msc2020: ["11L40"]
 
 conclusions:
-  - id: theorem_1_even
-    declaration: Pomerance2011.v1.theorem_1_even
-    challenge: Pomerance2011.v1.challenge_theorem_1_even
-    imports: []
-    imports_status: none
-    justifications:
-      - id: pomerance-paper
-        kind: literature
-        source: Pomerance2011
-        locator: "Theorem 1, page 3; proof in sections 2 and 3"
-        note: >-
-          The constants, the range q > 1 and the primitivity hypothesis are as printed. The paper's
-          maximum S(chi) over M and N is stated as a bound for every pair of integers.
+- id: theorem_1_even
+  declaration: Pomerance2011.v1.theorem_1_even
+  challenge: Pomerance2011.v1.challenge_theorem_1_even
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pomerance-paper
+    kind: literature
+    source: Pomerance2011
+    locator: "Theorem 1, page 3; proof in sections 2 and 3"
+    note: >-
+      The constants, the range q > 1 and the primitivity hypothesis are as printed. The paper's
+      maximum S(chi) over M and N is stated as a bound for every pair of integers.
 
-          Where it is used: H. A. Helfgott, Major arcs for Goldbach's problem, arXiv:1305.2897v4,
-          equation (4.20), page 36, states these two bounds for M(q), the largest absolute value of
-          the initial sums of chi(m) over m <= n. Those sums are a special case of the intervals
-          here. The second case of (4.20) is printed with chi(-1) = 1 and should read
-          chi(-1) = -1. No citation for the bound is printed beside (4.20). The display leads to
-          (4.21) and (4.22), used with Lemma 4.2.
+      Where it is used: H. A. Helfgott, Major arcs for Goldbach's problem, arXiv:1305.2897v4,
+      equation (4.20), page 36, states these two bounds for M(q), the largest absolute value of
+      the initial sums of chi(m) over m <= n. Those sums are a special case of the intervals
+      here. The second case of (4.20) is printed with chi(-1) = 1 and should read
+      chi(-1) = -1. No citation for the bound is printed beside (4.20). The display leads to
+      (4.21) and (4.22), used with Lemma 4.2.
 
-          The paper covers small moduli by computations supplied by Bober and Goldmakher; the Lean
-          proof uses no external computation.
+      The paper covers small moduli by computations supplied by Bober and Goldmakher; the Lean
+      proof uses no external computation.
 
-          A Lean proof is in Solutions/Pomerance2011.v1/ and has not yet been verified here.
-    designated: pomerance-paper
-    issue: 451
-    progress:
-      solution: Solutions/Pomerance2011.v1/
-      state: in-progress
-      remaining_holes: 0
-  - id: theorem_1_odd
-    declaration: Pomerance2011.v1.theorem_1_odd
-    challenge: Pomerance2011.v1.challenge_theorem_1_odd
-    imports: []
-    imports_status: none
-    justifications:
-      - id: pomerance-paper
-        kind: literature
-        source: Pomerance2011
-        locator: "Theorem 1, page 3; proof in sections 2 and 4"
-        note: >-
-          The constants, the range q > 1 and the primitivity hypothesis are as printed. The paper's
-          maximum S(chi) over M and N is stated as a bound for every pair of integers.
+      A Lean proof is in Solutions/Pomerance2011.v1/ and has not yet been verified here.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168716869'
+  designated: comparator
+  issue: 451
+- id: theorem_1_odd
+  declaration: Pomerance2011.v1.theorem_1_odd
+  challenge: Pomerance2011.v1.challenge_theorem_1_odd
+  imports: []
+  imports_status: none
+  justifications:
+  - id: pomerance-paper
+    kind: literature
+    source: Pomerance2011
+    locator: "Theorem 1, page 3; proof in sections 2 and 4"
+    note: >-
+      The constants, the range q > 1 and the primitivity hypothesis are as printed. The paper's
+      maximum S(chi) over M and N is stated as a bound for every pair of integers.
 
-          Where it is used: H. A. Helfgott, Major arcs for Goldbach's problem, arXiv:1305.2897v4,
-          equation (4.20), page 36, states these two bounds for M(q), the largest absolute value of
-          the initial sums of chi(m) over m <= n. Those sums are a special case of the intervals
-          here. The second case of (4.20) is printed with chi(-1) = 1 and should read
-          chi(-1) = -1. No citation for the bound is printed beside (4.20). The display leads to
-          (4.21) and (4.22), used with Lemma 4.2.
+      Where it is used: H. A. Helfgott, Major arcs for Goldbach's problem, arXiv:1305.2897v4,
+      equation (4.20), page 36, states these two bounds for M(q), the largest absolute value of
+      the initial sums of chi(m) over m <= n. Those sums are a special case of the intervals
+      here. The second case of (4.20) is printed with chi(-1) = 1 and should read
+      chi(-1) = -1. No citation for the bound is printed beside (4.20). The display leads to
+      (4.21) and (4.22), used with Lemma 4.2.
 
-          The paper covers small moduli by computations supplied by Bober and Goldmakher; the Lean
-          proof uses no external computation.
+      The paper covers small moduli by computations supplied by Bober and Goldmakher; the Lean
+      proof uses no external computation.
 
-          A Lean proof is in Solutions/Pomerance2011.v1/ and has not yet been verified here.
-    designated: pomerance-paper
-    issue: 451
-    progress:
-      solution: Solutions/Pomerance2011.v1/
-      state: in-progress
-      remaining_holes: 0
-
+      A Lean proof is in Solutions/Pomerance2011.v1/ and has not yet been verified here.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168716869'
+  designated: comparator
+  issue: 451
 sources:
-  - title: "Remarks on the P\u00f3lya-Vinogradov inequality"
-    authors: ["Carl Pomerance"]
-    type: "paper"
-    id: "Integers 11A (2011), Article 19"
-    location: "Theorem 1, page 3; S(chi) is defined on page 1"
-    relationship: formalizes
-    note: >-
-      Proceedings of Integers Conference 2009.
-  - title: "Major arcs for Goldbach's problem"
-    authors: ["H. A. Helfgott"]
-    type: "preprint"
-    id: "arXiv:1305.2897"
-    location: "version 4, equation (4.20), page 36"
-    relationship: background
-    note: >-
-      A use of the bound. Its second case is printed with chi(-1) = 1 where -1 is meant.
+- title: "Remarks on the Pólya-Vinogradov inequality"
+  authors: ["Carl Pomerance"]
+  type: "paper"
+  id: "Integers 11A (2011), Article 19"
+  location: "Theorem 1, page 3; S(chi) is defined on page 1"
+  relationship: formalizes
+  note: >-
+    Proceedings of Integers Conference 2009.
+- title: "Major arcs for Goldbach's problem"
+  authors: ["H. A. Helfgott"]
+  type: "preprint"
+  id: "arXiv:1305.2897"
+  location: "version 4, equation (4.20), page 36"
+  relationship: background
+  note: >-
+    A use of the bound. Its second case is printed with chi(-1) = 1 where -1 is meant.
 
 automation:
   methods:
-    - method: agent
-      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
-      framework: "Claude Code"
-      role: >-
-        Wrote the Lean proof, ported it to this repository's toolchain, transcribed the statements
-        and wrote this metadata under the direction of the maintainer.
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Claude Sonnet 5.6 (claude-sonnet-5-6), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the Lean proof, ported it to this repository's toolchain, transcribed the statements
+      and wrote this metadata under the direction of the maintainer.
 
 review:
   status: self-assessed
   reviewers: ["Steve Hubbard"]
 
 limitations:
-  - >-
-    The other bounds discussed in the paper, and its remark on initial intervals for even
-    characters, are not recorded.
+- >-
+  The other bounds discussed in the paper, and its remark on initial intervals for even
+  characters, are not recorded.
