@@ -304,10 +304,11 @@ conclusions:
       DERIVATION, read from the paper's own proof: "The bound (1.10) follows from (1.7) and
       [14, Theorem 19]." Not computed either. (1.7) is recorded as an import. Reference [14] is Rosser
       and Schoenfeld, Approximate formulas for some functions of prime numbers, Illinois J. Math. 6
-      (1962), 64-94 -- which is NOT the Rosser-Schoenfeld paper this network holds: RosserSchoenfeld.v1
+      (1962), 64-94 -- which is NOT the paper RosserSchoenfeld.v1 formalizes: RosserSchoenfeld.v1
       is Sharper bounds for the Chebyshev functions, Math. Comp. 29 (1975). Two different papers by the
       same pair, which is the same trap BKLNW's two Buthe references set in the other direction. The
-      1962 paper still has no node.
+      1962 paper now has fifteen nodes, RosserSchoenfeld1962.v1 to v8 and seven sibling families
+      such as RosserSchoenfeld1962Theorem5, but none states Theorem 18 or 19.
 
       WHICH THEOREM OF IT, checked against the paper itself (#322). The proof of Corollary 5.3 in
       Buthe's dissertation (p. 81) cites (5.6) on p. 78. Corollary 5.1 gives theta(x) < x from 10^8

@@ -42,7 +42,8 @@ from `FKS2.v1.corollary_14`, so nothing here rests on PNT+.
 
 Footnote 1 of Dudek–Platt records that Mossinghoff–Trudgian's improved `R = 6.315` "can be used
 with `a = 3130` to prove Theorem 1.2 for all `x ≥ exp(9394)`". That is a third threshold, on the
-paper's own authority, and it is not stated anywhere yet — see `DudekPlattNumerics.v1`.
+paper's own authority. Run through the repaired criterion it becomes `exp(9401)`, stated as
+`DudekPlatt.v4`, and `DudekPlatt.v6` tightens it to `exp(9393)`.
 -/
 
 namespace DudekPlatt.v2

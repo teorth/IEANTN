@@ -14,8 +14,9 @@ The digamma asymptotic `ψ(w) = log w + O(1/|w|)`, **restricted to a horizontal 
 ## Why a second version rather than an edit
 
 `GammaAsymptotics.v1` states the same estimate on the whole half-plane `Re w ≥ 1`. That statement
-is true and remains the thing worth having; it is retained, unproved, as the harder target. What
-this version does is impose a bound on `|Im w|`, which is what makes the estimate reachable.
+is true and remains the thing worth having; it was kept as the harder target and has since been
+proved as well. What this version does is impose a bound on `|Im w|`, which is what makes the
+estimate reachable.
 
 The split is forced by two separate constraints, and both are worth stating because neither is
 obvious:
@@ -57,8 +58,9 @@ argument as `Im w → ∞`.
 `Rboundary`, the admissible contour, the columns `L` — has `|Im s| ≤ T`. So the strip is not a
 compromise for that consumer; it is everything it ever asked for.
 
-**A future project is to remove the height restriction**, which means proving `v1`. That is a
-genuine piece of complex analysis and a plausible Mathlib contribution in its own right.
+**Removing the height restriction** means proving `v1`, which `Solutions/GammaAsymptotics.v1` has
+since done: it telescopes the recurrence against logarithmic increments and gets `4/‖w‖`, uniformly
+in the height.
 -/
 
 namespace GammaAsymptotics.v2
@@ -69,7 +71,7 @@ For each height `H` there is a constant, depending on `H`, with
 `‖ψ w - log w‖ ≤ C / ‖w‖` whenever `1 ≤ Re w` and `|Im w| ≤ H`.
 
 The constant is allowed to depend on `H` and that dependence is the whole point: a bound uniform
-in `H` is `GammaAsymptotics.v1`, which is why that version is stated separately and left open.
+in `H` is `GammaAsymptotics.v1`, which is why that version is stated separately.
 
 Imports nothing: `w` is universally quantified with every condition a hypothesis, so a Lean proof
 is this conclusion's whole justification. -/
