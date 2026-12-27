@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
 import IEANTN.Nodes.Platt2017.v1.Conclusions
+import IEANTN.Nodes.PlattTrudgian2015.v1.Conclusions
 import IEANTN.Nodes.Trudgian2011.v1.Conclusions
 
 /-!
@@ -18,6 +19,7 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
 theorem Platt2017.v1.challenge_rh_up_to
-    (trudgian2011_v1_integral_s_bound : Trudgian2011.v1.integral_S_bound) :
+    (trudgian2011_v1_integral_s_bound : Trudgian2011.v1.integral_S_bound)
+    (platttrudgian2015_v1_theorem_1 : PlattTrudgian2015.v1.theorem_1) :
     Platt2017.v1.rh_up_to := by
   sorry

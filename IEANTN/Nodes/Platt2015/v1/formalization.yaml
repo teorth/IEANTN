@@ -121,9 +121,10 @@ limitations:
   the implication explicit.
 - >-
   This is the computation Platt2017.v1 reports, so the same caveat applies: its Lemma A.10 used
-  Platt-Trudgian's 0.732, which rests on Cheng and Graham's erroneous Lemma 3 and is covered by
-  HiaryPatelYang.v1's 0.618. The version of that lemma in this paper's arXiv source cites Cheng and
-  Graham's 3 t^(1/6) log t directly (arXiv:1203.5712, Lemma f_bound), which 0.618 also covers.
+  Platt-Trudgian's 0.732, which is PlattTrudgian2015.v1.theorem_1 (an edge on Platt2017.v1).
+  theorem_1's designated justification uses HiaryPatelYang.v1's 0.618, not Cheng and Graham's erroneous Lemma 3.
+  The version of that lemma in this paper's arXiv source cites Cheng and Graham's 3 t^(1/6) log t
+  directly (arXiv:1203.5712, Lemma f_bound), which 0.618 also covers.
 - >-
   Imports are undetermined: what a zero-verification rests on -- the rigorous interval arithmetic and
   the zeta evaluation method -- has not been traced.
