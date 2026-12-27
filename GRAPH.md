@@ -73,6 +73,7 @@ graph LR
   NButhe2016_2e_v3["<b>Buthe2016.v3</b><br/>3 claims<br/><i>weakest: cited</i>"]
   NButhe2016Psi_2e_v1["<b>Buthe2016Psi.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NButhe2016Repair_2e_v1["<b>Buthe2016Repair.v1</b><br/>4 claims<br/><i>weakest: verified</i>"]
+  NButheCounterexamples_2e_v1["<b>ButheCounterexamples.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NButheNumerics_2e_v1["<b>ButheNumerics.v1</b><br/>5 claims<br/><i>weakest: refuted</i>"]
   NButheNumerics_2e_v2["<b>ButheNumerics.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NButheNumerics_2e_v3["<b>ButheNumerics.v3</b><br/>1 claim<br/><i>weakest: verified</i>"]
@@ -140,6 +141,7 @@ graph LR
   NJohnston_2e_v1["<b>Johnston.v1</b><br/>13 claims<br/><i>weakest: refuted</i>"]
   NJohnstonYang_2e_v1["<b>JohnstonYang.v1</b><br/>9 claims<br/><i>weakest: refuted</i>"]
   NJohnstonYang_2e_v2["<b>JohnstonYang.v2</b><br/>2 claims<br/><i>weakest: asserted</i>"]
+  NJohnstonYangCounterexamples_2e_v1["<b>JohnstonYangCounterexamples.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NKLN_2e_v1["<b>KLN.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
   NKadiri2005_2e_v1["<b>Kadiri2005.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NKadiriLumley_2e_v1["<b>KadiriLumley.v1</b><br/>3 claims<br/><i>weakest: cited</i>"]
@@ -154,7 +156,7 @@ graph LR
   NMT_2e_v2["<b>MT.v2</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NMT_2e_v3["<b>MT.v3</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NMTY_2e_v1["<b>MTY.v1</b><br/>3 claims<br/><i>weakest: cited</i>"]
-  NMontgomeryVaughan1973_2e_v1["<b>MontgomeryVaughan1973.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
+  NMontgomeryVaughan1973_2e_v1["<b>MontgomeryVaughan1973.v1</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NOliveiraESilva2014_2e_v1["<b>OliveiraESilva2014.v1</b><br/>2 claims<br/><i>weakest: computation</i>"]
   NPatel2020_2e_v1["<b>Patel2020.v1</b><br/>3 claims<br/><i>weakest: verified</i>"]
   NPlatt2015_2e_v1["<b>Platt2015.v1</b><br/>1 claim<br/><i>weakest: computation</i>"]
@@ -217,14 +219,16 @@ graph LR
   NZetaZeroLocations_2e_v1["<b>ZetaZeroLocations.v1</b><br/>3 claims<br/><i>weakest: verified</i>"]
   NZetaZeroLocations_2e_v10["<b>ZetaZeroLocations.v10</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
   NZetaZeroLocations_2e_v11["<b>ZetaZeroLocations.v11</b><br/>2 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v12["<b>ZetaZeroLocations.v12</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v13["<b>ZetaZeroLocations.v13</b><br/>3 claims<br/><i>weakest: verified</i>"]
   NZetaZeroLocations_2e_v2["<b>ZetaZeroLocations.v2</b><br/>3 claims<br/><i>weakest: verified</i>"]
   NZetaZeroLocations_2e_v3["<b>ZetaZeroLocations.v3</b><br/>3 claims<br/><i>weakest: verified</i>"]
-  NZetaZeroLocations_2e_v4["<b>ZetaZeroLocations.v4</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v5["<b>ZetaZeroLocations.v5</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v6["<b>ZetaZeroLocations.v6</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v7["<b>ZetaZeroLocations.v7</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v8["<b>ZetaZeroLocations.v8</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
-  NZetaZeroLocations_2e_v9["<b>ZetaZeroLocations.v9</b><br/>3 claims<br/><i>weakest: unjustified</i>"]
+  NZetaZeroLocations_2e_v4["<b>ZetaZeroLocations.v4</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v5["<b>ZetaZeroLocations.v5</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v6["<b>ZetaZeroLocations.v6</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v7["<b>ZetaZeroLocations.v7</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v8["<b>ZetaZeroLocations.v8</b><br/>3 claims<br/><i>weakest: verified</i>"]
+  NZetaZeroLocations_2e_v9["<b>ZetaZeroLocations.v9</b><br/>3 claims<br/><i>weakest: bridged</i>"]
   NZetaZeroes_2e_v1["<b>ZetaZeroes.v1</b><br/>6 claims<br/><i>weakest: verified</i>"]
   NBKLNW_2e_v1 -->|2| NFKS_2e_v3
   NBKLNW_2e_v1 -->|2| NJohnston_2e_v1
@@ -365,6 +369,7 @@ graph LR
   NPlatt2016_2e_v1 --> NHelfgottMajorArcs_2e_v2
   NPlatt2017_2e_v1 --> NKLN_2e_v1
   NPlatt2017_2e_v1 -->|3| NKadiriLumley_2e_v1
+  NPlattTrudgian_2e_v1 --> NButheCounterexamples_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NCH2_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NFKS_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NFKS_2e_v2
@@ -500,6 +505,8 @@ graph LR
   NSchoenfeld1976Theorem11_2e_v1 ==>|bridge| NSchoenfeld1976_2e_v1
   NZeroCount_2e_v2 ==>|bridge| NZeroCount_2e_v1
   NZetaZeroLocations_2e_v1 ==>|bridge| NLowZeroes_2e_v1
+  NZetaZeroLocations_2e_v12 ==>|bridge| NZetaZeroLocations_2e_v9
+  NZetaZeroLocations_2e_v13 ==>|bridge| NZetaZeroLocations_2e_v9
   style NBKLNW_2e_v1 stroke-dasharray: 8 4;
   style NBKLNW_2e_v4 stroke-dasharray: 8 4;
   style NBKLNWNumerics_2e_v1 stroke-dasharray: 8 4;
@@ -545,13 +552,13 @@ graph LR
   style NTrudgian2016_2e_v1 stroke-dasharray: 8 4;
   style NWedeniwski_2e_v1 stroke-dasharray: 2 3;
   class NBKLNW_2e_v1,NButhe_2e_v1,NButhe_2e_v2,NButhe2016_2e_v1,NButheNumerics_2e_v1,NFKS2Numerics_2e_v1,NJohnston_2e_v1,NJohnstonYang_2e_v1 refuted;
-  class NChengGraham2004_2e_v1,NFKSInputs_2e_v1,NZetaZeroLocations_2e_v10,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroLocations_2e_v9 none_2d_yet;
+  class NChengGraham2004_2e_v1,NFKSInputs_2e_v1,NZetaZeroLocations_2e_v10 none_2d_yet;
   class NBKLNW_2e_v4,NButhe2016_2e_v2,NHelfgottTernary_2e_v1,NJohnstonYang_2e_v2,NWedeniwski_2e_v1 asserted;
-  class NBrown1967_2e_v1,NButhe_2e_v4,NButhe2016_2e_v3,NButhe2016Psi_2e_v1,NDudekPlatt_2e_v1,NDusart2010_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NGuthMaynard2024_2e_v1,NHelfgottMajorArcs_2e_v1,NHiaryPatelYang_2e_v1,NIngham1940_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NMontgomeryVaughan1973_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2015_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamare1995_2e_v1,NRamareSaouter2003_2e_v1,NRosser1941_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTrudgian2016_2e_v1,NZeroCount_2e_v1 literature;
+  class NBrown1967_2e_v1,NButhe_2e_v4,NButhe2016_2e_v3,NButhe2016Psi_2e_v1,NDudekPlatt_2e_v1,NDusart2010_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NGuthMaynard2024_2e_v1,NHelfgottMajorArcs_2e_v1,NHiaryPatelYang_2e_v1,NIngham1940_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2015_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamare1995_2e_v1,NRamareSaouter2003_2e_v1,NRosser1941_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTrudgian2016_2e_v1,NZeroCount_2e_v1 literature;
   class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NHelfgottPlatt2013_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2016_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NSaouter1998_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
-  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2 bridged;
+  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2,NZetaZeroLocations_2e_v9 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
-  class NBKLNW_2e_v2,NBKLNW_2e_v3,NBKLNWTable8LastRow_2e_v1,NButhe_2e_v3,NButhe_2e_v5,NButhe_2e_v6,NButhe2016Repair_2e_v1,NButheNumerics_2e_v2,NButheNumerics_2e_v3,NButheNumericsPi_2e_v1,NButheNumericsRiemannPi_2e_v1,NButheTable2_2e_v1,NButheTheorem2_2e_v1,NButheTheorem2Pi_2e_v1,NButheTheorem2Pi_2e_v2,NButheTheorem2RiemannPi_2e_v1,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlatt_2e_v5,NDudekPlatt_2e_v6,NDudekPlatt_2e_v7,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v4,NDudekPlattNumerics_2e_v5,NDusart2018Prop54_2e_v1,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2Cor23Mid_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSAsymptotic_2e_v1,NFKSRescaling_2e_v1,NFKSTransfer_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NGoldbach_2e_v2,NHelfgottMajorArcs_2e_v2,NHelfgottPlatt2013_2e_v2,NHiary2016_2e_v1,NKadiriLumley_2e_v2,NKadiriLumley60_2e_v1,NKadiriLumley60_2e_v2,NLeanCertTheta_2e_v1,NMT_2e_v3,NPatel2020_2e_v1,NRamare1995_2e_v2,NRamareSaouter2003_2e_v2,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld_2e_v3,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NRosserSchoenfeld1962Lemma9_2e_v1,NRosserSchoenfeld1962MertensConstant_2e_v1,NRosserSchoenfeld1962MertensLimit_2e_v1,NRosserSchoenfeld1962PartialSummation_2e_v1,NRosserSchoenfeld1962Theorem5_2e_v1,NRosserSchoenfeld1962Theorem5Finite_2e_v1,NRosserSchoenfeld1962Theorem5Middle_2e_v1,NSaouter1998_2e_v2,NSchoenfeld1976_2e_v2,NSchoenfeld1976Numerics_2e_v1,NSchoenfeld1976PsiLog_2e_v1,NSchoenfeld1976Theorem11_2e_v1,NTruncatedPerron_2e_v1,NWeilExplicitFormula_2e_v1,NZeroCount_2e_v2,NZeroCountOpen_2e_v1,NZetaGoodHeights_2e_v1,NZetaHadamard_2e_v1,NZetaLogDeriv_2e_v1,NZetaLogDerivLaurent_2e_v1,NZetaLogDerivNegOne_2e_v1,NZetaLowReciprocal_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroes_2e_v1 lean_2d_comparator;
+  class NBKLNW_2e_v2,NBKLNW_2e_v3,NBKLNWTable8LastRow_2e_v1,NButhe_2e_v3,NButhe_2e_v5,NButhe_2e_v6,NButhe2016Repair_2e_v1,NButheCounterexamples_2e_v1,NButheNumerics_2e_v2,NButheNumerics_2e_v3,NButheNumericsPi_2e_v1,NButheNumericsRiemannPi_2e_v1,NButheTable2_2e_v1,NButheTheorem2_2e_v1,NButheTheorem2Pi_2e_v1,NButheTheorem2Pi_2e_v2,NButheTheorem2RiemannPi_2e_v1,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlatt_2e_v5,NDudekPlatt_2e_v6,NDudekPlatt_2e_v7,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v4,NDudekPlattNumerics_2e_v5,NDusart2018Prop54_2e_v1,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2Cor23Mid_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSAsymptotic_2e_v1,NFKSRescaling_2e_v1,NFKSTransfer_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NGoldbach_2e_v2,NHelfgottMajorArcs_2e_v2,NHelfgottPlatt2013_2e_v2,NHiary2016_2e_v1,NJohnstonYangCounterexamples_2e_v1,NKadiriLumley_2e_v2,NKadiriLumley60_2e_v1,NKadiriLumley60_2e_v2,NLeanCertTheta_2e_v1,NMT_2e_v3,NMontgomeryVaughan1973_2e_v1,NPatel2020_2e_v1,NRamare1995_2e_v2,NRamareSaouter2003_2e_v2,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld_2e_v3,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NRosserSchoenfeld1962Lemma9_2e_v1,NRosserSchoenfeld1962MertensConstant_2e_v1,NRosserSchoenfeld1962MertensLimit_2e_v1,NRosserSchoenfeld1962PartialSummation_2e_v1,NRosserSchoenfeld1962Theorem5_2e_v1,NRosserSchoenfeld1962Theorem5Finite_2e_v1,NRosserSchoenfeld1962Theorem5Middle_2e_v1,NSaouter1998_2e_v2,NSchoenfeld1976_2e_v2,NSchoenfeld1976Numerics_2e_v1,NSchoenfeld1976PsiLog_2e_v1,NSchoenfeld1976Theorem11_2e_v1,NTruncatedPerron_2e_v1,NWeilExplicitFormula_2e_v1,NZeroCount_2e_v2,NZeroCountOpen_2e_v1,NZetaGoodHeights_2e_v1,NZetaHadamard_2e_v1,NZetaLogDeriv_2e_v1,NZetaLogDerivLaurent_2e_v1,NZetaLogDerivNegOne_2e_v1,NZetaLowReciprocal_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v12,NZetaZeroLocations_2e_v13,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
   click NBKLNW_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v2.md" _blank
   click NBKLNW_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v3.md" _blank
@@ -570,6 +577,7 @@ graph LR
   click NButhe2016_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016-v3.md" _blank
   click NButhe2016Psi_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016Psi-v1.md" _blank
   click NButhe2016Repair_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Buthe2016Repair-v1.md" _blank
+  click NButheCounterexamples_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheCounterexamples-v1.md" _blank
   click NButheNumerics_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v1.md" _blank
   click NButheNumerics_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v2.md" _blank
   click NButheNumerics_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ButheNumerics-v3.md" _blank
@@ -636,6 +644,7 @@ graph LR
   click NJohnston_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Johnston-v1.md" _blank
   click NJohnstonYang_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYang-v1.md" _blank
   click NJohnstonYang_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYang-v2.md" _blank
+  click NJohnstonYangCounterexamples_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYangCounterexamples-v1.md" _blank
   click NKLN_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/KLN-v1.md" _blank
   click NKadiri2005_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Kadiri2005-v1.md" _blank
   click NKadiriLumley_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/KadiriLumley-v1.md" _blank
@@ -713,6 +722,8 @@ graph LR
   click NZetaZeroLocations_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v1.md" _blank
   click NZetaZeroLocations_2e_v10 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v10.md" _blank
   click NZetaZeroLocations_2e_v11 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v11.md" _blank
+  click NZetaZeroLocations_2e_v12 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v12.md" _blank
+  click NZetaZeroLocations_2e_v13 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v13.md" _blank
   click NZetaZeroLocations_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v2.md" _blank
   click NZetaZeroLocations_2e_v3 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v3.md" _blank
   click NZetaZeroLocations_2e_v4 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/ZetaZeroLocations-v4.md" _blank
@@ -864,6 +875,11 @@ A line is one claim, indented under whatever assumes it.
 
 - [`Buthe2016Repair.v1.repaired`](docs/nodes/Buthe2016Repair-v1.md#repaired) — verified
   - [`Buthe2016Psi.v1.strong_psi`](docs/nodes/Buthe2016Psi-v1.md#strong_psi) — cited
+
+- [`ButheCounterexamples.v1.theorem_2_li_minus_riemann_pi_false`](docs/nodes/ButheCounterexamples-v1.md#theorem_2_li_minus_riemann_pi_false) — verified
+  - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
+
+- [`ButheCounterexamples.v1.theorem_2_theta_false`](docs/nodes/ButheCounterexamples-v1.md#theorem_2_theta_false) — verified
 
 - [`ButheNumerics.v1.lemma_3_constant_gt_at_10`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_gt_at_10) — refuted
 
@@ -1503,10 +1519,14 @@ A line is one claim, indented under whatever assumes it.
       - [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) — cited — *sources known, not all drawable*
         - [`FKBJ.v1.rh_up_to`](docs/nodes/FKBJ-v1.md#rh_up_to) — computation — *sources known, not all drawable*
 
+- [`JohnstonYangCounterexamples.v1.theorem_1_4_pi_false`](docs/nodes/JohnstonYangCounterexamples-v1.md#theorem_1_4_pi_false) — verified
+
+- [`JohnstonYangCounterexamples.v1.theorem_1_4_theta_false`](docs/nodes/JohnstonYangCounterexamples-v1.md#theorem_1_4_theta_false) — verified
+
 - [`KadiriLumley.v2.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v2.md#prime_in_interval_above_exp_59) — verified
   - [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) — cited — *sources known, not all drawable*
   - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited
-  - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — cited
+  - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — verified
   - [`Dusart2010.v1.theorem_5_2_k2_005`](docs/nodes/Dusart2010-v1.md#theorem_5_2_k2_005) — cited — *sources known, not all drawable*
 
 - [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley60-v1.md#prime_in_interval_above_exp_60) — verified
@@ -1997,41 +2017,53 @@ A line is one claim, indented under whatever assumes it.
   - [`ZetaZeroLocations.v1.count_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#count_0_1000) — verified
   - [`ZetaZeroLocations.v2.count_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#count_1000_2000) — verified
   - [`ZetaZeroLocations.v3.count_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#count_2000_3000) — verified
-  - [`ZetaZeroLocations.v4.count_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#count_3000_4000) — unjustified
-  - [`ZetaZeroLocations.v5.count_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#count_4000_5000) — unjustified
-  - [`ZetaZeroLocations.v6.count_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#count_5000_6000) — unjustified
-  - [`ZetaZeroLocations.v7.count_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#count_6000_7000) — unjustified
-  - [`ZetaZeroLocations.v8.count_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#count_7000_8000) — unjustified
-  - [`ZetaZeroLocations.v9.count_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#count_8000_9000) — unjustified
+  - [`ZetaZeroLocations.v4.count_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#count_3000_4000) — verified
+  - [`ZetaZeroLocations.v5.count_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#count_4000_5000) — verified
+  - [`ZetaZeroLocations.v6.count_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#count_5000_6000) — verified
+  - [`ZetaZeroLocations.v7.count_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#count_6000_7000) — verified
+  - [`ZetaZeroLocations.v8.count_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#count_7000_8000) — verified
+  - [`ZetaZeroLocations.v9.count_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#count_8000_9000) — bridged
   - [`ZetaZeroLocations.v10.count_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#count_9000_10000) — unjustified
 
 - [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](docs/nodes/ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) — verified
   - [`ZetaZeroLocations.v1.located_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#located_0_1000) — verified
   - [`ZetaZeroLocations.v2.located_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#located_1000_2000) — verified
   - [`ZetaZeroLocations.v3.located_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#located_2000_3000) — verified
-  - [`ZetaZeroLocations.v4.located_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#located_3000_4000) — unjustified
-  - [`ZetaZeroLocations.v5.located_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#located_4000_5000) — unjustified
-  - [`ZetaZeroLocations.v6.located_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#located_5000_6000) — unjustified
-  - [`ZetaZeroLocations.v7.located_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#located_6000_7000) — unjustified
-  - [`ZetaZeroLocations.v8.located_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#located_7000_8000) — unjustified
-  - [`ZetaZeroLocations.v9.located_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#located_8000_9000) — unjustified
+  - [`ZetaZeroLocations.v4.located_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#located_3000_4000) — verified
+  - [`ZetaZeroLocations.v5.located_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#located_4000_5000) — verified
+  - [`ZetaZeroLocations.v6.located_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#located_5000_6000) — verified
+  - [`ZetaZeroLocations.v7.located_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#located_6000_7000) — verified
+  - [`ZetaZeroLocations.v8.located_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#located_7000_8000) — verified
+  - [`ZetaZeroLocations.v9.located_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#located_8000_9000) — bridged
   - [`ZetaZeroLocations.v10.located_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#located_9000_10000) — unjustified
+
+- [`ZetaZeroLocations.v12.count_8000_8500`](docs/nodes/ZetaZeroLocations-v12.md#count_8000_8500) — verified
+
+- [`ZetaZeroLocations.v12.located_8000_8500`](docs/nodes/ZetaZeroLocations-v12.md#located_8000_8500) — verified
+
+- [`ZetaZeroLocations.v12.unique_8000_8500`](docs/nodes/ZetaZeroLocations-v12.md#unique_8000_8500) — verified
+
+- [`ZetaZeroLocations.v13.count_8500_9000`](docs/nodes/ZetaZeroLocations-v13.md#count_8500_9000) — verified
+
+- [`ZetaZeroLocations.v13.located_8500_9000`](docs/nodes/ZetaZeroLocations-v13.md#located_8500_9000) — verified
+
+- [`ZetaZeroLocations.v13.unique_8500_9000`](docs/nodes/ZetaZeroLocations-v13.md#unique_8500_9000) — verified
 
 - [`ZetaZeroLocations.v2.unique_1000_2000`](docs/nodes/ZetaZeroLocations-v2.md#unique_1000_2000) — verified
 
 - [`ZetaZeroLocations.v3.unique_2000_3000`](docs/nodes/ZetaZeroLocations-v3.md#unique_2000_3000) — verified
 
-- [`ZetaZeroLocations.v4.unique_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#unique_3000_4000) — unjustified
+- [`ZetaZeroLocations.v4.unique_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#unique_3000_4000) — verified
 
-- [`ZetaZeroLocations.v5.unique_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#unique_4000_5000) — unjustified
+- [`ZetaZeroLocations.v5.unique_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#unique_4000_5000) — verified
 
-- [`ZetaZeroLocations.v6.unique_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#unique_5000_6000) — unjustified
+- [`ZetaZeroLocations.v6.unique_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#unique_5000_6000) — verified
 
-- [`ZetaZeroLocations.v7.unique_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#unique_6000_7000) — unjustified
+- [`ZetaZeroLocations.v7.unique_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#unique_6000_7000) — verified
 
-- [`ZetaZeroLocations.v8.unique_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#unique_7000_8000) — unjustified
+- [`ZetaZeroLocations.v8.unique_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#unique_7000_8000) — verified
 
-- [`ZetaZeroLocations.v9.unique_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#unique_8000_9000) — unjustified
+- [`ZetaZeroLocations.v9.unique_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#unique_8000_9000) — bridged
 
 - [`ZetaZeroes.v1.exists_ordinate_free_height`](docs/nodes/ZetaZeroes-v1.md#exists_ordinate_free_height) — verified
 
@@ -2049,7 +2081,7 @@ rather than maintained.
 
 | Claim | Evidence | Depended on by | Its own sources |
 |---|---|---:|---|
-| [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) | cited | 22 | known, not all drawable |
+| [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) | cited | 23 | known, not all drawable |
 | [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) | cited | 13 | known, not all drawable |
 | [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) | cited | 11 | known, not all drawable |
 | [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) | computation | 11 | none |
@@ -2130,7 +2162,6 @@ rather than maintained.
 | [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) | cited | 1 | known, not all drawable |
 | [`MTY.v1.classical_zero_free_region`](docs/nodes/MTY-v1.md#classical_zero_free_region) | cited | 1 | known, not all drawable |
 | [`MTY.v1.korobov_vinogradov_region`](docs/nodes/MTY-v1.md#korobov_vinogradov_region) | cited | 1 | known, not all drawable |
-| [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) | cited | 1 | none |
 | [`OliveiraESilva2014.v1.maximal_prime_gaps`](docs/nodes/OliveiraESilva2014-v1.md#maximal_prime_gaps) | computation | 1 | none |
 | [`PlattTrudgian2015.v1.corollary_q`](docs/nodes/PlattTrudgian2015-v1.md#corollary_q) | cited | 1 | known, not all drawable |
 | [`PlattTrudgian2015.v1.lemma_small_t`](docs/nodes/PlattTrudgian2015-v1.md#lemma_small_t) | cited | 1 | known, not all drawable |
@@ -2143,18 +2174,8 @@ rather than maintained.
 | [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) | asserted | 1 | **not yet traced** |
 | [`ZetaZeroLocations.v10.count_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#count_9000_10000) | unjustified | 1 | none |
 | [`ZetaZeroLocations.v10.located_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#located_9000_10000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v4.count_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#count_3000_4000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v4.located_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#located_3000_4000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v5.count_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#count_4000_5000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v5.located_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#located_4000_5000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v6.count_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#count_5000_6000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v6.located_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#located_5000_6000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v7.count_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#count_6000_7000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v7.located_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#located_6000_7000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v8.count_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#count_7000_8000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v8.located_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#located_7000_8000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v9.count_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#count_8000_9000) | unjustified | 1 | none |
-| [`ZetaZeroLocations.v9.located_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#located_8000_9000) | unjustified | 1 | none |
+| [`ZetaZeroLocations.v9.count_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#count_8000_9000) | bridged | 1 | none |
+| [`ZetaZeroLocations.v9.located_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#located_8000_9000) | bridged | 1 | none |
 | [`BKLNW.v1.corollary_5_1_above`](docs/nodes/BKLNW-v1.md#corollary_5_1_above) | cited | 0 | traced |
 | [`BKLNW.v1.theta_error_le_one`](docs/nodes/BKLNW-v1.md#theta_error_le_one) | bridged | 0 | traced |
 | [`BKLNW.v1.thm_1b_table`](docs/nodes/BKLNW-v1.md#thm_1b_table) | refuted | 0 | known, not all drawable |
@@ -2217,12 +2238,7 @@ rather than maintained.
 | [`Schoenfeld1976.v1.theta_theorem_11`](docs/nodes/Schoenfeld1976-v1.md#theta_theorem_11) | cited | 0 | known, not all drawable |
 | [`ZetaLogDerivValues.v1.deriv_logDeriv_neg_one`](docs/nodes/ZetaLogDerivValues-v1.md#deriv_logDeriv_neg_one) | computation | 0 | none |
 | [`ZetaZeroLocations.v10.unique_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#unique_9000_10000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v4.unique_3000_4000`](docs/nodes/ZetaZeroLocations-v4.md#unique_3000_4000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v5.unique_4000_5000`](docs/nodes/ZetaZeroLocations-v5.md#unique_4000_5000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v6.unique_5000_6000`](docs/nodes/ZetaZeroLocations-v6.md#unique_5000_6000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v7.unique_6000_7000`](docs/nodes/ZetaZeroLocations-v7.md#unique_6000_7000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v8.unique_7000_8000`](docs/nodes/ZetaZeroLocations-v8.md#unique_7000_8000) | unjustified | 0 | none |
-| [`ZetaZeroLocations.v9.unique_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#unique_8000_9000) | unjustified | 0 | none |
+| [`ZetaZeroLocations.v9.unique_8000_9000`](docs/nodes/ZetaZeroLocations-v9.md#unique_8000_9000) | bridged | 0 | none |
 
 ## Nodes that state nothing yet
 

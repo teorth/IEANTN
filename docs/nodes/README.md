@@ -24,6 +24,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Buthe2016.v3`](Buthe2016-v3.md) | paper | 3 | cited |
 | [`Buthe2016Psi.v1`](Buthe2016Psi-v1.md) | paper | 1 | cited |
 | [`Buthe2016Repair.v1`](Buthe2016Repair-v1.md) | pipeline | 4 | verified |
+| [`ButheCounterexamples.v1`](ButheCounterexamples-v1.md) | computation | 2 | verified |
 | [`ButheNumerics.v1`](ButheNumerics-v1.md) | computation | 5 | refuted |
 | [`ButheNumerics.v2`](ButheNumerics-v2.md) | computation | 1 | verified |
 | [`ButheNumerics.v3`](ButheNumerics-v3.md) | computation | 1 | verified |
@@ -91,6 +92,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Johnston.v1`](Johnston-v1.md) | paper | 13 | refuted |
 | [`JohnstonYang.v1`](JohnstonYang-v1.md) | paper | 9 | refuted |
 | [`JohnstonYang.v2`](JohnstonYang-v2.md) | paper | 2 | asserted |
+| [`JohnstonYangCounterexamples.v1`](JohnstonYangCounterexamples-v1.md) | computation | 2 | verified |
 | [`KLN.v1`](KLN-v1.md) | paper | 2 | cited |
 | [`Kadiri2005.v1`](Kadiri2005-v1.md) | paper | 1 | cited |
 | [`KadiriLumley.v1`](KadiriLumley-v1.md) | paper | 3 | cited |
@@ -105,7 +107,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`MT.v2`](MT-v2.md) | paper | 1 | cited |
 | [`MT.v3`](MT-v3.md) | pipeline | 1 | verified |
 | [`MTY.v1`](MTY-v1.md) | paper | 3 | cited |
-| [`MontgomeryVaughan1973.v1`](MontgomeryVaughan1973-v1.md) | paper | 1 | cited |
+| [`MontgomeryVaughan1973.v1`](MontgomeryVaughan1973-v1.md) | paper | 1 | verified |
 | [`OliveiraESilva2014.v1`](OliveiraESilva2014-v1.md) | computation | 2 | computation |
 | [`Patel2020.v1`](Patel2020-v1.md) | paper | 3 | verified |
 | [`Platt2015.v1`](Platt2015-v1.md) | computation | 1 | computation |
@@ -168,14 +170,16 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`ZetaZeroLocations.v1`](ZetaZeroLocations-v1.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v10`](ZetaZeroLocations-v10.md) | computation | 3 | unjustified |
 | [`ZetaZeroLocations.v11`](ZetaZeroLocations-v11.md) | computation | 2 | verified |
+| [`ZetaZeroLocations.v12`](ZetaZeroLocations-v12.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v13`](ZetaZeroLocations-v13.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v2`](ZetaZeroLocations-v2.md) | computation | 3 | verified |
 | [`ZetaZeroLocations.v3`](ZetaZeroLocations-v3.md) | computation | 3 | verified |
-| [`ZetaZeroLocations.v4`](ZetaZeroLocations-v4.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v5`](ZetaZeroLocations-v5.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v6`](ZetaZeroLocations-v6.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v7`](ZetaZeroLocations-v7.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v8`](ZetaZeroLocations-v8.md) | computation | 3 | unjustified |
-| [`ZetaZeroLocations.v9`](ZetaZeroLocations-v9.md) | computation | 3 | unjustified |
+| [`ZetaZeroLocations.v4`](ZetaZeroLocations-v4.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v5`](ZetaZeroLocations-v5.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v6`](ZetaZeroLocations-v6.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v7`](ZetaZeroLocations-v7.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v8`](ZetaZeroLocations-v8.md) | computation | 3 | verified |
+| [`ZetaZeroLocations.v9`](ZetaZeroLocations-v9.md) | computation | 3 | bridged |
 | [`ZetaZeroes.v1`](ZetaZeroes-v1.md) | standard | 6 | verified |
 
 ## Inactive nodes

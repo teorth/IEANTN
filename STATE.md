@@ -7,17 +7,17 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-171 node version(s), 358 conclusion(s).  1 state nothing yet.
+175 node version(s), 368 conclusion(s).  1 state nothing yet.
 
 ## Evidence
 
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 6 |
-| `bridged` | 20 |
-| `lean-comparator` | 184 |
-| `literature` | 92 |
-| `none-yet` | 23 |
+| `bridged` | 23 |
+| `lean-comparator` | 210 |
+| `literature` | 91 |
+| `none-yet` | 5 |
 | `numerical` | 33 |
 
 ## Nodes
@@ -68,6 +68,8 @@ adds the environment detail.
 | `Buthe2016Repair.v1` | active | `optimal` | lean-comparator | 0 | - |
 | `Buthe2016Repair.v1` | active | `refutation` | lean-comparator | 1 | - |
 | `Buthe2016Repair.v1` | active | `repaired` | lean-comparator | 1 | - |
+| `ButheCounterexamples.v1` | active | `theorem_2_theta_false` | lean-comparator | 0 | #283 |
+| `ButheCounterexamples.v1` | active | `theorem_2_li_minus_riemann_pi_false` | lean-comparator | 1 | #284 |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_nonpos` | bridged | 0 | - |
 | `ButheNumerics.v1` | stub | `li_minus_pi_below_1e7` | numerical | 0 | - |
 | `ButheNumerics.v1` | stub | `lemma_3_constant_gt_at_10` | refuted | 0 | - |
@@ -204,6 +206,8 @@ adds the environment detail.
 | `JohnstonYang.v1` | stub | `theorem_1_5` | literature | 1 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_theta` | asserted | 4 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_pi` | asserted | 4 | - |
+| `JohnstonYangCounterexamples.v1` | active | `theorem_1_4_theta_false` | lean-comparator | 0 | #284 |
+| `JohnstonYangCounterexamples.v1` | active | `theorem_1_4_pi_false` | lean-comparator | 0 | #284 |
 | `KLN.v1` | active | `subconvexity_bound` | bridged | 1 | - |
 | `KLN.v1` | active | `zero_density` | literature | 1 | - |
 | `Kadiri2005.v1` | stub | `zero_free_region` | literature | 2 | - |
@@ -226,7 +230,7 @@ adds the environment detail.
 | `MTY.v1` | stub | `classical_zero_free_region` | literature | 0 | - |
 | `MTY.v1` | stub | `korobov_vinogradov_region` | literature | 0 | - |
 | `MTY.v1` | stub | `intermediate_zero_free_region` | literature | 0 | - |
-| `MontgomeryVaughan1973.v1` | stub | `theorem_2` | literature | 0 | - |
+| `MontgomeryVaughan1973.v1` | active | `theorem_2` | lean-comparator | 0 | - |
 | `OliveiraESilva2014.v1` | active | `even_up_to_4e18` | numerical | 0 | - |
 | `OliveiraESilva2014.v1` | active | `maximal_prime_gaps` | numerical | 0 | - |
 | `Patel2020.v1` | active | `zeta_one_bound` | lean-comparator | 0 | - |
@@ -353,30 +357,36 @@ adds the environment detail.
 | `ZetaZeroLocations.v10` | awaiting-solution | `count_9000_10000` | none-yet | 0 | #214 |
 | `ZetaZeroLocations.v11` | active | `on_line_and_simple_0_10000` | lean-comparator | 10 | #214 |
 | `ZetaZeroLocations.v11` | active | `count_0_10000` | lean-comparator | 10 | #214 |
+| `ZetaZeroLocations.v12` | active | `located_8000_8500` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v12` | active | `unique_8000_8500` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v12` | active | `count_8000_8500` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v13` | active | `located_8500_9000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v13` | active | `unique_8500_9000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v13` | active | `count_8500_9000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v2` | active | `located_1000_2000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v2` | active | `unique_1000_2000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v2` | active | `count_1000_2000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v3` | active | `located_2000_3000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v3` | active | `unique_2000_3000` | lean-comparator | 0 | #214 |
 | `ZetaZeroLocations.v3` | active | `count_2000_3000` | lean-comparator | 0 | #214 |
-| `ZetaZeroLocations.v4` | awaiting-solution | `located_3000_4000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v4` | awaiting-solution | `unique_3000_4000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v4` | awaiting-solution | `count_3000_4000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v5` | awaiting-solution | `located_4000_5000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v5` | awaiting-solution | `unique_4000_5000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v5` | awaiting-solution | `count_4000_5000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v6` | awaiting-solution | `located_5000_6000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v6` | awaiting-solution | `unique_5000_6000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v6` | awaiting-solution | `count_5000_6000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v7` | awaiting-solution | `located_6000_7000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v7` | awaiting-solution | `unique_6000_7000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v7` | awaiting-solution | `count_6000_7000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v8` | awaiting-solution | `located_7000_8000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v8` | awaiting-solution | `unique_7000_8000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v8` | awaiting-solution | `count_7000_8000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v9` | awaiting-solution | `located_8000_9000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v9` | awaiting-solution | `unique_8000_9000` | none-yet | 0 | #214 |
-| `ZetaZeroLocations.v9` | awaiting-solution | `count_8000_9000` | none-yet | 0 | #214 |
+| `ZetaZeroLocations.v4` | active | `located_3000_4000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v4` | active | `unique_3000_4000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v4` | active | `count_3000_4000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v5` | active | `located_4000_5000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v5` | active | `unique_4000_5000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v5` | active | `count_4000_5000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v6` | active | `located_5000_6000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v6` | active | `unique_5000_6000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v6` | active | `count_5000_6000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v7` | active | `located_6000_7000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v7` | active | `unique_6000_7000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v7` | active | `count_6000_7000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v8` | active | `located_7000_8000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v8` | active | `unique_7000_8000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v8` | active | `count_7000_8000` | lean-comparator | 0 | #214 |
+| `ZetaZeroLocations.v9` | active | `located_8000_9000` | bridged | 0 | #214 |
+| `ZetaZeroLocations.v9` | active | `unique_8000_9000` | bridged | 0 | #214 |
+| `ZetaZeroLocations.v9` | active | `count_8000_9000` | bridged | 0 | #214 |
 | `ZetaZeroes.v1` | active | `no_nontrivial_zeroes_left` | lean-comparator | 0 | - |
 | `ZetaZeroes.v1` | active | `zeroes_off_axis_in_strip` | lean-comparator | 0 | - |
 | `ZetaZeroes.v1` | active | `finite_zeroes_on_compact` | lean-comparator | 0 | - |
@@ -412,7 +422,7 @@ downstream.
 
 | Conclusion | Dependants |
 |---|---:|
-| `PlattTrudgian.v1.rh_up_to` | 22 |
+| `PlattTrudgian.v1.rh_up_to` | 23 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 13 |
 | `ButheNumerics.v1.eq_6_2` | 11 |
 | `Buthe.v1.theorem_2_theta_lower` | 11 |

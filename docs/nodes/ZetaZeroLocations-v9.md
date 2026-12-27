@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | computation |
-| Status | awaiting-solution |
+| Status | active |
 | Maintainers | Harald Helfgott |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,14 +37,20 @@ def located_8000_9000 : Prop :=
 | Lean name | `ZetaZeroLocations.v9.located_8000_9000` |
 | Challenge | `ZetaZeroLocations.v9.challenge_located_8000_9000` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaZeroLocations/v9/Conclusions.lean#L30) |
-| Evidence | unjustified (`none-yet`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) |
 
-**Justification `integration-pending`** — **designated** — none-yet
+**Justification `integration-pending`** — none-yet
 
-> The statement `located` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, in the network's vocabulary, as for ZetaZeroLocations.v1. Proved there on Lean v4.35.0-rc2 with Mathlib 06535612 and not yet integrated here (it would have to be ported to the core's pin and given a solution under Solutions/ZetaZeroLocations.v9).
+> The statement `located` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, in the network's vocabulary, as for ZetaZeroLocations.v1.
+
+**Justification `from-halves`** — **designated** — bridged
+  
+  Bridged from ZetaZeroLocations.v12.located_8000_8500, ZetaZeroLocations.v13.located_8500_9000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV9.lean`.
+
+> Core-compiled Lean bridge (`located_8000_9000_of_halves`) concatenating the two 500-height halves `ZetaZeroLocations.v12` (`8000 < Im s <= 8500`) and `ZetaZeroLocations.v13` (`8500 < Im s <= 9000`); `ordinates_8000_9000 = ordinates_8000_8500 ++ ordinates_8500_9000` holds by `rfl`. Designated: `v12` and `v13` hold Comparator receipts, so this conclusion rests on Lean throughout and no separate solution for v9 is intended.
 
 ### `unique_8000_9000`
 
@@ -64,14 +70,20 @@ def unique_8000_9000 : Prop :=
 | Lean name | `ZetaZeroLocations.v9.unique_8000_9000` |
 | Challenge | `ZetaZeroLocations.v9.challenge_unique_8000_9000` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaZeroLocations/v9/Conclusions.lean#L38) |
-| Evidence | unjustified (`none-yet`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | nothing yet |
 
-**Justification `integration-pending`** — **designated** — none-yet
+**Justification `integration-pending`** — none-yet
 
-> The statement `unique` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, with `s ∈ zetaZeroes` for `riemannZeta s = 0`. Proved there and not yet integrated.
+> The statement `unique` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, with `s ∈ zetaZeroes` for `riemannZeta s = 0`.
+
+**Justification `from-halves`** — **designated** — bridged
+  
+  Bridged from ZetaZeroLocations.v12.unique_8000_8500, ZetaZeroLocations.v13.unique_8500_9000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV9.lean`.
+
+> Core-compiled Lean bridge (`unique_8000_9000_of_halves`) splitting membership in `ordinates_8000_9000` across `ZetaZeroLocations.v12` and `ZetaZeroLocations.v13` via `List.mem_append`. Designated: `v12` and `v13` hold Comparator receipts, so this conclusion rests on Lean throughout and no separate solution for v9 is intended.
 
 ### `count_8000_9000`
 
@@ -91,14 +103,20 @@ def count_8000_9000 : Prop :=
 | Lean name | `ZetaZeroLocations.v9.count_8000_9000` |
 | Challenge | `ZetaZeroLocations.v9.challenge_count_8000_9000` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/ZetaZeroLocations/v9/Conclusions.lean#L47) |
-| Evidence | unjustified (`none-yet`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`ZetaZeroLocations.v11.count_0_10000`](ZetaZeroLocations-v11.md#count_0_10000) |
 
-**Justification `integration-pending`** — **designated** — none-yet
+**Justification `integration-pending`** — none-yet
 
-> The statement `count` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, with zetaZeroesIn Set.univ (Set.Ioc 8000 9000) for zerosBetween 8000 9000 (equal sets). Proved there by the argument principle and not yet integrated.
+> The statement `count` of challenge/Zeros8000to9000.lean in Garald1/zeta-zero-locations, with zetaZeroesIn Set.univ (Set.Ioc 8000 9000) for zerosBetween 8000 9000 (equal sets).
+
+**Justification `from-halves`** — **designated** — bridged
+  
+  Bridged from ZetaZeroLocations.v12.count_8000_8500, ZetaZeroLocations.v13.count_8500_9000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV9.lean`.
+
+> Core-compiled Lean bridge (`count_8000_9000_of_halves`) adding `572 + 576 = 1148` across the disjoint finite zero sets of `ZetaZeroLocations.v12` and `ZetaZeroLocations.v13`. Designated: `v12` and `v13` hold Comparator receipts, so this conclusion rests on Lean throughout and no separate solution for v9 is intended.
 
 ## Limitations
 
