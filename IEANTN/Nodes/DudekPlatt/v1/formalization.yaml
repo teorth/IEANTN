@@ -93,11 +93,9 @@ conclusions:
       conclusion implies this one pointwise; the bridge is exactly that one-line monotonicity argument,
       compiled by the core build. `Solutions/DudekPlatt.v4/Endpoint.lean` composes `.v4`'s own solution
       with this bridge into a single reproducible witness for the literal exp(9658) target, an ordinary
-      `lake build` in that project alone. Not designated: `.v4`'s own designated justification is itself
-      still `none-yet` (awaiting a Comparator receipt, per SECURITY.md), so promoting this bridge would
-      trade a `literature` ground for one not yet verified at all; this entry records that the
-      independent route exists and is machine-checked to imply this exact statement, matching `.v2`'s
-      own (still unregistered) relationship to this node.
+      `lake build` in that project alone. `.v4` holds a Comparator receipt (run 36205434681). Not
+      designated: it rests on DudekPlattNumerics.v3.pi_two_sided_footnote, which this node does not,
+      so designating it would grow the leaf set.
   - id: bridge-from-v2
     kind: bridged
     from: DudekPlatt.v2.ramanujan_inequality_3915

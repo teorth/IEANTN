@@ -81,9 +81,9 @@ conclusions:
     note: >-
       The same statement, proved as KadiriLumley.v2 from the Riemann hypothesis to
       3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of Montgomery and
-      Vaughan and Dusart's bound on theta, in place of the imports above. Not designated: that
-      node is still none-yet, and designating this bridge would replace the literature citation
-      with an unverified proof. Designate it once the receipt exists.
+      Vaughan and Dusart's bound on theta, in place of the imports above. KadiriLumley.v2 holds a
+      Comparator receipt (run 50516293746). Not designated: it rests on inputs this node does not
+      import, so designating it would grow the leaf set.
   designated: kadiri-lumley-paper
 - id: prime_in_interval_above_exp_60
   declaration: KadiriLumley.v1.prime_in_interval_above_exp_60
@@ -114,7 +114,9 @@ conclusions:
     bridge: IEANTN/Bridges/KadiriLumley/Row60ToV1.lean
     note: >-
       The same statement, proved as KadiriLumley60.v2 with Rosser and Schoenfeld's (3.36) in place
-      of BKLNW Corollary 5.1. Not designated until KadiriLumley60.v2 has a receipt.
+      of BKLNW Corollary 5.1. KadiriLumley60.v2 holds a Comparator receipt (run 51630767015). Not
+      designated: it rests on Buthe2016.v1.theorem_1_table2 and PlattTrudgian.v1.rh_up_to, which
+      this node does not, so designating it would grow the leaf set.
   designated: kadiri-lumley-paper-row60
 - id: table_2
   declaration: KadiriLumley.v1.table_2

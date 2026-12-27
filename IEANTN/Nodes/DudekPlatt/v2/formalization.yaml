@@ -86,8 +86,8 @@ conclusions:
       A second, independent ground: DudekPlatt.v5 proves the identical inequality above the
       strictly smaller threshold exp(3159) directly from DudekPlatt.v3.criterion and
       FKS2.v1.corollary_22 alone (756 log-units lower, with no DudekPlattNumerics.v2 import).
-      Not designated: DudekPlatt.v2 already holds a direct lean-comparator receipt and
-      DudekPlatt.v5 is awaiting its own Comparator verification.
+      DudekPlatt.v5 holds a Comparator receipt (run 50516156937). Not designated: DudekPlatt.v2
+      already holds a direct lean-comparator receipt.
   designated: comparator
 
 sources:

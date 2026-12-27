@@ -75,7 +75,7 @@ review:
   reviewers: ["Teddy Tennant"]
   notes: >-
     The statement is ButheNumerics.v1.lemma_3_constant_nonpos verbatim; the bridge back is the
-    identity. It is compiled and left undesignated until this node has a receipt.
+    identity, compiled and designated on v1.
 
 limitations:
 - >-
