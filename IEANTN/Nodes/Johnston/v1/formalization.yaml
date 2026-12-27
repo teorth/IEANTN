@@ -104,7 +104,8 @@ conclusions:
         x = 96.9 satisfies x >= 59, and (9.06 / log log x) sqrt(x / log x) = 27.4298, so the statement
         applies given the Riemann hypothesis up to height 30. The prime powers up to 96.9 give pi*(96.9) =
         24 + 4/2 + 2/3 + 2/4 + 1/5 + 1/6 = 413/15 = 27.5333333, and li(96.9) = 29.4506852, so |pi*(x) -
-        li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802.
+        li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802. Lean proof of the negation:
+        JohnstonCounterexamples.v1.theorem_3_2_li_minus_riemann_pi_false.
       note: >-
         Faithful to the paper and false in the paper, for non-integer x only. It is the defect of Buthe's
         (7.1), restated with x >= 59. On a direct check at both one-sided limits of every prime power up to
@@ -195,7 +196,8 @@ conclusions:
       issue: 284
       counterexample: >-
         x = 96.9 lies in [59, 1.101e26]. pi*(96.9) = 413/15 = 27.5333333 and li(96.9) = 29.4506852, so
-        |pi*(x) - li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802.
+        |pi*(x) - li(x)| = 1.9173519, while sqrt(96.9) log(96.9) / (8 pi) = 1.7913802. Lean proof of the
+        negation: JohnstonCounterexamples.v1.corollary_3_3_li_minus_riemann_pi_false.
       note: >-
         The same failure as theorem_3_2_li_minus_riemann_pi, on (96.2870, 97), with no hypothesis left to
         supply.
@@ -368,8 +370,8 @@ review:
 
 limitations:
   - >-
-    Every conclusion rests on the paper; none is proved in Lean here, including the negations behind
-    the two refuted blocks, which are numerical.
+    Every conclusion rests on the paper; none is proved in Lean here. The negations behind the two
+    refuted blocks are proved in JohnstonCounterexamples.v1.
   - >-
     The arXiv v2 text was read, not the journal version.
   - >-

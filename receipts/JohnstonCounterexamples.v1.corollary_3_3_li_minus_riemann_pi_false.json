@@ -1,0 +1,29 @@
+{
+  "challenge": "JohnstonCounterexamples.v1.challenge_corollary_3_3_li_minus_riemann_pi_false",
+  "conclusion": "JohnstonCounterexamples.v1.corollary_3_3_li_minus_riemann_pi_false",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "ec05d325fce21355240e213db53c2a602014562d"
+  },
+  "run": {
+    "recorded_at": "2026-12-27T20:59:52Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52168686753"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/JohnstonCounterexamples.v1"
+  },
+  "statement": {
+    "JohnstonCounterexamples.v1.corollary_3_3_li_minus_riemann_pi_false": "97c9ff25a86182ba4e2313eec088afc5c9647f16b7094864c7577853857f68bc"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
