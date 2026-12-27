@@ -103,7 +103,7 @@ def psi_classical_above_e200000 : Prop :=
   
   Bridged from FKSTransfer.v1.psi_classical_above_e200000 via `IEANTN/Bridges/FKSNumerics/FromTransfer.lean`.
 
-> FKSTransfer.v1.psi_classical_above_e200000 is this statement verbatim (identical fingerprint), so the bridge is the identity. Its solution proves A = 80 on the whole ray from FKSInputs.v1, MT.v1, ZetaZeroes.v1, LowZeroes.v1 and ZeroCountOpen.v1 without evaluating (5.2), then weakens to 121.0360. NOT designated: FKSInputs.v1.density_bound is none-yet (the Table 8 row falls outside the delta >= 1 hypothesis of FKS Theorem 2.7), and FKSTransfer.v1 has no receipt, so designating this would put an unjustified leaf under the row. The citation stays in force. Re-designating is a one-line change once density_bound is justified and the receipt exists.
+> FKSTransfer.v1.psi_classical_above_e200000 is this statement verbatim (identical fingerprint), so the bridge is the identity. Its solution proves A = 80 on the whole ray from FKSInputs.v1, MT.v1, ZetaZeroes.v1, LowZeroes.v1 and ZeroCountOpen.v1 without evaluating (5.2), then weakens to 121.0360. NOT designated: FKSInputs.v1.density_bound is none-yet (the Table 8 row falls outside the delta >= 1 hypothesis of FKS Theorem 2.7), so designating this would put an unjustified leaf under the row, even though FKSTransfer.v1 now holds a Comparator receipt (run 51630767015). The citation stays in force. Re-designating is a one-line change once density_bound is justified.
 
 ## Limitations
 

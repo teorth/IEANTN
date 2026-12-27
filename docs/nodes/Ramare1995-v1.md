@@ -77,20 +77,20 @@ def theorem_1 : Prop :=
 | Lean name | `Ramare1995.v1.theorem_1` |
 | Challenge | `Ramare1995.v1.challenge_theorem_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Ramare1995/v1/Conclusions.lean#L69) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | traced |
 | Assumes | [`Ramare1995.v1.theorem_2`](Ramare1995-v1.md#theorem_2), [`OliveiraESilva2014.v1.even_up_to_4e18`](OliveiraESilva2014-v1.md#even_up_to_4e18), [`RamareSaouter2003.v1.prime_in_short_interval`](RamareSaouter2003-v1.md#prime_in_short_interval) |
 | Assumed by | [`Ramare1995.v1.corollary`](Ramare1995-v1.md#corollary) |
 
-**Justification `ramare-paper`** — **designated** — literature, Theorem 1, page 645; proof in Section 9, pages 700 to 704
+**Justification `ramare-paper`** — literature, Theorem 1, page 645; proof in Section 9, pages 700 to 704
 
 > Section 9 deduces it from Theorem 2 by Theorem 9.1, an effective form of Ostmann's theorem due to Deshouillers and proved there, and a greedy argument for smaller even integers. Two edges stand in for the paper's references. Its even Goldbach input is the check to 2 x 10^10 of Granville, van de Lune and te Riele, reference [2], which OliveiraESilva2014.v1.even_up_to_4e18 contains. Its short intervals are from a preprint, reference [9]; the paper with the same title published by Ramare and Saouter in 2003 is used here. One input is not an edge: a direct computation that 40 even numbers near 10^30 are sums of two primes, page 704.
 
-**Justification `proved-v2`** — bridged
+**Justification `proved-v2`** — **designated** — bridged
   
   Bridged from Ramare1995.v2.theorem_1 via `IEANTN/Bridges/Ramare1995/V2ToV1.lean`.
 
-> The same statement and imports, proved in Solutions/Ramare1995.v2. Not designated: v2 has no receipt yet.
+> The same statement and imports, proved in Solutions/Ramare1995.v2, which holds a Comparator receipt (run 51630767015).
 
 ### `corollary`
 
@@ -111,20 +111,20 @@ def corollary : Prop :=
 | Lean name | `Ramare1995.v1.corollary` |
 | Challenge | `Ramare1995.v1.challenge_corollary` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Ramare1995/v1/Conclusions.lean#L78) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Ramare1995.v1.theorem_1`](Ramare1995-v1.md#theorem_1) |
 | Assumed by | nothing yet |
 
-**Justification `ramare-paper`** — **designated** — literature, Corollary, page 645
+**Justification `ramare-paper`** — literature, Corollary, page 645
 
 > The paper says that it follows immediately from Theorem 1. An odd integer larger than 1 is 3 plus an even one.
 
-**Justification `proved-v2`** — bridged
+**Justification `proved-v2`** — **designated** — bridged
   
   Bridged from Ramare1995.v2.corollary via `IEANTN/Bridges/Ramare1995/V2ToV1.lean`.
 
-> The same statement, proved in Solutions/Ramare1995.v2 from Theorem 1. Not designated: v2 has no receipt yet.
+> The same statement. Solutions/Ramare1995.v2, which holds a Comparator receipt (run 51630767015), proves it from Theorem 1.
 
 ## Limitations
 

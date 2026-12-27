@@ -55,7 +55,7 @@ def equation_5_4 : Prop :=
 Recorded by the node itself, not derived.
 
 - No mathematical novelty claimed; this ports existing PNT+ proofs of historical results.
-- Local checks do not replace maintainer-side Comparator verification. No author-created receipt or lean-comparator designation.
+- Proved, with a Comparator receipt (run 44982526821).
 
 ## How this node was made
 

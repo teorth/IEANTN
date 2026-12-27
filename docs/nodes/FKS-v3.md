@@ -95,7 +95,7 @@ Recorded by the node itself, not derived.
 
 - The assembly is only as good as its three imports: BKLNW's Table 8 (asserted numerics), the Lemma 5.3 interpolation (an asserted computation) and Theorem 1.2 at one row of its table (asserted, and provisionally placed on FKSNumerics.v1).
 - Neither numerical import has room for a margin above 0: 121.096 is itself the largest entry of the Lemma 5.3 table, and 121.096 / 121.0360 = 1.0005 is less than margin 1 = 1.001.
-- The solution has not been through Comparator, and the justification stays none-yet until it has.
+- Proved, with Comparator receipts for both conclusions (run 42580879995).
 - R = 5.5666305 is not this paper's constant but Mossinghoff and Trudgian's, J. Number Theory 157 (2015). A sharper value is available from MTY.v1 and is the first thing to change when the chain is re-run.
 - No novelty is claimed. The results are Fiori, Kadiri and Swidinsky's; the assembly only avoids Lemma 5.2.
 

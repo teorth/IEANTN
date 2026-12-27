@@ -57,7 +57,7 @@ def corollary_23_mid_range : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516293746).
 - Derives the [e^6, e^20000] mid-range via a kernel-checked monotone grid below e^8.5 and two applications of FKS2.v2.theorem_3 (consuming FKS2.v1.corollary_14, CH2.v1.corollary_1_3_psi, BKLNW.v2.corollary_5_1, and Buthe.v1.theorem_2_psi) rather than reproducing the paper's extended Table 4 step-function transport.
 - No novelty is claimed. The statement is Fiori, Kadiri, and Swidinsky's.
 

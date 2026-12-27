@@ -89,6 +89,12 @@ def corollary_5_1_above : Prop :=
 
 > Asserted on the authority of the paper, transcribed from arXiv:2002.11068v2. The high branch of (2.11): a1(b) = 1 + eps(b/2) with eps read from Table 8, while a2(b) keeps the fixed leading factor of (2.12). Quantified over Table 8 rows (beta, eps) with b = 2*beta so that eps(b/2) is an exact table entry. The low branch corollary_5_1 is unchanged. Imports match the low branch: Buthe.v1.theorem_2_theta_lower via the paper's use of [4, Equation (1.7)].
 
+**Justification `from-v3`** — bridged
+  
+  Bridged from BKLNW.v3.corollary_5_1_above via `IEANTN/Bridges/BKLNW/V3ToV1.lean`.
+
+> BKLNW.v3.corollary_5_1_above is this statement verbatim (identical fingerprint) and holds a Comparator receipt (run 50516293746). Spare, not designated: v3 also imports BKLNWNumerics.v1.table8_psi_bound and table8_last_row, so designating it would grow the leaf set.
+
 ### `table8_psi_bound`
 
 **Table 8**: for consecutive entries `(b, ε)` and `(b', ε')` of the table,

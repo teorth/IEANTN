@@ -62,7 +62,7 @@ def theorem_1 : Prop :=
 | Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`PlattTrudgian2015.v1.corollary_1`](PlattTrudgian2015-v1.md#corollary_1), [`PlattTrudgian2015.v1.corollary_q`](PlattTrudgian2015-v1.md#corollary_q) |
+| Assumed by | [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to), [`PlattTrudgian2015.v1.corollary_1`](PlattTrudgian2015-v1.md#corollary_1), [`PlattTrudgian2015.v1.corollary_q`](PlattTrudgian2015-v1.md#corollary_q) |
 
 **Justification `from-hpy-and-small-t`** — **designated** — bridged
   

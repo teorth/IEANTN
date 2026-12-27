@@ -54,7 +54,7 @@ def prime_in_short_interval : Prop :=
   
   Bridged from RamareSaouter2003.v2.prime_in_short_interval via `IEANTN/Bridges/RamareSaouter2003/V2ToV1.lean`.
 
-> The same statement, proved in Solutions/RamareSaouter2003.v2 from Kadiri and Lumley's Table 2 and the maximal prime gaps up to 4 x 10^18, in place of the paper's own argument. Not designated: v2 has no receipt yet.
+> The same statement, proved in Solutions/RamareSaouter2003.v2 from Kadiri and Lumley's Table 2 and the maximal prime gaps up to 4 x 10^18, in place of the paper's own argument. v2 holds a Comparator receipt (run 51630767015). Not designated: it rests on leaves this node does not have, among them KadiriLumley.v1.table_2, OliveiraESilva2014.v1.maximal_prime_gaps and Platt2017.v1.rh_up_to.
 
 ## Limitations
 

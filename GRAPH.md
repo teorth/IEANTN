@@ -130,7 +130,7 @@ graph LR
   NGoldbach_2e_v1["<b>Goldbach.v1</b><br/>6 claims<br/><i>weakest: verified</i>"]
   NGoldbach_2e_v2["<b>Goldbach.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NGuthMaynard2024_2e_v1["<b>GuthMaynard2024.v1</b><br/>2 claims<br/><i>weakest: cited</i>"]
-  NHelfgottMajorArcs_2e_v1["<b>HelfgottMajorArcs.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
+  NHelfgottMajorArcs_2e_v1["<b>HelfgottMajorArcs.v1</b><br/>1 claim<br/><i>weakest: bridged</i>"]
   NHelfgottMajorArcs_2e_v2["<b>HelfgottMajorArcs.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NHelfgottPlatt2013_2e_v1["<b>HelfgottPlatt2013.v1</b><br/>2 claims<br/><i>weakest: computation</i>"]
   NHelfgottPlatt2013_2e_v2["<b>HelfgottPlatt2013.v2</b><br/>1 claim<br/><i>weakest: verified</i>"]
@@ -139,6 +139,7 @@ graph LR
   NHiaryPatelYang_2e_v1["<b>HiaryPatelYang.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NIngham1940_2e_v1["<b>Ingham1940.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
   NJohnston_2e_v1["<b>Johnston.v1</b><br/>13 claims<br/><i>weakest: refuted</i>"]
+  NJohnston_2e_v2["<b>Johnston.v2</b><br/>2 claims<br/><i>weakest: asserted</i>"]
   NJohnstonYang_2e_v1["<b>JohnstonYang.v1</b><br/>9 claims<br/><i>weakest: refuted</i>"]
   NJohnstonYang_2e_v2["<b>JohnstonYang.v2</b><br/>2 claims<br/><i>weakest: asserted</i>"]
   NJohnstonYangCounterexamples_2e_v1["<b>JohnstonYangCounterexamples.v1</b><br/>2 claims<br/><i>weakest: verified</i>"]
@@ -270,7 +271,7 @@ graph LR
   NButhe2016_2e_v1 --> NKadiriLumley60_2e_v1
   NButhe2016_2e_v1 --> NKadiriLumley60_2e_v2
   NButhe2016_2e_v1 --> NMT_2e_v3
-  NButhe2016_2e_v2 --> NJohnston_2e_v1
+  NButhe2016_2e_v2 --> NJohnston_2e_v2
   NButhe2016Psi_2e_v1 --> NButhe2016Repair_2e_v1
   NButheNumerics_2e_v1 --> NButhe_2e_v1
   NButheNumerics_2e_v1 --> NButheNumericsPi_2e_v1
@@ -327,6 +328,8 @@ graph LR
   NHelfgottTernary_2e_v1 --> NHelfgottMajorArcs_2e_v2
   NHiary2016_2e_v1 -->|4| NJohnstonYang_2e_v1
   NHiary2016_2e_v1 --> NKLN_2e_v1
+  NJohnston_2e_v1 --> NJohnston_2e_v2
+  NJohnston_2e_v2 --> NJohnston_2e_v1
   NJohnstonYang_2e_v1 --> NJohnstonYang_2e_v2
   NKLN_2e_v1 -->|2| NFKS_2e_v1
   NKLN_2e_v1 -->|2| NFKS_2e_v2
@@ -351,10 +354,12 @@ graph LR
   NMT_2e_v1 -->|3| NJohnstonYang_2e_v1
   NMT_2e_v1 --> NMT_2e_v2
   NMT_2e_v1 -->|2| NPlattTrudgian2021_2e_v1
+  NMT_2e_v2 --> NDudekPlattNumerics_2e_v3
   NMT_2e_v2 --> NDudekPlattNumerics_2e_v4
   NMT_2e_v2 --> NDudekPlattNumerics_2e_v5
   NMTY_2e_v1 --> NPrimesBetweenCubes_2e_v1
   NMTY_2e_v1 --> NRosserSchoenfeld_2e_v3
+  NMontgomeryVaughan1973_2e_v1 -->|3| NKadiriLumley_2e_v1
   NMontgomeryVaughan1973_2e_v1 --> NKadiriLumley_2e_v2
   NOliveiraESilva2014_2e_v1 -->|2| NGoldbach_2e_v1
   NOliveiraESilva2014_2e_v1 --> NGoldbach_2e_v2
@@ -376,6 +381,7 @@ graph LR
   NPlattTrudgian_2e_v1 --> NFKSInputs_2e_v1
   NPlattTrudgian_2e_v1 --> NFKSNumerics_2e_v1
   NPlattTrudgian_2e_v1 -->|10| NJohnston_2e_v1
+  NPlattTrudgian_2e_v1 -->|2| NJohnston_2e_v2
   NPlattTrudgian_2e_v1 -->|8| NJohnstonYang_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NJohnstonYang_2e_v2
   NPlattTrudgian_2e_v1 --> NKadiriLumley_2e_v2
@@ -383,7 +389,9 @@ graph LR
   NPlattTrudgian_2e_v1 --> NKadiriLumley60_2e_v2
   NPlattTrudgian_2e_v1 --> NMT_2e_v1
   NPlattTrudgian_2e_v1 --> NMT_2e_v3
+  NPlattTrudgian_2e_v1 -->|2| NMTY_2e_v1
   NPlattTrudgian_2e_v1 -->|2| NPlattTrudgian2021_2e_v1
+  NPlattTrudgian2015_2e_v1 --> NPlatt2017_2e_v1
   NPlattTrudgian2021_2e_v1 -->|2| NBKLNW_2e_v1
   NPlattTrudgian2021_2e_v1 --> NBKLNW_2e_v2
   NPlattTrudgian2021_2e_v1 --> NBKLNW_2e_v3
@@ -398,6 +406,8 @@ graph LR
   NRichstein2001_2e_v1 --> NGoldbach_2e_v1
   NRichstein2001_2e_v1 --> NSaouter1998_2e_v1
   NRichstein2001_2e_v1 --> NSaouter1998_2e_v2
+  NRosser1941_2e_v1 --> NDusart2018_2e_v1
+  NRosser1941_2e_v1 -->|3| NKadiriLumley_2e_v1
   NRosser1941_2e_v1 --> NKadiriLumley_2e_v2
   NRosserSchoenfeld_2e_v1 --> NKadiri2005_2e_v1
   NRosserSchoenfeld1962_2e_v1 --> NBKLNW_2e_v1
@@ -407,6 +417,8 @@ graph LR
   NRosserSchoenfeld1962_2e_v1 -->|2| NRosserSchoenfeld1962_2e_v4
   NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v5
   NRosserSchoenfeld1962_2e_v1 --> NRosserSchoenfeld1962_2e_v6
+  NRosserSchoenfeld1962_2e_v1 --> NTrudgian2016_2e_v1
+  NRosserSchoenfeld1962_2e_v4 --> NDusart2018_2e_v1
   NRosserSchoenfeld1962_2e_v4 --> NKadiriLumley60_2e_v2
   NRosserSchoenfeld1962_2e_v4 -->|2| NRosserSchoenfeld1962Lemma9_2e_v1
   NRosserSchoenfeld1962_2e_v4 --> NSchoenfeld1976Theorem11_2e_v1
@@ -416,6 +428,7 @@ graph LR
   NSaouter1998_2e_v1 --> NSaouter1998_2e_v2
   NSchoenfeld1976Numerics_2e_v1 -->|3| NSchoenfeld1976Theorem11_2e_v1
   NTrudgian2011_2e_v1 --> NPlatt2017_2e_v1
+  NTrudgian2016_2e_v1 --> NDudekPlattNumerics_2e_v1
   NTrudgian2016_2e_v1 --> NDudekPlattNumerics_2e_v5
   NWedeniwski_2e_v1 --> NKadiri2005_2e_v1
   NZeroCount_2e_v1 -->|4| NCH2_2e_v1
@@ -446,11 +459,19 @@ graph LR
   NZetaZeroes_2e_v1 --> NFKSTransfer_2e_v1
   NZetaZeroes_2e_v1 -->|6| NZeroCountOpen_2e_v1
   NBKLNW_2e_v2 ==>|bridge| NBKLNW_2e_v1
+  NBKLNW_2e_v3 ==>|bridge| NBKLNW_2e_v1
   NButhe_2e_v1 ==>|bridge| NBKLNWNumerics_2e_v1
   NButhe_2e_v2 ==>|bridge| NButhe_2e_v1
   NButhe_2e_v6 ==>|bridge| NButhe_2e_v2
+  NButhe2016_2e_v3 ==>|bridge| NButhe2016_2e_v1
   NButhe2016Repair_2e_v1 ==>|bridge| NButhe2016_2e_v2
   NButheNumerics_2e_v2 ==>|bridge| NButheNumerics_2e_v1
+  NButheNumericsPi_2e_v1 ==>|bridge| NButheNumerics_2e_v1
+  NButheNumericsRiemannPi_2e_v1 ==>|bridge| NButheNumerics_2e_v1
+  NButheTable2_2e_v1 ==>|bridge| NButhe_2e_v1
+  NButheTheorem2_2e_v1 ==>|bridge| NButhe_2e_v1
+  NButheTheorem2Pi_2e_v2 ==>|bridge| NButhe_2e_v1
+  NButheTheorem2RiemannPi_2e_v1 ==>|bridge| NButhe_2e_v1
   NDudekPlatt_2e_v2 ==>|bridge| NDudekPlatt_2e_v1
   NDudekPlatt_2e_v2 ==>|bridge| NDudekPlatt_2e_v4
   NDudekPlatt_2e_v4 ==>|bridge| NDudekPlatt_2e_v1
@@ -467,6 +488,7 @@ graph LR
   NFKS_2e_v1 ==>|bridge| NPlattTrudgian2021_2e_v1
   NFKS_2e_v3 ==>|bridge| NFKS_2e_v1
   NFKS_2e_v3 ==>|bridge| NJohnstonYang_2e_v1
+  NFKS2Cor23Mid_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
   NFKS2PiFloor_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
   NFKS2ThetaFloor_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
   NFKSRescaling_2e_v1 ==>|bridge| NFKS_2e_v1
@@ -481,6 +503,7 @@ graph LR
   NKadiriLumley60_2e_v2 ==>|bridge| NKadiriLumley_2e_v1
   NLcm_2e_v2 ==>|bridge| NLcm_2e_v1
   NLowZeroes_2e_v1 ==>|bridge| NPlattZeroSum_2e_v1
+  NMT_2e_v3 ==>|bridge| NMT_2e_v2
   NMTY_2e_v1 ==>|bridge| NKadiri2005_2e_v1
   NMTY_2e_v1 ==>|bridge| NMT_2e_v1
   NOliveiraESilva2014_2e_v1 ==>|bridge| NRichstein2001_2e_v1
@@ -515,8 +538,6 @@ graph LR
   style NButhe2016_2e_v1 stroke-dasharray: 8 4;
   style NButhe2016_2e_v3 stroke-dasharray: 8 4;
   style NDudekPlatt_2e_v1 stroke-dasharray: 8 4;
-  style NDudekPlattNumerics_2e_v1 stroke-dasharray: 8 4;
-  style NDudekPlattNumerics_2e_v3 stroke-dasharray: 8 4;
   style NDusart2010_2e_v1 stroke-dasharray: 8 4;
   style NDusart2018_2e_v1 stroke-dasharray: 8 4;
   style NFKBJ_2e_v1 stroke-dasharray: 8 4;
@@ -531,6 +552,7 @@ graph LR
   style NHiaryPatelYang_2e_v1 stroke-dasharray: 8 4;
   style NIngham1940_2e_v1 stroke-dasharray: 8 4;
   style NJohnston_2e_v1 stroke-dasharray: 8 4;
+  style NJohnston_2e_v2 stroke-dasharray: 8 4;
   style NJohnstonYang_2e_v1 stroke-dasharray: 8 4;
   style NJohnstonYang_2e_v2 stroke-dasharray: 8 4;
   style NKadiriLumley_2e_v1 stroke-dasharray: 8 4;
@@ -553,10 +575,10 @@ graph LR
   style NWedeniwski_2e_v1 stroke-dasharray: 2 3;
   class NBKLNW_2e_v1,NButhe_2e_v1,NButhe_2e_v2,NButhe2016_2e_v1,NButheNumerics_2e_v1,NFKS2Numerics_2e_v1,NJohnston_2e_v1,NJohnstonYang_2e_v1 refuted;
   class NChengGraham2004_2e_v1,NFKSInputs_2e_v1,NZetaZeroLocations_2e_v10 none_2d_yet;
-  class NBKLNW_2e_v4,NButhe2016_2e_v2,NHelfgottTernary_2e_v1,NJohnstonYang_2e_v2,NWedeniwski_2e_v1 asserted;
-  class NBrown1967_2e_v1,NButhe_2e_v4,NButhe2016_2e_v3,NButhe2016Psi_2e_v1,NDudekPlatt_2e_v1,NDusart2010_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NGuthMaynard2024_2e_v1,NHelfgottMajorArcs_2e_v1,NHiaryPatelYang_2e_v1,NIngham1940_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2015_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamare1995_2e_v1,NRamareSaouter2003_2e_v1,NRosser1941_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTrudgian2016_2e_v1,NZeroCount_2e_v1 literature;
+  class NBKLNW_2e_v4,NButhe2016_2e_v2,NHelfgottTernary_2e_v1,NJohnston_2e_v2,NJohnstonYang_2e_v2,NWedeniwski_2e_v1 asserted;
+  class NBrown1967_2e_v1,NButhe_2e_v4,NButhe2016_2e_v3,NButhe2016Psi_2e_v1,NDudekPlatt_2e_v1,NDusart2010_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NGuthMaynard2024_2e_v1,NHiaryPatelYang_2e_v1,NIngham1940_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2015_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamare1995_2e_v1,NRamareSaouter2003_2e_v1,NRosser1941_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTrudgian2016_2e_v1,NZeroCount_2e_v1 literature;
   class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NHelfgottPlatt2013_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2016_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NSaouter1998_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
-  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2,NZetaZeroLocations_2e_v9 bridged;
+  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2,NHelfgottMajorArcs_2e_v1,NZetaZeroLocations_2e_v9 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
   class NBKLNW_2e_v2,NBKLNW_2e_v3,NBKLNWTable8LastRow_2e_v1,NButhe_2e_v3,NButhe_2e_v5,NButhe_2e_v6,NButhe2016Repair_2e_v1,NButheCounterexamples_2e_v1,NButheNumerics_2e_v2,NButheNumerics_2e_v3,NButheNumericsPi_2e_v1,NButheNumericsRiemannPi_2e_v1,NButheTable2_2e_v1,NButheTheorem2_2e_v1,NButheTheorem2Pi_2e_v1,NButheTheorem2Pi_2e_v2,NButheTheorem2RiemannPi_2e_v1,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlatt_2e_v5,NDudekPlatt_2e_v6,NDudekPlatt_2e_v7,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v4,NDudekPlattNumerics_2e_v5,NDusart2018Prop54_2e_v1,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2Cor23Mid_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSAsymptotic_2e_v1,NFKSRescaling_2e_v1,NFKSTransfer_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NGoldbach_2e_v2,NHelfgottMajorArcs_2e_v2,NHelfgottPlatt2013_2e_v2,NHiary2016_2e_v1,NJohnstonYangCounterexamples_2e_v1,NKadiriLumley_2e_v2,NKadiriLumley60_2e_v1,NKadiriLumley60_2e_v2,NLeanCertTheta_2e_v1,NMT_2e_v3,NMontgomeryVaughan1973_2e_v1,NPatel2020_2e_v1,NRamare1995_2e_v2,NRamareSaouter2003_2e_v2,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld_2e_v3,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NRosserSchoenfeld1962Lemma9_2e_v1,NRosserSchoenfeld1962MertensConstant_2e_v1,NRosserSchoenfeld1962MertensLimit_2e_v1,NRosserSchoenfeld1962PartialSummation_2e_v1,NRosserSchoenfeld1962Theorem5_2e_v1,NRosserSchoenfeld1962Theorem5Finite_2e_v1,NRosserSchoenfeld1962Theorem5Middle_2e_v1,NSaouter1998_2e_v2,NSchoenfeld1976_2e_v2,NSchoenfeld1976Numerics_2e_v1,NSchoenfeld1976PsiLog_2e_v1,NSchoenfeld1976Theorem11_2e_v1,NTruncatedPerron_2e_v1,NWeilExplicitFormula_2e_v1,NZeroCount_2e_v2,NZeroCountOpen_2e_v1,NZetaGoodHeights_2e_v1,NZetaHadamard_2e_v1,NZetaLogDeriv_2e_v1,NZetaLogDerivLaurent_2e_v1,NZetaLogDerivNegOne_2e_v1,NZetaLowReciprocal_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v12,NZetaZeroLocations_2e_v13,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
@@ -642,6 +664,7 @@ graph LR
   click NHiaryPatelYang_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/HiaryPatelYang-v1.md" _blank
   click NIngham1940_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Ingham1940-v1.md" _blank
   click NJohnston_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Johnston-v1.md" _blank
+  click NJohnston_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/Johnston-v2.md" _blank
   click NJohnstonYang_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYang-v1.md" _blank
   click NJohnstonYang_2e_v2 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYang-v2.md" _blank
   click NJohnstonYangCounterexamples_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/JohnstonYangCounterexamples-v1.md" _blank
@@ -802,6 +825,7 @@ A line is one claim, indented under whatever assumes it.
       - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
         - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
           - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+          - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
   - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
     - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`PlattTrudgian2021.v1.theorem_1_classical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_classical) — cited
@@ -918,6 +942,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
 
 - [`ButheTheorem2Pi.v2.theorem_2_li_minus_pi`](docs/nodes/ButheTheorem2Pi-v2.md#theorem_2_li_minus_pi) — verified
@@ -970,7 +995,13 @@ A line is one claim, indented under whatever assumes it.
 - [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) — cited — *sources known, not all drawable*
 
 - [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) — cited
-  - [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) — computation — *sources known, not all drawable*
+  - [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) — computation
+    - [`Trudgian2016.v1.theorem_1_theta`](docs/nodes/Trudgian2016-v1.md#theorem_1_theta) — cited — *sources known, not all drawable*
+      - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
+        - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
+        - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
+      - [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+      - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
   - [`DudekPlatt.v3.criterion`](docs/nodes/DudekPlatt-v3.md#criterion) — verified, stale
 
 - [`DudekPlatt.v2.ramanujan_inequality_3915`](docs/nodes/DudekPlatt-v2.md#ramanujan_inequality_3915) — verified
@@ -991,7 +1022,13 @@ A line is one claim, indented under whatever assumes it.
 
 - [`DudekPlatt.v4.ramanujan_inequality_9401`](docs/nodes/DudekPlatt-v4.md#ramanujan_inequality_9401) — verified
   - [`DudekPlatt.v3.criterion`](docs/nodes/DudekPlatt-v3.md#criterion) — verified, stale
-  - [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) — computation — *sources known, not all drawable*
+  - [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) — computation
+    - [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) — cited
+      - [`MT.v1.zero_free_region`](docs/nodes/MT-v1.md#zero_free_region) — cited
+        - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
+          - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
+          - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
+        - [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) — computation — *sources known, not all drawable*
 
 - [`DudekPlatt.v5.ramanujan_inequality_3159`](docs/nodes/DudekPlatt-v5.md#ramanujan_inequality_3159) — verified
   - [`DudekPlatt.v3.criterion`](docs/nodes/DudekPlatt-v3.md#criterion) — verified, stale
@@ -1026,6 +1063,7 @@ A line is one claim, indented under whatever assumes it.
         - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
         - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
       - [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+      - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
 
 - [`DudekPlatt.v7.ramanujan_inequality_3158_442`](docs/nodes/DudekPlatt-v7.md#ramanujan_inequality_3158_442) — verified
   - [`DudekPlatt.v7.ramanujan_gap`](docs/nodes/DudekPlatt-v7.md#ramanujan_gap) — verified
@@ -1063,6 +1101,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`FKS.v3.psi_classical_bound`](docs/nodes/FKS-v3.md#psi_classical_bound) — verified
@@ -1131,6 +1170,7 @@ A line is one claim, indented under whatever assumes it.
       - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
         - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
           - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+          - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
   - [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) — computation
   - [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) — cited — *sources known, not all drawable*
     - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — bridged
@@ -1215,6 +1255,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`Buthe.v1.theorem_2_psi`](docs/nodes/Buthe-v1.md#theorem_2_psi) — cited *(above)* — *sources known, not all drawable*
 
@@ -1280,9 +1321,14 @@ A line is one claim, indented under whatever assumes it.
       - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
     - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
       - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+      - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
+    - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited
+    - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — verified
   - [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) — cited — *sources known, not all drawable*
     - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
     - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation *(above)* — *sources known, not all drawable*
+    - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited *(above)*
+    - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — verified *(above)*
   - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources known, not all drawable*
 
 - [`Goldbach.v1.odd_up_to_ramare_saouter`](docs/nodes/Goldbach-v1.md#odd_up_to_ramare_saouter) — verified
@@ -1297,12 +1343,15 @@ A line is one claim, indented under whatever assumes it.
       - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
     - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
       - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+      - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
+    - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited
+    - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — verified
 
 - [`GuthMaynard2024.v1.zero_density`](docs/nodes/GuthMaynard2024-v1.md#zero_density) — cited — *sources known, not all drawable*
 
 - [`GuthMaynard2024.v1.zero_density_30_13`](docs/nodes/GuthMaynard2024-v1.md#zero_density_30_13) — bridged
 
-- [`HelfgottMajorArcs.v1.theorem_1_1`](docs/nodes/HelfgottMajorArcs-v1.md#theorem_1_1) — cited
+- [`HelfgottMajorArcs.v1.theorem_1_1`](docs/nodes/HelfgottMajorArcs-v1.md#theorem_1_1) — bridged
   - [`Platt2016.v1.theorem_10_1`](docs/nodes/Platt2016-v1.md#theorem_10_1) — computation — *sources known, not all drawable*
     - [`Brown1967.v1.theorem_1`](docs/nodes/Brown1967-v1.md#theorem_1) — cited
   - [`HelfgottTernary.v1.zero_count_3_95`](docs/nodes/HelfgottTernary-v1.md#zero_count_3_95) — asserted — *sources known, not all drawable*
@@ -1341,7 +1390,12 @@ A line is one claim, indented under whatever assumes it.
         - [`Buthe2016.v1.theorem_2_psi`](docs/nodes/Buthe2016-v1.md#theorem_2_psi) — cited
       - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
   - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
-  - [`Buthe2016.v2.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v2.md#theorem_2_li_minus_riemann_pi) — asserted
+  - [`Johnston.v2.corollary_3_3_li_minus_riemann_pi`](docs/nodes/Johnston-v2.md#corollary_3_3_li_minus_riemann_pi) — asserted — *sources known, not all drawable*
+    - [`Johnston.v2.theorem_3_2_li_minus_riemann_pi`](docs/nodes/Johnston-v2.md#theorem_3_2_li_minus_riemann_pi) — asserted — *sources known, not all drawable*
+      - [`Johnston.v1.theorem_3_2_psi`](docs/nodes/Johnston-v1.md#theorem_3_2_psi) — cited *(above)* — *sources known, not all drawable*
+      - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
+      - [`Buthe2016.v2.theorem_2_li_minus_riemann_pi`](docs/nodes/Buthe2016-v2.md#theorem_2_li_minus_riemann_pi) — asserted
+    - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
 
 - [`Johnston.v1.theorem_5_1`](docs/nodes/Johnston-v1.md#theorem_5_1) — cited — *sources known, not all drawable*
   - [`Johnston.v1.corollary_3_3_li_minus_pi`](docs/nodes/Johnston-v1.md#corollary_3_3_li_minus_pi) — cited — *sources known, not all drawable*
@@ -1388,6 +1442,7 @@ A line is one claim, indented under whatever assumes it.
           - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
             - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
               - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+              - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
       - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
         - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
         - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
@@ -1416,6 +1471,7 @@ A line is one claim, indented under whatever assumes it.
       - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
         - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
           - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+          - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
   - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
     - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
     - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
@@ -1443,6 +1499,7 @@ A line is one claim, indented under whatever assumes it.
           - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
             - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
               - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+              - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
       - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
         - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
         - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
@@ -1474,6 +1531,7 @@ A line is one claim, indented under whatever assumes it.
           - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
             - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
               - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+              - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
       - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
         - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
         - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
@@ -1505,6 +1563,7 @@ A line is one claim, indented under whatever assumes it.
             - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
               - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
                 - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+                - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
         - [`MT.v1.zero_free_region_sharpened`](docs/nodes/MT-v1.md#zero_free_region_sharpened) — cited
           - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
           - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
@@ -1547,6 +1606,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`PrimeInterval.v1.numericalBound_hasPrimeInInterval`](docs/nodes/PrimeInterval-v1.md#numericalBound_hasPrimeInInterval) — verified, stale
 
@@ -1564,6 +1624,9 @@ A line is one claim, indented under whatever assumes it.
         - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
         - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
       - [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) — computation — *sources known, not all drawable*
+    - [`RosserSchoenfeld1962.v4.equation_3_36`](docs/nodes/RosserSchoenfeld1962-v4.md#equation_3_36) — verified
+      - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
+    - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited
 
 - [`Lcm.v2.lcmUpto_not_highlyAbundant_of_primeGap`](docs/nodes/Lcm-v2.md#lcmUpto_not_highlyAbundant_of_primeGap) — verified, stale
 
@@ -1589,6 +1652,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`BKLNW.v2.corollary_5_1`](docs/nodes/BKLNW-v2.md#corollary_5_1) — verified
@@ -1604,8 +1668,6 @@ A line is one claim, indented under whatever assumes it.
         - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited *(above)*
         - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
       - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
-
-- [`MTY.v1.intermediate_zero_free_region`](docs/nodes/MTY-v1.md#intermediate_zero_free_region) — cited — *sources known, not all drawable*
 
 - [`Patel2020.v1.cheng_graham_lemma_2`](docs/nodes/Patel2020-v1.md#cheng_graham_lemma_2) — verified — *sources known, not all drawable*
 
@@ -1627,9 +1689,13 @@ A line is one claim, indented under whatever assumes it.
 
 - [`PrimesBetweenCubes.v1.prime_between_successive_cubes`](docs/nodes/PrimesBetweenCubes-v1.md#prime_between_successive_cubes) — cited — *sources known, not all drawable*
   - [`MTY.v1.korobov_vinogradov_region`](docs/nodes/MTY-v1.md#korobov_vinogradov_region) — cited — *sources known, not all drawable*
+    - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
+    - [`MTY.v1.classical_zero_free_region`](docs/nodes/MTY-v1.md#classical_zero_free_region) — cited — *sources known, not all drawable*
+      - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited *(above)* — *sources known, not all drawable*
+    - [`MTY.v1.intermediate_zero_free_region`](docs/nodes/MTY-v1.md#intermediate_zero_free_region) — cited — *sources known, not all drawable*
 
-- [`Ramare1995.v1.corollary`](docs/nodes/Ramare1995-v1.md#corollary) — cited
-  - [`Ramare1995.v1.theorem_1`](docs/nodes/Ramare1995-v1.md#theorem_1) — cited — *sources known, not all drawable*
+- [`Ramare1995.v1.corollary`](docs/nodes/Ramare1995-v1.md#corollary) — bridged
+  - [`Ramare1995.v1.theorem_1`](docs/nodes/Ramare1995-v1.md#theorem_1) — bridged — *sources known, not all drawable*
     - [`Ramare1995.v1.theorem_2`](docs/nodes/Ramare1995-v1.md#theorem_2) — cited — *sources known, not all drawable*
     - [`OliveiraESilva2014.v1.even_up_to_4e18`](docs/nodes/OliveiraESilva2014-v1.md#even_up_to_4e18) — computation
     - [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) — cited — *sources known, not all drawable*
@@ -1647,6 +1713,9 @@ A line is one claim, indented under whatever assumes it.
       - [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) — asserted — *sources not traced*
     - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
       - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+      - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
+    - [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) — cited
+    - [`MontgomeryVaughan1973.v1.theorem_2`](docs/nodes/MontgomeryVaughan1973-v1.md#theorem_2) — verified
   - [`OliveiraESilva2014.v1.maximal_prime_gaps`](docs/nodes/OliveiraESilva2014-v1.md#maximal_prime_gaps) — computation
 
 - [`RosserSchoenfeld.v1.zero_free_region`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region) — cited — *sources known, not all drawable*
@@ -1656,6 +1725,7 @@ A line is one claim, indented under whatever assumes it.
 - [`RosserSchoenfeld.v3.zero_free_region`](docs/nodes/RosserSchoenfeld-v3.md#zero_free_region) — verified
   - [`ZetaZeroLocations.v1.located_0_1000`](docs/nodes/ZetaZeroLocations-v1.md#located_0_1000) — verified
   - [`MTY.v1.classical_zero_free_region`](docs/nodes/MTY-v1.md#classical_zero_free_region) — cited — *sources known, not all drawable*
+    - [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) — cited — *sources known, not all drawable*
 
 - [`RosserSchoenfeld1962.v2.psi_ratio_maximum_at_113`](docs/nodes/RosserSchoenfeld1962-v2.md#psi_ratio_maximum_at_113) — verified
   - [`RosserSchoenfeld1962.v1.equation_3_35`](docs/nodes/RosserSchoenfeld1962-v1.md#equation_3_35) — verified
@@ -1778,6 +1848,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`BKLNW.v2.corollary_5_1`](docs/nodes/BKLNW-v2.md#corollary_5_1) — verified
@@ -1818,6 +1889,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`FKS2.v1.corollary_14`](docs/nodes/FKS2-v1.md#corollary_14) — verified
@@ -1844,6 +1916,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`FKS.v3.psi_classical_bound`](docs/nodes/FKS-v3.md#psi_classical_bound) — verified
@@ -1874,6 +1947,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) — computation — *sources known, not all drawable*
       - [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) — cited *(above)*
   - [`FKS.v3.psi_classical_bound`](docs/nodes/FKS-v3.md#psi_classical_bound) — verified
@@ -1909,6 +1983,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) — computation
     - [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) — cited — *sources known, not all drawable*
       - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — bridged
@@ -1938,6 +2013,7 @@ A line is one claim, indented under whatever assumes it.
         - [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) — cited
           - [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) — computation — *sources known, not all drawable*
             - [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) — cited — *sources known, not all drawable*
+            - [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) — bridged
     - [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) — computation
     - [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) — cited — *sources known, not all drawable*
       - [`KLN.v1.subconvexity_bound`](docs/nodes/KLN-v1.md#subconvexity_bound) — bridged
@@ -2081,7 +2157,7 @@ rather than maintained.
 
 | Claim | Evidence | Depended on by | Its own sources |
 |---|---|---:|---|
-| [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) | cited | 23 | known, not all drawable |
+| [`PlattTrudgian.v1.rh_up_to`](docs/nodes/PlattTrudgian-v1.md#rh_up_to) | cited | 27 | known, not all drawable |
 | [`PlattTrudgian.v1.rh_up_to_exact`](docs/nodes/PlattTrudgian-v1.md#rh_up_to_exact) | cited | 13 | known, not all drawable |
 | [`Buthe.v1.theorem_2_theta_lower`](docs/nodes/Buthe-v1.md#theorem_2_theta_lower) | cited | 11 | known, not all drawable |
 | [`ButheNumerics.v1.eq_6_2`](docs/nodes/ButheNumerics-v1.md#eq_6_2) | computation | 11 | none |
@@ -2098,17 +2174,20 @@ rather than maintained.
 | [`Buthe.v1.table_1_interval_bounds`](docs/nodes/Buthe-v1.md#table_1_interval_bounds) | cited | 5 | known, not all drawable |
 | [`PlattTrudgian2021.v1.theorem_1_numerical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_numerical) | cited | 5 | traced |
 | [`RamareSaouter2003.v1.prime_in_short_interval`](docs/nodes/RamareSaouter2003-v1.md#prime_in_short_interval) | cited | 5 | known, not all drawable |
+| [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) | cited | 5 | none |
 | [`BKLNW.v1.table8_psi_bound`](docs/nodes/BKLNW-v1.md#table8_psi_bound) | cited | 4 | known, not all drawable |
 | [`Buthe2016.v1.theorem_2_li_minus_pi`](docs/nodes/Buthe2016-v1.md#theorem_2_li_minus_pi) | cited | 4 | none |
 | [`FKS.v1.psi_classical_bound`](docs/nodes/FKS-v1.md#psi_classical_bound) | cited | 4 | known, not all drawable |
 | [`FKSNumerics.v1.psi_classical_mid_range`](docs/nodes/FKSNumerics-v1.md#psi_classical_mid_range) | computation | 4 | none |
+| [`Johnston.v1.theorem_3_2_psi`](docs/nodes/Johnston-v1.md#theorem_3_2_psi) | cited | 4 | known, not all drawable |
 | [`Platt2017.v1.rh_up_to`](docs/nodes/Platt2017-v1.md#rh_up_to) | computation | 4 | known, not all drawable |
 | [`ZeroCount.v1.rvm_error_bound`](docs/nodes/ZeroCount-v1.md#rvm_error_bound) | cited | 4 | none |
 | [`BKLNWNumerics.v1.table8_psi_bound`](docs/nodes/BKLNWNumerics-v1.md#table8_psi_bound) | computation | 3 | known, not all drawable |
 | [`Buthe.v4.theorem_2_theta`](docs/nodes/Buthe-v4.md#theorem_2_theta) | cited | 3 | known, not all drawable |
 | [`FKS2Numerics.v1.corollary_22_mid_range`](docs/nodes/FKS2Numerics-v1.md#corollary_22_mid_range) | computation | 3 | none |
 | [`FKSNumerics.v1.psi_classical_above_e200000`](docs/nodes/FKSNumerics-v1.md#psi_classical_above_e200000) | cited | 3 | known, not all drawable |
-| [`Johnston.v1.theorem_3_2_psi`](docs/nodes/Johnston-v1.md#theorem_3_2_psi) | cited | 3 | known, not all drawable |
+| [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) | cited | 3 | traced |
+| [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) | bridged | 3 | none |
 | [`Richstein2001.v1.even_up_to_4e14`](docs/nodes/Richstein2001-v1.md#even_up_to_4e14) | computation | 3 | none |
 | [`BKLNW.v1.table8_psi_bound_above`](docs/nodes/BKLNW-v1.md#table8_psi_bound_above) | cited | 2 | known, not all drawable |
 | [`BKLNWNumerics.v1.table8_last_row`](docs/nodes/BKLNWNumerics-v1.md#table8_last_row) | computation | 2 | known, not all drawable |
@@ -2126,13 +2205,13 @@ rather than maintained.
 | [`KLN.v1.zero_density`](docs/nodes/KLN-v1.md#zero_density) | cited | 2 | traced |
 | [`KadiriLumley.v1.table_2`](docs/nodes/KadiriLumley-v1.md#table_2) | cited | 2 | known, not all drawable |
 | [`LowZeroes.v1.no_zeroes_below_first_ordinate`](docs/nodes/LowZeroes-v1.md#no_zeroes_below_first_ordinate) | bridged | 2 | none |
-| [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) | cited | 2 | traced |
+| [`MTY.v1.classical_zero_free_region`](docs/nodes/MTY-v1.md#classical_zero_free_region) | cited | 2 | known, not all drawable |
 | [`Platt2015.v1.rh_up_to`](docs/nodes/Platt2015-v1.md#rh_up_to) | computation | 2 | known, not all drawable |
 | [`Platt2016.v1.theorem_10_1`](docs/nodes/Platt2016-v1.md#theorem_10_1) | computation | 2 | known, not all drawable |
-| [`PlattTrudgian2015.v1.theorem_1`](docs/nodes/PlattTrudgian2015-v1.md#theorem_1) | bridged | 2 | none |
 | [`PlattZeroSum.v1.inv_ordinate_sum_le`](docs/nodes/PlattZeroSum-v1.md#inv_ordinate_sum_le) | cited | 2 | none |
 | [`Ramare1995.v1.theorem_2`](docs/nodes/Ramare1995-v1.md#theorem_2) | cited | 2 | known, not all drawable |
 | [`Saouter1998.v1.prime_ladder`](docs/nodes/Saouter1998-v1.md#prime_ladder) | computation | 2 | known, not all drawable |
+| [`Trudgian2016.v1.theorem_1_theta`](docs/nodes/Trudgian2016-v1.md#theorem_1_theta) | cited | 2 | known, not all drawable |
 | [`ZeroCount.v1.rvm_error_small`](docs/nodes/ZeroCount-v1.md#rvm_error_small) | bridged | 2 | none |
 | [`ZetaLogDerivValues.v1.logDeriv_laurent_alternating`](docs/nodes/ZetaLogDerivValues-v1.md#logDeriv_laurent_alternating) | computation | 2 | none |
 | [`ZetaLogDerivValues.v1.logDeriv_neg_one`](docs/nodes/ZetaLogDerivValues-v1.md#logDeriv_neg_one) | computation | 2 | none |
@@ -2144,8 +2223,8 @@ rather than maintained.
 | [`Buthe2016Psi.v1.strong_psi`](docs/nodes/Buthe2016Psi-v1.md#strong_psi) | cited | 1 | none |
 | [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) | computation | 1 | none |
 | [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) | bridged | 1 | none |
-| [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | computation | 1 | known, not all drawable |
-| [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) | computation | 1 | known, not all drawable |
+| [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | computation | 1 | traced |
+| [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) | computation | 1 | traced |
 | [`Dusart2010.v1.theorem_5_2_k2_005`](docs/nodes/Dusart2010-v1.md#theorem_5_2_k2_005) | cited | 1 | known, not all drawable |
 | [`Dusart2018.v1.proposition_5_4`](docs/nodes/Dusart2018-v1.md#proposition_5_4) | cited | 1 | known, not all drawable |
 | [`FKSInputs.v1.density_bound`](docs/nodes/FKSInputs-v1.md#density_bound) | unjustified | 1 | known, not all drawable |
@@ -2155,22 +2234,22 @@ rather than maintained.
 | [`Johnston.v1.theorem_3_2_li_minus_pi`](docs/nodes/Johnston-v1.md#theorem_3_2_li_minus_pi) | cited | 1 | known, not all drawable |
 | [`Johnston.v1.theorem_4_1_li_minus_pi`](docs/nodes/Johnston-v1.md#theorem_4_1_li_minus_pi) | cited | 1 | known, not all drawable |
 | [`Johnston.v1.theorem_4_1_theta`](docs/nodes/Johnston-v1.md#theorem_4_1_theta) | cited | 1 | known, not all drawable |
+| [`Johnston.v2.corollary_3_3_li_minus_riemann_pi`](docs/nodes/Johnston-v2.md#corollary_3_3_li_minus_riemann_pi) | asserted | 1 | known, not all drawable |
+| [`Johnston.v2.theorem_3_2_li_minus_riemann_pi`](docs/nodes/Johnston-v2.md#theorem_3_2_li_minus_riemann_pi) | asserted | 1 | known, not all drawable |
 | [`JohnstonYang.v1.theorem_1_1`](docs/nodes/JohnstonYang-v1.md#theorem_1_1) | cited | 1 | known, not all drawable |
 | [`JohnstonYang.v1.theorem_1_1_table_classical`](docs/nodes/JohnstonYang-v1.md#theorem_1_1_table_classical) | cited | 1 | known, not all drawable |
 | [`JohnstonYang.v2.theorem_1_4_theta`](docs/nodes/JohnstonYang-v2.md#theorem_1_4_theta) | asserted | 1 | known, not all drawable |
 | [`KadiriLumley.v1.prime_in_interval_above_exp_59`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_59) | cited | 1 | known, not all drawable |
 | [`KadiriLumley.v1.prime_in_interval_above_exp_60`](docs/nodes/KadiriLumley-v1.md#prime_in_interval_above_exp_60) | cited | 1 | known, not all drawable |
-| [`MTY.v1.classical_zero_free_region`](docs/nodes/MTY-v1.md#classical_zero_free_region) | cited | 1 | known, not all drawable |
+| [`MTY.v1.intermediate_zero_free_region`](docs/nodes/MTY-v1.md#intermediate_zero_free_region) | cited | 1 | known, not all drawable |
 | [`MTY.v1.korobov_vinogradov_region`](docs/nodes/MTY-v1.md#korobov_vinogradov_region) | cited | 1 | known, not all drawable |
 | [`OliveiraESilva2014.v1.maximal_prime_gaps`](docs/nodes/OliveiraESilva2014-v1.md#maximal_prime_gaps) | computation | 1 | none |
 | [`PlattTrudgian2015.v1.corollary_q`](docs/nodes/PlattTrudgian2015-v1.md#corollary_q) | cited | 1 | known, not all drawable |
 | [`PlattTrudgian2015.v1.lemma_small_t`](docs/nodes/PlattTrudgian2015-v1.md#lemma_small_t) | cited | 1 | known, not all drawable |
 | [`PlattTrudgian2021.v1.theorem_1_classical`](docs/nodes/PlattTrudgian2021-v1.md#theorem_1_classical) | cited | 1 | traced |
-| [`Ramare1995.v1.theorem_1`](docs/nodes/Ramare1995-v1.md#theorem_1) | cited | 1 | known, not all drawable |
-| [`Rosser1941.v1.theorem_19`](docs/nodes/Rosser1941-v1.md#theorem_19) | cited | 1 | none |
+| [`Ramare1995.v1.theorem_1`](docs/nodes/Ramare1995-v1.md#theorem_1) | bridged | 1 | known, not all drawable |
 | [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) | bridged | 1 | none |
 | [`Trudgian2011.v1.integral_S_bound`](docs/nodes/Trudgian2011-v1.md#integral_S_bound) | cited | 1 | known, not all drawable |
-| [`Trudgian2016.v1.theorem_1_theta`](docs/nodes/Trudgian2016-v1.md#theorem_1_theta) | cited | 1 | known, not all drawable |
 | [`Wedeniwski.v1.rh_up_to`](docs/nodes/Wedeniwski-v1.md#rh_up_to) | asserted | 1 | **not yet traced** |
 | [`ZetaZeroLocations.v10.count_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#count_9000_10000) | unjustified | 1 | none |
 | [`ZetaZeroLocations.v10.located_9000_10000`](docs/nodes/ZetaZeroLocations-v10.md#located_9000_10000) | unjustified | 1 | none |
@@ -2206,7 +2285,7 @@ rather than maintained.
 | [`FKS2Numerics.v1.theta_asymp_ge_one_below_e30`](docs/nodes/FKS2Numerics-v1.md#theta_asymp_ge_one_below_e30) | bridged | 0 | none |
 | [`GuthMaynard2024.v1.zero_density`](docs/nodes/GuthMaynard2024-v1.md#zero_density) | cited | 0 | known, not all drawable |
 | [`GuthMaynard2024.v1.zero_density_30_13`](docs/nodes/GuthMaynard2024-v1.md#zero_density_30_13) | bridged | 0 | none |
-| [`HelfgottMajorArcs.v1.theorem_1_1`](docs/nodes/HelfgottMajorArcs-v1.md#theorem_1_1) | cited | 0 | traced |
+| [`HelfgottMajorArcs.v1.theorem_1_1`](docs/nodes/HelfgottMajorArcs-v1.md#theorem_1_1) | bridged | 0 | traced |
 | [`HelfgottPlatt2013.v1.odd_up_to_8_875e30`](docs/nodes/HelfgottPlatt2013-v1.md#odd_up_to_8_875e30) | bridged | 0 | traced |
 | [`HiaryPatelYang.v1.zeta_half_line_bound`](docs/nodes/HiaryPatelYang-v1.md#zeta_half_line_bound) | cited | 0 | known, not all drawable |
 | [`Ingham1940.v1.zero_density`](docs/nodes/Ingham1940-v1.md#zero_density) | cited | 0 | known, not all drawable |
@@ -2221,10 +2300,9 @@ rather than maintained.
 | [`JohnstonYang.v1.theorem_1_5`](docs/nodes/JohnstonYang-v1.md#theorem_1_5) | cited | 0 | known, not all drawable |
 | [`JohnstonYang.v2.theorem_1_4_pi`](docs/nodes/JohnstonYang-v2.md#theorem_1_4_pi) | asserted | 0 | known, not all drawable |
 | [`LowZeroes.v1.sum_inv_ordinates_below_2e4`](docs/nodes/LowZeroes-v1.md#sum_inv_ordinates_below_2e4) | computation | 0 | none |
-| [`MTY.v1.intermediate_zero_free_region`](docs/nodes/MTY-v1.md#intermediate_zero_free_region) | cited | 0 | known, not all drawable |
 | [`PlattTrudgian2015.v1.corollary_1`](docs/nodes/PlattTrudgian2015-v1.md#corollary_1) | cited | 0 | known, not all drawable |
 | [`PrimesBetweenCubes.v1.prime_between_successive_cubes`](docs/nodes/PrimesBetweenCubes-v1.md#prime_between_successive_cubes) | cited | 0 | known, not all drawable |
-| [`Ramare1995.v1.corollary`](docs/nodes/Ramare1995-v1.md#corollary) | cited | 0 | traced |
+| [`Ramare1995.v1.corollary`](docs/nodes/Ramare1995-v1.md#corollary) | bridged | 0 | traced |
 | [`RosserSchoenfeld.v1.zero_free_region`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region) | cited | 0 | known, not all drawable |
 | [`RosserYoheSchoenfeld.v1.rh_up_to`](docs/nodes/RosserYoheSchoenfeld-v1.md#rh_up_to) | computation | 0 | known, not all drawable |
 | [`Saouter1998.v1.odd_up_to_1e20`](docs/nodes/Saouter1998-v1.md#odd_up_to_1e20) | bridged | 0 | traced |

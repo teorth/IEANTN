@@ -58,7 +58,7 @@ def table8_last_row : Prop :=
 Recorded by the node itself, not derived.
 
 - Conditional on FKSNumerics.v1.psi_classical_mid_range (which has no imports of its own).
-- Justification remains none-yet until Comparator verification records a receipt.
+- Proved, with a Comparator receipt (run 50516303187).
 - No novelty is claimed. The table row is BKLNW's and the classical bound is FKS's.
 
 ## How this node was made

@@ -38,7 +38,7 @@ def theorem_3_2_psi : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi) |
-| Assumed by | [`Johnston.v1.corollary_3_3_psi`](Johnston-v1.md#corollary_3_3_psi), [`Johnston.v1.theorem_3_2_li_minus_riemann_pi`](Johnston-v1.md#theorem_3_2_li_minus_riemann_pi), [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta) |
+| Assumed by | [`Johnston.v1.corollary_3_3_psi`](Johnston-v1.md#corollary_3_3_psi), [`Johnston.v1.theorem_3_2_li_minus_riemann_pi`](Johnston-v1.md#theorem_3_2_li_minus_riemann_pi), [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta), [`Johnston.v2.theorem_3_2_li_minus_riemann_pi`](Johnston-v2.md#theorem_3_2_li_minus_riemann_pi) |
 
 **Justification `johnston-paper`** — **designated** — literature, Theorem 3.2, the psi line
 
@@ -297,12 +297,12 @@ def theorem_4_1_li_minus_riemann_pi : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L120) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
-| Assumes | [`Johnston.v1.theorem_4_1_psi`](Johnston-v1.md#theorem_4_1_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v2.theorem_2_li_minus_riemann_pi`](Buthe2016-v2.md#theorem_2_li_minus_riemann_pi) |
+| Assumes | [`Johnston.v1.theorem_4_1_psi`](Johnston-v1.md#theorem_4_1_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Johnston.v2.corollary_3_3_li_minus_riemann_pi`](Johnston-v2.md#corollary_3_3_li_minus_riemann_pi) |
 | Assumed by | nothing yet |
 
 **Justification `johnston-paper`** — **designated** — literature, Theorem 4.1, the Pi line, with Table 2
 
-> Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical. The paper's route below 1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times larger and is not affected. Buthe2016.v2's form of (7.1), from 97 on, is drawn in place of the refuted one; below 97 it is a direct check.
+> Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical. The paper's route below 1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times larger and is not affected. Johnston.v2's form of that line, from 97 on, is drawn in place of the refuted one; below 97 it is a direct check.
 
 ### `theorem_4_1_li_minus_pi`
 
@@ -366,7 +366,7 @@ Recorded by the node itself, not derived.
 - Every conclusion rests on the paper; none is proved in Lean here, including the negations behind the two refuted blocks, which are numerical.
 - The arXiv v2 text was read, not the journal version.
 - Proposition 3.1's two sharper internal estimates and the table of constants for larger T in Section 4.1 are not stated.
-- No corrected version of the refuted pi* line is stated. It passes the direct check from 97 up to 1e8, but the paper does not state that threshold.
+- The refuted pi* lines are restated from 97 in Johnston.v2, as asserted conclusions; the paper does not state that threshold.
 - No novelty is claimed. The results are Johnston's.
 
 ## How this node was made

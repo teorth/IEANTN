@@ -60,7 +60,7 @@ def table_2_interval_bounds : Prop :=
 Recorded by the node itself, not derived.
 
 - Conditional on two imported conclusions: ButheNumerics.v1.eq_6_2 and Buthe.v1.table_1_interval_bounds.
-- Justification remains none-yet until Comparator verification records a receipt.
+- Proved, with a Comparator receipt (run 50516303187).
 - No novelty is claimed. The table entries are Buthe's Table 2.
 
 ## How this node was made

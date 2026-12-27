@@ -130,7 +130,7 @@ def psi_upper_theorem_11 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with Comparator receipts for all three conclusions (run 51630767015).
 - Derives Theorem 11 from Buthe.v1, ButheTheorem2.v1, Schoenfeld1976Numerics.v1, RosserSchoenfeld1962.v4, FKS.v3, and FKS2.v1 rather than reproducing Schoenfeld's 1976 proof directly from RosserSchoenfeld.v1.
 - No novelty is claimed. The statements are Schoenfeld's Theorem 11 (and its 1976 corrigendum).
 

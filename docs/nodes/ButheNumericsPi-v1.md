@@ -59,7 +59,7 @@ noncomputable def li_minus_pi_below_1e7 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516303187).
 - Conditional on ButheNumerics.v1.eq_6_2 (-0.8 <= (t - psi(t))/sqrt(t) <= 0.81 on [100, 5e10]).
 - No novelty is claimed. The inequality is Buthe (2018) Theorem 2 equation (1.9) on [2, 10^7].
 

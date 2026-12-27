@@ -81,7 +81,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Goldbach.v1`](Goldbach-v1.md) | paper | 6 | verified |
 | [`Goldbach.v2`](Goldbach-v2.md) | paper | 1 | verified |
 | [`GuthMaynard2024.v1`](GuthMaynard2024-v1.md) | paper | 2 | cited |
-| [`HelfgottMajorArcs.v1`](HelfgottMajorArcs-v1.md) | paper | 1 | cited |
+| [`HelfgottMajorArcs.v1`](HelfgottMajorArcs-v1.md) | paper | 1 | bridged |
 | [`HelfgottMajorArcs.v2`](HelfgottMajorArcs-v2.md) | paper | 1 | verified |
 | [`HelfgottPlatt2013.v1`](HelfgottPlatt2013-v1.md) | paper | 2 | computation |
 | [`HelfgottPlatt2013.v2`](HelfgottPlatt2013-v2.md) | paper | 1 | verified |
@@ -90,6 +90,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`HiaryPatelYang.v1`](HiaryPatelYang-v1.md) | paper | 1 | cited |
 | [`Ingham1940.v1`](Ingham1940-v1.md) | paper | 1 | cited |
 | [`Johnston.v1`](Johnston-v1.md) | paper | 13 | refuted |
+| [`Johnston.v2`](Johnston-v2.md) | paper | 2 | asserted |
 | [`JohnstonYang.v1`](JohnstonYang-v1.md) | paper | 9 | refuted |
 | [`JohnstonYang.v2`](JohnstonYang-v2.md) | paper | 2 | asserted |
 | [`JohnstonYangCounterexamples.v1`](JohnstonYangCounterexamples-v1.md) | computation | 2 | verified |

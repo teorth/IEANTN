@@ -108,6 +108,12 @@ noncomputable def li_minus_pi_below_1e7 : Prop :=
 
 > A finite check rather than an argument, so `numerical`. Buthe derives (1.9) from (1.6) by Lemma 3 at a = 1500 only for 10^7 <= x <= 10^19, and says of the rest that "the remaining values have again been checked directly". That direct check is a separate claim from the analysis and is stated here. Imports `none`: a bounded-range computation consumes no other result in the network. PrimeNumberTheoremAnd does not carry this datum at all -- its Buthe.lean sorries the six equations of Theorem 2 whole, so the split between what is computed and what is derived does not appear there.
 
+**Justification `from-verified`** — bridged
+  
+  Bridged from ButheNumericsPi.v1.li_minus_pi_below_1e7 via `IEANTN/Bridges/ButheNumerics/FromVerified.lean`.
+
+> Verbatim statement match with ButheNumericsPi.v1.li_minus_pi_below_1e7, which derives this bound on [2, 10^7] from ButheNumerics.v1.eq_6_2 and carries a verified lean-comparator receipt at receipts/ButheNumericsPi.v1.li_minus_pi_below_1e7.json. Kept as a spare alongside the existing `buthe-computation` justification (which stays designated).
+
 ### `lemma_3_constant_gt_at_10`
 
 **The constant in Büthe's Lemma 3 at `a = 10` exceeds `0.1`.**
@@ -225,6 +231,12 @@ noncomputable def li_minus_riemann_pi_below_1e7 : Prop :=
 **Justification `buthe-computation`** — **designated** — numerical, Proof of Theorem 2, equation (1.8) -- direct check below 10^7
 
 > A finite check rather than an argument, so `numerical`. Buthe obtains (1.8) for x >= 10^7 from Table 2 and Lemma 2, and says the remaining values can again be checked by a direct computation. That direct check is stated here, the twin of li_minus_pi_below_1e7 for (1.9). Imports `none`: a bounded-range computation consumes no other result in the network.
+
+**Justification `from-verified`** — bridged
+  
+  Bridged from ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7 via `IEANTN/Bridges/ButheNumerics/FromVerified.lean`.
+
+> Verbatim statement match with ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7, which derives this bound on [2, 10^7] from ButheNumerics.v1.eq_6_2 and carries a verified lean-comparator receipt at receipts/ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7.json. Kept as a spare alongside the existing `buthe-computation` justification (which stays designated).
 
 ## Limitations
 

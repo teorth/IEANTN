@@ -96,7 +96,7 @@ noncomputable def ramanujan_inequality_9393 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Proved in Lean from DudekPlatt.v3.criterion and DudekPlattNumerics.v5, but not yet verified by Comparator: receipts require dispatching the verification workflow.
+- Proved in Lean from DudekPlatt.v3.criterion and DudekPlattNumerics.v5, with Comparator receipts for both conclusions (run 50516293746).
 - Transitively depends on Trudgian2016.v1.theorem_1_theta (for Route A) and MT.v2.corollary_1 (for Route B1), both literature-justified.
 - No novelty is claimed. The inequality is Ramanujan's, the method is Dudek and Platt's, the theta bounds are Trudgian's and Mossinghoff-Trudgian's, and the repair is DudekPlatt.v3's.
 

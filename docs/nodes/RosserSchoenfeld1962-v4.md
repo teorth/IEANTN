@@ -76,7 +76,7 @@ def equation_3_36 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`RosserSchoenfeld1962.v1.equation_3_35`](RosserSchoenfeld1962-v1.md#equation_3_35) |
-| Assumed by | [`KadiriLumley60.v2.prime_in_interval_above_exp_60`](KadiriLumley60-v2.md#prime_in_interval_above_exp_60), [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_bound`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_bound), [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_integrable`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_integrable), [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
+| Assumed by | [`Dusart2018.v1.proposition_5_4`](Dusart2018-v1.md#proposition_5_4), [`KadiriLumley60.v2.prime_in_interval_above_exp_60`](KadiriLumley60-v2.md#prime_in_interval_above_exp_60), [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_bound`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_bound), [`RosserSchoenfeld1962Lemma9.v1.psi_theta_tail_integrable`](RosserSchoenfeld1962Lemma9-v1.md#psi_theta_tail_integrable), [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
 
 **Justification `rs1962-paper`** — literature, Theorem 13, equation (3.36), p. 71
 
@@ -91,7 +91,7 @@ def equation_3_36 : Prop :=
 Recorded by the node itself, not derived.
 
 - No mathematical novelty claimed; this ports existing PNT+ proofs of historical results.
-- Local checks do not replace maintainer-side Comparator verification. No author-created receipt or lean-comparator designation.
+- Verified by Comparator, with receipts for both conclusions (run 44982496535).
 
 ## How this node was made
 

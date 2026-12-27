@@ -67,8 +67,8 @@ noncomputable def ramanujan_inequality_3159 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Proved in Lean from its two imports (DudekPlatt.v3.criterion and FKS2.v1.corollary_22), but not yet verified by Comparator: a receipt requires dispatching the verification workflow.
-- Both direct imports are already lean-comparator verified, so once this node receives a receipt it will inherit only FKS2.v1.corollary_22's existing transitive dependencies (FKS.v1, BKLNW.v1, FKS2Numerics.v1, FKS2NuAsymp.v1, and FKS2.v2) with no additional numerical or external-Lean assertions.
+- Proved in Lean from its two imports (DudekPlatt.v3.criterion and FKS2.v1.corollary_22), with a Comparator receipt (run 50516156937).
+- Both direct imports are lean-comparator verified, so it inherits only FKS2.v1.corollary_22's existing transitive dependencies (FKS.v1, BKLNW.v1, FKS2Numerics.v1, FKS2NuAsymp.v1, and FKS2.v2) with no additional numerical or external-Lean assertions.
 - Strictly stronger than DudekPlatt.v2 (exp(3915)), DudekPlatt.v4 (exp(9401)), and DudekPlatt.v1 (exp(9658)). The implication to DudekPlatt.v2 is recorded by IEANTN/Bridges/DudekPlatt/V5ToV2.lean and registered as a non-designated bridge on DudekPlatt.v2.
 - No claim of mathematical novelty is made beyond the formalization: the inequality is Ramanujan's, the repaired criterion is Dudek-Platt's (DudekPlatt.v3), and the Li error estimate is Fiori-Kadiri-Swidinsky's (FKS2.v1.corollary_22).
 
