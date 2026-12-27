@@ -1,0 +1,15 @@
+{
+  "challenge_module": "IEANTN.Nodes.ZetaZeroLocations.v6.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZetaZeroLocations.v6.challenge_located_5000_6000",
+    "ZetaZeroLocations.v6.challenge_unique_5000_6000",
+    "ZetaZeroLocations.v6.challenge_count_5000_6000"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

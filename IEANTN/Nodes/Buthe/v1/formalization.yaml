@@ -96,7 +96,8 @@ conclusions:
       1.95 sqrt(1426.9) = 73.6599433. The same holds on all of (1426.4716, 1427), where
       (x - theta(x))/sqrt(x) climbs to 1.9636. A Lean proof of the negation is in the issue: the
       product of the primes up to 1426 is at most 2^1952 by kernel evaluation, so
-      theta(1426.9) <= 1952 log 2 < 1353.03.
+      theta(1426.9) <= 1952 log 2 < 1353.03. Lean proof of the negation:
+      ButheCounterexamples.v1.theorem_2_theta_false.
     note: >-
       Faithful to the paper and false in the paper, for non-integer x only. The bound holds at
       x = 1423 (ratio 1.8603) and at every integer; it fails just below the next prime, 1427, because
