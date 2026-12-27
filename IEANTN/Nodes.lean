@@ -207,6 +207,7 @@ import IEANTN.Nodes.Schoenfeld1976PsiLog.v1.Examples
 import IEANTN.Nodes.Schoenfeld1976Theorem11.v1.Challenge
 import IEANTN.Nodes.Trudgian2011.v1.Challenge
 import IEANTN.Nodes.Trudgian2016.v1.Challenge
+import IEANTN.Nodes.Trudgian2016.v1.Examples
 import IEANTN.Nodes.TruncatedPerron.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
 import IEANTN.Nodes.WeilExplicitFormula.v1.Challenge
