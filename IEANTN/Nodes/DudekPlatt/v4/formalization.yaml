@@ -142,9 +142,9 @@ limitations:
   asserted by evaluating Dudek-Platt's footnote and eq. (8)-(9) at these parameters and calling the
   omitted [2, x_a] integration range negligible. R = 6.315 itself is traced to (but not yet an edge
   from) Mossinghoff-Trudgian (2015) Section 7 Corollary 1. So exp(9401) rests on Lean plus one
-  numerical derivation resting on that paper's authority plus an exact-rational certificate, which is
-  a DIFFERENT and arguably stronger evidentiary tier than DudekPlatt.v2's own PNT+-development-based
-  numerics import, but is still not as strong as a fully Lean-verified chain.
+  numerical derivation resting on that paper's authority plus an exact-rational certificate. That is
+  a DIFFERENT evidentiary tier from DudekPlatt.v2's, whose numerics import is now proved in Lean from
+  FKS2.v1.corollary_14, and this node's chain is still not as strong as a fully Lean-verified one.
 - >-
   This conclusion is strictly stronger than DudekPlatt.v1.ramanujan_inequality and implies it, since
   exp(9401) < exp(9658) and the claim is monotone in the threshold -- the same relationship

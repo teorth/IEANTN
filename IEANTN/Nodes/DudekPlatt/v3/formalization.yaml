@@ -112,12 +112,13 @@ limitations:
   condition this criterion assumes FAILS at log x = 9658 and holds at log x = 9659, checked in Lean by
   norm_num on exact rationals. The repair costs 1.9287 in the gap and the paper had 0.84 of margin. So
   the paper's printed exp(9658) is not reachable through this criterion at its own parameters, and
-  exp(9659) is. See DudekPlatt.v1's limitations. DudekPlatt.v2's exp(3915) has NOT been rechecked the
-  same way, because PNT+'s constants there are functions rather than literals; doing so is part of the
-  work of justifying v2.
+  exp(9659) is. See DudekPlatt.v1's limitations. DudekPlatt.v2's exp(3915) was checked the same way
+  once DudekPlattNumerics.v2 fixed PNT+'s constants as literals: the condition clears by 0.4989 at
+  log x = 3915, and Solutions/DudekPlatt.v2 proves it.
 - >-
   Proving this does not by itself justify either threshold. Each instance also needs its two-sided pi
-  estimate -- DudekPlattNumerics.v1.pi_two_sided_paper for v1, and something not yet stated for v2 --
+  estimate -- DudekPlattNumerics.v1.pi_two_sided_paper for v1, and DudekPlattNumerics.v2.pi_lower_pnt
+  and pi_upper_pnt for v2 --
   and the threshold condition discharged at those parameters. That condition deliberately does NOT
   live on a numerics node. It is not a finite check, quantifying over all x above the threshold; it is
   provable outright from literal constants, so asserting it would put something provable on the
