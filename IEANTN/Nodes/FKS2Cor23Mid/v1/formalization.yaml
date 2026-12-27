@@ -79,9 +79,10 @@ related_formalizations:
   relationship: adapts
   note: >-
     Identical statement to FKS2Numerics.v1.corollary_23_mid_range (same canonical statement
-    fingerprint). FKS2Numerics.v1 stays unchanged as the paper's numerical leaf; once verified by
-    Comparator, FKS2Numerics.v1 can record a cycle-free bridge from FKS2Cor23Mid.v1 because none
-    of FKS2Cor23Mid.v1's imports depend on corollary_23_mid_range or FKS2.v1.corollary_23.
+    fingerprint). FKS2Numerics.v1 keeps the paper's numerical claim as its designated ground and
+    records this conclusion as the spare justification bridge-from-cor23mid, through
+    IEANTN/Bridges/FKS2Numerics/Cor23MidToV1.lean. The bridge is cycle-free because none of
+    FKS2Cor23Mid.v1's imports depend on corollary_23_mid_range or FKS2.v1.corollary_23.
 
 automation:
   methods:
