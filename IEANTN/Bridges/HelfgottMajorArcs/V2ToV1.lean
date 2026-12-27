@@ -9,8 +9,7 @@ import IEANTN.Nodes.HelfgottMajorArcs.v2.Conclusions
 /-!
 # Bridge: `HelfgottMajorArcs.v2.theorem_1_1` gives the v1 conclusion
 
-The two are the same proposition; v2 copies the definitions and the statement of v1 unchanged. Not
-designated on `HelfgottMajorArcs.v1` until `HelfgottMajorArcs.v2` has a receipt.
+The two are the same proposition; v2 copies the definitions and the statement of v1 unchanged.
 -/
 
 namespace HelfgottMajorArcs
