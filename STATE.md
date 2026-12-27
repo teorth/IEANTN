@@ -7,7 +7,7 @@ column says what a receipt is presently worth, not merely what was claimed for i
 reason a receipt has stopped standing is below, and `python scripts/ieantn.py status`
 adds the environment detail.
 
-176 node version(s), 370 conclusion(s).  1 state nothing yet.
+179 node version(s), 375 conclusion(s).  1 state nothing yet.
 
 ## Evidence
 
@@ -15,7 +15,7 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 8 |
 | `bridged` | 26 |
-| `lean-comparator` | 210 |
+| `lean-comparator` | 215 |
 | `literature` | 88 |
 | `none-yet` | 5 |
 | `numerical` | 33 |
@@ -197,6 +197,8 @@ adds the environment detail.
 | `Johnston.v1` | stub | `theorem_5_1` | literature | 3 | - |
 | `Johnston.v2` | awaiting-solution | `theorem_3_2_li_minus_riemann_pi` | asserted | 3 | - |
 | `Johnston.v2` | awaiting-solution | `corollary_3_3_li_minus_riemann_pi` | asserted | 2 | - |
+| `JohnstonCounterexamples.v1` | active | `theorem_3_2_li_minus_riemann_pi_false` | lean-comparator | 1 | #284 |
+| `JohnstonCounterexamples.v1` | active | `corollary_3_3_li_minus_riemann_pi_false` | lean-comparator | 0 | #284 |
 | `JohnstonYang.v1` | stub | `theorem_1_1` | literature | 5 | - |
 | `JohnstonYang.v1` | stub | `theorem_1_1_table_classical` | literature | 5 | - |
 | `JohnstonYang.v1` | stub | `theorem_1_1_table_numerical` | literature | 5 | - |
@@ -208,6 +210,7 @@ adds the environment detail.
 | `JohnstonYang.v1` | stub | `theorem_1_5` | literature | 1 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_theta` | asserted | 4 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_pi` | asserted | 4 | - |
+| `JohnstonYang.v3` | active | `corollary_1_2` | lean-comparator | 2 | - |
 | `JohnstonYangCounterexamples.v1` | active | `theorem_1_4_theta_false` | lean-comparator | 0 | #284 |
 | `JohnstonYangCounterexamples.v1` | active | `theorem_1_4_pi_false` | lean-comparator | 0 | #284 |
 | `KLN.v1` | active | `subconvexity_bound` | bridged | 1 | - |
@@ -250,6 +253,8 @@ adds the environment detail.
 | `PlattTrudgian2021.v1` | stub | `theorem_1_classical` | literature | 3 | - |
 | `PlattTrudgian2021.v1` | stub | `theorem_1_numerical` | literature | 3 | - |
 | `PlattZeroSum.v1` | active | `inv_ordinate_sum_le` | literature | 0 | - |
+| `Pomerance2011.v1` | active | `theorem_1_even` | lean-comparator | 0 | #451 |
+| `Pomerance2011.v1` | active | `theorem_1_odd` | lean-comparator | 0 | #451 |
 | `PrimeInterval.v1` | active | `theta_characterisation` | lean-comparator-stale | 0 | #53 |
 | `PrimeInterval.v1` | active | `eTheta_criterion` | lean-comparator-stale | 0 | #53 |
 | `PrimeInterval.v1` | active | `numericalBound_hasPrimeInInterval` | lean-comparator-stale | 0 | #53 |
@@ -424,7 +429,7 @@ downstream.
 
 | Conclusion | Dependants |
 |---|---:|
-| `PlattTrudgian.v1.rh_up_to` | 27 |
+| `PlattTrudgian.v1.rh_up_to` | 28 |
 | `PlattTrudgian.v1.rh_up_to_exact` | 13 |
 | `ButheNumerics.v1.eq_6_2` | 11 |
 | `Buthe.v1.theorem_2_theta_lower` | 11 |
@@ -437,6 +442,7 @@ downstream.
 | `FKS2.v1.corollary_14` | 7 |
 | `FKBJ.v1.rh_up_to` | 7 |
 | `ZetaZeroLocations.v1.located_0_1000` | 6 |
+| `RosserSchoenfeld1962.v4.equation_3_36` | 6 |
 | `MT.v1.zero_free_region` | 6 |
 | `Kadiri2005.v1.zero_free_region` | 6 |
 | `KLN.v1.subconvexity_bound` | 6 |
@@ -444,7 +450,6 @@ downstream.
 | `DudekPlatt.v3.criterion` | 6 |
 | `BKLNW.v2.table8_psi_bound_above` | 6 |
 | `ZetaLogDeriv.v1.logDeriv_functional_equation` | 5 |
-| `RosserSchoenfeld1962.v4.equation_3_36` | 5 |
 | `Rosser1941.v1.theorem_19` | 5 |
 | `RamareSaouter2003.v1.prime_in_short_interval` | 5 |
 | `PlattTrudgian2021.v1.theorem_1_numerical` | 5 |
@@ -492,6 +497,7 @@ downstream.
 | `KadiriLumley.v1.table_2` | 2 |
 | `KLN.v1.zero_density` | 2 |
 | `JohnstonYang.v1.theorem_1_4_psi` | 2 |
+| `JohnstonYang.v1.theorem_1_1_table_classical` | 2 |
 | `JohnstonYang.v1.corollary_1_2` | 2 |
 | `Johnston.v1.theorem_4_1_psi` | 2 |
 | `Johnston.v1.theorem_3_2_theta` | 2 |
@@ -546,7 +552,6 @@ downstream.
 | `KadiriLumley.v1.prime_in_interval_above_exp_60` | 1 |
 | `KadiriLumley.v1.prime_in_interval_above_exp_59` | 1 |
 | `JohnstonYang.v2.theorem_1_4_theta` | 1 |
-| `JohnstonYang.v1.theorem_1_1_table_classical` | 1 |
 | `JohnstonYang.v1.theorem_1_1` | 1 |
 | `Johnston.v2.theorem_3_2_li_minus_riemann_pi` | 1 |
 | `Johnston.v2.corollary_3_3_li_minus_riemann_pi` | 1 |

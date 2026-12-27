@@ -91,8 +91,10 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`Ingham1940.v1`](Ingham1940-v1.md) | paper | 1 | cited |
 | [`Johnston.v1`](Johnston-v1.md) | paper | 13 | refuted |
 | [`Johnston.v2`](Johnston-v2.md) | paper | 2 | asserted |
+| [`JohnstonCounterexamples.v1`](JohnstonCounterexamples-v1.md) | computation | 2 | verified |
 | [`JohnstonYang.v1`](JohnstonYang-v1.md) | paper | 9 | refuted |
 | [`JohnstonYang.v2`](JohnstonYang-v2.md) | paper | 2 | asserted |
+| [`JohnstonYang.v3`](JohnstonYang-v3.md) | paper | 1 | verified |
 | [`JohnstonYangCounterexamples.v1`](JohnstonYangCounterexamples-v1.md) | computation | 2 | verified |
 | [`KLN.v1`](KLN-v1.md) | paper | 2 | cited |
 | [`Kadiri2005.v1`](Kadiri2005-v1.md) | paper | 1 | cited |
@@ -118,6 +120,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`PlattTrudgian2015.v1`](PlattTrudgian2015-v1.md) | paper | 4 | cited |
 | [`PlattTrudgian2021.v1`](PlattTrudgian2021-v1.md) | paper | 2 | cited |
 | [`PlattZeroSum.v1`](PlattZeroSum-v1.md) | standard | 1 | cited |
+| [`Pomerance2011.v1`](Pomerance2011-v1.md) | paper | 2 | verified |
 | [`PrimeInterval.v1`](PrimeInterval-v1.md) | pipeline | 4 | verified, stale |
 | [`PrimesBetweenCubes.v1`](PrimesBetweenCubes-v1.md) | paper | 1 | cited |
 | [`Ramare1995.v1`](Ramare1995-v1.md) | paper | 3 | cited |

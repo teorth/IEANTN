@@ -363,7 +363,7 @@ def theorem_5_1 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Every conclusion rests on the paper; none is proved in Lean here, including the negations behind the two refuted blocks, which are numerical.
+- Every conclusion rests on the paper; none is proved in Lean here. The negations behind the two refuted blocks are proved in JohnstonCounterexamples.v1.
 - The arXiv v2 text was read, not the journal version.
 - Proposition 3.1's two sharper internal estimates and the table of constants for larger T in Section 4.1 are not stated.
 - The refuted pi* lines are restated from 97 in Johnston.v2, as asserted conclusions; the paper does not state that threshold.
