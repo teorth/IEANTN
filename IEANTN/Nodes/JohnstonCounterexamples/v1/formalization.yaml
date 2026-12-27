@@ -6,7 +6,7 @@ node:
   family: JohnstonCounterexamples
   version: v1
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: Counterexamples to the pi* lines of Johnston's Theorem 3.2 and Corollary 3.3
@@ -48,7 +48,10 @@ conclusions:
       30, which the statement being negated takes as a hypothesis; Johnston's range condition at
       96.9 needs 27.43.
       Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168686753'
+  designated: comparator
 - id: corollary_3_3_li_minus_riemann_pi_false
   issue: 284
   declaration: JohnstonCounterexamples.v1.corollary_3_3_li_minus_riemann_pi_false
@@ -62,10 +65,14 @@ conclusions:
       Proved in Solutions/JohnstonCounterexamples.v1 by the same bounds at x = 96.9, which lies in
       [59, 1.101e26].
       Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168686753'
+  designated: comparator
 
 sources:
-- title: Improving bounds on prime counting functions by partial verification of the Riemann hypothesis
+- title: Improving bounds on prime counting functions by partial verification of the Riemann 
+    hypothesis
   authors:
   - Daniel R. Johnston
   type: paper
