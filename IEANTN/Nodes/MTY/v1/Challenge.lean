@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
 import IEANTN.Nodes.MTY.v1.Conclusions
+import IEANTN.Nodes.PlattTrudgian.v1.Conclusions
 
 /-!
 # Challenge: `MTY.v1`
@@ -16,10 +17,16 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem MTY.v1.challenge_classical_zero_free_region : MTY.v1.classical_zero_free_region := by
+theorem MTY.v1.challenge_classical_zero_free_region
+    (platttrudgian_v1_rh_up_to : PlattTrudgian.v1.rh_up_to) :
+    MTY.v1.classical_zero_free_region := by
   sorry
 
-theorem MTY.v1.challenge_korobov_vinogradov_region : MTY.v1.korobov_vinogradov_region := by
+theorem MTY.v1.challenge_korobov_vinogradov_region
+    (platttrudgian_v1_rh_up_to : PlattTrudgian.v1.rh_up_to)
+    (mty_v1_classical_zero_free_region : MTY.v1.classical_zero_free_region)
+    (mty_v1_intermediate_zero_free_region : MTY.v1.intermediate_zero_free_region) :
+    MTY.v1.korobov_vinogradov_region := by
   sorry
 
 theorem MTY.v1.challenge_intermediate_zero_free_region : MTY.v1.intermediate_zero_free_region := by
