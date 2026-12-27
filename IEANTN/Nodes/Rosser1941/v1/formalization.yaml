@@ -51,6 +51,10 @@ conclusions:
       this node; the page number follows that solution's citation of pages 223 to 224 for the
       proof.
   designated: rosser-paper
+  progress:
+    solution: Solutions/Rosser1941.v1/
+    state: in-progress
+    remaining_holes: 0
 
 sources:
 - title: "Explicit bounds for some functions of prime numbers"

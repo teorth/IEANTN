@@ -1,0 +1,65 @@
+name = "solution_Rosser1941_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]
+
+[[lean_lib]]
+name = "RSBoundsCompat"
+globs = ["RSBoundsCompat.+"]
+
+[[lean_lib]]
+name = "RSBounds"
+srcDir = "Proof"
+globs = ["RSBounds.+"]
+
+[[lean_lib]]
+name = "TernaryGoldbach"
+srcDir = "Proof"
+globs = ["TernaryGoldbach.+"]
+[lean_lib.leanOptions]
+linter.unusedSectionVars = false
+
+[[lean_lib]]
+name = "Zeta23"
+srcDir = "Proof"
+globs = ["Zeta23.+"]
+[lean_lib.leanOptions]
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "ZetaLean"
+srcDir = "Proof"
+globs = ["ZetaLean.+"]
+
+[[lean_lib]]
+name = "RHHeight"
+srcDir = "Proof"
+globs = ["RHHeight.+"]
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "RHHeight100"
+srcDir = "Proof"
+globs = ["RHHeight100.+"]
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "HardyFirstZero"
+srcDir = "Proof"
+globs = ["HardyFirstZero.+"]
+
+[[lean_lib]]
+name = "HardyTenZeros"
+srcDir = "Proof"
+globs = ["HardyTenZeros.+"]
