@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.Pomerance2011.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Pomerance2011.v1.challenge_theorem_1_even",
+    "Pomerance2011.v1.challenge_theorem_1_odd"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
