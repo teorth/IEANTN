@@ -218,6 +218,7 @@ import IEANTN.Nodes.TruncatedPerron.v1.Challenge
 import IEANTN.Nodes.Wedeniwski.v1.Challenge
 import IEANTN.Nodes.WeilExplicitFormula.v1.Challenge
 import IEANTN.Nodes.ZeroCount.v1.Challenge
+import IEANTN.Nodes.ZeroCount.v1.Examples
 import IEANTN.Nodes.ZeroCount.v2.Challenge
 import IEANTN.Nodes.ZeroCountOpen.v1.Challenge
 import IEANTN.Nodes.ZeroCountOpen.v1.Examples
