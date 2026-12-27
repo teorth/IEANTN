@@ -34,6 +34,8 @@ conclusions:
   imports:
   - node: Trudgian2011.v1
     conclusion: integral_S_bound
+  - node: PlattTrudgian2015.v1
+    conclusion: theorem_1
   imports_status: traced
   justifications:
   - id: platt2017-paper
@@ -62,19 +64,19 @@ conclusions:
       sampling), Theorem 4.4 (Weiss), and Lemmas A.1 to A.11, B.1, B.2, C.1 to C.3 -- incomplete Gamma
       bounds, a Stirling-type bound on |Gamma((sigma+it)/2)| exp(pi t/4), Gaussian-window truncation bounds
       and up-sampling bounds. The computational core is Section 5: evaluating the completed zeta function
-      on a lattice and counting sign changes. External inputs, none of which is currently an edge: Theorem
+      on a lattice and counting sign changes. External inputs, none of which was an edge when this was first traced: Theorem
       4.2 is Trudgian's, not this paper's; Theorem 4.4 is Weiss's; Whittaker-Shannon is classical; and
       Lemma A.10 uses an explicit subconvexity bound for zeta on the critical line -- the authors' own
       0.732, Platt-Trudgian, J. Number Theory 147 (2015), Theorem 1. That bound is proved from Cheng and
       Graham's Lemma 3 (arXiv:1402.3953, proof of Lemma 1: 'This is Lemma 3 in [Cheng] with three slight
       adjustments'), the erroneous lemma ChengGraham2004.v1 records, and Patel (arXiv:2009.00769, footnote
-      3) says that for this reason it 'may no longer be valid'. Hiary2016.v1 does not cover the printed
-      0.732, since it states 0.77. HiaryPatelYang.v1 does: 0.618 for t >= 3, and Lemma A.10 applies the
-      bound only at heights above exp(e) > 3 (its precursor, Platt arXiv:1203.5712, takes t0 > exp(e)).
-      The verified heights are not in question; the term is a Gaussian-window truncation error, and a valid
-      citation for it now exists. It is not drawn as an edge because the paper cites 0.732, not
-      HiaryPatelYang. None of these inputs was a node when this was first traced, which is why it is
-      `traced` and not `identified`. One of them is now an edge. Theorem 4.2 is attributed to Trudgian with the proof 'This is Theorem 2.2
+      3) says that for this reason it 'may no longer be valid'. It is now
+      PlattTrudgian2015.v1.theorem_1, drawn as an edge. Its designated justification is a bridge from
+      HiaryPatelYang.v1's 0.618 and the paper's own small-t lemma, so it does not go through the large-t
+      argument. Lemma A.10 applies the bound only at heights above exp(e) (its precursor, Platt
+      arXiv:1203.5712, takes t0 > exp(e)), inside the theorem's t >= 2. The verified heights are not in
+      question; the term is a Gaussian-window truncation error. None of these inputs was a node when this
+      was first traced, which is why it is `traced` and not `identified`. Two of them are now edges. Theorem 4.2 is attributed to Trudgian with the proof 'This is Theorem 2.2
       of [27]', and that is now Trudgian2011.v1.integral_S_bound. Theorem 4.4 is Weiss's aliasing bound;
       Brown1967.v1 exists for it but states nothing, because the result worth stating is Brown's own stronger
       Theorem 1 and encoding it correctly needs Fourier vocabulary the network lacks and a symmetric limit
@@ -135,9 +137,9 @@ limitations:
   rather than assumed. This node's 3.0610046e10 implies that node's 3.06e10, and IEANTN/Bridges/Platt/P2017ToP2015.lean
   discharges it.
 - >-
-  Lemma A.10's 0.732 rests on Cheng and Graham's erroneous Lemma 3 (see the justification note). The
-  printed 0.732 is covered by HiaryPatelYang.v1, which is not drawn as an edge because the paper cites
-  0.732, not HiaryPatelYang.
+  Lemma A.10's 0.732 is PlattTrudgian2015.v1.theorem_1, an edge. That paper's own proof of it above
+  5.867e9 rests on Cheng and Graham's erroneous Lemma 3; the designated bridge from HiaryPatelYang.v1
+  avoids it.
 - >-
   Imports are undetermined: what a zero-verification rests on -- the rigorous arithmetic and the zeta
   evaluation method -- has not been traced.

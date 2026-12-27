@@ -1,0 +1,107 @@
+# Node metadata for `JohnstonCounterexamples.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: JohnstonCounterexamples.v1
+  family: JohnstonCounterexamples
+  version: v1
+  kind: computation
+  status: active
+
+project:
+  name: Counterexamples to the pi* lines of Johnston's Theorem 3.2 and Corollary 3.3
+  description: >-
+    Lean 4 proofs that |pi*(x) - li(x)| < sqrt(x) log x / (8 pi), as Johnston prints it from x = 59
+    in Theorem 3.2 and Corollary 3.3, is false at x = 96.9. Each negates a conclusion Johnston.v1
+    marks refuted.
+  authors:
+  - Teddy Tennant
+  license: Apache-2.0
+  responsible_maintainers:
+  - Teddy Tennant
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N05
+  - 11Y35
+
+conclusions:
+- id: theorem_3_2_li_minus_riemann_pi_false
+  issue: 284
+  declaration: JohnstonCounterexamples.v1.theorem_3_2_li_minus_riemann_pi_false
+  challenge: JohnstonCounterexamples.v1.challenge_theorem_3_2_li_minus_riemann_pi_false
+  imports:
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/JohnstonCounterexamples.v1 from a midpoint-rule lower bound for li(96.9)
+      and a count of prime powers. The import is used only for the Riemann hypothesis up to height
+      30, which the statement being negated takes as a hypothesis; Johnston's range condition at
+      96.9 needs 27.43.
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168686753'
+  designated: comparator
+- id: corollary_3_3_li_minus_riemann_pi_false
+  issue: 284
+  declaration: JohnstonCounterexamples.v1.corollary_3_3_li_minus_riemann_pi_false
+  challenge: JohnstonCounterexamples.v1.challenge_corollary_3_3_li_minus_riemann_pi_false
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/JohnstonCounterexamples.v1 by the same bounds at x = 96.9, which lies in
+      [59, 1.101e26].
+      Remains none-yet until the verification workflow writes a Comparator/NanoDa receipt.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168686753'
+  designated: comparator
+
+sources:
+- title: Improving bounds on prime counting functions by partial verification of the Riemann 
+    hypothesis
+  authors:
+  - Daniel R. Johnston
+  type: paper
+  id: arXiv:2109.02249v2
+  location: Theorem 3.2 and Corollary 3.3, the Pi lines
+  relationship: adapts
+  note: >-
+    Refutes both lines on part of (96, 97). The corrected forms, from 97, are Johnston.v2.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Adapted an existing Lean proof of the same counterexample to Buthe's (7.1), added the proof of
+      Johnston's range condition at 96.9, and wrote this node and its metadata. Every inequality is
+      checked by Lean's kernel with only the three standard axioms.
+
+review:
+  status: self-assessed
+  reviewers:
+  - Teddy Tennant
+  notes: >-
+    Each conclusion is the negation of the source node's declaration, unaltered.
+
+limitations:
+- >-
+  Each conclusion says only that the printed statement is false. The corrected bounds are
+  Johnston.v2, not this node.
+- >-
+  Comparator and NanoDa verification require the maintainer-approved Linux workflow.

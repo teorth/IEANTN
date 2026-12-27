@@ -58,7 +58,7 @@ def lemma_3_positivity : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516293746).
 - No novelty is claimed. The lemma and proof method are Buthe's.
 
 ## How this node was made

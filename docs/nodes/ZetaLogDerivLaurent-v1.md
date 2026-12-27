@@ -62,7 +62,7 @@ def logDeriv_laurent_alternating : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516303187).
 - Proves Lemma A.7 from ZetaHadamard.v1.logDeriv_partial_fractions and LowZeroes.v1.no_zeroes_below_first_ordinate (both already Comparator-verified with zero unproved leaves) via Hadamard partial-fraction expansion rather than Kalmynin's box-bisection method.
 - No novelty is claimed. The statement is Kalmynin's / Chirre-Helfgott's Lemma A.7.
 

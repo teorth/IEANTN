@@ -55,7 +55,7 @@ def proposition_5_4 : Prop := IEANTN.HasPrimeInInterval.logPower 89693 3
 Recorded by the node itself, not derived.
 
 - Conditional on `ButheNumerics.v1.eq_6_2`, `BKLNW.v2.table8_psi_bound_above`, and `FKS.v3.psi_classical_bound`.
-- Awaiting Comparator verification before designation on `Dusart2018Prop54.v1`.
+- Verified by Comparator (run 50516303187). The bridge to Dusart2018.v1 stays a second ground there, since designating it would grow that node's leaf set.
 
 ## How this node was made
 

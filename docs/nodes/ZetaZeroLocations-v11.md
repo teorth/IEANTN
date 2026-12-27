@@ -86,7 +86,7 @@ def count_0_10000 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Only as good as the ten ranges it imports, which await their solutions.
+- Only as good as the ten ranges it imports. All but ZetaZeroLocations.v10 (9000 < Im s <= 10000) have receipts, v9 through its designated bridge from v12 and v13.
 - No novelty is claimed.
 
 ## How this node was made

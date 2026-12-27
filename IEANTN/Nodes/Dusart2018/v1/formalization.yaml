@@ -41,6 +41,10 @@ conclusions:
   imports:
   - node: MT.v1
     conclusion: zero_free_region
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  - node: Rosser1941.v1
+    conclusion: theorem_19
   imports_status: traced
   justifications:
   - id: dusart-paper
@@ -85,7 +89,10 @@ conclusions:
       1 and so Theorem 4.2 are 'likely affected'. Re-optimising that correction notice's formula with 965
       moves eps by under 1% for log x <= 50, near x_0 = 4e18; it is a float recomputation, not a check of
       the published table. The statement here does not depend on it: bridge-from-prop54 below proves it
-      without Ramare. Of all these inputs only MT.v1.zero_free_region is a node. Gourdon's height is
+      without Ramare. Three of these inputs are nodes and are drawn: MT.v1.zero_free_region;
+      RosserSchoenfeld1962.v4.equation_3_36, which is Theorem 13's psi(x) - theta(x) < 1.42620 sqrt x
+      for every x > 0; and Rosser1941.v1.theorem_19, Rosser's Theorem 19 with the same three constants
+      for T >= 2, strict. The rest are not nodes. Gourdon's height is
       exceeded by PlattTrudgian.v1.rh_up_to (3e12), which could stand in for it, but that is not what
       Dusart cites and is not drawn. So `traced`.
   - id: bridge-from-prop54

@@ -151,9 +151,9 @@ review:
 
 limitations:
 - >-
-  Proved, but not yet verified: a receipt requires a Comparator run. The general conclusion is proved
-  only CONDITIONALLY, on ContourIntegration.v1, which is itself unproved -- so nothing downstream may
-  treat it as established until that node is solved too.
+  Proved, with Comparator receipts for both conclusions (run 33343299680). The general conclusion is
+  proved from ContourIntegration.v1.residue_theorem_rectangle, which has its own receipt (run
+  46351519852).
 - >-
   The statements are TENTATIVE. They are a notational proposal for the
   contour vocabulary; the point of verifying them is to confirm the notation before CH2.v5 is built

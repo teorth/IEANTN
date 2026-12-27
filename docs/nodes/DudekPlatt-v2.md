@@ -27,8 +27,8 @@
 
 The same statement as `DudekPlatt.v1.ramanujan_inequality` at a smaller threshold, so this
 conclusion is **strictly stronger** and implies it — `exp(3915) < exp(9658)`, and the inequality's
-truth is monotone in the threshold. That implication is the natural bridge to write once either
-node is justified, and it is why both can coexist without duplication of evidence.
+truth is monotone in the threshold. That implication is `IEANTN/Bridges/DudekPlatt/V2ToV1.lean`,
+and it is why both can coexist without duplication of evidence.
 
 Note the strict `<` on the threshold, matching `PrimeNumberTheoremAnd`'s
 `∀ x > exₐ`, where `DudekPlatt.v1` has `≤` matching the paper's `x ≥ exp(9658)`. The difference is
@@ -45,7 +45,7 @@ noncomputable def ramanujan_inequality_3915 : Prop :=
 |---|---|
 | Lean name | `DudekPlatt.v2.ramanujan_inequality_3915` |
 | Challenge | `DudekPlatt.v2.challenge_ramanujan_inequality_3915` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlatt/v2/Conclusions.lean#L64) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlatt/v2/Conclusions.lean#L66) |
 | Solution | [`Solutions/DudekPlatt.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/DudekPlatt.v2) |
 | Receipt | [`DudekPlatt.v2.ramanujan_inequality_3915.json`](https://github.com/teorth/IEANTN/blob/main/receipts/DudekPlatt.v2.ramanujan_inequality_3915.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -55,7 +55,7 @@ noncomputable def ramanujan_inequality_3915 : Prop :=
 
 **Justification `unjustified`** — none-yet
 
-> A COMPLETE SOLUTION EXISTS at Solutions/DudekPlatt.v2, awaiting verification. It is free of sorryAx, its axioms are exactly propext, Classical.choice and Quot.sound, and its type matches the challenge under `set_option pp.all true`. The justification stays `none-yet` until the verification workflow records a receipt. Deliberately not `literature`. There is no paper to cite for exp(3915): Dudek and Platt prove exp(9658), and their footnote 1 names exp(9394) using Mossinghoff-Trudgian's improved R. The threshold here is PrimeNumberTheoremAnd's, whose ramanujan_final has xa = exp 3914 and concludes above exa = e*xa. That development contains no `sorry` in its own file, but its transitive import closure spans 72 modules of which 14 carry sorries -- including TMEEMT (80), Dusart (33) and FioriKadiriSwidinsky (29) -- and 19 use `native_decide`, among them Ramanujan.lean itself at lines 500 and 505. `native_decide` introduces Lean.ofReduceBool, which Comparator forbids. Module-level closure is an upper bound on what a theorem actually depends on, so the decisive test is `#print axioms ramanujan_final` against a built PrimeNumberTheoremAnd; that has not been run, and running it would be a useful contribution on its own. Until then there is neither a citation nor a qualifying proof, and saying so is more useful than dressing an unverified development as evidence. The pipeline it goes through is DudekPlatt.v3, the REPAIRED criterion, and that is now an import. PNT+ carries that repair too -- as `εlower`, a case split on the sign of m, and `shift_m_lower_of_nonpos` -- so its route to exp(3915) does not inherit the defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other input is DudekPlattNumerics.v2.pi_two_sided_pnt, which states the two-sided pi estimate at PNT+'s literal bounds M = 1426 and m = -1194 above exp(3914). With both edges in place this conclusion is provable, and the threshold condition the criterion assumes was checked in Lean at those constants before the node was written: it clears by 0.4989 at log x = 3915. That check was not a formality -- the same condition FAILS at DudekPlattNumerics.v1's parameters at DudekPlatt.v1's printed threshold.
+> A COMPLETE SOLUTION EXISTS at Solutions/DudekPlatt.v2, awaiting verification. It is free of sorryAx, its axioms are exactly propext, Classical.choice and Quot.sound, and its type matches the challenge under `set_option pp.all true`. The justification stays `none-yet` until the verification workflow records a receipt. Deliberately not `literature`. There is no paper to cite for exp(3915): Dudek and Platt prove exp(9658), and their footnote 1 names exp(9394) using Mossinghoff-Trudgian's improved R. The threshold here is PrimeNumberTheoremAnd's, whose ramanujan_final has xa = exp 3914 and concludes above exa = e*xa. That development contains no `sorry` in its own file, but its transitive import closure spans 72 modules of which 14 carry sorries -- including TMEEMT (80), Dusart (33) and FioriKadiriSwidinsky (29) -- and 19 use `native_decide`, among them Ramanujan.lean itself at lines 500 and 505. `native_decide` introduces Lean.ofReduceBool, which Comparator forbids. Module-level closure is an upper bound on what a theorem actually depends on, so the decisive test is `#print axioms ramanujan_final` against a built PrimeNumberTheoremAnd; that has not been run, and running it would be a useful contribution on its own. Until then there is neither a citation nor a qualifying proof, and saying so is more useful than dressing an unverified development as evidence. The pipeline it goes through is DudekPlatt.v3, the REPAIRED criterion, and that is now an import. PNT+ carries that repair too -- as `εlower`, a case split on the sign of m, and `shift_m_lower_of_nonpos` -- so its route to exp(3915) does not inherit the defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other inputs are DudekPlattNumerics.v2.pi_lower_pnt and pi_upper_pnt, which state the pi estimate at PNT+'s literal bounds, m = -1194 above exp(3914) and M = 1426 above exp(3915). With these edges in place this conclusion is provable, and the threshold condition the criterion assumes was checked in Lean at those constants before the node was written: it clears by 0.4989 at log x = 3915. That check was not a formality -- the same condition FAILS at DudekPlattNumerics.v1's parameters at DudekPlatt.v1's printed threshold.
 
 **Justification `comparator`** — **designated** — lean-comparator
 
@@ -65,16 +65,16 @@ noncomputable def ramanujan_inequality_3915 : Prop :=
   
   Bridged from DudekPlatt.v5.ramanujan_inequality_3159 via `IEANTN/Bridges/DudekPlatt/V5ToV2.lean`.
 
-> A second, independent ground: DudekPlatt.v5 proves the identical inequality above the strictly smaller threshold exp(3159) directly from DudekPlatt.v3.criterion and FKS2.v1.corollary_22 alone (756 log-units lower, with no DudekPlattNumerics.v2 import). Not designated: DudekPlatt.v2 already holds a direct lean-comparator receipt and DudekPlatt.v5 is awaiting its own Comparator verification.
+> A second, independent ground: DudekPlatt.v5 proves the identical inequality above the strictly smaller threshold exp(3159) directly from DudekPlatt.v3.criterion and FKS2.v1.corollary_22 alone (756 log-units lower, with no DudekPlattNumerics.v2 import). DudekPlatt.v5 holds a Comparator receipt (run 50516156937). Not designated: DudekPlatt.v2 already holds a direct lean-comparator receipt.
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Proved from its two imports, but not yet verified: a receipt requires a Comparator run.
-- What it is proved FROM matters more than that it is proved. The step from DudekPlatt.v3.criterion and DudekPlattNumerics.v2.pi_two_sided_pnt to this conclusion is Lean; the criterion is itself verified; but pi_two_sided_pnt is ASSERTED on PrimeNumberTheoremAnd's authority, and PNT+ is a Lean development with sorries and native_decide in its closure rather than a peer reviewed paper. So exp(3915) will rest on Lean plus one assertion of that particular kind, which is weaker than resting on a citation and should not be mistaken for stronger because the word "Lean" appears in it.
+- Proved from its two imports, with a Comparator receipt (run 46359731920).
+- What it is proved FROM matters more than that it is proved. The step from DudekPlatt.v3.criterion and DudekPlattNumerics.v2.pi_lower_pnt and pi_upper_pnt to this conclusion is Lean, and all three inputs are verified. The two pi bounds were once asserted on PrimeNumberTheoremAnd's authority; Solutions/DudekPlattNumerics.v2 now proves both from FKS2.v1.corollary_14 alone (run 50516156937), so nothing here rests on PNT+. What exp(3915) still rests on is the literature under that corollary, starting with FKS.v1.psi_classical_bound.
 - The threshold condition the criterion assumes clears by only about 0.4989 at log x = 3915. The solution proves it with a deliberately crude bound that reaches 3914.663, leaving 0.337. Any later loosening of DudekPlattNumerics.v2's constants, including via an `IEANTN.margin` index, would need that proof rechecked rather than merely rebuilt.
-- This conclusion is strictly stronger than DudekPlatt.v1.ramanujan_inequality and implies it, since exp(3915) < exp(9658) and the claim is monotone in the threshold. A bridge recording that implication is worth writing once either node is justified -- but note the endpoint conventions differ, strict here and non-strict there, so it is not quite a one-liner.
+- This conclusion is strictly stronger than DudekPlatt.v1.ramanujan_inequality and implies it, since exp(3915) < exp(9658) and the claim is monotone in the threshold. IEANTN/Bridges/DudekPlatt/V2ToV1.lean records that implication, absorbing the different endpoint conventions (strict here, non-strict there).
 - This node is the better place to attach evidence than DudekPlatt.v1, and deliberately so. The paper's proof of its own Theorem 1.2 has a defect -- see DudekPlatt.v1's note -- whereas PNT+'s route to exp(3915) goes through the repaired criterion. So the sound order of work is to justify THIS node and bridge down to v1, rather than the reverse.
 - No novelty is claimed. The inequality is Ramanujan's and the argument is Dudek and Platt's.
 

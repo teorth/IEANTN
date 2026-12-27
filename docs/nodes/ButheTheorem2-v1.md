@@ -86,7 +86,7 @@ def theorem_2_theta_lower : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with Comparator receipts for both conclusions (run 50516293746).
 - Conditional on ButheNumerics.v1.eq_6_2 (sieve bound) and Buthe.v1.table_1_interval_bounds (Table 1).
 - No novelty is claimed. The statements are Buthe's Theorem 2 (1.5) and (1.7).
 

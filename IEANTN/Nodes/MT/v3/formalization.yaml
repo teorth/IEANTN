@@ -73,8 +73,8 @@ related_formalizations:
   relationship: adapts
   note: >-
     Identical statement to MT.v2.corollary_1 (same canonical statement fingerprint). MT.v2 stays
-    paper-faithful; once verified by Comparator, MT.v2.corollary_1 can record a cycle-free bridge
-    from MT.v3.corollary_1.
+    paper-faithful and records this conclusion as its spare justification bridge-from-v3, through
+    IEANTN/Bridges/MT/V3ToV2.lean.
 
 automation:
   methods:
@@ -92,6 +92,6 @@ review:
     Exact canonical statement fingerprint match with MT.v2.corollary_1; zero warnings, standard axioms.
 
 limitations:
-- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Proved, with a Comparator receipt (run 50516293746)."
 - "Assembles MT.v2.corollary_1 from stronger network bounds rather than MT.v1.zero_free_region."
 - "No novelty is claimed. The statement is Mossinghoff and Trudgian's."

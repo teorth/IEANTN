@@ -100,8 +100,8 @@ review:
 
 limitations:
 - >-
-  A complete solution is present, but no Comparator receipt has been recorded. GammaAsymptotics.v2
-  remains the bounded-height statement on the existing consumers' path; this version supplies the
+  The solution has a Comparator receipt (run 46336525476). GammaAsymptotics.v2 remains the
+  bounded-height statement on the existing consumers' path; this version supplies the
   stronger height-uniform estimate without changing their statements or verifications.
 - >-
   Iterating digamma_apply_add_one from a compact box in Re w in [1,2] controls Re w -> infinity

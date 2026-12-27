@@ -10,8 +10,7 @@ import IEANTN.Nodes.KadiriLumley.v2.Conclusions
 # Bridge: `KadiriLumley.v2.prime_in_interval_above_exp_59` gives the v1 conclusion
 
 The two are the same proposition; v2 copies the statement of v1 unchanged and differs only in its
-imports. Not designated on `KadiriLumley.v1` until `KadiriLumley.v2` has a receipt: designating it
-sooner would replace a literature citation with an unverified proof.
+imports. Not designated on `KadiriLumley.v1`: those imports would grow its leaf set.
 -/
 
 namespace KadiriLumley

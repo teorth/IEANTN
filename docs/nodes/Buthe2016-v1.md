@@ -164,6 +164,12 @@ def theorem_1_table1 : Prop :=
 
 > The tabulated output of Theorem 1 at heights up to 3.061e10, transcribed from arXiv:1410.7015. Kind `numerical` because each delta_0 is a computed upper bound for e^{alpha epsilon}(E1+E2+E3), not a closed-form argument. Imports none: the verification height T is a hypothesis on each row, the same shape as this node's Theorem 2. The Logan-kernel statement of Theorem 1 is not recorded here -- the table is the part that can be stated without new Vocabulary. margin 0 is a site on the computed constants. Theorem 1's proof as printed does not give its E2 term (see Buthe2016.v3.theorem_1): the proposition it cites has an extra factor log(3c). With E2 multiplied by log(3c), every delta_0 in Table 1 would be too small, by 0.2% (e^50) to 9.9% (e^80). The printed E2 does hold at this table's (c, T): a direct proof checked in Arb (Buthe2016/v3/e2/PROOF.md) puts the tail at 0.960524 to 0.963748 of it, so no row changes here.
 
+**Justification `bridge-from-v3`** — bridged
+  
+  Bridged from Buthe2016.v3.theorem_1, Buthe2016.v3.table1_theorem_1_output via `IEANTN/Bridges/Buthe2016/V3ToV1.lean`.
+
+> A second ground: Buthe2016.v3 states Theorem 1 in its Logan-kernel form and the Table 1 caption's claim that each delta_0 bounds Theorem 1's output at the row's c, T and alpha. The bridge applies theorem_1 at epsilon = c/T and x_0 = e^(b - alpha epsilon), and checks by rfl that this table is v3's with the c and alpha columns dropped. Not designated: no receipt, and both v3 conclusions rest on the same paper, so this routes the same trust through more statements rather than less.
+
 ### `theorem_1_table2`
 
 **Theorem 1, as Table 2 records it.** Same claim as `theorem_1_table1`, at the larger
@@ -188,6 +194,12 @@ def theorem_1_table2 : Prop :=
 **Justification `buthe2016-table2`** — **designated** — numerical, Theorem 1, via Table 2
 
 > Same claim as theorem_1_table1, at the paper's Table 2 heights (up to 2.445e12). The paper attributes that height to Gourdon (2004). The network has no node for that computation, so the verification remains a hypothesis and the import status is `traced` rather than `none`: the input is known and named, but is not yet an edge. The note on theorem_1_table1 about E2 applies here too. With E2 multiplied by log(3c), every row but e^55 would be too small, by 1.2% (e^60) to 15.2% (e^75). At e^55, the row KadiriLumley60.v1 uses, c = 39 makes E2 smaller than 10^-15 and the row holds either way. The same proof puts the tail at 0.967563 to 0.968582 of the printed E2 at this table's (c, T).
+
+**Justification `bridge-from-v3`** — bridged
+  
+  Bridged from Buthe2016.v3.theorem_1, Buthe2016.v3.table2_theorem_1_output via `IEANTN/Bridges/Buthe2016/V3ToV1.lean`.
+
+> A second ground: Buthe2016.v3 states Theorem 1 in its Logan-kernel form and the Table 2 caption's claim that each delta_0 bounds Theorem 1's output at the row's c, T and alpha. The bridge applies theorem_1 at epsilon = c/T and x_0 = e^(b - alpha epsilon), and checks by rfl that this table is v3's with the c and alpha columns dropped. Not designated: no receipt, and both v3 conclusions rest on the same paper, so this routes the same trust through more statements rather than less.
 
 ## Limitations
 

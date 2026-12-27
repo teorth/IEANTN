@@ -125,7 +125,7 @@ def count_1000_2000 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- The Lean solution in Solutions/ZetaZeroLocations.v2 awaits verification: there is no receipt yet.
+- The Lean solution in Solutions/ZetaZeroLocations.v2 has Comparator receipts for all three conclusions (run 51632972020).
 - No novelty is claimed.
 
 ## How this node was made

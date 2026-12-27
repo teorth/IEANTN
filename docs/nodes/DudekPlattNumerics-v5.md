@@ -102,7 +102,7 @@ noncomputable def pi_two_sided_footnote_9392 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Proved in Lean from Trudgian2016.v1.theorem_1_theta and MT.v2.corollary_1 respectively, but not yet verified by Comparator: receipts require dispatching the verification workflow.
+- Proved in Lean from Trudgian2016.v1.theorem_1_theta and MT.v2.corollary_1 respectively, with Comparator receipts for both conclusions (run 50516293746).
 - Each conclusion is conditional on its literature-justified theta-error import (Trudgian2016.v1 or MT.v2); the underlying zero-free-region-to-theta contour integration is not formalized here.
 - No novelty is claimed beyond the formalization and tightened numerical bounds.
 

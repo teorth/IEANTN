@@ -5,6 +5,8 @@ Authors: Terence Tao
 -/
 import IEANTN.Nodes.Dusart2018.v1.Conclusions
 import IEANTN.Nodes.MT.v1.Conclusions
+import IEANTN.Nodes.Rosser1941.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v4.Conclusions
 
 /-!
 # Challenge: `Dusart2018.v1`
@@ -18,6 +20,8 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
 theorem Dusart2018.v1.challenge_proposition_5_4
-    (mt_v1_zero_free_region : MT.v1.zero_free_region) :
+    (mt_v1_zero_free_region : MT.v1.zero_free_region)
+    (rosserschoenfeld1962_v4_equation_3_36 : RosserSchoenfeld1962.v4.equation_3_36)
+    (rosser1941_v1_theorem_19 : Rosser1941.v1.theorem_19) :
     Dusart2018.v1.proposition_5_4 := by
   sorry

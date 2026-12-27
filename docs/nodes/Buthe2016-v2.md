@@ -49,7 +49,7 @@ def theorem_2_li_minus_riemann_pi : Prop :=
 | Evidence | asserted (`asserted`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Johnston.v1.theorem_4_1_li_minus_riemann_pi`](Johnston-v1.md#theorem_4_1_li_minus_riemann_pi) |
+| Assumed by | [`Johnston.v2.theorem_3_2_li_minus_riemann_pi`](Johnston-v2.md#theorem_3_2_li_minus_riemann_pi) |
 
 **Justification `threshold-asserted`** — **designated** — asserted
 

@@ -193,11 +193,17 @@ def corollary_23_mid_range : Prop :=
 
 > Corollary 23 splits three ways. On [e, e^6] it is table6_row2_floor; above e^20000 it is analysis, since Corollary 22 dominates the row-2 curve there. This is the middle, where the paper works numerically -- Buthe's estimate up to 10^19, then the Table 4 transport. Both numerical stretches are folded into one claim rather than two: the split between them is an artefact of which method is cheapest where, not of the mathematics, and nothing in this network consumes the halves separately. PrimeNumberTheoremAnd keeps them apart (floor_buthe2 on [e^6, e^10], then a quarter transport over extended Table 4 cells to e^20000) because it proves them; here they are asserted together. Imports none: a bounded-range numerical claim consumes nothing from the network.
 
+**Justification `bridge-from-cor23mid`** — bridged
+  
+  Bridged from FKS2Cor23Mid.v1.corollary_23_mid_range via `IEANTN/Bridges/FKS2Numerics/Cor23MidToV1.lean`.
+
+> Spare. FKS2Cor23Mid.v1.corollary_23_mid_range is this statement verbatim (identical fingerprint, margin factor included) with a lean-comparator receipt, proved from FKS2.v1.corollary_14, FKS2.v2.theorem_3, CH2.v1.corollary_1_3_psi, BKLNW.v2.corollary_5_1 and Buthe.v1.theorem_2_psi. Not designated: this numerical claim is a single leaf with no imports, while that route reaches 24 unproved leaves (Buthe.v1, KLN.v1, Kadiri2005.v1, ZetaLogDerivValues.v1 and others). Designating would take this conclusion from 1 unproved leaf to 24, and FKS2.v1.corollary_23 and corollary_26 from 8 to 25.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- A finite computation asserted on the paper's authority. Apart from `theta_asymp_ge_one_below_e30` (next item), the designated justifications here are not proved in Lean, and the checks have not been re-run.
+- A finite computation asserted on the paper's authority. Apart from `theta_asymp_ge_one_below_e30` (next item), the designated justifications here are not proved in Lean, and the checks have not been re-run. corollary_23_mid_range has a spare bridge from FKS2Cor23Mid.v1, which proves it in Lean from other network bounds.
 - `theta_asymp_ge_one_below_e30` is not a finite check at all: it quantifies over [2, e^30] and is provable outright, only its endpoint evaluation being numerical. It has been promoted: its designated justification is the bridge from FKS2ThetaFloor.v1, which holds a lean-comparator receipt.
 - Only Table 6's row 2 is stated, because it is the only floor a stated FKS2.v1 conclusion consumes. The paper's other rows, and its Table 7, have their own; upstream states ten and twenty-five respectively.
 - Every conclusion here carries an explicit `IEANTN.margin n` factor, currently at n = 0. Since margin 0 = 1 they say exactly what they said without it: the factor marks a number whose provenance is a computation, so that loosening one later is a change of one numeral rather than a change of shape. A reader comparing these statements to the paper should read past the margin factor.

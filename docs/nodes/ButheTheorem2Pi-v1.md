@@ -61,7 +61,7 @@ def theorem_2_li_minus_pi : Prop :=
 Recorded by the node itself, not derived.
 
 - Conditional on four imported conclusions: ButheNumerics.v1.li_minus_pi_below_1e7, Buthe.v4.theorem_2_theta, ButheNumerics.v1.eq_6_2, and Comparator-verified BKLNW.v2.corollary_5_1.
-- Justification remains none-yet until Comparator verification records a receipt.
+- Proved, with a Comparator receipt (run 50516293746).
 - No novelty is claimed. The bound is Buthe's Theorem 2 equation (1.9).
 
 ## How this node was made

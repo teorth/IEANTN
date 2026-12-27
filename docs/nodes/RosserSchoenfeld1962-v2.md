@@ -88,7 +88,7 @@ Recorded by the node itself, not derived.
 
 - Uniqueness is an explicit refinement of the printed claim; no mathematical novelty is claimed.
 - Certificate data and extracted support are pinned and attributed in the local provenance records. All checks and soundness proofs are supplied locally; no private v1 proof interface or compiled v1 artifact is required.
-- Local checks do not replace maintainer-side Comparator verification. No receipt is created and lean-comparator is not designated.
+- Verified by Comparator, with receipts for both conclusions (run 44978793681).
 
 ## How this node was made
 

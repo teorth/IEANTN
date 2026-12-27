@@ -71,7 +71,7 @@ def theorem_1_1_table_classical : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
-| Assumed by | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2) |
+| Assumed by | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v3.corollary_1_2`](JohnstonYang-v3.md#corollary_1_2) |
 
 **Justification `jy-paper`** — **designated** — literature, Theorem 1.1, equation (1.4), with Table 1
 
@@ -126,6 +126,12 @@ def corollary_1_2 : Prop :=
 **Justification `jy-paper`** — **designated** — literature, Corollary 1.2, equation (1.5)
 
 > Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. Section 4.1: direct computation for 2 <= x <= 599, Lemma 2.2's theta line (Buthe's Theorem 2 at T = H) for 599 < x <= e^58, and above e^58 BKLNW's Corollary 5.1, psi(x) - theta(x) < a1 x^(1/2) + a2 x^(1/3) with a1 = 1 + 1.93378e-8 and a2 = 1.01718, added to Theorem 1.1. The computation below 599 is not an edge.
+
+**Justification `proved-v3`** — bridged
+  
+  Bridged from JohnstonYang.v3.corollary_1_2 via `IEANTN/Bridges/JohnstonYang/V3ToV1.lean`.
+
+> The same statement, proved as JohnstonYang.v3 from theorem_1_1_table_classical and RosserSchoenfeld1962.v4.equation_3_36 alone. Not designated until JohnstonYang.v3 has a receipt.
 
 ### `corollary_1_3`
 

@@ -93,7 +93,7 @@ Recorded by the node itself, not derived.
 
 - corollary_5_1 is still only the b ≤ 38 log 10 branch.
 - BKLNW.v1 is not deprecated; it remains the paper-faithful node.
-- A complete Lean proof is in Solutions/BKLNW.v2 (no sorry, permitted axioms only), awaiting maintainer-side Comparator verification and receipt.
+- A complete Lean proof is in Solutions/BKLNW.v2 (no sorry, permitted axioms only), with Comparator receipts for both conclusions (run 47457552688).
 
 ## How this node was made
 

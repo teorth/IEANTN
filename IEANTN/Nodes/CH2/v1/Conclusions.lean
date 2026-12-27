@@ -86,8 +86,9 @@ then for every `x > max(T, 10⁹)`,
 
 `|ψ(x) − x (π/T) coth(π/T)| ≤ (π/(T−1)) x + C_T √x`.
 
-The hypothesis is carried in the statement rather than imported, so this conclusion imports nothing
-and applies at whatever height a verification node supplies — the same shape `Buthe2016.v1` uses.
+The hypothesis is carried in the statement rather than imported, so this conclusion imports no
+verification height and applies at whatever height a verification node supplies — the same shape
+`Buthe2016.v1` uses.
 
 The `π/(T−1)` is the paper's headline: the constant in front of the main error term is *provably
 optimal* if one remains agnostic about zeros above height `T`. The `C_T √x` is best in a much

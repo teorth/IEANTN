@@ -26,8 +26,9 @@ then for every `x > max(T, 10⁹)`,
 
 `|ψ(x) − x (π/T) coth(π/T)| ≤ (π/(T−1)) x + C_T √x`.
 
-The hypothesis is carried in the statement rather than imported, so this conclusion imports nothing
-and applies at whatever height a verification node supplies — the same shape `Buthe2016.v1` uses.
+The hypothesis is carried in the statement rather than imported, so this conclusion imports no
+verification height and applies at whatever height a verification node supplies — the same shape
+`Buthe2016.v1` uses.
 
 The `π/(T−1)` is the paper's headline: the constant in front of the main error term is *provably
 optimal* if one remains agnostic about zeros above height `T`. The `C_T √x` is best in a much
@@ -45,7 +46,7 @@ def corollary_1_2_psi : Prop :=
 |---|---|
 | Lean name | `CH2.v1.corollary_1_2_psi` |
 | Challenge | `CH2.v1.challenge_corollary_1_2_psi` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L96) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L97) |
 | Solution | [`Solutions/CH2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/CH2.v1) |
 | Receipt | [`CH2.v1.corollary_1_2_psi.json`](https://github.com/teorth/IEANTN/blob/main/receipts/CH2.v1.corollary_1_2_psi.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -82,7 +83,7 @@ def corollary_1_2_lambda_sum : Prop :=
 |---|---|
 | Lean name | `CH2.v1.corollary_1_2_lambda_sum` |
 | Challenge | `CH2.v1.challenge_corollary_1_2_lambda_sum` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L107) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L108) |
 | Solution | [`Solutions/CH2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/CH2.v1) |
 | Receipt | [`CH2.v1.corollary_1_2_lambda_sum.json`](https://github.com/teorth/IEANTN/blob/main/receipts/CH2.v1.corollary_1_2_lambda_sum.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -125,7 +126,7 @@ def corollary_1_3_psi : Prop :=
 |---|---|
 | Lean name | `CH2.v1.corollary_1_3_psi` |
 | Challenge | `CH2.v1.challenge_corollary_1_3_psi` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L126) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L127) |
 | Solution | [`Solutions/CH2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/CH2.v1) |
 | Receipt | [`CH2.v1.corollary_1_3_psi.json`](https://github.com/teorth/IEANTN/blob/main/receipts/CH2.v1.corollary_1_3_psi.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -162,7 +163,7 @@ def corollary_1_3_lambda_sum : Prop :=
 |---|---|
 | Lean name | `CH2.v1.corollary_1_3_lambda_sum` |
 | Challenge | `CH2.v1.challenge_corollary_1_3_lambda_sum` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L138) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/CH2/v1/Conclusions.lean#L139) |
 | Solution | [`Solutions/CH2.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/CH2.v1) |
 | Receipt | [`CH2.v1.corollary_1_3_lambda_sum.json`](https://github.com/teorth/IEANTN/blob/main/receipts/CH2.v1.corollary_1_3_lambda_sum.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -182,7 +183,7 @@ def corollary_1_3_lambda_sum : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Every conclusion's DESIGNATED justification is still the cited paper, and anything downstream inherits that. A complete Lean solution now exists at Solutions/CH2.v1 -- all four compared theorems are proved and free of `sorryAx`, on the eleven edges listed above -- but a solution justifies nothing until Comparator has verified it and a receipt records the verdict. Until then the honest reading of these conclusions is unchanged.
+- Proved, with Comparator receipts for all four conclusions (run 36147450269). The Lean solution at Solutions/CH2.v1 proves all four compared theorems, free of `sorryAx`, on the edges listed above, and each conclusion's designated justification is now its receipt.
 - Of the family's other versions, only CH2.v2 is an edge. Proposition 2.4 (CH2.v2) is imported and used as stated: the solution applies it to the explicit majorant and minorant through a two-line adapter, the statements agreeing definitionally. CH2.v3 is NOT an edge, and cannot be as stated: it asserts that an extremal approximant EXISTS, while sections 5-6 evaluate the main term by shifting a contour through the specific Graham-Vaaler function's meromorphic continuation -- the (pi/T) coth(pi(1-sigma)/T) main term and the zero terms come from its explicit residues -- and an existentially given function has no continuation to shift through. So the solution constructs the function itself (Approximants.lean, the same construction CH2.v3's solution verifies). The contour shift is PNT+'s own section 5, not CH2.v4, which is inactive for that reason.
 - Theorem 1.1, the general result these are specialisations of, is NOT stated. It is the natural keystone of this family and PrimeNumberTheoremAnd does not state it either -- its CH2.lean carries a "TODO: incorporate material from [CH2, Section 6]" where the theorem would go. See #64.
 - Corollary 1.3's descent from x > max(T, 1e9) to x >= 1 is work the paper leaves implicit. It is now modelled: Buthe.v1.theorem_2_psi carries 11 < x <= 10^19, Corollary 1.2 at T = 10^7 carries the middle, and below 11 the bound is crude. That is why `imports_status` is now `identified` rather than `traced`.

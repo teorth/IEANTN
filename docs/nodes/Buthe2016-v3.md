@@ -122,7 +122,7 @@ Recorded by the node itself, not derived.
 - Nothing is proved in Lean here. Theorem 1 rests on the cited paper and the table conclusions on its computations.
 - The published version could not be retrieved for comparison, and the transcription follows arXiv:1410.7015v4. Buthe2016.v1 was transcribed from the same version.
 - (mu_c)_+ is not defined in the 2016 paper. It is read as the right limit, following the 2018 paper (Buthe.v1). For alpha > 0 the reading makes no difference.
-- The bridge from these conclusions to Buthe2016.v1.theorem_1_table1 and theorem_1_table2 is not written. It is a direct instantiation of theorem_1 at eps = c/T, x0 = e^{b - alpha eps}.
+- The bridge from these conclusions to Buthe2016.v1.theorem_1_table1 and theorem_1_table2 is IEANTN/Bridges/Buthe2016/V3ToV1.lean, a direct instantiation of theorem_1 at eps = c/T, x0 = e^{b - alpha eps}. It is recorded on v1 but not designated.
 - Theorem 1's proof as printed does not give its E2: the tail bound it cites has an extra factor log(3c). e2/PROOF.md proves the printed E2 at every (c, T) of Tables 1 and 2 and at the points Theorem 2 uses, checked in Arb, and for c >= 1, T >= 10^4 c^3, x0 >= 446, but not over all of Theorem 1's range. That proof is not in Lean. See the note on theorem_1.
 - No novelty is claimed. The results are Buthe's.
 

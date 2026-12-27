@@ -61,7 +61,7 @@ Recorded by the node itself, not derived.
 
 - Covers the high branch (b = 2*beta > 38 log 10) for tabulated Table 8 abscissae beta; the low branch (7 <= b <= 38 log 10) is proved in BKLNW.v2.
 - BKLNW.v1 is not modified or deprecated; it remains the paper-faithful node.
-- A complete Lean proof is in Solutions/BKLNW.v3 (zero sorry, standard axioms only), awaiting maintainer-side Comparator verification and receipt.
+- A complete Lean proof is in Solutions/BKLNW.v3 (zero sorry, standard axioms only), with a Comparator receipt (run 50516293746).
 
 ## How this node was made
 

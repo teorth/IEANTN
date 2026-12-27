@@ -5,8 +5,8 @@ Authors: Teddy Tennant
 -/
 import IEANTN.Nodes.BKLNW.v1.Conclusions
 import IEANTN.Nodes.Buthe2016.v1.Conclusions
-import IEANTN.Nodes.Buthe2016.v2.Conclusions
 import IEANTN.Nodes.Johnston.v1.Conclusions
+import IEANTN.Nodes.Johnston.v2.Conclusions
 import IEANTN.Nodes.PlattTrudgian.v1.Conclusions
 
 /-!
@@ -85,7 +85,7 @@ theorem Johnston.v1.challenge_theorem_4_1_theta
 theorem Johnston.v1.challenge_theorem_4_1_li_minus_riemann_pi
     (johnston_v1_theorem_4_1_psi : Johnston.v1.theorem_4_1_psi)
     (platttrudgian_v1_rh_up_to : PlattTrudgian.v1.rh_up_to)
-    (buthe2016_v2_theorem_2_li_minus_riemann_pi : Buthe2016.v2.theorem_2_li_minus_riemann_pi) :
+    (johnston_v2_corollary_3_3_li_minus_riemann_pi : Johnston.v2.corollary_3_3_li_minus_riemann_pi) :
     Johnston.v1.theorem_4_1_li_minus_riemann_pi := by
   sorry
 

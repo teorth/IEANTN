@@ -69,5 +69,4 @@ review:
   notes: Automated audit against the rendered source; no independent human review or Comparator 
     verification claimed.
 limitations:
-- Local checks do not replace maintainer-side Comparator verification. No receipt is supplied by the
-  author.
+- Proved, with a Comparator receipt (run 44982463107).

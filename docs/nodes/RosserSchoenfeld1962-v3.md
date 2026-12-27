@@ -57,7 +57,7 @@ def equation_3_8 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Local checks do not replace maintainer-side Comparator verification. No receipt is supplied by the author.
+- Proved, with a Comparator receipt (run 44982463107).
 
 ## How this node was made
 

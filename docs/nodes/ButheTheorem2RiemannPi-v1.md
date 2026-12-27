@@ -58,7 +58,7 @@ def theorem_2_li_minus_riemann_pi : Prop :=
 Recorded by the node itself, not derived.
 
 - Conditional on three imported conclusions: ButheNumerics.v1.li_minus_riemann_pi_below_1e7, ButheNumerics.v1.eq_6_2, and Buthe.v1.table_1_interval_bounds.
-- Justification remains none-yet until Comparator verification records a receipt.
+- Proved, with a Comparator receipt (run 50516303187).
 - No novelty is claimed. The bound is Buthe's Theorem 2 equation (1.8).
 
 ## How this node was made

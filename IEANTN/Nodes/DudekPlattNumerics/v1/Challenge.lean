@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Tao
 -/
 import IEANTN.Nodes.DudekPlattNumerics.v1.Conclusions
+import IEANTN.Nodes.Trudgian2016.v1.Conclusions
 
 /-!
 # Challenge: `DudekPlattNumerics.v1`
@@ -16,5 +17,7 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem DudekPlattNumerics.v1.challenge_pi_two_sided_paper : DudekPlattNumerics.v1.pi_two_sided_paper := by
+theorem DudekPlattNumerics.v1.challenge_pi_two_sided_paper
+    (trudgian2016_v1_theorem_1_theta : Trudgian2016.v1.theorem_1_theta) :
+    DudekPlattNumerics.v1.pi_two_sided_paper := by
   sorry

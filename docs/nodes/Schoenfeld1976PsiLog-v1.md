@@ -87,7 +87,7 @@ def psi_log_lower_5_5b : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with Comparator receipts for both conclusions (run 50516303187).
 - Assembles equations (5.5a*) and (5.5b*) from modern network bounds and kernel-checked Pocklington prime certificates rather than Schoenfeld's original 1976 explicit-formula tables.
 - No novelty is claimed. The statements are Schoenfeld's.
 

@@ -56,7 +56,7 @@ def corollary_1 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516293746).
 - Assembles MT.v2.corollary_1 from stronger network bounds rather than MT.v1.zero_free_region.
 - No novelty is claimed. The statement is Mossinghoff and Trudgian's.
 

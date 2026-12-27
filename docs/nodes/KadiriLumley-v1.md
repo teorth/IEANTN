@@ -40,18 +40,18 @@ def prime_in_interval_above_exp_59 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L46) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
-| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to), [`Rosser1941.v1.theorem_19`](Rosser1941-v1.md#theorem_19), [`MontgomeryVaughan1973.v1.theorem_2`](MontgomeryVaughan1973-v1.md#theorem_2) |
 | Assumed by | [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley) |
 
 **Justification `kadiri-lumley-paper`** — **designated** — literature, Theorem 1.1 with Table 2, the row at log x_0 = 59
 
-> Asserted on the authority of the paper. The statement is transcribed from PrimeNumberTheoremAnd's `TMEEMT.KadiriLumley`, where the general theorem carries a `sorry` and Table 2 is transcribed in full; what is taken from that transcription here is the threshold and the constant Delta, both of which appear in the consequence rather than inside the method. Both agree with Table 2 of arXiv:1407.7902 (the preprint of Integers 14 (2014), A61), read for the trace below: Delta = 1 946 282 821. Imports, traced. Theorem 1.1 is Theorem 2.7 run with the constants of Theorem 3.2, whose five inputs are: (a) the Riemann hypothesis to H = 3.061e10, cited to Platt's thesis [15]; an edge to Platt2017.v1.rh_up_to, the published form of that computation, whose 3.0610046e10 covers H. (b) Sums over the zeros below T_0 = 1 132 491 (N_0 = 2 001 052, S_0 = 11.637732363), computed from Odlyzko's list of zeros; a data set, so not an edge. (c) The zero-free region with R_0 = 5.69693 for \|t\| >= 2, Kadiri [8, Theorem 1.1]; an edge to Kadiri2005.v1.zero_free_region, which is exactly ClassicalZeroFreeRegion 5.69693 2. (d) Rosser's bound on N(T) with a_1 = 0.137, a_2 = 0.443, a_3 = 1.588 [17, Theorem 19], the paper noting that Trudgian's [19, Corollary 1] serves as well; not a node, since ZeroCount.v1 restates Rosser in Chirre-Helfgott's weaker form (1/5) log t + 2, which does not meet these constants. (e) Kadiri's zero-density bound N(sigma, T) <= c_1 T + c_2 log T + c_3 for T >= H [10] (Acta Arith. 160 (2013)), Table 1, at sigma_0 = 0.93 for this row; not a node (KLN.v1.zero_density is the later Kadiri-Lumley-Ng estimate, of a different shape). Section 2 also uses Costa Pereira's psi - theta bounds [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality ([16] or Montgomery-Vaughan [13, Theorem 2]), Ramare-Saouter's explicit formula [16, Lemma 4] and Faber-Kadiri's preliminary estimates [4]; none is a node. Delta itself is the authors' computation (Section 3).
+> Asserted on the authority of the paper. The statement is transcribed from PrimeNumberTheoremAnd's `TMEEMT.KadiriLumley`, where the general theorem carries a `sorry` and Table 2 is transcribed in full; what is taken from that transcription here is the threshold and the constant Delta, both of which appear in the consequence rather than inside the method. Both agree with Table 2 of arXiv:1407.7902 (the preprint of Integers 14 (2014), A61), read for the trace below: Delta = 1 946 282 821. Imports, traced. Theorem 1.1 is Theorem 2.7 run with the constants of Theorem 3.2, whose five inputs are: (a) the Riemann hypothesis to H = 3.061e10, cited to Platt's thesis [15]; an edge to Platt2017.v1.rh_up_to, the published form of that computation, whose 3.0610046e10 covers H. (b) Sums over the zeros below T_0 = 1 132 491 (N_0 = 2 001 052, S_0 = 11.637732363), computed from Odlyzko's list of zeros; a data set, so not an edge. (c) The zero-free region with R_0 = 5.69693 for \|t\| >= 2, Kadiri [8, Theorem 1.1]; an edge to Kadiri2005.v1.zero_free_region, which is exactly ClassicalZeroFreeRegion 5.69693 2. (d) Rosser's bound on N(T) with a_1 = 0.137, a_2 = 0.443, a_3 = 1.588 [17, Theorem 19], the paper noting that Trudgian's [19, Corollary 1] serves as well; an edge to Rosser1941.v1.theorem_19, which states these constants for T >= 2 with a strict inequality, the paper's (2.32) being non-strict. (e) Kadiri's zero-density bound N(sigma, T) <= c_1 T + c_2 log T + c_3 for T >= H [10] (Acta Arith. 160 (2013)), Table 1, at sigma_0 = 0.93 for this row; not a node (KLN.v1.zero_density is the later Kadiri-Lumley-Ng estimate, of a different shape). Section 2 also uses Costa Pereira's psi - theta bounds [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality for (2.6) ([16] or Montgomery-Vaughan [13, Theorem 2]), Ramare-Saouter's explicit formula [16, Lemma 4] and Faber-Kadiri's preliminary estimates [4]. Montgomery-Vaughan's Theorem 2 is MontgomeryVaughan1973.v1.theorem_2, an edge; the others are not nodes. Delta itself is the authors' computation (Section 3).
 
 **Justification `proved-v2`** — bridged
   
   Bridged from KadiriLumley.v2.prime_in_interval_above_exp_59 via `IEANTN/Bridges/KadiriLumley/V2ToV1.lean`.
 
-> The same statement, proved as KadiriLumley.v2 from the Riemann hypothesis to 3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of Montgomery and Vaughan and Dusart's bound on theta, in place of the imports above. Not designated: that node is still none-yet, and designating this bridge would replace the literature citation with an unverified proof. Designate it once the receipt exists.
+> The same statement, proved as KadiriLumley.v2 from the Riemann hypothesis to 3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of Montgomery and Vaughan and Dusart's bound on theta, in place of the imports above. KadiriLumley.v2 holds a Comparator receipt (run 50516293746). Not designated: it rests on inputs this node does not import, so designating it would grow the leaf set.
 
 ### `prime_in_interval_above_exp_60`
 
@@ -74,18 +74,18 @@ def prime_in_interval_above_exp_60 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L55) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
-| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to), [`Rosser1941.v1.theorem_19`](Rosser1941-v1.md#theorem_19), [`MontgomeryVaughan1973.v1.theorem_2`](MontgomeryVaughan1973-v1.md#theorem_2) |
 | Assumed by | [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley) |
 
 **Justification `kadiri-lumley-paper-row60`** — **designated** — literature, Theorem 1.1 with Table 2, the row at log x_0 = 60
 
-> As for the row above, and from the same transcription; Delta = 1 966 196 911 agrees with Table 2. This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59) row is needed to reach it. Imports traced as for the exp(59) row, with the same two edges; this row also runs at sigma_0 = 0.93.
+> As for the row above, and from the same transcription; Delta = 1 966 196 911 agrees with Table 2. This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59) row is needed to reach it. Imports traced as for the exp(59) row, with the same four edges; this row also runs at sigma_0 = 0.93.
 
 **Justification `proved-row60-v2`** — bridged
   
   Bridged from KadiriLumley60.v2.prime_in_interval_above_exp_60 via `IEANTN/Bridges/KadiriLumley/Row60ToV1.lean`.
 
-> The same statement, proved as KadiriLumley60.v2 with Rosser and Schoenfeld's (3.36) in place of BKLNW Corollary 5.1. Not designated until KadiriLumley60.v2 has a receipt.
+> The same statement, proved as KadiriLumley60.v2 with Rosser and Schoenfeld's (3.36) in place of BKLNW Corollary 5.1. KadiriLumley60.v2 holds a Comparator receipt (run 51630767015). Not designated: it rests on Buthe2016.v1.theorem_1_table2 and PlattTrudgian.v1.rh_up_to, which this node does not, so designating it would grow the leaf set.
 
 ### `table_2`
 
@@ -112,18 +112,18 @@ def table_2 : Prop :=
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/KadiriLumley/v1/Conclusions.lean#L81) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
-| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to) |
+| Assumes | [`Kadiri2005.v1.zero_free_region`](Kadiri2005-v1.md#zero_free_region), [`Platt2017.v1.rh_up_to`](Platt2017-v1.md#rh_up_to), [`Rosser1941.v1.theorem_19`](Rosser1941-v1.md#theorem_19), [`MontgomeryVaughan1973.v1.theorem_2`](MontgomeryVaughan1973-v1.md#theorem_2) |
 | Assumed by | [`Goldbach.v2.odd_up_to_kadiri_lumley`](Goldbach-v2.md#odd_up_to_kadiri_lumley), [`RamareSaouter2003.v2.prime_in_short_interval`](RamareSaouter2003-v2.md#prime_in_short_interval) |
 
 **Justification `kadiri-lumley-table-2`** — **designated** — literature, Theorem 1.1 with every row of Table 2
 
-> Read from arXiv:1407.7902, which is the preprint of Integers 14 (2014), A61. Theorem 1.1 says that each row gives a prime in (x(1 - 1/Δ), x) past that row's x₀. The table caption says x ≥ x₀. The theorem display says x > x₀. The closed form is stated, because that is the caption and it is what the two older conclusions already say. The opening threshold is 4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other columns are the method, not the claim. All twenty Δ values were checked against the typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same two edges; the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which is not a node.
+> Read from arXiv:1407.7902, which is the preprint of Integers 14 (2014), A61. Theorem 1.1 says that each row gives a prime in (x(1 - 1/Δ), x) past that row's x₀. The table caption says x ≥ x₀. The theorem display says x > x₀. The closed form is stated, because that is the caption and it is what the two older conclusions already say. The opening threshold is 4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other columns are the method, not the claim. All twenty Δ values were checked against the typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same four edges; the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which is not a node.
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Cited, not proved, and its inputs are not traced: the paper is not held here, so what the result assumes is not recorded.
+- Cited, not proved. Its inputs are traced in the note on prime_in_interval_above_exp_59; four of them are edges.
 - The two older conclusions were first transcribed from PrimeNumberTheoremAnd. Table 2 has since been read from arXiv:1407.7902, and every row of it checked against the published Integers 14 (2014) A61, which is the source cited here: all twenty Δ agree, so nothing rests on the preprint. The integers 1946282821 and 1966196911 are the rows at log x₀ = 59 and 60. The columns other than the threshold and Δ are still not stated. They are inputs of the method.
 - The paper disagrees with itself at the log x₀ = 60 row, in the published version as well as the preprint. Table 2 prints Δ = 1 966 196 911, and Corollary 1.2 states its conclusion as 1 966 196 911 · 4·10¹⁸ = 7.864…·10²⁷ — but the proof of that corollary, in the section "Verification of the Ternary Goldbach Conjecture", writes "from Table 2, we have that for x = e⁶⁰ and Δ = 1 966 090 061", citing the table for a number the table does not contain. Three places give 1 966 196 911 against one giving 1 966 090 061, so the single occurrence in the proof is read here as a typo, and both `prime_in_interval_above_exp_60` and `table_2` state the table value. Note which way the risk runs: the table value is the LARGER Δ, hence the narrower interval and the stronger claim. If the proof's figure is the correct one, this node asserts slightly more than the paper proves — by a relative 5.4·10⁻⁵, which is far inside the slack of the one consumer, `Goldbach.v1.odd_up_to_kadiri_lumley`.
 

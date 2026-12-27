@@ -41,26 +41,26 @@ def theorem_1_1 : Prop :=
 | Lean name | `HelfgottMajorArcs.v1.theorem_1_1` |
 | Challenge | `HelfgottMajorArcs.v1.challenge_theorem_1_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/HelfgottMajorArcs/v1/Conclusions.lean#L48) |
-| Evidence | cited (`literature`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Platt2016.v1.theorem_10_1`](Platt2016-v1.md#theorem_10_1), [`HelfgottTernary.v1.zero_count_3_95`](HelfgottTernary-v1.md#zero_count_3_95) |
 | Assumed by | nothing yet |
 
-**Justification `helfgott-paper`** — **designated** — literature, Theorem 1.1, page 3; proof in section 4.6, pages 56 and 57
+**Justification `helfgott-paper`** — literature, Theorem 1.1, page 3; proof in section 4.6, pages 56 and 57
 
 > The statement is as printed, with the transform read as that of the one-sided weight. Some steps of the printed proof need repair, and none changes a constant of the theorem. Lemma 4.1 omits a term eta(0) log x from the residue at s = 0 when chi is even, q > 1 and eta(0) is not 0, since the integrand then has a double pole there; this weight has eta(0) = 1. In the proof of Proposition 4.6 two norms of the weight are interchanged, and the factor 1 + 5\|delta\| becomes 1 + 6\|delta\|. The slack in the final numerical step absorbs both. The weights used in the proof of the ternary Goldbach conjecture vanish at 0, so the first point does not arise there. The decreasing case of Lemma 4.3 drops a boundary term, which affects the proof of Lemma 4.5; HelfgottMajorArcs.v2 records the route used in its place. Deviation in the imports: the paper counts zeros by its displays (4.25) and (4.26), the two-sided count with error 0.5 log(qT) + 17.7 from Rosser and McCurley. The repaired proof uses the sharper one-sided count of the author's later book in its place. A Lean proof of the theorem from the two imports, with the repairs, is the Palomar entry listed below. The entry's hypotheses and conclusion, in its own notation, were checked in Lean to match this node and the two it imports. It is on Lean and Mathlib v4.35.0-rc3; HelfgottMajorArcs.v2 carries a port of it to this repository's pin.
 
-**Justification `proved-v2`** — bridged
+**Justification `proved-v2`** — **designated** — bridged
   
   Bridged from HelfgottMajorArcs.v2.theorem_1_1 via `IEANTN/Bridges/HelfgottMajorArcs/V2ToV1.lean`.
 
-> The same statement from the same two imports, proved in Solutions/HelfgottMajorArcs.v2. Not designated: that node is still none-yet. Designate it once the receipt exists.
+> The same statement from the same two imports, proved in Solutions/HelfgottMajorArcs.v2, which holds a Comparator receipt (run 51630767015).
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Recorded on citation. The zero count it imports is asserted by its source and not proved there.
+- Proved from its two imports. The zero count it imports is asserted by its source and not proved there.
 - Theorems 1.2 and 1.4 and Corollary 1.3 of the paper, for other weights, are not recorded.
 
 ## How this node was made

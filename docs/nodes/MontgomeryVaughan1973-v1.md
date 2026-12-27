@@ -43,7 +43,7 @@ def theorem_2 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
+| Assumed by | [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
 
 **Justification `montgomery-vaughan-paper`** — literature, Theorem 2, display (1.10), page 121
 
@@ -62,7 +62,7 @@ def theorem_2 : Prop :=
 Recorded by the node itself, not derived.
 
 - Only the case k = l = 1 of Theorem 2 is stated; the general coprime arithmetic-progression case pi(x + y; k, l) - pi(x; k, l) < 2y / (phi(k) log(y / k)) is not included here.
-- The solution has not yet been through Comparator, so the designated justification stays on the literature entry until a verification receipt is recorded.
+- The Lean solution has a Comparator receipt (run 51987535310).
 
 ## How this node was made
 

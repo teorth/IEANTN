@@ -93,5 +93,4 @@ review:
     verification claimed.
 limitations:
 - No mathematical novelty claimed; this ports existing PNT+ proofs of historical results.
-- Local checks do not replace maintainer-side Comparator verification. No author-created receipt or 
-  lean-comparator designation.
+- Verified by Comparator, with receipts for both conclusions (run 44982496535).

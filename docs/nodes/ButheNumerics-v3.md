@@ -60,7 +60,7 @@ noncomputable def neg_lemma_3_constant_gt_at_10 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Numerical until a receipt exists. The Lean proof in Solutions/ButheNumerics.v3 writes li(10) = (integral over (0, 2] of g) + Li(10), with g t = 1/log t - 1/(t - 1). On (0, 2], away from t = 1, g is at least the quartic 1/2 - u/12 + u^2/24 - 19u^3/720 + u^4/100 in u = t - 1, from the [3/2] Pade bound log(1 + u) <= u(30 + 21u + u^2)/(30 + 36u + 9u^2) for u > -1, so the integral is at least 1 + 1/36 + 1/250 (true 1.04516). The midpoint rule on [2, 5/2, 3, 4, 5, 6, 8, 10] gives Li(10) > 5.09797 (true 5.12044). With pi(10) = 4, theta(10) = log 210 and logs bounded through powers of 2 and 3, the left side is at least 0.10878.
+- Proved, with a Comparator receipt (run 46351516002). The Lean proof in Solutions/ButheNumerics.v3 writes li(10) = (integral over (0, 2] of g) + Li(10), with g t = 1/log t - 1/(t - 1). On (0, 2], away from t = 1, g is at least the quartic 1/2 - u/12 + u^2/24 - 19u^3/720 + u^4/100 in u = t - 1, from the [3/2] Pade bound log(1 + u) <= u(30 + 21u + u^2)/(30 + 36u + 9u^2) for u > -1, so the integral is at least 1 + 1/36 + 1/250 (true 1.04516). The midpoint rule on [2, 5/2, 3, 4, 5, 6, 8, 10] gives Li(10) > 5.09797 (true 5.12044). With pi(10) = 4, theta(10) = log 210 and logs bounded through powers of 2 and 3, the left side is at least 0.10878.
 - No novelty is claimed. The constant and the choice a = 10 are Buthe's; the sign correction is #260's.
 
 ## How this node was made

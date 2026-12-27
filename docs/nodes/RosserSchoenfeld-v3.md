@@ -56,7 +56,7 @@ def zero_free_region : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516293746).
 - Derives Theorem 1 (1.27) from ZetaZeroLocations.v1 and MTY.v1 rather than reproducing the 1975 Rosser-Schoenfeld trigonometric-polynomial argument.
 - No novelty is claimed. The statement is Rosser and Schoenfeld's.
 

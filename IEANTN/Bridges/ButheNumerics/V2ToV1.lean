@@ -9,8 +9,8 @@ import IEANTN.Nodes.ButheNumerics.v2.Conclusions
 /-!
 # Bridge: `ButheNumerics.v2.lemma_3_constant_nonpos` gives the v1 conclusion
 
-The two are the same proposition. Not designated on `ButheNumerics.v1` until `ButheNumerics.v2`
-has a receipt: designating it sooner would replace a numerical leaf with an unverified one.
+The two are the same proposition. Designated on `ButheNumerics.v1`, now that `ButheNumerics.v2`
+has a receipt (run 45880789805).
 -/
 
 namespace ButheNumerics

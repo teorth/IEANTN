@@ -47,7 +47,7 @@ noncomputable def pi_lower_pnt : Prop :=
 |---|---|
 | Lean name | `DudekPlattNumerics.v2.pi_lower_pnt` |
 | Challenge | `DudekPlattNumerics.v2.challenge_pi_lower_pnt` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L76) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L77) |
 | Solution | [`Solutions/DudekPlattNumerics.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/DudekPlattNumerics.v2) |
 | Receipt | [`DudekPlattNumerics.v2.pi_lower_pnt.json`](https://github.com/teorth/IEANTN/blob/main/receipts/DudekPlattNumerics.v2.pi_lower_pnt.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -99,7 +99,7 @@ noncomputable def pi_upper_pnt : Prop :=
 |---|---|
 | Lean name | `DudekPlattNumerics.v2.pi_upper_pnt` |
 | Challenge | `DudekPlattNumerics.v2.challenge_pi_upper_pnt` |
-| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L103) |
+| Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v2/Conclusions.lean#L104) |
 | Solution | [`Solutions/DudekPlattNumerics.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/DudekPlattNumerics.v2) |
 | Receipt | [`DudekPlattNumerics.v2.pi_upper_pnt.json`](https://github.com/teorth/IEANTN/blob/main/receipts/DudekPlattNumerics.v2.pi_upper_pnt.json) |
 | Evidence | verified (`lean-comparator`) |
@@ -119,7 +119,7 @@ noncomputable def pi_upper_pnt : Prop :=
 
 Recorded by the node itself, not derived.
 
-- A complete zero-sorry Lean 4 solution now exists at Solutions/DudekPlattNumerics.v2 resting solely on FKS2.v1.corollary_14 (which is already Comparator-verified), but has not yet been assigned a Comparator receipt by the verification workflow. Once verified, DudekPlatt.v2 (Ramanujan's inequality for x > exp(3915)) will have zero unproved numerical/PNT+ inputs.
+- The zero-sorry Lean 4 solution at Solutions/DudekPlattNumerics.v2 rests solely on FKS2.v1.corollary_14 (itself Comparator-verified) and has a Comparator receipt (run 50516156937), so DudekPlatt.v2 (Ramanujan's inequality for x > exp(3915)) has no numerical or PNT+ input left.
 - It quantifies over an unbounded range, so unlike ButheNumerics.v1's conclusions it is not a finite check.
 - The margin at the threshold is about 0.5 in log x. Both `IEANTN.margin` sites sit at index 0; raising either would be a real weakening rather than a bookkeeping change, and would need the threshold condition rechecked.
 - No novelty is claimed.

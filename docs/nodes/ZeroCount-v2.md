@@ -54,7 +54,7 @@ def rvm_error_small : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with a Comparator receipt (run 50516293746).
 - Covers the first bound rvm_error_small (0 < t <= 280) of ZeroCount.v1; rvm_error_bound (all t >= 1) remains separate.
 - No novelty is claimed. The statement is Chirre-Helfgott Lemma B.1 / Rosser (1941).
 

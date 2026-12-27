@@ -87,7 +87,7 @@ noncomputable def deriv_logDeriv_neg_one : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with Comparator receipts for both conclusions (run 50516303187).
 - Conditional on Comparator-verified ZetaLogDeriv.v1.logDeriv_functional_equation.
 - No novelty is claimed. The numerical bounds match ZetaLogDerivValues.v1 verbatim.
 

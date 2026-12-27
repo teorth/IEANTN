@@ -50,17 +50,23 @@ def corollary_1 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`MT.v1.zero_free_region`](MT-v1.md#zero_free_region) |
-| Assumed by | [`DudekPlattNumerics.v4.pi_two_sided_footnote`](DudekPlattNumerics-v4.md#pi_two_sided_footnote), [`DudekPlattNumerics.v5.pi_two_sided_footnote_9392`](DudekPlattNumerics-v5.md#pi_two_sided_footnote_9392) |
+| Assumed by | [`DudekPlattNumerics.v3.pi_two_sided_footnote`](DudekPlattNumerics-v3.md#pi_two_sided_footnote), [`DudekPlattNumerics.v4.pi_two_sided_footnote`](DudekPlattNumerics-v4.md#pi_two_sided_footnote), [`DudekPlattNumerics.v5.pi_two_sided_footnote_9392`](DudekPlattNumerics-v5.md#pi_two_sided_footnote_9392) |
 
 **Justification `mt-paper-corollary-1`** — **designated** — literature, Section 7, Corollary 1
 
 > Asserted on the authority of the paper, exactly as MT.v1's own two conclusions are. Fetched and read directly from the open-access arXiv preprint (arxiv.org/pdf/1410.3926) this session: its own proof of Corollary 1 reads "Theorem 1 can be used, as in [19, p. 2], to show that there are no zeros ... in the region sigma >= 1 - 1/(6.315 log\|t/17\|), t >= 24. The statement then follows from the arguments in [19]" -- i.e. it applies Trudgian's own (solo, arXiv:1401.2689) classical-zero-free-region-to-theta conversion recipe verbatim, substituting MT's own Theorem 1 constant R0 = 5.573412 (MT.v1.zero_free_region) for Kadiri's raw 5.69693. The conversion argument itself (a contour integral against the zero-counting function, following [19] = Trudgian's solo paper) is genuine analytic work that no node in this network currently formalizes; this conclusion cites the paper's own corollary rather than re-deriving that argument. The only network input beyond ordinary calculus is MT.v1.zero_free_region, which already imports Platt2015.v1.rh_up_to (T0 = 3.06e10) -- so "unconditional" here means that height is established, exactly as already recorded on MT.v1 itself, not that no finite-height input was used.
 
+**Justification `bridge-from-v3`** — bridged
+  
+  Bridged from MT.v3.corollary_1 via `IEANTN/Bridges/MT/V3ToV2.lean`.
+
+> Spare. MT.v3.corollary_1 is this statement verbatim (identical fingerprint) with a lean-comparator receipt, proved from Buthe2016.v1, PlattTrudgian.v1, BKLNW.v2 and FKS2.v1 plus a kernel check on [149, 599], with no use of the zero-free-region-to-theta conversion. Not designated: the import MT.v1.zero_free_region stays a leaf either way, so designating would take this conclusion's unproved leaves from 6 to 18, and the same for DudekPlattNumerics.v4 and v5 and DudekPlatt.v6, which rest on it.
+
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Asserted on the paper's authority; not proved in Lean here. The zero-free-region-to-theta conversion argument Corollary 1's own proof performs (citing Trudgian's solo paper's recipe) is not formalized by any node in this network, so a consumer of this conclusion trusts that argument, not a Lean derivation of it -- exactly as a consumer of MT.v1's own two conclusions trusts Mossinghoff-Trudgian's zero-free-region proofs.
+- Asserted on the paper's authority; not proved in Lean here. The zero-free-region-to-theta conversion argument Corollary 1's own proof performs (citing Trudgian's solo paper's recipe) is not formalized by any node in this network, so a consumer of this conclusion trusts that argument, not a Lean derivation of it -- exactly as a consumer of MT.v1's own two conclusions trusts Mossinghoff-Trudgian's zero-free-region proofs. MT.v3 proves the same statement in Lean by a different route, recorded here as the spare bridge-from-v3.
 - Imports only MT.v1.zero_free_region directly. Platt2015.v1.rh_up_to (the T0 = 3.06e10 height) is not re-listed here since it is already an import of MT.v1.zero_free_region and arrives transitively; relisting it would duplicate an edge the dependency report already shows.
 - x >= 149 is the paper's own stated range for Corollary 1. A consumer needing a smaller x should not assume the bound extends there.
 - No novelty is claimed. The result is Mossinghoff and Trudgian's.

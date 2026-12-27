@@ -93,7 +93,7 @@ def psi_theta_log_5_6b : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Awaiting maintainer-side Comparator verification and receipt recording.
+- Proved, with Comparator receipts for both conclusions (run 50516293746).
 - Assembles equations (5.6a*) and (5.6b*) from stronger modern network bounds rather than Schoenfeld's original 1976 explicit-formula tables.
 - No novelty is claimed. The statements are Schoenfeld's.
 
