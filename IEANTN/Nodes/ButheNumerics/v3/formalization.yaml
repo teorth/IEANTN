@@ -83,7 +83,8 @@ review:
 
 limitations:
 - >-
-  Numerical until a receipt exists. The Lean proof in Solutions/ButheNumerics.v3 writes
+  Proved, with a Comparator receipt (run 46351516002). The Lean proof in
+  Solutions/ButheNumerics.v3 writes
   li(10) = (integral over (0, 2] of g) + Li(10), with g t = 1/log t - 1/(t - 1). On (0, 2],
   away from t = 1, g is at least the quartic 1/2 - u/12 + u^2/24 - 19u^3/720 + u^4/100 in
   u = t - 1, from the [3/2] Pade bound log(1 + u) <= u(30 + 21u + u^2)/(30 + 36u + 9u^2) for

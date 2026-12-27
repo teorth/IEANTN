@@ -2,9 +2,9 @@
 #
 # FKS.v2's two conclusions, word for word, assembled rather than cited: Solutions/FKS.v3 proves
 # them from BKLNW's Table 8, FKSNumerics.v1's two claims and Mathlib, following the ranges of the
-# paper's proof of Corollary 1.4 and avoiding its Lemma 5.2. `status: awaiting-verification`: the
-# solution is complete (no sorry, only the three permitted axioms, its type matching the challenge
-# under pp.all) but has no Comparator receipt.
+# paper's proof of Corollary 1.4 and avoiding its Lemma 5.2. The solution is complete (no sorry,
+# only the three permitted axioms, its type matching the challenge under pp.all) and holds
+# Comparator receipts for both conclusions (run 42580879995).
 version: "v0.4"
 
 node:
@@ -141,7 +141,7 @@ limitations:
   Neither numerical import has room for a margin above 0: 121.096 is itself the largest entry of
   the Lemma 5.3 table, and 121.096 / 121.0360 = 1.0005 is less than margin 1 = 1.001.
 - >-
-  The solution has not been through Comparator, and the justification stays none-yet until it has.
+  Proved, with Comparator receipts for both conclusions (run 42580879995).
 - >-
   R = 5.5666305 is not this paper's constant but Mossinghoff and Trudgian's, J. Number Theory 157
   (2015). A sharper value is available from MTY.v1 and is the first thing to change when the chain
