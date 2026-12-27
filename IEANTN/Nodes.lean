@@ -20,6 +20,7 @@ import IEANTN.Nodes.Buthe.v1.Examples
 import IEANTN.Nodes.Buthe.v2.Challenge
 import IEANTN.Nodes.Buthe.v3.Challenge
 import IEANTN.Nodes.Buthe.v4.Challenge
+import IEANTN.Nodes.Buthe.v4.Examples
 import IEANTN.Nodes.Buthe.v5.Challenge
 import IEANTN.Nodes.Buthe.v6.Challenge
 import IEANTN.Nodes.Buthe2016.v1.Tables
