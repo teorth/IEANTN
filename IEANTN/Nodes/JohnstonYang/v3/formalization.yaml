@@ -9,7 +9,7 @@ node:
   family: JohnstonYang
   version: v3
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Johnston-Yang Corollary 1.2 from Table 1 of Theorem 1.1 and Rosser-Schoenfeld (3.36)"
@@ -32,52 +32,55 @@ classification:
   msc2020: ["11N05"]
 
 conclusions:
-  - id: corollary_1_2
-    declaration: JohnstonYang.v3.corollary_1_2
-    challenge: JohnstonYang.v3.challenge_corollary_1_2
-    imports:
-      - node: JohnstonYang.v1
-        conclusion: theorem_1_1_table_classical
-      - node: RosserSchoenfeld1962.v4
-        conclusion: equation_3_36
-    imports_status: identified
-    justifications:
-      - id: unjustified
-        kind: none-yet
-        note: >-
-          Proved in Solutions/JohnstonYang.v3, which uses only propext, Classical.choice and
-          Quot.sound and matches the challenge type under pp.all. Stays none-yet until the
-          verification workflow writes a receipt. The bound theta(x) - x <= psi(x) - x handles one
-          side for every row. For log x <= 36 only the first row (X = log 2, A = 9.39, B = 1.515,
-          C = 0.8274) applies, and x - theta(x) <= x <= 9.40 x (log x)^1.515 exp(-0.8274 sqrt(log x))
-          because (log x)^1.515 exp(-0.8274 sqrt(log x)) >= 1/9.40 for log x in [log 2, 36], checked
-          on five pieces with e < 2.7182818286. For log x >= 36, every row has B >= 0 and C <= 1.1, and
-          (3.36) gives (psi(x) - theta(x)) / x < 1.42620 exp(-(log x)/2), which is at most
-          0.01 exp(-C sqrt(log x)) since (log x)/2 - 1.1 sqrt(log x) >= 11.4 there.
-    designated: unjustified
+- id: corollary_1_2
+  declaration: JohnstonYang.v3.corollary_1_2
+  challenge: JohnstonYang.v3.challenge_corollary_1_2
+  imports:
+  - node: JohnstonYang.v1
+    conclusion: theorem_1_1_table_classical
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Proved in Solutions/JohnstonYang.v3, which uses only propext, Classical.choice and
+      Quot.sound and matches the challenge type under pp.all. Stays none-yet until the
+      verification workflow writes a receipt. The bound theta(x) - x <= psi(x) - x handles one
+      side for every row. For log x <= 36 only the first row (X = log 2, A = 9.39, B = 1.515,
+      C = 0.8274) applies, and x - theta(x) <= x <= 9.40 x (log x)^1.515 exp(-0.8274 sqrt(log x))
+      because (log x)^1.515 exp(-0.8274 sqrt(log x)) >= 1/9.40 for log x in [log 2, 36], checked
+      on five pieces with e < 2.7182818286. For log x >= 36, every row has B >= 0 and C <= 1.1, and
+      (3.36) gives (psi(x) - theta(x)) / x < 1.42620 exp(-(log x)/2), which is at most
+      0.01 exp(-C sqrt(log x)) since (log x)/2 - 1.1 sqrt(log x) >= 11.4 there.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168705300'
+  designated: comparator
 
 sources:
-  - title: "Some explicit estimates for the error term in the prime number theorem"
-    authors: ["Daniel R. Johnston", "Andrew Yang"]
-    type: "paper"
-    id: "arXiv:2204.01980"
-    location: "J. Math. Anal. Appl. 527 (2023) 127460, Corollary 1.2 and Table 1"
-    relationship: formalizes
+- title: "Some explicit estimates for the error term in the prime number theorem"
+  authors: ["Daniel R. Johnston", "Andrew Yang"]
+  type: "paper"
+  id: "arXiv:2204.01980"
+  location: "J. Math. Anal. Appl. 527 (2023) 127460, Corollary 1.2 and Table 1"
+  relationship: formalizes
 
 related_formalizations:
-  - id: "https://github.com/teorth/IEANTN"
-    relationship: adapts
-    note: >-
-      Identical statement to JohnstonYang.v1.corollary_1_2 (same canonical statement fingerprint).
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Identical statement to JohnstonYang.v1.corollary_1_2 (same canonical statement fingerprint).
 
 automation:
   methods:
-    - method: agent
-      models: ["Claude Opus 5.5 (Anthropic)"]
-      framework: "Claude Code"
-      role: >-
-        Wrote the node, the solution and the bridge, and checked the core build, the solution
-        build, #print axioms, the pp.all type match and scripts/ieantn.py check.
+  - method: agent
+    models: ["Claude Opus 5.5 (Anthropic)"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the node, the solution and the bridge, and checked the core build, the solution
+      build, #print axioms, the pp.all type match and scripts/ieantn.py check.
 
 review:
   status: self-assessed
@@ -87,7 +90,7 @@ review:
     fingerprint matches JohnstonYang.v1.corollary_1_2. Standard axioms only.
 
 limitations:
-  - >-
-    Derives Corollary 1.2 from Theorem 1.1's Table 1 and Rosser and Schoenfeld's (3.36) rather than
-    following the paper's proof, so it inherits Table 1's citation and nothing else.
-  - "No novelty is claimed. The statement is Johnston and Yang's."
+- >-
+  Derives Corollary 1.2 from Theorem 1.1's Table 1 and Rosser and Schoenfeld's (3.36) rather than
+  following the paper's proof, so it inherits Table 1's citation and nothing else.
+- "No novelty is claimed. The statement is Johnston and Yang's."
