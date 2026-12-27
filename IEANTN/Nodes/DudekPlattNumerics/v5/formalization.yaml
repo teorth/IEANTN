@@ -3,7 +3,7 @@
 # Two sharpened two-sided pi estimates formalized in Lean for Issue #63:
 # (1) Route A (R = 6.455, x_a = exp(9656.8), m = -3101, M = 3341) from Trudgian2016.v1.theorem_1_theta;
 # (2) Route B1 (R = 6.315, x_a = exp(9392), m = -3014.55, M = 3254.65) from MT.v2.corollary_1.
-# `awaiting-verification`: complete zero-sorry solution at Solutions/DudekPlattNumerics.v5.
+# Solutions/DudekPlattNumerics.v5 proves both, with Comparator receipts (run 50516293746).
 version: "v0.4"
 
 node:
@@ -142,8 +142,8 @@ review:
 
 limitations:
 - >-
-  Proved in Lean from Trudgian2016.v1.theorem_1_theta and MT.v2.corollary_1 respectively, but not
-  yet verified by Comparator: receipts require dispatching the verification workflow.
+  Proved in Lean from Trudgian2016.v1.theorem_1_theta and MT.v2.corollary_1 respectively, with
+  Comparator receipts for both conclusions (run 50516293746).
 - >-
   Each conclusion is conditional on its literature-justified theta-error import (Trudgian2016.v1
   or MT.v2); the underlying zero-free-region-to-theta contour integration is not formalized here.

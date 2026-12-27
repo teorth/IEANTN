@@ -111,8 +111,8 @@ review:
   status: self-assessed
   reviewers: ["Steve Hubbard"]
   notes: >-
-    The statements are those of Ramare1995.v1 verbatim; the bridge back is the identity. It is
-    compiled and left undesignated on v1 until this node has a receipt.
+    The statements are those of Ramare1995.v1 verbatim; the bridge back is the identity, compiled
+    and designated on v1.
 
 limitations:
 - >-

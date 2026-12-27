@@ -40,6 +40,10 @@ conclusions:
     conclusion: zero_free_region
   - node: Platt2017.v1
     conclusion: rh_up_to
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  - node: MontgomeryVaughan1973.v1
+    conclusion: theorem_2
   imports_status: traced
   justifications:
   - id: kadiri-lumley-paper
@@ -61,14 +65,15 @@ conclusions:
       R_0 = 5.69693 for |t| >= 2, Kadiri [8, Theorem 1.1]; an edge to Kadiri2005.v1.zero_free_region,
       which is exactly ClassicalZeroFreeRegion 5.69693 2. (d) Rosser's bound on N(T) with a_1 = 0.137,
       a_2 = 0.443, a_3 = 1.588 [17, Theorem 19], the paper noting that Trudgian's [19, Corollary 1]
-      serves as well; not a node, since ZeroCount.v1 restates Rosser in Chirre-Helfgott's weaker
-      form (1/5) log t + 2, which does not meet these constants. (e) Kadiri's zero-density bound
+      serves as well; an edge to Rosser1941.v1.theorem_19, which states these constants for T >= 2
+      with a strict inequality, the paper's (2.32) being non-strict. (e) Kadiri's zero-density bound
       N(sigma, T) <= c_1 T + c_2 log T + c_3 for T >= H [10] (Acta Arith. 160 (2013)), Table 1, at
       sigma_0 = 0.93 for this row; not a node (KLN.v1.zero_density is the later Kadiri-Lumley-Ng
       estimate, of a different shape). Section 2 also uses Costa Pereira's psi - theta bounds
-      [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality ([16] or Montgomery-Vaughan
+      [3, Theorem 5] (Lemma 2.1), a Brun-Titchmarsh inequality for (2.6) ([16] or Montgomery-Vaughan
       [13, Theorem 2]), Ramare-Saouter's explicit formula [16, Lemma 4] and Faber-Kadiri's preliminary
-      estimates [4]; none is a node. Delta itself is the authors' computation (Section 3).
+      estimates [4]. Montgomery-Vaughan's Theorem 2 is MontgomeryVaughan1973.v1.theorem_2, an edge;
+      the others are not nodes. Delta itself is the authors' computation (Section 3).
   - id: proved-v2
     kind: bridged
     from: KadiriLumley.v2.prime_in_interval_above_exp_59
@@ -76,9 +81,9 @@ conclusions:
     note: >-
       The same statement, proved as KadiriLumley.v2 from the Riemann hypothesis to
       3 000 175 332 800, Rosser's zero count, the Brun-Titchmarsh inequality of Montgomery and
-      Vaughan and Dusart's bound on theta, in place of the imports above. Not designated: that
-      node is still none-yet, and designating this bridge would replace the literature citation
-      with an unverified proof. Designate it once the receipt exists.
+      Vaughan and Dusart's bound on theta, in place of the imports above. KadiriLumley.v2 holds a
+      Comparator receipt (run 50516293746). Not designated: it rests on inputs this node does not
+      import, so designating it would grow the leaf set.
   designated: kadiri-lumley-paper
 - id: prime_in_interval_above_exp_60
   declaration: KadiriLumley.v1.prime_in_interval_above_exp_60
@@ -88,6 +93,10 @@ conclusions:
     conclusion: zero_free_region
   - node: Platt2017.v1
     conclusion: rh_up_to
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  - node: MontgomeryVaughan1973.v1
+    conclusion: theorem_2
   imports_status: traced
   justifications:
   - id: kadiri-lumley-paper-row60
@@ -97,7 +106,7 @@ conclusions:
     note: >-
       As for the row above, and from the same transcription; Delta = 1 966 196 911 agrees with Table 2.
       This is the sharper of the two and the one that sets the final odd-Goldbach height; the exp(59)
-      row is needed to reach it. Imports traced as for the exp(59) row, with the same two edges; this
+      row is needed to reach it. Imports traced as for the exp(59) row, with the same four edges; this
       row also runs at sigma_0 = 0.93.
   - id: proved-row60-v2
     kind: bridged
@@ -105,7 +114,9 @@ conclusions:
     bridge: IEANTN/Bridges/KadiriLumley/Row60ToV1.lean
     note: >-
       The same statement, proved as KadiriLumley60.v2 with Rosser and Schoenfeld's (3.36) in place
-      of BKLNW Corollary 5.1. Not designated until KadiriLumley60.v2 has a receipt.
+      of BKLNW Corollary 5.1. KadiriLumley60.v2 holds a Comparator receipt (run 51630767015). Not
+      designated: it rests on Buthe2016.v1.theorem_1_table2 and PlattTrudgian.v1.rh_up_to, which
+      this node does not, so designating it would grow the leaf set.
   designated: kadiri-lumley-paper-row60
 - id: table_2
   declaration: KadiriLumley.v1.table_2
@@ -115,6 +126,10 @@ conclusions:
     conclusion: zero_free_region
   - node: Platt2017.v1
     conclusion: rh_up_to
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  - node: MontgomeryVaughan1973.v1
+    conclusion: theorem_2
   imports_status: traced
   justifications:
   - id: kadiri-lumley-table-2
@@ -128,7 +143,7 @@ conclusions:
       the caption and it is what the two older conclusions already say. The opening threshold is
       4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other
       columns are the method, not the claim. All twenty Δ values were checked against the
-      typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same two edges;
+      typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same four edges;
       the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which
       is not a node.
   designated: kadiri-lumley-table-2
@@ -174,8 +189,8 @@ review:
 
 limitations:
 - >-
-  Cited, not proved, and its inputs are not traced: the paper is not held here, so what the result
-  assumes is not recorded.
+  Cited, not proved. Its inputs are traced in the note on prime_in_interval_above_exp_59; four of
+  them are edges.
 - >-
   The two older conclusions were first transcribed from PrimeNumberTheoremAnd. Table 2 has since
   been read from arXiv:1407.7902, and every row of it checked against the published Integers 14

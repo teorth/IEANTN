@@ -114,7 +114,7 @@ review:
 
 limitations:
 - >-
-  Proved, but not yet verified: a receipt requires a Comparator run.
+  Proved, with Comparator receipts for both conclusions (run 33294918034).
 - >-
   The solution is a PORT ACROSS A MATHLIB VERSION GAP, which is worth recording because it is where
   the risk was. PrimeNumberTheoremAnd builds on Lean v4.32.2; this repository is on v4.34.0-rc2 with

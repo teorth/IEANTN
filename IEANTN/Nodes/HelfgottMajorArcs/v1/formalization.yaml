@@ -65,9 +65,9 @@ conclusions:
         from: HelfgottMajorArcs.v2.theorem_1_1
         bridge: IEANTN/Bridges/HelfgottMajorArcs/V2ToV1.lean
         note: >-
-          The same statement from the same two imports, proved in Solutions/HelfgottMajorArcs.v2.
-          Not designated: that node is still none-yet. Designate it once the receipt exists.
-    designated: helfgott-paper
+          The same statement from the same two imports, proved in Solutions/HelfgottMajorArcs.v2,
+          which holds a Comparator receipt (run 51630767015).
+    designated: proved-v2
 
 sources:
   - title: "Major arcs for Goldbach's problem"
@@ -114,6 +114,7 @@ review:
 
 limitations:
   - >-
-    Recorded on citation. The zero count it imports is asserted by its source and not proved there.
+    Proved from its two imports. The zero count it imports is asserted by its source and not proved
+    there.
   - >-
     Theorems 1.2 and 1.4 and Corollary 1.3 of the paper, for other weights, are not recorded.

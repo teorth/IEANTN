@@ -89,9 +89,9 @@ conclusions:
     note: >-
       A second, independent ground, added for issue #63: DudekPlatt.v6 tightens this node's
       exp(9401) to exp(9393) from the same MT.v2.corollary_1 (R = 6.315) and repaired
-      DudekPlatt.v3.criterion (beating even footnote 1's unrepaired exp(9394)). Not designated:
-      DudekPlatt.v4 already holds a direct lean-comparator receipt and DudekPlatt.v6 is awaiting
-      its own Comparator verification.
+      DudekPlatt.v3.criterion (beating even footnote 1's unrepaired exp(9394)). DudekPlatt.v6
+      holds a Comparator receipt (run 50516293746). Not designated: DudekPlatt.v4 already holds a
+      direct lean-comparator receipt.
   designated: comparator
 
 sources:
@@ -132,9 +132,7 @@ review:
 
 limitations:
 - >-
-  Proved from its two imports, but not yet verified: a receipt requires a Comparator run, which has
-  not been dispatched (external to this change; requires a maintainer's approval of the verification
-  environment per SECURITY.md).
+  Proved from its two imports, with a Comparator receipt (run 36205434681).
 - >-
   What it is proved FROM matters more than that it is proved. DudekPlatt.v3.criterion is itself
   Lean-comparator verified. DudekPlattNumerics.v3.pi_two_sided_footnote is `numerical`, but its
@@ -144,9 +142,9 @@ limitations:
   asserted by evaluating Dudek-Platt's footnote and eq. (8)-(9) at these parameters and calling the
   omitted [2, x_a] integration range negligible. R = 6.315 itself is traced to (but not yet an edge
   from) Mossinghoff-Trudgian (2015) Section 7 Corollary 1. So exp(9401) rests on Lean plus one
-  numerical derivation resting on that paper's authority plus an exact-rational certificate, which is
-  a DIFFERENT and arguably stronger evidentiary tier than DudekPlatt.v2's own PNT+-development-based
-  numerics import, but is still not as strong as a fully Lean-verified chain.
+  numerical derivation resting on that paper's authority plus an exact-rational certificate. That is
+  a DIFFERENT evidentiary tier from DudekPlatt.v2's, whose numerics import is now proved in Lean from
+  FKS2.v1.corollary_14, and this node's chain is still not as strong as a fully Lean-verified one.
 - >-
   This conclusion is strictly stronger than DudekPlatt.v1.ramanujan_inequality and implies it, since
   exp(9401) < exp(9658) and the claim is monotone in the threshold -- the same relationship

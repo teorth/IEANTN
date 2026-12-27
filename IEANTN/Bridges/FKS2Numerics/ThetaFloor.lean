@@ -12,8 +12,7 @@ import IEANTN.Nodes.FKS2ThetaFloor.v1.Conclusions
 The two statements are the same proposition. This file is the record that proving the split node
 discharges the numerical conclusion, and it is compiled by the core build.
 
-It is not designated on `FKS2Numerics.v1` until `FKS2ThetaFloor.v1` has a receipt. Designating it
-sooner would replace a numerical leaf by an unverified one.
+It is designated on `FKS2Numerics.v1`, now that `FKS2ThetaFloor.v1` has a receipt.
 -/
 
 namespace FKS2Numerics

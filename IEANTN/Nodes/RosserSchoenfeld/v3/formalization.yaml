@@ -67,8 +67,8 @@ related_formalizations:
   relationship: adapts
   note: >-
     Identical statement to RosserSchoenfeld.v1.zero_free_region (same canonical statement
-    fingerprint). RosserSchoenfeld.v1 stays paper-faithful; once verified by Comparator,
-    RosserSchoenfeld.v1 can record a cycle-free bridge from RosserSchoenfeld.v3.
+    fingerprint). RosserSchoenfeld.v1 stays paper-faithful and records this conclusion as a spare
+    bridge, IEANTN/Bridges/RosserSchoenfeld/V3ToV1.lean.
 
 automation:
   methods:
@@ -88,7 +88,7 @@ review:
     warnings, standard axioms.
 
 limitations:
-- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Proved, with a Comparator receipt (run 50516293746)."
 - "Derives Theorem 1 (1.27) from ZetaZeroLocations.v1 and MTY.v1 rather than reproducing the 1975 Rosser-Schoenfeld
   trigonometric-polynomial argument."
 - "No novelty is claimed. The statement is Rosser and Schoenfeld's."

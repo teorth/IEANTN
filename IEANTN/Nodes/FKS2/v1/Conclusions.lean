@@ -84,8 +84,8 @@ that the comparison is against the *offset* logarithmic integral `Li`, not `li`;
 records the same warning.
 
 The paper obtains this by combining Corollary 23 above `10¹⁹` with Büthe's estimates below it and
-direct checks on small `x`, so a future `Buthe` node is a natural import once this conclusion is
-justified by anything other than the paper's authority. -/
+direct checks on small `x`. The Lean proof here does not go that way: it uses the same imports as
+Corollary 23, with no `Buthe` node among them. -/
 def corollary_26 : Prop :=
   HasNumericalBound Eπ 0.4298 2
 

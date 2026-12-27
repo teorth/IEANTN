@@ -69,9 +69,9 @@ related_formalizations:
   relationship: adapts
   note: >-
     Identical statement to ZeroCount.v1.rvm_error_small (same canonical statement fingerprint).
-    ZeroCount.v1 stays paper-faithful; once verified by Comparator, ZeroCount.v1 can record a
-    cycle-free bridge from ZeroCount.v2, giving rvm_error_small a fully kernel-verified ground
-    with zero unverified leaves.
+    ZeroCount.v1 designates it through IEANTN/Bridges/ZeroCount/V2ToV1.lean, so
+    ZeroCount.v1.rvm_error_small has a kernel-verified ground with no unverified leaf. The paper
+    citation stays there as a spare.
 
 automation:
   methods:
@@ -90,7 +90,7 @@ review:
     standard axioms, zero unverified imports.
 
 limitations:
-- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Proved, with a Comparator receipt (run 50516293746)."
 - "Covers the first bound rvm_error_small (0 < t <= 280) of ZeroCount.v1; rvm_error_bound (all t >= 1)
   remains separate."
 - "No novelty is claimed. The statement is Chirre-Helfgott Lemma B.1 / Rosser (1941)."

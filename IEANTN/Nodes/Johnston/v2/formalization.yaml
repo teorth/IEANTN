@@ -1,0 +1,129 @@
+# Node metadata for `Johnston.v2`.  See docs/NODES.md.
+#
+# The corrected forms of Johnston.v1.theorem_3_2_li_minus_riemann_pi and
+# corollary_3_3_li_minus_riemann_pi, which are refuted. No source prints the threshold 97 for
+# Johnston's statements, so both are `asserted`. A variant of Johnston.v1, not a successor: that
+# node's other conclusions are not refuted.
+version: "v0.4"
+
+node:
+  id: Johnston.v2
+  family: Johnston
+  version: v2
+  kind: paper
+  status: awaiting-solution
+
+project:
+  name: "Johnston Theorem 3.2 and Corollary 3.3, the pi* line from 97"
+  description: >-
+    |pi*(x) - li(x)| < sqrt(x) log x / (8 pi) for x >= 97 with (9.06 / log log x) sqrt(x / log x) <= T,
+    where the Riemann hypothesis is verified to height T, and hence for 97 <= x <= 1.101e26. These are
+    the pi* lines of Johnston's Theorem 3.2 and Corollary 3.3 with the threshold raised from the printed
+    59, where both are false. The new threshold rests on a direct check, not on a published restatement.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+  - id: theorem_3_2_li_minus_riemann_pi
+    declaration: Johnston.v2.theorem_3_2_li_minus_riemann_pi
+    challenge: Johnston.v2.challenge_theorem_3_2_li_minus_riemann_pi
+    imports:
+      - node: Johnston.v1
+        conclusion: theorem_3_2_psi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+      - node: Buthe2016.v2
+        conclusion: theorem_2_li_minus_riemann_pi
+    imports_status: traced
+    justifications:
+      - id: threshold-asserted
+        kind: asserted
+        note: >-
+          `asserted` because no source prints this threshold for Johnston's statement. The constant, the
+          shape and the range condition are Johnston's (arXiv:2109.02249v2, Theorem 3.2); he prints
+          x >= 59, which is false on (96.2870, 97). The proof takes x <= 2.169e25 from Proposition 3.1,
+          which is Buthe's (7.1) at T = 3e12, and above that uses partial summation on the psi line.
+          Buthe's (7.1) has the same defect and is restated from 97 as
+          Buthe2016.v2.theorem_2_li_minus_riemann_pi, which is now the edge in place of the refuted
+          Buthe2016.v1 conclusion that Johnston.v1 had to leave out. That node states the bound with <=;
+          the strict inequality is Johnston's.
+          The direct check takes every prime power q up to 1e8, at x = q and as x -> q from below, and
+          x = 1e8 itself. Between consecutive prime powers pi* is constant and li and the bound both
+          increase, li faster, so these points cover every real x in [97, 1e8]. It was run in double
+          precision, and the tightest points were recomputed with mpmath at 40 digits. The smallest
+          margin is 0.0357, as x -> 101 from below (left side 1.8097, right side 1.8455). At x = 97 the
+          margin is 0.8535. The near miss just below 67 noted on Johnston.v1 is outside the range.
+          The range is closed, 97 <= x, because pi* has already jumped at 97.
+    designated: threshold-asserted
+
+  - id: corollary_3_3_li_minus_riemann_pi
+    declaration: Johnston.v2.corollary_3_3_li_minus_riemann_pi
+    challenge: Johnston.v2.challenge_corollary_3_3_li_minus_riemann_pi
+    imports:
+      - node: Johnston.v2
+        conclusion: theorem_3_2_li_minus_riemann_pi
+      - node: PlattTrudgian.v1
+        conclusion: rh_up_to
+    imports_status: traced
+    justifications:
+      - id: threshold-asserted
+        kind: asserted
+        note: >-
+          `asserted` for the same reason as theorem_3_2_li_minus_riemann_pi. The paper proves Corollary 3.3
+          as Theorem 3.2 at T = 3e12; at x = 1.101e26 the left side of the range condition is 2.99888e12.
+          So this node's theorem_3_2_li_minus_riemann_pi is the edge, which Johnston.v1 could not draw.
+    designated: threshold-asserted
+
+sources:
+  - title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+    authors: ["Daniel R. Johnston"]
+    type: "paper"
+    id: "arXiv:2109.02249v2; Ramanujan J. 59 (2022)"
+    location: "arXiv:2109.02249v2, Theorem 3.2 and Corollary 3.3, the Pi lines, and Proposition 3.1"
+    relationship: adapts
+    note: >-
+      `adapts` because the estimates are the paper's and the threshold is not. Johnston.v1 states them
+      as printed and carries the counterexamples. The arXiv v2 LaTeX source was read; the published
+      version was not consulted.
+
+related_formalizations:
+  - id: "https://github.com/teorth/IEANTN"
+    relationship: supersedes
+    note: >-
+      A consumer should import these in place of Johnston.v1.theorem_3_2_li_minus_riemann_pi and
+      corollary_3_3_li_minus_riemann_pi. It does not supersede the node: the other conclusions of
+      Johnston.v1 are unaffected.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
+      role: >-
+        Stated the two bounds with the raised threshold, chose the edges from Proposition 3.1 of the arXiv
+        source, and wrote and ran the direct check. No proof is claimed.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: >-
+    The statements are Johnston.v1's with the threshold changed and nothing else. The margins were
+    recomputed for this node.
+
+limitations:
+  - >-
+    Asserted, not proved. Below 1e8 the only support is a numerical check, and above it the paper's
+    argument.
+  - >-
+    The check is floating point, with the tightest points recomputed in mpmath; it is not interval
+    arithmetic.
+  - >-
+    No novelty is claimed. The estimates are Johnston's.

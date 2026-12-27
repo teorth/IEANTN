@@ -16,7 +16,7 @@ project:
     listed m has exactly one zero near it; and there are exactly 1078 such zeros. The solution in
     Solutions/ZetaZeroLocations.v6 is the Lean proof of Garald1/zeta-zero-locations, with
     kernel-evaluated certificates, pinned at 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2 on its branch
-    ieantn-pin (ported to the core's Lean and Mathlib). It awaits verification.
+    ieantn-pin (ported to the core's Lean and Mathlib). It has Comparator receipts.
   authors: ["Harald Helfgott"]
   license: "Apache-2.0"
   responsible_maintainers: ["Harald Helfgott"]
@@ -113,5 +113,5 @@ review:
   reviewers: ["Harald Helfgott"]
 
 limitations:
-- "The Lean solution in Solutions/ZetaZeroLocations.v6 awaits verification: there is no receipt yet."
+- "The Lean solution in Solutions/ZetaZeroLocations.v6 has Comparator receipts for all three conclusions (run 51987575759)."
 - "No novelty is claimed."

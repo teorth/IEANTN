@@ -84,8 +84,8 @@ corrected (m), `mₐ ≈ −3100.22` (issue #323 has `−3100.15`, from (m) as p
 A finite computation in the sense that matters here — its constants come from evaluating an
 explicit formula at a chosen `a`, not from an argument — so `numerical`. It is not, however, a
 bounded-range check like `ButheNumerics.v1`'s: it quantifies over all `x > exp(9656.8)` and rests
-on Trudgian's explicit `θ` error term, which is analysis. If that input ever becomes a node, this
-conclusion should gain an import and may become derivable rather than asserted.
+on Trudgian's explicit `θ` error term, which is analysis. That input is
+`Trudgian2016.v1.theorem_1_theta`, this conclusion's one import.
 
 Carries a `margin 0` factor on each side — see `IEANTN.margin`. At index `0` the factor is `1`, so
 this says exactly what it says without them. The sites are here because both constants are the

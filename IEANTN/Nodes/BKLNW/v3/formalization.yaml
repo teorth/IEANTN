@@ -93,5 +93,5 @@ limitations:
 - >-
   BKLNW.v1 is not modified or deprecated; it remains the paper-faithful node.
 - >-
-  A complete Lean proof is in Solutions/BKLNW.v3 (zero sorry, standard axioms only), awaiting
-  maintainer-side Comparator verification and receipt.
+  A complete Lean proof is in Solutions/BKLNW.v3 (zero sorry, standard axioms only), with a
+  Comparator receipt (run 50516293746).

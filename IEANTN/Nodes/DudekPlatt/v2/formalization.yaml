@@ -67,14 +67,13 @@ conclusions:
       criterion, and that is now an import. PNT+ carries that repair too -- as `εlower`, a case split
       on
       the sign of m, and `shift_m_lower_of_nonpos` -- so its route to exp(3915) does not inherit the
-      defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other input
-      is
-      DudekPlattNumerics.v2.pi_two_sided_pnt, which states the two-sided pi estimate at PNT+'s literal
-      bounds M = 1426 and m = -1194 above exp(3914). With both edges in place this conclusion is
-      provable, and the threshold condition the criterion assumes was checked in Lean at those
-      constants before the node was written: it clears by 0.4989 at log x = 3915. That check was not a
-      formality -- the same condition FAILS at DudekPlattNumerics.v1's parameters at DudekPlatt.v1's
-      printed threshold.
+      defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other
+      inputs are DudekPlattNumerics.v2.pi_lower_pnt and pi_upper_pnt, which state the pi estimate at
+      PNT+'s literal bounds, m = -1194 above exp(3914) and M = 1426 above exp(3915). With these edges
+      in place this conclusion is provable, and the threshold condition the criterion assumes was
+      checked in Lean at those constants before the node was written: it clears by 0.4989 at
+      log x = 3915. That check was not a formality -- the same condition FAILS at
+      DudekPlattNumerics.v1's parameters at DudekPlatt.v1's printed threshold.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46359731920'
@@ -86,8 +85,8 @@ conclusions:
       A second, independent ground: DudekPlatt.v5 proves the identical inequality above the
       strictly smaller threshold exp(3159) directly from DudekPlatt.v3.criterion and
       FKS2.v1.corollary_22 alone (756 log-units lower, with no DudekPlattNumerics.v2 import).
-      Not designated: DudekPlatt.v2 already holds a direct lean-comparator receipt and
-      DudekPlatt.v5 is awaiting its own Comparator verification.
+      DudekPlatt.v5 holds a Comparator receipt (run 50516156937). Not designated: DudekPlatt.v2
+      already holds a direct lean-comparator receipt.
   designated: comparator
 
 sources:
@@ -123,15 +122,14 @@ review:
 
 limitations:
 - >-
-  Proved from its two imports, but not yet verified: a receipt requires a Comparator run.
+  Proved from its two imports, with a Comparator receipt (run 46359731920).
 - >-
-  What it is proved FROM matters more than that it is proved. The step from
-  DudekPlatt.v3.criterion and DudekPlattNumerics.v2.pi_two_sided_pnt to this conclusion is Lean; the
-  criterion is itself verified; but pi_two_sided_pnt is ASSERTED on PrimeNumberTheoremAnd's authority,
-  and PNT+ is a Lean development with sorries and native_decide in its closure rather than a peer
-  reviewed paper. So exp(3915) will rest on Lean plus one assertion of that particular kind, which is
-  weaker than resting on a citation and should not be mistaken for stronger because the word "Lean"
-  appears in it.
+  What it is proved FROM matters more than that it is proved. The step from DudekPlatt.v3.criterion
+  and DudekPlattNumerics.v2.pi_lower_pnt and pi_upper_pnt to this conclusion is Lean, and all three
+  inputs are verified. The two pi bounds were once asserted on PrimeNumberTheoremAnd's authority;
+  Solutions/DudekPlattNumerics.v2 now proves both from FKS2.v1.corollary_14 alone (run 50516156937),
+  so nothing here rests on PNT+. What exp(3915) still rests on is the literature under that
+  corollary, starting with FKS.v1.psi_classical_bound.
 - >-
   The threshold condition the criterion assumes clears by only about 0.4989 at log x = 3915. The
   solution proves it with a deliberately crude bound that reaches 3914.663, leaving 0.337. Any later
@@ -139,9 +137,9 @@ limitations:
   that proof rechecked rather than merely rebuilt.
 - >-
   This conclusion is strictly stronger than DudekPlatt.v1.ramanujan_inequality and implies it, since
-  exp(3915) < exp(9658) and the claim is monotone in the threshold. A bridge recording that implication
-  is worth writing once either node is justified -- but note the endpoint conventions differ, strict
-  here and non-strict there, so it is not quite a one-liner.
+  exp(3915) < exp(9658) and the claim is monotone in the threshold. IEANTN/Bridges/DudekPlatt/V2ToV1.lean
+  records that implication, absorbing the different endpoint conventions (strict here, non-strict
+  there).
 - >-
   This node is the better place to attach evidence than DudekPlatt.v1, and deliberately so. The paper's
   proof of its own Theorem 1.2 has a defect -- see DudekPlatt.v1's note -- whereas PNT+'s route to

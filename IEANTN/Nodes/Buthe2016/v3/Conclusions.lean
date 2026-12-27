@@ -22,7 +22,7 @@ Theorem 1 at the row's `c`, `T` and `α`.
 
 Chaining the two here gives exactly `Buthe2016.v1.theorem_1_table1`/`table2`: `theorem_1`,
 applied at `ε = c/T` and `x₀ = e^{b - αε}`, with `table1_theorem_1_output` supplying the
-hypotheses and the bound by `δ₀`. That bridge is not written; this node is a transcription.
+hypotheses and the bound by `δ₀`. That bridge is `IEANTN/Bridges/Buthe2016/V3ToV1.lean`.
 
 ## The kernel
 

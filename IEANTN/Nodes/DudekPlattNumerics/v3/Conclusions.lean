@@ -77,13 +77,12 @@ the height is *established*, not *absent*, unlike `MT.v1`'s other conclusion
 `zero_free_region_sharpened` (§6.1), whose larger `3·10¹¹` height was, at publication, merely
 *announced*. `README.md` §1 and `certificate.py` record this precisely. Even so, this is
 *at least as well*-attested provenance as `DudekPlattNumerics.v1`'s own `R = 6.455`, which traces to
-Trudgian solo (arXiv:1401.2689) using the very same established height for its own analogous
-conversion, and to a paper this network does not hold as a node at all.
+Trudgian solo (arXiv:1401.2689, now `Trudgian2016.v1`) using the very same established height for
+its own analogous conversion.
 
-It is not, however, a drawable edge today, for the same reason `v1`'s `R = 6.455` isn't: `MT.v1`
-states only its Theorem 1 and the §6.1 sharpened form, not Corollary 1, and even if it did, the
-θ(x)-x → π(x) partial-summation conversion actually used here is not itself represented as a node.
-See `README.md` and the `formalization.yaml` justification note for the full citation chain.
+Corollary 1 is `MT.v2.corollary_1`, this conclusion's one import. The θ(x)-x → π(x) partial
+summation is the paper's own. See `README.md` and the `formalization.yaml` justification note for
+the full citation chain.
 -/
 
 namespace DudekPlattNumerics.v3

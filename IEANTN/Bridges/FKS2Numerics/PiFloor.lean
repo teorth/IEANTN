@@ -6,8 +6,8 @@ Authors: Taksh Kothari
 import IEANTN.Nodes.FKS2Numerics.v1.Conclusions
 import IEANTN.Nodes.FKS2PiFloor.v1.Conclusions
 
-/-! The isolated floor is the unchanged numerical conclusion. This bridge is deliberately
-not designated until verification of the isolated node has produced a receipt. -/
+/-! The isolated floor is the unchanged numerical conclusion. This bridge is designated on
+`FKS2Numerics.v1`, now that the isolated node has a receipt (run 44990079299). -/
 
 namespace FKS2Numerics
 

@@ -16,8 +16,8 @@ project:
   description: >-
     The digamma asymptotic psi(w) = log w + O(1/|w|), restricted to a horizontal strip: for each
     height H a constant depending on H bounds ||psi w - log w|| by C/||w|| whenever Re w >= 1 and
-    |Im w| <= H. GammaAsymptotics.v1 states the same estimate on the whole half-plane and is
-    retained, unproved, as the harder target; removing the height restriction means proving v1.
+    |Im w| <= H. GammaAsymptotics.v1 states the same estimate on the whole half-plane; it was kept
+    as the harder target and has since been proved too.
     The split exists because the strip is where the elementary argument reaches. v1's route --
     iterating the digamma recurrence out of a compact box -- controls Re w -> infinity at bounded
     height and says nothing as Im w -> infinity, so v1 was over-general in precisely the direction
@@ -83,7 +83,8 @@ conclusions:
       not in pinning kappa, but in getting from the real line to the complex plane, which is where
       the representation is genuinely needed and where the solution uses it.
       The rest of the note stands. Everything it says about v1 being over-general in the direction
-      that carries the difficulty is exactly right, and v1 remains open.
+      that carries the difficulty is exactly right. v1 was open when this was written and has since
+      been proved.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/34154842293'
@@ -159,7 +160,7 @@ limitations:
 - >-
   THE CONSTANT IS NOT UNIFORM IN THE HEIGHT, and that is the whole difference from v1. The solution
   produces C = (1 + 3H)(1 + H), which blows up as H grows; a bound uniform in H is exactly
-  GammaAsymptotics.v1, which remains open. Nothing here bears on it -- the argument evaluates psi at
+  GammaAsymptotics.v1, proved separately. This argument cannot give it -- it evaluates psi at
   the real point Re w and steps sideways by |Im w|, and that step costs a factor of the height.
 - >-
   ONE ASYMPTOTIC ONLY, and a weak one. The node is named for the class because it is intended to

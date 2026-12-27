@@ -240,11 +240,9 @@ review:
 
 limitations:
 - >-
-  Every conclusion's DESIGNATED justification is still the cited paper, and anything downstream
-  inherits that. A complete Lean solution now exists at Solutions/CH2.v1 -- all four compared
-  theorems are proved and free of `sorryAx`, on the eleven edges listed above -- but a solution
-  justifies nothing until Comparator has verified it and a receipt records the verdict. Until then
-  the honest reading of these conclusions is unchanged.
+  Proved, with Comparator receipts for all four conclusions (run 36147450269). The Lean solution
+  at Solutions/CH2.v1 proves all four compared theorems, free of `sorryAx`, on the edges listed
+  above, and each conclusion's designated justification is now its receipt.
 - >-
   Of the family's other versions, only CH2.v2 is an edge. Proposition 2.4 (CH2.v2) is imported and
   used as stated: the solution applies it to the explicit majorant and minorant through a two-line

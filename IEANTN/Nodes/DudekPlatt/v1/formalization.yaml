@@ -93,11 +93,9 @@ conclusions:
       conclusion implies this one pointwise; the bridge is exactly that one-line monotonicity argument,
       compiled by the core build. `Solutions/DudekPlatt.v4/Endpoint.lean` composes `.v4`'s own solution
       with this bridge into a single reproducible witness for the literal exp(9658) target, an ordinary
-      `lake build` in that project alone. Not designated: `.v4`'s own designated justification is itself
-      still `none-yet` (awaiting a Comparator receipt, per SECURITY.md), so promoting this bridge would
-      trade a `literature` ground for one not yet verified at all; this entry records that the
-      independent route exists and is machine-checked to imply this exact statement, matching `.v2`'s
-      own (still unregistered) relationship to this node.
+      `lake build` in that project alone. `.v4` holds a Comparator receipt (run 36205434681). Not
+      designated: it rests on DudekPlattNumerics.v3.pi_two_sided_footnote, which this node does not,
+      so designating it would grow the leaf set.
   - id: bridge-from-v2
     kind: bridged
     from: DudekPlatt.v2.ramanujan_inequality_3915
@@ -215,13 +213,13 @@ limitations:
   also strictly implying DudekPlattNumerics.v1.pi_two_sided_paper via V5ToV1.lean). That 9-unit
   gain overwhelms the 1.93 repair cost, recovering Dudek-Platt's own working threshold exp(9657.8)
   (DudekPlatt.v6.ramanujan_inequality_9657_8) and hence Theorem 1.2's exp(9658) (via
-  V6RouteAToV1.lean), awaiting Comparator verification.
+  V6RouteAToV1.lean), Comparator-verified (run 50516293746).
 
   Route B (at footnote 1's improved R = 6.315 via MT.v2.corollary_1) also works with wide margin:
   DudekPlattNumerics.v3 / .v4 and DudekPlatt.v4 recover exp(9401) (Comparator-verified, bridged via
   V4ToV1.lean), and DudekPlattNumerics.v5.pi_two_sided_footnote_9392 /
-  DudekPlatt.v6.ramanujan_inequality_9393 tighten this further to exp(9393) (awaiting Comparator
-  verification, bridged to .v4 via V6RouteBToV4.lean), beating even footnote 1's unrepaired
+  DudekPlatt.v6.ramanujan_inequality_9393 tighten this further to exp(9393) (Comparator-verified in
+  run 50516293746, bridged to .v4 via V6RouteBToV4.lean), beating even footnote 1's unrepaired
   exp(9394) under the repaired criterion. This node keeps its original `literature` citation
   designated.
 - >-

@@ -99,8 +99,8 @@ related_formalizations:
   note: >-
     Identical statements to Schoenfeld1976.v1.psi_log_5_5a and
     Schoenfeld1976.v1.psi_log_lower_5_5b (same canonical statement fingerprints). Schoenfeld1976.v1
-    stays paper-faithful; once verified by Comparator, Schoenfeld1976.v1 can record cycle-free
-    bridges from Schoenfeld1976PsiLog.v1.
+    stays paper-faithful and records both as spare bridges, through
+    IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean.
 
 automation:
   methods:
@@ -120,7 +120,7 @@ review:
     Schoenfeld1976.v1.psi_log_lower_5_5b; zero warnings, standard axioms only, zero native_decide.
 
 limitations:
-- "Awaiting maintainer-side Comparator verification and receipt recording."
+- "Proved, with Comparator receipts for both conclusions (run 50516303187)."
 - >-
   Assembles equations (5.5a*) and (5.5b*) from modern network bounds and kernel-checked Pocklington
   prime certificates rather than Schoenfeld's original 1976 explicit-formula tables.

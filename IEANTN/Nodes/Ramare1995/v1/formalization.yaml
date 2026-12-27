@@ -78,9 +78,9 @@ conclusions:
         from: Ramare1995.v2.theorem_1
         bridge: IEANTN/Bridges/Ramare1995/V2ToV1.lean
         note: >-
-          The same statement and imports, proved in Solutions/Ramare1995.v2. Not designated: v2 has
-          no receipt yet.
-    designated: ramare-paper
+          The same statement and imports, proved in Solutions/Ramare1995.v2, which holds a
+          Comparator receipt (run 51630767015).
+    designated: proved-v2
 
   - id: corollary
     declaration: Ramare1995.v1.corollary
@@ -102,9 +102,9 @@ conclusions:
         from: Ramare1995.v2.corollary
         bridge: IEANTN/Bridges/Ramare1995/V2ToV1.lean
         note: >-
-          The same statement, proved in Solutions/Ramare1995.v2 from Theorem 1. Not designated: v2
-          has no receipt yet.
-    designated: ramare-paper
+          The same statement. Solutions/Ramare1995.v2, which holds a Comparator receipt (run
+          51630767015), proves it from Theorem 1.
+    designated: proved-v2
 
 sources:
   - title: "On Snirel'man's constant"

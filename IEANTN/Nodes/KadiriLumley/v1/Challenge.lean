@@ -5,7 +5,9 @@ Authors: Terence Tao
 -/
 import IEANTN.Nodes.Kadiri2005.v1.Conclusions
 import IEANTN.Nodes.KadiriLumley.v1.Conclusions
+import IEANTN.Nodes.MontgomeryVaughan1973.v1.Conclusions
 import IEANTN.Nodes.Platt2017.v1.Conclusions
+import IEANTN.Nodes.Rosser1941.v1.Conclusions
 
 /-!
 # Challenge: `KadiriLumley.v1`
@@ -20,18 +22,24 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 
 theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_59
     (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
-    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to)
+    (rosser1941_v1_theorem_19 : Rosser1941.v1.theorem_19)
+    (montgomeryvaughan1973_v1_theorem_2 : MontgomeryVaughan1973.v1.theorem_2) :
     KadiriLumley.v1.prime_in_interval_above_exp_59 := by
   sorry
 
 theorem KadiriLumley.v1.challenge_prime_in_interval_above_exp_60
     (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
-    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to)
+    (rosser1941_v1_theorem_19 : Rosser1941.v1.theorem_19)
+    (montgomeryvaughan1973_v1_theorem_2 : MontgomeryVaughan1973.v1.theorem_2) :
     KadiriLumley.v1.prime_in_interval_above_exp_60 := by
   sorry
 
 theorem KadiriLumley.v1.challenge_table_2
     (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
-    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to) :
+    (platt2017_v1_rh_up_to : Platt2017.v1.rh_up_to)
+    (rosser1941_v1_theorem_19 : Rosser1941.v1.theorem_19)
+    (montgomeryvaughan1973_v1_theorem_2 : MontgomeryVaughan1973.v1.theorem_2) :
     KadiriLumley.v1.table_2 := by
   sorry
