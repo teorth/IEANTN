@@ -11,6 +11,7 @@ import IEANTN.Bridges.Buthe.Theorem2LiGtPi
 import IEANTN.Bridges.Buthe.V6ToV2
 import IEANTN.Bridges.Buthe.VerifiedToV1
 import IEANTN.Bridges.Buthe2016.Threshold
+import IEANTN.Bridges.Buthe2016.V3ToV1
 import IEANTN.Bridges.ButheNumerics.V2ToV1
 import IEANTN.Bridges.ChebyshevNumerics.FromEquation335
 import IEANTN.Bridges.ChebyshevNumerics.V2FromEquation335
