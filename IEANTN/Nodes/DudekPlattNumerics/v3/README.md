@@ -23,8 +23,8 @@ with room to spare, not a new claim.
 `fractions.Fraction` arithmetic — no floating point, no numerical root-finding, no sampled
 tolerance. Run it with `python3 certificate.py`; it is self-contained (standard library only) and
 its output is deterministic. It does not prove Mossinghoff–Trudgian's Corollary 1 itself, or
-formalize the calculus below in Lean; both remain literature/written-mathematics authority, as
-`imports_status: traced` on this node already records.
+formalize the calculus below in Lean; both remain literature/written-mathematics authority.
+Corollary 1 enters the network as this node's import, `MT.v2.corollary_1`.
 
 ## 1. The literature input, exactly
 
@@ -160,9 +160,6 @@ nodes (`DudekPlattNumerics.v1`, `.v2`). It is **not**:
   `θ(t) ≤ t log t` elementary fact) that connect them, which remain ordinary written mathematics;
 - a proof of Mossinghoff–Trudgian's Corollary 1, Theorem 1, or Trudgian's own conversion recipe,
   all of which remain literature authority, independently fetched and read but not re-derived;
-- a claim that `R = 6.315` is a drawable graph edge today via **this node's own historical route** —
-  `MT.v1` states Theorem 1 and the §6.1 sharpened form, not Corollary 1, so `imports_status: traced`
-  (not `identified`) is correct and unchanged by this repair; see the node's `formalization.yaml` and
-  limitations. (Issue #63 has since added a separate, direct route to this node's same conclusion via
-  `MT.v2.corollary_1` and `DudekPlattNumerics.v4`, registered as `bridge-from-v4` — an earned edge on
-  its own terms, not a retroactive upgrade of `R = 6.315`'s provenance here.)
+- a statement of Corollary 1 itself. That is `MT.v2.corollary_1`, which this node imports. (Issue
+  #63 also added a Lean route to this node's same conclusion from that import, through
+  `DudekPlattNumerics.v4`, registered as `bridge-from-v4`.)

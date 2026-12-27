@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Sebastián Rodrigo (AI-assisted)
 -/
 import IEANTN.Nodes.DudekPlattNumerics.v3.Conclusions
+import IEANTN.Nodes.MT.v2.Conclusions
 
 /-!
 # Challenge: `DudekPlattNumerics.v3`
@@ -16,5 +17,7 @@ Each `sorry` below is deliberate and permanent: a challenge *states*, it does no
 How each conclusion is justified is recorded in `formalization.yaml`, not here.
 -/
 
-theorem DudekPlattNumerics.v3.challenge_pi_two_sided_footnote : DudekPlattNumerics.v3.pi_two_sided_footnote := by
+theorem DudekPlattNumerics.v3.challenge_pi_two_sided_footnote
+    (mt_v2_corollary_1 : MT.v2.corollary_1) :
+    DudekPlattNumerics.v3.pi_two_sided_footnote := by
   sorry
