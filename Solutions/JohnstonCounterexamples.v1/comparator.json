@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.JohnstonCounterexamples.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JohnstonCounterexamples.v1.challenge_theorem_3_2_li_minus_riemann_pi_false",
+    "JohnstonCounterexamples.v1.challenge_corollary_3_3_li_minus_riemann_pi_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
