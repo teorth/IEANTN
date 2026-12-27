@@ -8,7 +8,7 @@ node:
   family: Rosser1941
   version: v1
   kind: paper
-  status: stub
+  status: active
 
 project:
   name: "Rosser 1941: an explicit bound on the number of zeros of zeta up to height T"
@@ -50,8 +50,10 @@ conclusions:
       with a non-strict inequality, which is weaker. The 1941 article itself was not re-read for
       this node; the page number follows that solution's citation of pages 223 to 224 for the
       proof.
-  designated: rosser-paper
-
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168735031'
+  designated: comparator
 sources:
 - title: "Explicit bounds for some functions of prime numbers"
   authors: ["J. Barkley Rosser"]

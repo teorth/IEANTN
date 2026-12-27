@@ -1,0 +1,7 @@
+{
+  "challenge_module": "IEANTN.Nodes.Rosser1941.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Rosser1941.v1.challenge_theorem_19"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
