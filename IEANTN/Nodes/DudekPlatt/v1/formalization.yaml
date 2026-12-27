@@ -213,13 +213,13 @@ limitations:
   also strictly implying DudekPlattNumerics.v1.pi_two_sided_paper via V5ToV1.lean). That 9-unit
   gain overwhelms the 1.93 repair cost, recovering Dudek-Platt's own working threshold exp(9657.8)
   (DudekPlatt.v6.ramanujan_inequality_9657_8) and hence Theorem 1.2's exp(9658) (via
-  V6RouteAToV1.lean), awaiting Comparator verification.
+  V6RouteAToV1.lean), Comparator-verified (run 50516293746).
 
   Route B (at footnote 1's improved R = 6.315 via MT.v2.corollary_1) also works with wide margin:
   DudekPlattNumerics.v3 / .v4 and DudekPlatt.v4 recover exp(9401) (Comparator-verified, bridged via
   V4ToV1.lean), and DudekPlattNumerics.v5.pi_two_sided_footnote_9392 /
-  DudekPlatt.v6.ramanujan_inequality_9393 tighten this further to exp(9393) (awaiting Comparator
-  verification, bridged to .v4 via V6RouteBToV4.lean), beating even footnote 1's unrepaired
+  DudekPlatt.v6.ramanujan_inequality_9393 tighten this further to exp(9393) (Comparator-verified in
+  run 50516293746, bridged to .v4 via V6RouteBToV4.lean), beating even footnote 1's unrepaired
   exp(9394) under the repaired criterion. This node keeps its original `literature` citation
   designated.
 - >-
