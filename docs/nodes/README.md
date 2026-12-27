@@ -128,7 +128,7 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`RamareSaouter2003.v1`](RamareSaouter2003-v1.md) | paper | 1 | cited |
 | [`RamareSaouter2003.v2`](RamareSaouter2003-v2.md) | paper | 1 | verified |
 | [`Richstein2001.v1`](Richstein2001-v1.md) | computation | 1 | computation |
-| [`Rosser1941.v1`](Rosser1941-v1.md) | paper | 1 | cited |
+| [`Rosser1941.v1`](Rosser1941-v1.md) | paper | 1 | verified |
 | [`RosserSchoenfeld.v1`](RosserSchoenfeld-v1.md) | paper | 2 | cited |
 | [`RosserSchoenfeld.v2`](RosserSchoenfeld-v2.md) | paper | 1 | verified |
 | [`RosserSchoenfeld.v3`](RosserSchoenfeld-v3.md) | pipeline | 1 | verified |

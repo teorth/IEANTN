@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | active |
 | Maintainers | Steve Hubbard |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -43,14 +43,20 @@ def theorem_19 : Prop :=
 | Lean name | `Rosser1941.v1.theorem_19` |
 | Challenge | `Rosser1941.v1.challenge_theorem_19` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Rosser1941/v1/Conclusions.lean#L45) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/Rosser1941.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Rosser1941.v1) |
+| Receipt | [`Rosser1941.v1.theorem_19.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Rosser1941.v1.theorem_19.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`Dusart2018.v1.proposition_5_4`](Dusart2018-v1.md#proposition_5_4), [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
 
-**Justification `rosser-paper`** — **designated** — literature, Theorem 19, page 223
+**Justification `rosser-paper`** — literature, Theorem 19, page 223
 
 > Asserted on the authority of the paper, which proves it by Backlund's method from the argument principle; it has no numerical or literature input that could be an edge, so imports_status is none. The constants 0.137, 0.443, 1.588 and the range T >= 2 are as Kadiri and Lumley quote them, arXiv:1407.7902v1 page 6 display (2.32) and page 11 Theorem 3.2 (d), and as ZeroCount.v1 records them. The count convention, ordinates in (0, T], is the one ZeroCount.v1 attributes to Rosser, and the strict inequality is the form proved as Rosser1941.zero_count_bounds in Solutions/RosserSchoenfeld.v2, which is a Lean proof of exactly this statement inside another node's solution. Kadiri and Lumley print the bound with a non-strict inequality, which is weaker. The 1941 article itself was not re-read for this node; the page number follows that solution's citation of pages 223 to 224 for the proof.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52168735031
 
 ## Limitations
 

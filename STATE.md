@@ -15,8 +15,8 @@ adds the environment detail.
 |---|---:|
 | `asserted` | 8 |
 | `bridged` | 26 |
-| `lean-comparator` | 215 |
-| `literature` | 88 |
+| `lean-comparator` | 216 |
+| `literature` | 87 |
 | `none-yet` | 5 |
 | `numerical` | 33 |
 
@@ -268,7 +268,7 @@ adds the environment detail.
 | `RamareSaouter2003.v1` | active | `prime_in_short_interval` | literature | 0 | - |
 | `RamareSaouter2003.v2` | active | `prime_in_short_interval` | lean-comparator | 2 | - |
 | `Richstein2001.v1` | active | `even_up_to_4e14` | numerical | 0 | - |
-| `Rosser1941.v1` | stub | `theorem_19` | literature | 0 | - |
+| `Rosser1941.v1` | active | `theorem_19` | lean-comparator | 0 | - |
 | `RosserSchoenfeld.v1` | stub | `zero_free_region` | literature | 0 | - |
 | `RosserSchoenfeld.v1` | stub | `zero_free_region_classical` | bridged | 0 | - |
 | `RosserSchoenfeld.v2` | active | `psi_error_b23` | lean-comparator | 0 | - |
