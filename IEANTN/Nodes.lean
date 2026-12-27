@@ -93,6 +93,7 @@ import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.FKSRescaling.v1.Examples
 import IEANTN.Nodes.FKSTransfer.v1.Challenge
 import IEANTN.Nodes.GammaAsymptotics.v1.Challenge
+import IEANTN.Nodes.GammaAsymptotics.v1.Examples
 import IEANTN.Nodes.GammaAsymptotics.v2.Challenge
 import IEANTN.Nodes.Goldbach.v1.Challenge
 import IEANTN.Nodes.Goldbach.v1.Examples
