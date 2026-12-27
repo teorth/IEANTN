@@ -1,0 +1,31 @@
+{
+  "challenge": "JohnstonYang.v3.challenge_corollary_1_2",
+  "conclusion": "JohnstonYang.v3.corollary_1_2",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "55acd63d38d18358cac56593da65ab0f94418646"
+  },
+  "run": {
+    "recorded_at": "2026-12-27T21:02:08Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52168705300"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/JohnstonYang.v3"
+  },
+  "statement": {
+    "JohnstonYang.v1.theorem_1_1_table_classical": "80820401a0874b8854a7dddcb322a77a25183e20274adb1cdfab629e9bd4dd2a",
+    "JohnstonYang.v3.corollary_1_2": "d9066d71a696fe7bbc39eb2b36f2d81b6549d99434bedffc7c465acdc5c9105f",
+    "RosserSchoenfeld1962.v4.equation_3_36": "af8b020b85f068c0ded97cb3348704d7dd07c5578816a93f144245a15286ac16"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

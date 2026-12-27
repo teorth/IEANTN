@@ -41,6 +41,7 @@ import IEANTN.Bridges.HelfgottPlatt2013.V2ToV1
 import IEANTN.Bridges.HiaryPatelYang.ToHiary2016
 import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
 import IEANTN.Bridges.JohnstonYang.FromFKS
+import IEANTN.Bridges.JohnstonYang.V3ToV1
 import IEANTN.Bridges.KLN.FromHiary2016
 import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
