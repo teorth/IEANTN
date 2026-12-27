@@ -94,6 +94,15 @@ conclusions:
       Imports `none`: a bounded-range computation consumes no other result in the network.
       PrimeNumberTheoremAnd does not carry this datum at all -- its Buthe.lean sorries the six equations
       of Theorem 2 whole, so the split between what is computed and what is derived does not appear there.
+  - id: from-verified
+    kind: bridged
+    from: ButheNumericsPi.v1.li_minus_pi_below_1e7
+    bridge: IEANTN/Bridges/ButheNumerics/FromVerified.lean
+    note: >-
+      Verbatim statement match with ButheNumericsPi.v1.li_minus_pi_below_1e7, which derives this
+      bound on [2, 10^7] from ButheNumerics.v1.eq_6_2 and carries a verified lean-comparator receipt
+      at receipts/ButheNumericsPi.v1.li_minus_pi_below_1e7.json. Kept as a spare alongside the
+      existing `buthe-computation` justification (which stays designated).
   designated: buthe-computation
 - id: lemma_3_constant_gt_at_10
   declaration: ButheNumerics.v1.lemma_3_constant_gt_at_10
@@ -170,6 +179,16 @@ conclusions:
       from Table 2 and Lemma 2, and says the remaining values can again be checked by a direct
       computation. That direct check is stated here, the twin of li_minus_pi_below_1e7 for (1.9).
       Imports `none`: a bounded-range computation consumes no other result in the network.
+  - id: from-verified
+    kind: bridged
+    from: ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7
+    bridge: IEANTN/Bridges/ButheNumerics/FromVerified.lean
+    note: >-
+      Verbatim statement match with ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7, which
+      derives this bound on [2, 10^7] from ButheNumerics.v1.eq_6_2 and carries a verified
+      lean-comparator receipt at
+      receipts/ButheNumericsRiemannPi.v1.li_minus_riemann_pi_below_1e7.json. Kept as a spare alongside the existing `buthe-computation` justification (which stays
+      designated).
   designated: buthe-computation
 
 sources:
