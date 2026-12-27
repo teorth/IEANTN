@@ -17,7 +17,7 @@ project:
     ZetaZeroLocations.v9 (8000 < Im s <= 9000) into two 500-height ranges so that each verifies
     within GitHub Actions' 360-minute limit. The solution in Solutions/ZetaZeroLocations.v12 is the
     Lean proof of Garald1/zeta-zero-locations, pinned at 607b2f2dfc1c836d9a0c2513eb9b3a16a63d90c2
-    on branch ieantn-pin. It awaits verification.
+    on branch ieantn-pin. It has Comparator receipts.
   authors: ["Harald Helfgott"]
   license: "Apache-2.0"
   responsible_maintainers: ["Harald Helfgott"]
@@ -119,5 +119,5 @@ review:
   reviewers: ["Dmitriy Shultsev"]
 
 limitations:
-- "The Lean solution in Solutions/ZetaZeroLocations.v12 awaits verification: there is no receipt yet."
+- "The Lean solution in Solutions/ZetaZeroLocations.v12 has Comparator receipts for all three conclusions (run 51987608563)."
 - "No novelty is claimed."
