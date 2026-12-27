@@ -98,6 +98,7 @@ conclusions:
           left out as an edge so that no reroute is queued for a conclusion that is itself refuted.
     designated: johnston-paper
     refuted:
+      corrected: Johnston.v2.theorem_3_2_li_minus_riemann_pi
       issue: 284
       counterexample: >-
         x = 96.9 satisfies x >= 59, and (9.06 / log log x) sqrt(x / log x) = 27.4298, so the statement
@@ -190,6 +191,7 @@ conclusions:
           theorem_3_2_li_minus_riemann_pi is refuted, so it is not drawn as an edge.
     designated: johnston-paper
     refuted:
+      corrected: Johnston.v2.corollary_3_3_li_minus_riemann_pi
       issue: 284
       counterexample: >-
         x = 96.9 lies in [59, 1.101e26]. pi*(96.9) = 413/15 = 27.5333333 and li(96.9) = 29.4506852, so
@@ -270,8 +272,8 @@ conclusions:
         conclusion: theorem_4_1_psi
       - node: PlattTrudgian.v1
         conclusion: rh_up_to
-      - node: Buthe2016.v2
-        conclusion: theorem_2_li_minus_riemann_pi
+      - node: Johnston.v2
+        conclusion: corollary_3_3_li_minus_riemann_pi
     imports_status: traced
     justifications:
       - id: johnston-paper
@@ -285,7 +287,7 @@ conclusions:
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical. The paper's route below
           1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times
-          larger and is not affected. Buthe2016.v2's form of (7.1), from 97 on, is drawn in place of the
+          larger and is not affected. Johnston.v2's form of that line, from 97 on, is drawn in place of the
           refuted one; below 97 it is a direct check.
     designated: johnston-paper
 
@@ -374,7 +376,7 @@ limitations:
     Proposition 3.1's two sharper internal estimates and the table of constants for larger T in
     Section 4.1 are not stated.
   - >-
-    No corrected version of the refuted pi* line is stated. It passes the direct check from 97 up to
-    1e8, but the paper does not state that threshold.
+    The refuted pi* lines are restated from 97 in Johnston.v2, as asserted conclusions; the paper does
+    not state that threshold.
   - >-
     No novelty is claimed. The results are Johnston's.
