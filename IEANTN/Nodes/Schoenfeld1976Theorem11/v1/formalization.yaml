@@ -128,8 +128,8 @@ related_formalizations:
   note: >-
     Identical statements to Schoenfeld1976.v1.psi_theorem_11, theta_theorem_11, and
     psi_upper_theorem_11 (same canonical statement fingerprints). Schoenfeld1976.v1 stays
-    paper-faithful; once verified by Comparator, Schoenfeld1976.v1 can record cycle-free bridges
-    from Schoenfeld1976Theorem11.v1.
+    paper-faithful and records all three as spare bridges, through
+    IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean.
 
 automation:
   methods:

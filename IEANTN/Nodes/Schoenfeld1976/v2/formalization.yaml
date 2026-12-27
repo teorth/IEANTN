@@ -103,8 +103,8 @@ related_formalizations:
   note: >-
     Identical statements to Schoenfeld1976.v1.theta_log_upper_5_6a and
     Schoenfeld1976.v1.psi_theta_log_5_6b (same canonical statement fingerprints). Schoenfeld1976.v1
-    stays paper-faithful; once verified by Comparator, Schoenfeld1976.v1 can record cycle-free
-    bridges from Schoenfeld1976.v2.
+    stays paper-faithful and records both as spare bridges, through
+    IEANTN/Bridges/Schoenfeld1976/VerifiedToV1.lean.
 
 automation:
   methods:
