@@ -67,14 +67,13 @@ conclusions:
       criterion, and that is now an import. PNT+ carries that repair too -- as `εlower`, a case split
       on
       the sign of m, and `shift_m_lower_of_nonpos` -- so its route to exp(3915) does not inherit the
-      defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other input
-      is
-      DudekPlattNumerics.v2.pi_two_sided_pnt, which states the two-sided pi estimate at PNT+'s literal
-      bounds M = 1426 and m = -1194 above exp(3914). With both edges in place this conclusion is
-      provable, and the threshold condition the criterion assumes was checked in Lean at those
-      constants before the node was written: it clears by 0.4989 at log x = 3915. That check was not a
-      formality -- the same condition FAILS at DudekPlattNumerics.v1's parameters at DudekPlatt.v1's
-      printed threshold.
+      defect in the paper's Lemma 2.1 that DudekPlatt.v1's note records. Now `identified`: the other
+      inputs are DudekPlattNumerics.v2.pi_lower_pnt and pi_upper_pnt, which state the pi estimate at
+      PNT+'s literal bounds, m = -1194 above exp(3914) and M = 1426 above exp(3915). With these edges
+      in place this conclusion is provable, and the threshold condition the criterion assumes was
+      checked in Lean at those constants before the node was written: it clears by 0.4989 at
+      log x = 3915. That check was not a formality -- the same condition FAILS at
+      DudekPlattNumerics.v1's parameters at DudekPlatt.v1's printed threshold.
   - id: comparator
     kind: lean-comparator
     note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/46359731920'
