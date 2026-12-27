@@ -41,6 +41,7 @@ import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
 import IEANTN.Bridges.LowZeroes.ToPlattZeroSum
+import IEANTN.Bridges.MT.V3ToV2
 import IEANTN.Bridges.Platt.P2015ToRosserYoheSchoenfeld
 import IEANTN.Bridges.Platt.P2017ToP2015
 import IEANTN.Bridges.Platt.P2017ToWedeniwski
