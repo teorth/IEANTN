@@ -5,6 +5,7 @@ Authors: Rahim Iqbal (AI-assisted)
 -/
 import IEANTN.Nodes.Kadiri2005.v1.Conclusions
 import IEANTN.Nodes.Platt2015.v1.Conclusions
+import IEANTN.Nodes.RosserSchoenfeld1962.v1.Conclusions
 import IEANTN.Nodes.Trudgian2016.v1.Conclusions
 
 /-!
@@ -20,6 +21,7 @@ How each conclusion is justified is recorded in `formalization.yaml`, not here.
 
 theorem Trudgian2016.v1.challenge_theorem_1_theta
     (kadiri2005_v1_zero_free_region : Kadiri2005.v1.zero_free_region)
-    (platt2015_v1_rh_up_to : Platt2015.v1.rh_up_to) :
+    (platt2015_v1_rh_up_to : Platt2015.v1.rh_up_to)
+    (rosserschoenfeld1962_v1_equation_3_35 : RosserSchoenfeld1962.v1.equation_3_35) :
     Trudgian2016.v1.theorem_1_theta := by
   sorry
