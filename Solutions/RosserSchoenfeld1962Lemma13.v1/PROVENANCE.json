@@ -828,20 +828,35 @@
       "origin": "Audited RS1962 analytic helpers",
       "audited_source_sha256": "4efd2c299013b0edefcd51b7dc8a49d220dae9efc76cd89408403c4b6c1d8731",
       "audited_object_sha256": "a49b66ab2f8e02759c0de0bf46a4f2612af6d3e159b741d349749b046199b8b8",
-      "source_sha256": "4efd2c299013b0edefcd51b7dc8a49d220dae9efc76cd89408403c4b6c1d8731",
-      "transformation": "byte-identical"
+      "source_sha256": "7d611441d3833305d1eb59a757904286aee93e88171b624cfd0852f541b16dc0",
+      "transformation": "byte-identical; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "4efd2c299013b0edefcd51b7dc8a49d220dae9efc76cd89408403c4b6c1d8731",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import Mathlib.MeasureTheory.Integral.IntegralEqImproper\npublic import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\npublic import Mathlib.Tactic\npublic import IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport Mathlib.MeasureTheory.Integral.IntegralEqImproper\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Tactic\nimport IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions\n\n"
+      }
     },
     "RS1962Assembly/ThetaTailSolution.lean": {
       "origin": "Audited RS1962 analytic helpers",
       "audited_source_sha256": "e76a37197eb1a082567d1c316fe33b2ed82a22669b216528aa1ee4d0c9f6be24",
-      "source_sha256": "0cbceedd546e76f3787666c7f09c1437a9a535cd9547fc40f15040bcf4da91d6",
-      "transformation": "Keep reciprocal_error body unchanged; define thetaLogSqBound in solution namespace; drop Theorem 5 and other challenge declarations."
+      "source_sha256": "971534fa5c9ab3667fbc4377940230fc4116275ebd74c443c18bdf5d8f7c45a7",
+      "transformation": "Keep reciprocal_error body unchanged; define thetaLogSqBound in solution namespace; drop Theorem 5 and other challenge declarations.; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "0cbceedd546e76f3787666c7f09c1437a9a535cd9547fc40f15040bcf4da91d6",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import RS1962Assembly.TailAnalysis\npublic import IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport RS1962Assembly.TailAnalysis\nimport IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions\n\n"
+      }
     },
     "SchoenfeldConsequences.lean": {
       "origin": "Audited RS1962 analytic helpers",
       "audited_source_sha256": "6959a0914b77a964e4332cc702ded6990f8a0fafda284bc6a066ac298882a773",
-      "source_sha256": "fb83d874a886de7a02fb24bf992083761af206325576e29e769afae9d905ab75",
-      "transformation": "Keep theta and original Lemma 13 argument; expose identity/limit as inputs; omit T5 assembly and its imports."
+      "source_sha256": "b56d18cdcc60223c2dd9e3b4eec098918a436edd16744034e526c29261286693",
+      "transformation": "Keep theta and original Lemma 13 argument; expose identity/limit as inputs; omit T5 assembly and its imports.; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "fb83d874a886de7a02fb24bf992083761af206325576e29e769afae9d905ab75",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import RS1962Assembly.SevenEnvelope\npublic import RS1962Assembly.ThetaTailSolution\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport RS1962Assembly.SevenEnvelope\nimport RS1962Assembly.ThetaTailSolution\n\n"
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 name = "solution_RosserSchoenfeld1962Lemma13_v1"
 defaultTargets = ["Solution"]
-moreLeanArgs = ["-j1", "-M6500", "--tstack=400000"]
+moreLeanArgs = ["-j1", "-M4800", "--tstack=400000"]
 
 [leanOptions]
 autoImplicit = false

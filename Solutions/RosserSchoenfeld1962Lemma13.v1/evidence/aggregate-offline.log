@@ -1,0 +1,18 @@
+ok  import closure
+warn node graph: IEANTN/Nodes/RosserSchoenfeld1962Lemma13/v1/formalization.yaml: conclusion `lemma13` is unjustified and names no `issue`: nobody can claim work nobody can find. Open an issue and record its number.
+ok  node graph
+ok  verification pins
+warn receipt provenance: receipts: offline: only the shape of each recorded run URL was checked across 70 cited run(s), not that any run exists, succeeded, or verified the node claiming it. Drop `--offline`, or run `ieantn.py check-receipts`, to check the binding.
+ok  receipt provenance
+ok  generated challenges
+warn network state: STATE.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py state` refreshes it locally.
+ok  network state
+warn network graph: GRAPH.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py graph` refreshes it locally.
+warn network graph: docs/graph.html: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py graph` refreshes it locally.
+ok  network graph
+warn node pages: docs/nodes/Alpoge2026RH-v1.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+warn node pages: docs/nodes/README.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+warn node pages: docs/nodes/RosserSchoenfeld1962Lemma13-v1.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+warn node pages: docs/nodes/RosserSchoenfeld1962MertensLimit-v1.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+warn node pages: docs/nodes/RosserSchoenfeld1962PartialSummation-v1.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+ok  node pages

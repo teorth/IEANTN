@@ -3,12 +3,8 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Håkon Xue-Lønmo
 -/
-module
-
-public import RS1962Assembly.TailAnalysis
-public import IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions
-
-@[expose] public section
+import RS1962Assembly.TailAnalysis
+import IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions
 
 open Real MeasureTheory Filter
 open scoped Topology

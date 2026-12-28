@@ -34,9 +34,12 @@ conclusions:
       - id: pending-verification
         kind: none-yet
         note: >-
-          The solution reuses locally audited Schoenfeld and RS1962 analytic
-          arguments. The new assembly still requires compilation, exact
-          challenge-type comparison and a complete transitive axiom audit.
+          The solution reuses Schoenfeld and RS1962 analytic arguments. Local
+          compilation, exact generated-challenge type comparison and the
+          transitive axiom audit passed on the core's Lean and Mathlib pins.
+          All 91 proof modules and 1154 theorem constants were audited; only
+          propext, Classical.choice and Quot.sound occur. Comparator remains
+          outstanding; local kernel checks are not an independent receipt.
           The two non-RH input conclusions have existing Comparator receipts;
           those receipts do not verify this new implication. No official
           verification or unconditional Lemma 13 proof is claimed here.
@@ -86,5 +89,5 @@ review:
 limitations:
   - "RH is a node premise; this solution does not prove RH."
   - "The imported RH node remains a draft with scope and verification outstanding."
-  - "The new assembled solution, fingerprints and full axiom audit remain pending."
+  - "Local kernel/type/axiom checks passed using matching pinned dependency caches; a complete clean dependency rebuild and independent Comparator verification remain outstanding."
   - "Theorem 5, Theorem 20 and additional finite certificates are outside this contribution."

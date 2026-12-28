@@ -1,0 +1,283 @@
+{
+  "status": "LEMMA13_PR_READY",
+  "verified_date": "2026-12-28",
+  "source_base_commit": "1cb97e55dfef862b7a32451a3bdf830885026761",
+  "stacked_base_commit": "e893b705eea8545f85cdc12c2904b49c8f99b029",
+  "root": "RosserSchoenfeld1962Lemma13.v1.challenge_lemma13",
+  "inputs": [
+    "Alpoge2026RH.v1.riemann_hypothesis",
+    "RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit",
+    "RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit"
+  ],
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "mathlib_revision": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+  "dependency_pins": [
+    {
+      "name": "mathlib",
+      "url": "https://github.com/leanprover-community/mathlib4",
+      "rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+    },
+    {
+      "name": "plausible",
+      "url": "https://github.com/leanprover-community/plausible",
+      "rev": "d9598f07b1bc701f1e3aae163d2681c1fd978793"
+    },
+    {
+      "name": "LeanSearchClient",
+      "url": "https://github.com/leanprover-community/LeanSearchClient",
+      "rev": "ba67e212be1197b84c1f1f6299488a10a3002713"
+    },
+    {
+      "name": "importGraph",
+      "url": "https://github.com/leanprover-community/import-graph",
+      "rev": "1681d78dd6e65e38b143f9740d829c826673807c"
+    },
+    {
+      "name": "proofwidgets",
+      "url": "https://github.com/leanprover-community/ProofWidgets4",
+      "rev": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f"
+    },
+    {
+      "name": "aesop",
+      "url": "https://github.com/leanprover-community/aesop",
+      "rev": "18889deb9e83ea7420ef51c160d6f88552e744e3"
+    },
+    {
+      "name": "Qq",
+      "url": "https://github.com/leanprover-community/quote4",
+      "rev": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3"
+    },
+    {
+      "name": "batteries",
+      "url": "https://github.com/leanprover-community/batteries",
+      "rev": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb"
+    },
+    {
+      "name": "Cli",
+      "url": "https://github.com/leanprover/lean4-cli",
+      "rev": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+    }
+  ],
+  "compiled_modules": 98,
+  "proof_modules": 91,
+  "audited_theorem_constants": 1154,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exact_generated_challenge_type": "PASS: separate nonempty pp.all outputs compare byte for byte",
+  "original_conclusion_definitionally_equal": "PASS: kernel rfl check in Audit.lean",
+  "proof_module_source_hashes": {
+    "IEANTN/Nodes/RosserSchoenfeld1962Theorem5/v1/Conclusions.lean": "977f0f8b0a958f77e3e412163ef73a6353b340d24fd2d5a66dc91569aba0eb0c",
+    "IEANTN/Nodes/RosserSchoenfeld1962MertensConstant/v1/Conclusions.lean": "91ec68b5d3961b3635c498989c0b4000017110823774b0b5bb2f26e0b8cad23e",
+    "IEANTN/Nodes/RosserSchoenfeld1962Lemma13/v1/Conclusions.lean": "fff1c0b6386c8f4cb7b7e567256444913cfa364f95d4d80516052cebc2d3796b",
+    "IEANTN/Nodes/Alpoge2026RH/v1/Conclusions.lean": "20921153b9f7cdcbdc4f75cf2d208bc3b3290a4fff58e38fd173f0e099d6d678",
+    "IEANTN/Nodes/RosserSchoenfeld1962MertensLimit/v1/Conclusions.lean": "a2524b5a7ec5d4ffe9bfe495a83cfd0bbd3aa6e00f76d4eea15412491ff41071",
+    "IEANTN/Nodes/RosserSchoenfeld1962PartialSummation/v1/Conclusions.lean": "64bd3b4ecf0cd73bc791d56e2187e93332e5a7fdab8dcc5a59ca06fbf7f7be55",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Defs.lean": "2078037856468577fbf7b111659cb77e14245c468a420d43e941d7e5ebc624fc",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Lemmas/p6/Perron.lean": "12b0b4193fe28df190cca331a065542148d47a7d4ead37bd54615daec45a8082",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Explicit/Kernel.lean": "4ed174a9b4c7e9c7df351e147509398d247cea5665af6747486f846d8741452b",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Explicit/Weighted.lean": "05052d5a5fca6c3639452e73680cce760a92f2aa5e0894ecbfed1ea3896ea816",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Lemmas/p4/DigammaAux.lean": "ee6e99f27faff0d5d4a122d18529af5f81ec2eb8aed3ac23c47ed41c56ed52db",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean": "fbf87552005e163d104d8cca8b6077589d661d4845e9b139dede275a040bd848",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.lean": "2ef3c5113ea813e4ea8186cfc977b894e18d89a7d0a284125f41f1e1acacb098",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.lean": "708ee42d01623d8069706070abd6d280ca9720da2a7e879c081ef53991725fb4",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.lean": "f5918ff0fb49b8c0ed8a9d1dbe6539dc99e5ae8eff4d5a8d66e9c9450f944c03",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.lean": "fd1f0e1bbb4ca0d93b273b2cc301277b7084180d989e47a71796dd146db0cac1",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.lean": "e97aa456b5d77aa4ebbc03032252c09e7ba48b791205653fa108e54e25e03428",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.lean": "183cf35e182c8d5977218ca05e25f7eb4fdb34685cdfa1631122698977492ec8",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.lean": "6f1354205c4b7312f937dc4ea6d613872fb82779af87abc5b1addb2caaf3ab9a",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.lean": "a4a934f86c5a9301336213b9c6f4de8670ae103aeaea17048c2e700282ebe74c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.lean": "844ffdd4e4e04144494a50cce1ddf4ebf930ce8a7696c2a0b0fcada7410d8c59",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.lean": "761f611c55c40b6ef55d9ac638545593ceb947bf8a826817220e3d8c4c5a4648",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.lean": "a412dafbdcc4da3d1f50798a64ffbfca171b166865658dae0b9cfe9167ce03eb",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.lean": "417322eba6b461a9992559609b7780df6841bb67b3ee52b47d86637b6531ce08",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.lean": "0f13f9c7b5b8b804b759e3d581f38f88a4bf7a76c76f7f8b10f0fcdaafb0a966",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.lean": "c58700c9835c4f2323e1746ef26acbd335655e8c68ae5ee6340ce9186f4e4c72",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.lean": "c82c6cce241ed32e3fcc656f3cbcea01ab22ef39b6f238e1ac92fa3f670ef5d6",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean": "012e7212ff5809f61ead3792e1eb56839b6652079cdedb0b12a8c4d3374c14d3",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean": "bfade9ca2307b6c487430da99fdba5777cace94c5eafd9dd9553b332c3db3211",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.lean": "6859adaca57af1bada5c21a3555334b1849b2368797d9622856158b253b090a9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.lean": "a8228ccf1321af80c613c43ffa5868e7cd487f0e5d142c2ed5bc8b355af9ec05",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.lean": "8c4a1e7a4e70ab37c43226832b73d42ea194325645ce97e1cbe607cf95a8fd8a",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.lean": "9560927048767636c42e4ba4a8e57e74e567094f44aeb34e8ad5fa95c8fa7c20",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.lean": "659acca72481754f11695bb3ffdaad1737a85bdaa31f92466194349d8b9a44a9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.lean": "485adc8786e3bb1887d0aa2e28393813ed622dfafccb2bdd7f5c99f06c2c8252",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.lean": "e164d69469aafdb0617c6f959b0b1d0825664c1fdb169eda320ba23cb8634f75",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.lean": "9bb65e2edb20c4a83d35946ae2abd41ca423f17569c33c30bc7bb1bbe607b892",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean": "a2e6d11cecd4310ab51815e6bb980f51624beb0d39839e5c89b526af2c385806",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.lean": "8cc0786aa999c34f58270971a8f3a871b58a32043e0bf50dc077a41d5e4655d1",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean": "cea9abfb7e82b8256631f308f2b599490d852303df04e951c780c0c91d8c149a",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.lean": "e7a1530af081558533cb2fd9bd35ab5c6c92c30e4f42e0857b7abaad8d40858d",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.lean": "a803de1efa382c23295f1e87ad5e77cc8c36d3ec44bf1c68f019f3d3b8ae56fb",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.lean": "9f0746ffb029dbbb071dbfcca3b12660b4c459ec6789f4d99e83c1b32eddb3f0",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean": "07248e3c9192712a5994728ed6e0d9f8fb483b398a093f114f8e0b787a8dd1de",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.lean": "05260c35be5067121d448e90f3098034e611798c900ed424dc1dd54276196f55",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.lean": "b6ea09c3d6899d20a4bdda914ecd95d697f98e78025341b833ca11d5f41175ff",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.lean": "22b9b94aa6b61755dc1d361fb6b980f97117a623f78cfa96bb2c4fa99f57c70c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/ZetaFunctionalEquation.lean": "c509b65d04e064d1ecc717ef7d969b17bcc9a92ed1456d65e2fd9c809c6582cd",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/CompletedXi.lean": "876304a59f0f4cd591d0a885b97ef21e073d19f02790849de3a39f44bf7ffc06",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Basic.lean": "8ed7ac38eff609c22d0731d514775796bab399f0750b8266193a346895140b24",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Trigonometric.lean": "06551e46c3cd818e0336bf65e4ac5397097acb4b2502c5e04a40b0dd46e7a97e",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean": "dc81062e1fe9be0839cdf74b5b16dd886f9acc050fe6dfa33cccb47819404fab",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/GammaBounds.lean": "397333f5962832871c15edf472e244a22d173a35601f51a82f9615035ccdc16f",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/GammaStirlingAux.lean": "a2caea631d99c3983b93a700c05ef628e43206ff85df93636ec2b36916002679",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/StripBounds.lean": "ea5a701e53964c60401e1ed00376557fa382e5e8ef8989a15ea752bb8ef40c54",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean": "288f20a277b435542df635dc303c283303ece011abbc8dc8f6b68fce566b1aa1",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": "7b5c22893c06d25a88c9337938b56fc7c6cd81a904bcacc2a32d91eef22de4dd",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Convex.lean": "cbd07488134f4389cebc237330080094533c6f9e23ccf8c99ff4b7143a3b7fcb",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/MeasureTheory/Integral/IntegrableOn.lean": "fc826b689db5e32f2d52d2804c07f3e2662c3b9ef55ced5d6bec3f015e11dac3",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.lean": "7bcc3a0a28498bb0d2c38c47ba170f5a472e5e00ebb9238859872cb692dbd2f4",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Algebra/Order/Floor/Ring.lean": "dc4f212bf46352e3b9f6f2cd229a7c5b989ad1b92ee600e50cabd6865f19b099",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean": "f35f4d598d8d8997d0767d1911e2b415b967a44b1a2c5e37333320549b4fa2c9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean": "6ead6e30d72884267697d688078bd646ee3926c546b83937a0a89e8ae91fa20f",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelKernel.lean": "43c5fb443b577aae47c515cac5c685e569ec7b8271b0214ed94fc1eb308a9de2",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/AbelSummation.lean": "593e0e79704cc8f00422536257d5fc1f0c88258317a0cebf1ae2125e8e295f12",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean": "76f49760e8eb55d3dd7b86bcdc519aeed89e314ec4e5c1415e7a6eb5d000834c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelContinuation.lean": "bea6fcfee6d8789bdf8623c390d031b60d01cc64fa616f56b9400f1d683ef607",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaConvexity.lean": "eee771e22aa4e6dcd93fc7180e22915afedc70831360a2ace85607b32bd74997",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaStripBound.lean": "dbc96839d177522e05b40d2b63e1fc4f544fcd85556fc4b2ab10a915cb2d2ef9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/ZetaFiniteOrder.lean": "7d147dc26691a71764e35cbd943f8aebf67537f7642060b9ceb1326bbdd8dbb6",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaValues.lean": "2b8f2c2711f442a87796e7672c1ddec71ce35389fbd14edf30f677b99564018d",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean": "c1940345f19e64c974545d077f90b84c203a85927ca88e0374eebd3b90c44670",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Xi/Basic.lean": "1d831151dbff2619132e295e190077c354aa4225b864b919d0fb6a10c5c1bc0e",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Xi/Hadamard.lean": "4f6246f88a3cfbdf82e2244b3ce4bee6c26d1b20f087d48a74962a20faf5a01f",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Xi/LogDeriv.lean": "ff4ac1be017e537d4f70e610b0a36b7725a8a029a8cae09f8c4e262ced3e0d98",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Xi/Compat.lean": "44f5f89c0e582db09384dc0b0969a38ec6015171e6808d2279ff69d692e743d9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/ZeroSum/Defs.lean": "e32e2d32dd721b71da7f9ef9842029d81bef7e6692b01bc9ffd76b6b30b3b69b",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/ZeroSum/Basic.lean": "1082c4454845cccf1fe51a160aa8a5539e7bf52fcac86fc26aa1aff4bcb1d76c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Explicit/LogDeriv.lean": "0aceb0ff50b8eaffde7ca45fe6201cc2defe0f432f8b8618c0698a813e86f663",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Lemmas/p8/TsumIntegrable.lean": "cd6801f490f52a1d44b115fe2a0e8b64882535d46cab6659f021387b953b68b9",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Explicit/Formula.lean": "db18dee5f736884948b72ed9d36d05e1b6ca721326d865ff1691f5cea714c6f6",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Explicit.lean": "60ee43a095cbccdfa524f2e4106497d9c6d2556f67d2d929049c19ff37e1852a",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/ZeroSum/RealAxis.lean": "6581fc8051293b9b1696d65f0c6d26c14354245c4782093a0c3b30ecc7e755a7",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/ZeroSum/Bound.lean": "c874c5364cfbbba9fd25e54bc2f1c21acbe2e8516ca1306ba58283d78ae4fa92",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Large.lean": "6161ba35b6db68b769e7582c024427eaaa7639e3df60f23ebff96cbf37ae7a15",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/LargeRH.lean": "1834f07a418bfa08cdc75e7fc2b01c6d4a4ffdaa94727af934054ff031aea854",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Small/Check.lean": "7650d5f3ca13bdeaab46faab775600c62f5c2cf91018d543390d4c0486d721c7",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Small/Data.lean": "7ff44b2333801f56eaa99c77a748e9a17d7996b79e51314ab8c4fc3b9c1b2ebe",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldRH/Small.lean": "5b95db3a9d4eca677548fd3ef1a92dc71a2f2ab83ba71eba66685fcbaf6db054",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldForward.lean": "09573b0edeb4ddfc3f9c70626b26ffa29a00cd895db8e0ff51150fd603e42e56",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/RS1962Assembly/SevenScalar.lean": "16e20a984fc831b86cc22f17dfbfc9636a1cb56f3eaef6ad62226c685b683b50",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/RS1962Assembly/PrimePowerSeven.lean": "94dd9fb2148ec5f89ea022b88985a39d0ce9f7b886928ec0c5f1fb48f1343c0c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/RS1962Assembly/SevenEnvelope.lean": "f09e7a5f65069515b090b97f6d092a3bccbefbb863564af106fb14596ba8775c",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/RS1962Assembly/TailAnalysis.lean": "7d611441d3833305d1eb59a757904286aee93e88171b624cfd0852f541b16dc0",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/RS1962Assembly/ThetaTailSolution.lean": "971534fa5c9ab3667fbc4377940230fc4116275ebd74c443c18bdf5d8f7c45a7",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/SchoenfeldConsequences.lean": "b56d18cdcc60223c2dd9e3b4eec098918a436edd16744034e526c29261286693",
+    "Solutions/RosserSchoenfeld1962Lemma13.v1/Solution.lean": "371dd1e4efe5f14bc77d59a08ec2e865f16fc002a1be5dc494f56dce42c7df4e",
+    "IEANTN/Nodes/RosserSchoenfeld1962Lemma13/v1/Challenge.lean": "8be5189ce3c39489a5f2586107d72baa52fd3aabd0ef2e14c098b9c714874e09"
+  },
+  "verification_source_hashes": {
+    "Audit.lean": "d82d48eed24700b2fe32acf59099b957421ec8177a648c1ac5a79a2a9729a0c4",
+    "ChallengeType.lean": "626ca5775764b5c94021f2f2d3f7e0fe6629c63e37c3d8cef4ae83c3381a3b0b",
+    "SolutionType.lean": "3557ec7e80aaac0565e0afa748c22305aa7ea93f50e68f86db69509fb94e4252"
+  },
+  "resources": {
+    "checks": 107,
+    "passed": 106,
+    "preserved_failures": 1,
+    "peak_group_rss_kib": 4264144,
+    "minimum_available_kib": 7365112,
+    "total_seconds": 558.1861265166663,
+    "system_swapin_pages": 11293,
+    "system_swapout_pages": 676122,
+    "page_size_bytes": 4096,
+    "max_check_swapout_pages": 35288,
+    "max_check_full_pressure_us": 419995
+  },
+  "closure_inventory": {
+    "status": "PASS_IMPORTED_SOURCE_OBJECT_INVENTORY",
+    "imported_modules": 6335,
+    "physical_artifacts": 31543,
+    "artifact_bytes": 5032094984,
+    "elapsed_seconds": 14.911568507086486,
+    "inventory_sha256": "1c2b8fdc1213ea4e8da234380ef2ffe1f923a9bd2aff61139c3b0eac5c1e5a6e",
+    "cache_policy": "Exact pinned dependency caches; 98 required local/core modules compiled in this run. Not a clean Mathlib source rebuild.",
+    "official_comparator": false
+  },
+  "fingerprints": {
+    "status": "PASS_TARGETED_CANONICAL_FINGERPRINTS",
+    "algorithm_source_sha256": "3cd026967833023f5edfd29909cf0b410892455ebe2afb2515294d2cb9c463c6",
+    "fingerprints": {
+      "Alpoge2026RH.v1.riemann_hypothesis": "62cd8cc59ed4f00dfb5bc44ec21d2b36d2e3c6a3c676cd513674ea9c4d2276e9",
+      "RosserSchoenfeld1962Lemma13.v1.lemma13": "bfe4eaf7266b55bff3d7b9f73d35664889c7d9d0bffec2a26d6afb8197115fa4",
+      "RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit": "1ede5eb65b4362ccf477afb581bac94a7872c230fe6bb50f758f5449db535aa0",
+      "RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit": "c75de6f0712b9790b9666b2b3230abeffff701074840024a7aed0f5dfe18e1f8"
+    },
+    "existing_input_fingerprints_matched": 3,
+    "all_repository_fingerprint_run": false
+  },
+  "repository_checks": [
+    {
+      "check": "sources",
+      "exit_code": 0,
+      "log_sha256": "ac3003de809b25b8a248a4d5934a7e298704ef3d876595d691e11b616884ba2e"
+    },
+    {
+      "check": "pins",
+      "exit_code": 0,
+      "log_sha256": "36e916e2585a4e2189f8b642eda154c82f846efc775bae51c4400adbd1e09564"
+    },
+    {
+      "check": "closure",
+      "exit_code": 0,
+      "log_sha256": "80bf5bf97da519fb2b85eca2a6af226fc34a72d46dbc7fc9f65dfcd90de4d38c"
+    },
+    {
+      "check": "graph",
+      "exit_code": 0,
+      "log_sha256": "228f8aaa6d75bda87f41b11e597afdc895f9ff338399011d982982a1311b0409"
+    },
+    {
+      "check": "generation",
+      "exit_code": 0,
+      "log_sha256": "a7f8435baa87f14a84033816cb9a499739e8f97f4dfdcbdbe7d5c825a1d65358"
+    },
+    {
+      "check": "metadata",
+      "exit_code": 0,
+      "log_sha256": "ab0fef2354474a8551d9ef03dc891f1fe89b1e4528d9a5b148cebf49ef2bf779"
+    },
+    {
+      "check": "whitespace",
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "aggregate-offline",
+      "exit_code": 0,
+      "log_sha256": "829414e67aae49ab124ec0fca4641b7ba78c660b7bbda32a0f0d1afa88befede"
+    }
+  ],
+  "evidence_sha256": {
+    "aggregate-offline.log": "829414e67aae49ab124ec0fca4641b7ba78c660b7bbda32a0f0d1afa88befede",
+    "challenge-type.log": "b88458fdf668471ad990ca02e00b97a7fe952eae62572dc4241ecbca84d8592b",
+    "closure.log": "80bf5bf97da519fb2b85eca2a6af226fc34a72d46dbc7fc9f65dfcd90de4d38c",
+    "generation.log": "a7f8435baa87f14a84033816cb9a499739e8f97f4dfdcbdbe7d5c825a1d65358",
+    "graph.log": "228f8aaa6d75bda87f41b11e597afdc895f9ff338399011d982982a1311b0409",
+    "local-axioms.log": "9d99ffedf56534ec43f213123036a23e5d0d62d93eeab4039a7c4c92936c3d8d",
+    "metadata.log": "ab0fef2354474a8551d9ef03dc891f1fe89b1e4528d9a5b148cebf49ef2bf779",
+    "pins.log": "36e916e2585a4e2189f8b642eda154c82f846efc775bae51c4400adbd1e09564",
+    "resources.json": "6376926c2ac811a9f70d04d9f5eaa16a1182d0f97c2c2fe8112267944672a5b1",
+    "solution-type.log": "b88458fdf668471ad990ca02e00b97a7fe952eae62572dc4241ecbca84d8592b",
+    "sources.log": "ac3003de809b25b8a248a4d5934a7e298704ef3d876595d691e11b616884ba2e",
+    "targeted-fingerprints.json": "2ca16b725dcde455368c1f299d63101499be715c189968d4be3edd52b3a420be",
+    "whitespace.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "local_proof_checks": "PASS",
+  "matching_dependency_cache_reuse": true,
+  "clean_dependency_source_rebuild": false,
+  "entire_repository_core_build": false,
+  "all_repository_fingerprint_sweep": false,
+  "official_comparator": false,
+  "new_receipt": false,
+  "publication_authorized": false,
+  "pr_open": false,
+  "notes": [
+    "The first TailAnalysis compilation failed on module/ordinary-import incompatibility. Three headers were normalized, preserving declaration bodies; the failed attempt and successful prefix were retained.",
+    "The old 9 GiB admission was a conservative administrative reserve, not a measured proof requirement. The reduced run used the explicitly authorized 7/1/5 GiB guard; full RH and Comparator policies were not changed.",
+    "System swap-out and pressure are host-wide observations. The 256 MiB swap-out and 1-second full-pressure caps were per check; cumulative system swap-out is reported separately.",
+    "Local checks are not independent Comparator certification. No statement, axiom permission or receipt was weakened or replaced."
+  ]
+}

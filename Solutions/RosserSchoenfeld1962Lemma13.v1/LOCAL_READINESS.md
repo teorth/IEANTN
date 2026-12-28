@@ -1,53 +1,40 @@
 # Local readiness — 2026-12-28
 
-This is an unpublished, stacked preparation over RH PR #580 at
-`e893b705eea8545f85cdc12c2904b49c8f99b029`. It is not ready to claim verification.
-The RH contribution and its proof package are unchanged.
+**LEMMA13_PR_READY** means the exact RH-conditional implication is locally
+verified and this unpublished branch is ready for review/publication authorization.
+It does not mean unconditional Lemma 13, Comparator certification, or acceptance.
+The branch is stacked on RH PR #580 at
+`e893b705eea8545f85cdc12c2904b49c8f99b029`; #580 and existing receipts are unchanged.
 
-| Gate | Status | Evidence or next action |
+| Gate | Status | Evidence |
 |---|---|---|
-| Original conclusion represented | PASS (source) | Direct alias of the existing Lemma 13 predicate at `seriesConstant`; kernel definitional-equality probe prepared. |
-| Mathematical inputs explicit | PASS | Generated challenge has exactly RH, the reciprocal limit and the signed partial-summation identity, in that order. |
-| Existing verified results reused | PASS | Mertens-limit and partial-summation receipts from run `47544823649`; no copied implementation of either proof. |
-| Parent artifacts preserved and checked | PASS | 84 Schoenfeld source/object pairs and the reused analytic source/object pairs checked against saved audits. |
-| Proof sources and dependency pins | PASS (source) | Vendored forward closure, immutable origin revisions, source hashes, original licenses and the core's exact nine git pins. |
-| Lake configuration and manifest resolution | PASS | `CONFIGURATION_CHECK.json`: actual Lake resolution preserved all nine pins; only configuration objects were compiled. |
-| Source inventory/import separation | PASS | `check_sources.py`: 91 solution modules; no compact RH or challenge import in the solution closure. |
-| Repository structure and metadata | PASS | Generator consistency, pin, closure, graph and Palomar metadata checks. The graph warns that this unpublished node has no tracking issue. |
-| New solution compilation | BLOCKED | Full-workload memory admission; no new Lean compilation launched. |
-| Exact elaborated challenge type | PENDING | Compare `ChallengeType.lean` and `SolutionType.lean` on an admitted runner. |
-| Full transitive axiom audit | PENDING | Run `Audit.lean`; historical parent audits are not a check of the new assembly. |
-| Statement fingerprints | PENDING | Run the repository fingerprint generator after the core build; no fingerprint fabricated or copied from a different predicate. |
-| Clean reproduction | PENDING | Rebuild the pinned source on a suitably provisioned runner. |
-| Comparator verification | PENDING | No dispatch or receipt. |
-| Publication | BLOCKED | Final node structure, checks and dependency list require review before this separate PR is published. |
+| Exact original conclusion | PASS | Existing Lemma 13 predicate at `seriesConstant`; kernel `rfl` probe in `Audit.lean`. |
+| Explicit mathematical inputs | PASS | RH, verified Mertens reciprocal limit and verified partial-summation identity; exact generated challenge type. |
+| Source integrity and pins | PASS | Source inventory, reversible header transformations, nine exact shared Git pins and preserved historical audits. |
+| Local compilation | PASS | 98 local/core modules compiled individually; no complete RH proof imported. |
+| Exact elaborated type comparison | PASS | Nonempty `pp.all` output from separate challenge/solution probes matches byte for byte. |
+| Transitive axioms | PASS | 91 proof modules, 1,154 theorem constants; only the three permitted foundational axioms. |
+| Targeted statement fingerprints | PASS | Canonical repository algorithm; all three input fingerprints reproduced exactly. |
+| Dependency closure | PASS | 6,335 imported modules inspected; no challenge or compact RH module. |
+| Repository structural checks | PASS | Pins, closure, graph, generated challenges, Palomar metadata and aggregate offline checks; see `LOCAL_VALIDATION.json`. |
+| Entire repository rebuild/fingerprint sweep | PENDING | Run core CI on the proposed branch; the local fingerprint check is explicitly targeted. |
+| Clean dependency source rebuild | PENDING | Local run reused matching pinned caches. |
+| Independent Comparator verification | PENDING | No dispatch or receipt. |
+| Publication | PENDING | Explicit user authorization required; no new PR has been published. |
 
-At the admission check, `MemAvailable` was 8,790,620 KiB (8.38 GiB). A historical
-related analytic assembly reduced available memory by 955,272 KiB (0.91 GiB).
-Allowing 1 GiB startup headroom above the mandatory 8 GiB runtime floor requires
-9,437,184 KiB (9 GiB). The compiler was not started, so no new runtime, peak RSS,
-type comparison or axiom result is claimed. Disk had about 61.5 GiB free.
+The former 9 GiB startup requirement was a conservative administrative reserve
+(8 GiB runtime floor plus headroom), not an observed proof requirement. A separate
+versioned guard implements the user's reduced-Lemma-13-only authorization. All
+old guards and audit artifacts remain intact. See `README.md` for the measured
+resource envelope and the distinction between per-check limits and cumulative
+system-wide swap activity.
 
-The historical profile is evidence for a conservative admission decision, not
-a proven upper bound for this new closure. The local full runner retains the
-6608 MiB process-group RSS cap, 256 MiB swap-out limit, 1,000,000 microsecond
-cumulative full-memory-pressure limit and 120-second per-check timeout. The
-small-control exception was not applied to that full-verification admission. The prior steering guards remain
-unchanged; a separate version records the explicit safe steering handoff.
+The first build exposed a module-format mismatch at `TailAnalysis`: an explicit
+Lean `module` cannot import IEANTN's ordinary statement module. Three adapter
+headers were normalized to ordinary imports without changing declaration bodies.
+The failure log and old sources were retained; the successful prefix was reused.
+The repaired complete solution and all proof checks then passed.
 
-A subsequent, isolated **configuration-only** check used the authorized small
-control envelope, supported by the earlier 823 MiB manifest-resolution profile.
-Lake resolved the committed solution manifest successfully and preserved all
-nine shared package revisions and the core manifest exactly. Its generated
-solution manifest changed formatting only. It took 3.05 seconds, peaked at
-839 MiB process-group RSS, and reached a minimum MemAvailable of 7.57 GiB, with
-zero swap-in/out pages and 288,361 microseconds of full memory pressure. The
-1 GiB runtime minimum, 2.5 GiB RSS limit and pressure/swap protections were enforced.
-Only two Lake configuration objects were produced; no mathematical solution,
-core statement, fingerprint, axiom audit or Comparator workload was run. This
-result does not justify reducing any full-verification safeguard.
-
-The next action is a guarded compilation and full audit on an isolated runner
-with adequate available RAM, followed by generated fingerprints and final
-structure/dependency review. This preparation does not complete the original
-RS1962 three-theorem objective or establish unconditional Lemma 13.
+Next: review the three node inputs and vendored source closure, authorize the
+separate stacked draft PR, and request upstream independent verification through
+the normal approval process. No original RS1962 completion marker is changed.

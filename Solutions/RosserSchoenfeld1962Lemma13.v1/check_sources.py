@@ -24,6 +24,13 @@ def main():
     for relative, record in PROVENANCE["files"].items():
         data = (HERE / relative).read_bytes()
         assert digest(data) == record["source_sha256"], relative
+        normalization = record.get("module_header_normalization")
+        if normalization:
+            after = normalization["after"].encode()
+            before = normalization["before"].encode()
+            assert data.startswith(after), relative
+            original = before + data[len(after):]
+            assert digest(original) == normalization["preparation_source_sha256"], relative
         if record.get("compatibility_notice_appended"):
             suffix = b"\n" + NOTICE.encode()
             assert data.endswith(suffix), relative

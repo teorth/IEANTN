@@ -23,11 +23,18 @@ The existing small-range Schoenfeld certificate is reused unchanged; this
 contribution generates no new numerical interval or certificate.
 
 The RS1962 analytic helper proofs were developed by Håkon Xue-Lønmo with
-Codex and audited locally before this extraction. Four helper modules are
-copied byte for byte. Two are trimmed to the needed Lemma 13 argument, with
-the Mertens limit and partial-summation identity exposed as node premises.
-The new assembled theorem requires its own check; earlier input audits do
-not establish that this extraction compiles.
+Codex and audited locally before this extraction. Three helper modules are
+copied byte for byte. `TailAnalysis` retains its declaration bodies and uses
+ordinary imports to match IEANTN's statement modules. Two more helpers are
+trimmed to the needed Lemma 13 argument, with the Mertens limit and
+partial-summation identity exposed as node premises; their headers also use
+ordinary imports. The reversible header transformations are recorded in
+`PROVENANCE.json` and checked by `check_sources.py`.
+
+The extracted solution has now passed its own local compilation, exact
+challenge-type comparison and transitive axiom audit. These checks are
+separate from the earlier input audits and from independent Comparator
+verification, which remains outstanding.
 
 The RH node's Alpöge–Claude/Anthropic attribution belongs to PR #580 and its
 proof package. Here only the RH proposition is imported as a hypothesis.

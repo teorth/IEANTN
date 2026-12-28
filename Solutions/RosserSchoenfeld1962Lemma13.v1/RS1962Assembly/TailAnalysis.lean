@@ -3,14 +3,10 @@ Copyright (c) 2026 IEANTN contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Håkon Xue-Lønmo
 -/
-module
-
-public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
-public import Mathlib.Tactic
-public import IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions
-
-@[expose] public section
+import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import Mathlib.Tactic
+import IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions
 
 open Real MeasureTheory Filter Finset
 open scoped Topology
