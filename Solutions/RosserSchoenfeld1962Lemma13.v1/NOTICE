@@ -1,0 +1,17 @@
+RS1962 Lemma 13 conditional on RH — IEANTN solution
+Copyright 2026 IEANTN contributors
+
+This solution includes a source-level compatibility port of the forward proof in
+AndrewVSutherland/schoenfeld-rh-lean, commit
+0e52d7b1a83fb548f6395546828a923a2e3d9627, Copyright 2026 Andrew V. Sutherland.
+Its original LICENSE, NOTICE, THIRD_PARTY.md and README.md are in upstream/.
+
+PrimeNumberTheoremAnd sources retain their original authors' headers and license.
+Their original revision is a4fb6989b07e9c76b511807ae93e33e25b820e9b.
+The copies here include the Lean 4.34 compatibility changes recorded in
+PROVENANCE.json. The upstream documents describe the original Lean 4.35 source;
+they are preserved as historical attribution, not this project's build settings.
+
+The compatibility port and conditional Lemma 13 assembly were prepared by
+Håkon Xue-Lønmo with Codex. Modified third-party files carry a compatibility
+notice. All original copyright headers are retained. See ATTRIBUTION.md.

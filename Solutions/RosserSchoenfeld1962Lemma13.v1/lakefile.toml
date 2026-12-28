@@ -1,0 +1,17 @@
+name = "solution_RosserSchoenfeld1962Lemma13_v1"
+defaultTargets = ["Solution"]
+moreLeanArgs = ["-j1", "-M6500", "--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxHeartbeats = 4000000
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "SchoenfeldForward", "SchoenfeldConsequences"]
+globs = ["Solution", "SchoenfeldForward", "SchoenfeldConsequences", "SchoenfeldRH.+", "PrimeNumberTheoremAnd.+", "RS1962Assembly.+"]
