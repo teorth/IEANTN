@@ -1,0 +1,18 @@
+AXIOMS LFunction_ne_zero_of_half_lt_re [propext, Classical.choice, Quot.sound]
+AXIOMS LFunction_eq_zero_re_of_isPrimitive [propext, Classical.choice, Quot.sound]
+AXIOMS LFunction_eq_zero_re [propext, Classical.choice, Quot.sound]
+AXIOMS riemannHypothesis [propext, Classical.choice, Quot.sound]
+AXIOMS riemannZeta_eq_zero_re [propext, Classical.choice, Quot.sound]
+AUDITED_MODULES 1
+AUDITED_THEOREMS 5
+riemannHypothesis : RiemannHypothesis
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+riemannZeta_eq_zero_re : RiemannZetaZerosOnLine
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+LFunction_ne_zero_of_half_lt_re : DirichletLNonvanishingRightOfHalf
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+LFunction_eq_zero_re : DirichletLZerosOnLine
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+LFunction_eq_zero_re_of_isPrimitive : PrimitiveDirichletLZerosOnLine
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+RH_ROOT_EXACT_TYPE_PASS

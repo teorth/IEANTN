@@ -1,0 +1,119 @@
+{
+  "status": "LOCAL_TYPE_AND_AXIOM_CHECKS_PASS",
+  "node": "Alpoge2026RH.v1",
+  "package_commit": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "lean": "leanprover/lean4:v4.34.0-rc2",
+  "mathlib": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+  "theorem": "Alpoge2026RH.v1.challenge_riemann_hypothesis",
+  "type": "Alpoge2026RH.v1.riemann_hypothesis",
+  "extra_premises": [],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exact_pp_all_type_output_matches": true,
+  "source_hashes": {
+    "IEANTN/Nodes/Alpoge2026RH/v1/Conclusions.lean": "20921153b9f7cdcbdc4f75cf2d208bc3b3290a4fff58e38fd173f0e099d6d678",
+    "IEANTN/Nodes/Alpoge2026RH/v1/Challenge.lean": "047074b7b1ee2066a60c6168916ea26692369d7e831002bfc72cd41c06e188be",
+    "IEANTN/Nodes/Alpoge2026RH/v1/formalization.yaml": "4f158e0fc467bd07c88d919fb23342fff87728fb7b5e2c98c48c77c579f146b6",
+    "IEANTN/Nodes/Alpoge2026RH/v1/fingerprints.json": "7a2c4b9fd36fbef560fc4a8a044c45c72c12a5a3d2d49972d47c577fe0d9a2cb",
+    "Solutions/Alpoge2026RH.v1/Solution.lean": "550458c2244f6558cde47380c068d4e04d0d1b987366beca88e8518777617af2",
+    "Solutions/Alpoge2026RH.v1/Audit.lean": "7a5e8b0bde0f9ba405e311f221937fd6b41ef63eb361078c15c9b0755c9ced1b",
+    "Solutions/Alpoge2026RH.v1/lakefile.toml": "f0dd197dcec691bcf0bb33fd412d3628e4b0f077fa9600f06760f1dd0a1d34ef",
+    "Solutions/Alpoge2026RH.v1/lake-manifest.json": "a62bc331dc4033c8140a0c2d20ebf6f9c7b1d8a193174b100bccd239425eb99b",
+    "Solutions/Alpoge2026RH.v1/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
+    "Solutions/Alpoge2026RH.v1/comparator.json": "82af27abe4ab5e47aacf4717dcb47856834743d535fa80f17313ea49c8794509",
+    "Solutions/Alpoge2026RH.v1/external-package.json": "476678201f6e21dced0b5d6787a9df8ab632296a17705a4ea0f1e806c81fd612"
+  },
+  "evidence_hashes": {
+    "challenge-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f",
+    "solution-audit.txt": "c3b64c591bb09724c81662abd9701683a3300c11a127429a9834d958deebb8c2",
+    "solution-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f",
+    "root-audit.txt": "dd4351a3b0e491a434dfd6900bc04c34b0cb9ce7b13f385fb0ac46a71b5b66de",
+    "aggregate-upstream-offline.txt": "444029e4cb2169084ed11d5a109df1d884c35fbd357f7afe9e9bc7fac5abb18c",
+    "comparator-prerequisite-failure.txt": "2c17f2882605bf9d48f5c42ad32993594044aec1bfcd441a6b5b6726db3f8bf9",
+    "full-fingerprint-check.txt": "447f3fdbf68cdfed75b6a54a66136bd20f717bc7a6f64aab8c1b892ee10c0fe1",
+    "palomar-metadata.txt": "ff9669b7f6439297c679f9b63fd0721c51cf6b2a05d9aff34afa4f523c1fee55",
+    "repository-checks.json": "adc0fe44d8e8f675f87bb90efbbe85c3033f77fb14addd93e404e6dc7913f323",
+    "export-validation.json": "b657e6753c1a085366cf445072a2ede3630488d83062e6221ba9bc0d84dd18f6",
+    "package-bundle-validation.json": "e3553b961cddfe15e3ef5acc0f6d9668a57485ae98389cd8fa9a6f06a030ce9a"
+  },
+  "checks": {
+    "fresh-root-audit2": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.3949973941780627,
+      "peak_group_rss_kib": 6303264,
+      "log_sha256": "dd4351a3b0e491a434dfd6900bc04c34b0cb9ce7b13f385fb0ac46a71b5b66de"
+    },
+    "node-conclusion": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.962506617885083,
+      "peak_group_rss_kib": 3339752,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "node-challenge": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.0505467168986797,
+      "peak_group_rss_kib": 3346360,
+      "log_sha256": "9a66740dfdbfe67c68bbb1ae7905c0193ee15e24e029ca4599479e4cdd48fabb"
+    },
+    "node-solution": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.615784979891032,
+      "peak_group_rss_kib": 6437832,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "node-solution-audit4": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.4943538601510227,
+      "peak_group_rss_kib": 6298436,
+      "log_sha256": "c3b64c591bb09724c81662abd9701683a3300c11a127429a9834d958deebb8c2"
+    },
+    "challenge-type": {
+      "exit_code": 0,
+      "elapsed_seconds": 1.9470269880257547,
+      "peak_group_rss_kib": 3338272,
+      "log_sha256": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f"
+    },
+    "solution-type": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.5349576608277857,
+      "peak_group_rss_kib": 6286800,
+      "log_sha256": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f"
+    },
+    "node-fingerprint": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.749832617584616,
+      "peak_group_rss_kib": 3775492,
+      "log_sha256": "c19664a00fa8fd296cee639c926ea940626b113f662d5c9e20687fb142bbcdb7"
+    }
+  },
+  "repository_checks": {
+    "check_pins": "PASS",
+    "check_closure": "PASS",
+    "check_graph": "PASS with no posted issue warning",
+    "gen_challenges_check": "PASS",
+    "target_fingerprint": "PASS using unchanged Tools/Hash.lean algorithm and isolated target import",
+    "whole_repository_fingerprint": "PASS: complete CLI check, 228 conclusion hashes match",
+    "aggregate_check_offline": "PASS in a fresh independent clone with intended teorth/IEANTN origin; original fork-context failure preserved; online receipt binding NOT checked",
+    "metadata_external_validator": "PASS: all 110 nodes, PalomarSubmission e6254aed82dfc3bace3b4a7109c2c29a1cca56e8 profile 4",
+    "full_core_build": "PASS in separate checkout; matching-source cache reused; changed RH leaf and core umbrellas compiled sequentially",
+    "comparator_preflight": "BLOCKED: pinned exporter built and smoke-tested; two RH export attempts stopped at unchanged memory-pressure guard before output; Cargo/Go/checker replay still unavailable"
+  },
+  "cache_reuse": {
+    "source_clean_checkout": true,
+    "individually_hashed_matching_pin_objects": 795,
+    "full_clean_source_rebuild": false,
+    "independent_git_bundle_source_check": true,
+    "bundle_root_recompiled": false
+  },
+  "official_comparator": false,
+  "public_git_dependency_resolved": false,
+  "human_review_completed": false,
+  "rh_pr_ready": false,
+  "documentation_hashes": {
+    "README.md": "093bafd19564ca33b7b11ae4ee81615be0f4c8be89e38cb2c79c0a3f367eb693",
+    "REPRODUCIBILITY.md": "fad17b64971ce463f1cf7bbc6621e690aa84bc165182ead97c0032621414421d"
+  }
+}

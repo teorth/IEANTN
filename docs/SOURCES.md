@@ -30,6 +30,7 @@ Mossinghoff–Trudgian's title, and BKLNW's own proof contradicts its displayed 
 
 | Node | Paper | Identifier | Local file |
 |---|---|---|---|
+| `Alpoge2026RH.v1` (proposal; scope pending) | Alpöge/Claude, *The Generalized Riemann Hypothesis for Dirichlet L-functions, in Lean 4*, compact research artifact; no accompanying paper or completed human read-through claimed | [immutable source revision](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact), `src/Main.lean`, `riemannHypothesis` | Proof-only external source package; see the node and solution READMEs |
 | `FKS2.v1`, `FKS2.v2`, `FKS2Numerics.v1` | Fiori–Kadiri–Swidinsky, *Sharper bounds for the error term in the prime number theorem* | [arXiv:2206.12557](https://arxiv.org/abs/2206.12557); published as [doi:10.1007/s40993-023-00454-w](https://doi.org/10.1007/s40993-023-00454-w), *Research in Number Theory* **9** (2023) | `FKS2-2023-published-ResNumberTheory.pdf` **and** `FKS2-2023-error-term-PNT.pdf`, with `source/FKS2-2023-error-term-PNT/FKS2.tex` as the transcription surface. The two agree on every constant — see below |
 | `FKS.v1` | Fiori–Kadiri–Swidinsky, *Sharper bounds for the Chebyshev function ψ(x)* | [arXiv:2204.02588](https://arxiv.org/abs/2204.02588) | `FKS2023-chebyshev-psi.pdf`, and the published JMAA version |
 | `BKLNW.v1` | Broadbent–Kadiri–Lumley–Ng–Wilk, *Sharper bounds for θ(x)* | [arXiv:2002.11068](https://arxiv.org/abs/2002.11068) | `BKLNW2021-chebyshev-theta.pdf`, and the published Math. Comp. version |

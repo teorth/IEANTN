@@ -1,0 +1,17 @@
+{
+  "status": "SELF_CONTAINED_SOURCE_BUNDLE_AND_FRESH_SOURCE_CHECK_PASS",
+  "package_commit": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "bundle": "compact-rh-ieantn-fa7b8ae9.bundle",
+  "bundle_sha256": "f160e3af6631764d3a5bca0b9b3063d8ab97b20abc1223cc5267cf53f46d518f",
+  "bundle_bytes": 4141537,
+  "fresh_checkout_sha": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "source_check_exit_code": 0,
+  "source_clean": true,
+  "git_alternates": false,
+  "cached_oleans": false,
+  "clean_source_build_performed": false,
+  "fresh_root_compile_performed": false,
+  "public_fetchability": "PENDING_AUTHORIZATION",
+  "official_comparator": false,
+  "log_sha256": "96e5aea9756cfbb3d05d6add7152fc4a51b451ca5950741a1366945f8d7dd4eb"
+}

@@ -1,0 +1,73 @@
+version: "v0.4"
+node:
+  id: Alpoge2026RH.v1
+  family: Alpoge2026RH
+  version: v1
+  kind: paper
+  status: awaiting-verification
+project:
+  name: "Alpöge/Claude: the Riemann Hypothesis, compact formalization"
+  description: >-
+    A proposed single-conclusion node for the full Riemann Hypothesis in the
+    compact Alpöge/Claude research artifact. The conclusion uses Mathlib's
+    existing predicate with no node premises; a separate proof-only package
+    supplies the unconditional proof. Source-scope approval remains pending.
+  authors: ["IEANTN contributors"]
+  license: Apache-2.0
+  responsible_maintainers: ["IEANTN contributors"]
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M26"]
+conclusions:
+  - id: riemann_hypothesis
+    issue: 579
+    declaration: Alpoge2026RH.v1.riemann_hypothesis
+    challenge: Alpoge2026RH.v1.challenge_riemann_hypothesis
+    imports: []
+    imports_status: none
+    justifications:
+      - id: pending-verification
+        kind: none-yet
+        note: >-
+          The actual unconditional source-level port and its recursive axiom
+          audit pass locally at the core Lean and Mathlib pins. This is not an
+          official Comparator receipt. The proof package is public and pinned
+          in the solution manifest; complete clean reproduction, submission
+          verification and maintainer source-scope approval remain pending.
+          No completed human mathematical review is claimed. See issue 579.
+    designated: pending-verification
+sources:
+  - title: "The Generalized Riemann Hypothesis for Dirichlet L-functions, in Lean 4"
+    authors: ["Levent Alpöge", "Claude (AI; Lean text and compact rewriting)"]
+    type: other
+    id: "https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact"
+    location: "src/Main.lean, theorem riemannHypothesis; src/Statements.lean"
+    relationship: formalizes
+    note: >-
+      Apache-2.0 compact research artifact, not an accompanying paper. The
+      upstream README attributes the proof to Levent Alpöge with Claude and
+      acknowledges Anthropic's direction and suggestions for the rewriting.
+      LICENSE, NOTICE and ATTRIBUTION.md are retained in the external package.
+      Independent machine checks do not establish completed human review or
+      acceptance under IEANTN's source-citation policy.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      role: >-
+        Source-level compatibility port, local compilation and axiom/provenance
+        checks, and preparation of this node and its proof-only solution.
+review:
+  status: self-assessed
+  notes: >-
+    Automated local checks only. No maintainer scope approval, official
+    Comparator receipt, completed line-by-line human mathematical review or
+    community acceptance is claimed.
+limitations:
+  - "This is a draft submission; source eligibility is unresolved in issue 579."
+  - "The public proof package has local audits but no official Comparator receipt."
+  - "Full clean source reproduction and Comparator preflight are pending."
+  - "No assertion about zero simplicity, numerical ordinates or the RS1962 targets is included."
+  - "No novelty claim is made by this contribution; the cited result is attributed to its source."
