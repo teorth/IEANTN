@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "PASS_CONFIGURATION_AND_MANIFEST_RESOLUTION",
+  "recorded_at_utc": "2026-12-28T09:27:33.632817+00:00",
+  "tested_source_commit": "84778a9d14db2a8cdc223ed44890de2340d24586",
+  "command": [
+    "lake",
+    "--no-cache",
+    "update",
+    "IEANTN"
+  ],
+  "environment": {
+    "MATHLIB_NO_CACHE_ON_UPDATE": "1",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "core_manifest_byte_identical": true,
+  "solution_manifest_semantically_identical": true,
+  "solution_manifest_sha256": "092015e705a05d0f0e3a3805779442a7f4526ce78b549a49095bfd43248029d7",
+  "shared_git_pins": {
+    "mathlib": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+    "plausible": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+    "LeanSearchClient": "ba67e212be1197b84c1f1f6299488a10a3002713",
+    "importGraph": "1681d78dd6e65e38b143f9740d829c826673807c",
+    "proofwidgets": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+    "aesop": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+    "Qq": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+    "batteries": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb",
+    "Cli": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+  },
+  "package_sources_tracked_clean": true,
+  "source_setup": "Local exact-commit clones with temporary Git object alternates; no proof build objects copied",
+  "configuration_objects_only": [
+    ".lake/config/6/lakefile.olean",
+    ".lake/config/2/lakefile.olean"
+  ],
+  "resource_policy": {
+    "small_control_exception": true,
+    "startup_min_available_kib": 4718592,
+    "runtime_min_available_kib": 1048576,
+    "process_group_rss_limit_kib": 2621440,
+    "swapout_limit_mib": 256,
+    "full_memory_pressure_limit_us": 1000000,
+    "timeout_seconds": 120
+  },
+  "measurements": {
+    "elapsed_seconds": 3.054577932227403,
+    "peak_group_rss_kib": 859356,
+    "min_available_kib": 7940560,
+    "swapin_pages": 0,
+    "swapout_pages": 0,
+    "full_memory_pressure_us": 288361,
+    "exit_code": 0
+  },
+  "evidence_sha256": {
+    "admission-plan.json": "4939ae96a812770315f0e3b32ca4f81ae155ff1794c32fe83447165ec23adb60",
+    "run-small-v1.py": "d215fdb914bd8dd2791311466fb726ee3ff8a82b5980e28302d685597ac34282",
+    "resolution.json": "55f8b45685ab4171677be6a177ddfd0bcfb4973e444e3e60f1c8de2b6be6d6ba",
+    "resolution.log": "461d5a3be07cfbb37c15afde123d93bc675c2873f9d8811ecd78eaeca4934ea0"
+  },
+  "mathematical_solution_compilation": false,
+  "type_comparison": "PENDING",
+  "axiom_audit": "PENDING",
+  "full_clean_rebuild": false,
+  "official_comparator": false
+}

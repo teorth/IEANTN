@@ -11,6 +11,7 @@ The RH contribution and its proof package are unchanged.
 | Existing verified results reused | PASS | Mertens-limit and partial-summation receipts from run `47544823649`; no copied implementation of either proof. |
 | Parent artifacts preserved and checked | PASS | 84 Schoenfeld source/object pairs and the reused analytic source/object pairs checked against saved audits. |
 | Proof sources and dependency pins | PASS (source) | Vendored forward closure, immutable origin revisions, source hashes, original licenses and the core's exact nine git pins. |
+| Lake configuration and manifest resolution | PASS | `CONFIGURATION_CHECK.json`: actual Lake resolution preserved all nine pins; only configuration objects were compiled. |
 | Source inventory/import separation | PASS | `check_sources.py`: 91 solution modules; no compact RH or challenge import in the solution closure. |
 | Repository structure and metadata | PASS | Generator consistency, pin, closure, graph and Palomar metadata checks. The graph warns that this unpublished node has no tracking issue. |
 | New solution compilation | BLOCKED | Full-workload memory admission; no new Lean compilation launched. |
@@ -31,8 +32,20 @@ The historical profile is evidence for a conservative admission decision, not
 a proven upper bound for this new closure. The local full runner retains the
 6608 MiB process-group RSS cap, 256 MiB swap-out limit, 1,000,000 microsecond
 cumulative full-memory-pressure limit and 120-second per-check timeout. The
-small-control exception was not applied. The prior steering guards remain
+small-control exception was not applied to that full-verification admission. The prior steering guards remain
 unchanged; a separate version records the explicit safe steering handoff.
+
+A subsequent, isolated **configuration-only** check used the authorized small
+control envelope, supported by the earlier 823 MiB manifest-resolution profile.
+Lake resolved the committed solution manifest successfully and preserved all
+nine shared package revisions and the core manifest exactly. Its generated
+solution manifest changed formatting only. It took 3.05 seconds, peaked at
+839 MiB process-group RSS, and reached a minimum MemAvailable of 7.57 GiB, with
+zero swap-in/out pages and 288,361 microseconds of full memory pressure. The
+1 GiB runtime minimum, 2.5 GiB RSS limit and pressure/swap protections were enforced.
+Only two Lake configuration objects were produced; no mathematical solution,
+core statement, fingerprint, axiom audit or Comparator workload was run. This
+result does not justify reducing any full-verification safeguard.
 
 The next action is a guarded compilation and full audit on an isolated runner
 with adequate available RAM, followed by generated fingerprints and final

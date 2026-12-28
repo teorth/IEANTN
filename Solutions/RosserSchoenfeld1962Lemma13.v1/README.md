@@ -44,6 +44,12 @@ new assembly. Compilation of the new solution, exact elaborated challenge-type
 comparison, new transitive axiom audit, statement fingerprints and official
 Comparator verification are outstanding. See `LOCAL_READINESS.md`.
 
+Lake configuration and manifest resolution have now passed in an isolated local
+checkout with exact source pins. `CONFIGURATION_CHECK.json` records the bounded
+run: 3.05 seconds, 839 MiB peak process-group RSS, no swap activity, and no change
+to any package revision. Only Lake configuration files were compiled. The
+manifest committed here uses Lake's generated formatting; its data is unchanged.
+
 ## Reproduce on a suitably provisioned runner
 
 Use the committed `lean-toolchain` and `lake-manifest.json`; do not run an update
