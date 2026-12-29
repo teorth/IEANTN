@@ -210,6 +210,11 @@ conclusions:
       lean-comparator receipt (run 47457552688). Both conclusions state the identical
       inequality over BKLNW.v1.table8 on [e^b, e^25000]. Kept non-designated so BKLNW.v1 does
       not gain BKLNWNumerics.v1 leaves before they are discharged.
+  - id: from-v5
+    kind: bridged
+    from: BKLNW.v5.table8_psi_bound_above
+    bridge: IEANTN/Bridges/BKLNW/V5ToV1.lean
+    note: Spare proof using five new Logan kernel parameter choices. No receipt yet.
   designated: bklnw-paper
 - id: theta_error_le_one
   declaration: BKLNW.v1.theta_error_le_one

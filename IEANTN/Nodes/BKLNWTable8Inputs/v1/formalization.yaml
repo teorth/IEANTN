@@ -1,0 +1,68 @@
+version: "v0.4"
+
+node:
+  id: BKLNWTable8Inputs.v1
+  family: BKLNWTable8Inputs
+  version: v1
+  kind: computation
+  status: active
+
+project:
+  name: "Five Logan kernel bounds for BKLNW Table 8"
+  description: >-
+    Numerical hypotheses and bounds for five applications of Buthe2016.v3.theorem_1, starting at 10^19.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: theorem_1_output
+  declaration: BKLNWTable8Inputs.v1.theorem_1_output
+  challenge: BKLNWTable8Inputs.v1.challenge_theorem_1_output
+  imports:
+  - node: PlattZeroSum.v1
+    conclusion: inv_ordinate_sum_le
+  - node: ZeroCount.v1
+    conclusion: rvm_error_bound
+  imports_status: traced
+  justifications:
+  - id: arb
+    kind: numerical
+    note: >-
+      See outputs/PROOF.md and outputs/check.py for the interval calculation.
+      The zero sum up to 20000 and the error in the counting function above
+      that point are imported. No height verification is needed for this step.
+  designated: arb
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: "paper"
+  id: "arXiv:1410.7015v4; Math. Comp. 85 (2016), no. 301, 2483-2498"
+  location: "Mathematics of Computation 85 (2016), 2483-2498; DOI 10.1090/mcom/3060"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: port/adaptation
+  note: >-
+    Uses the definitions of Buthe2016.v3 by WEIWENLAN. The parameters here are new.
+
+automation:
+  methods:
+  - method: agent
+    role: Chose the parameters and wrote and tested the interval calculation.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  The Arb calculation is not a kernel proof. The two imported bounds are assumed.
