@@ -50,6 +50,10 @@ conclusions:
           starts strictly above 59 and is non-strict, while Johnston's Proposition 3.1 and Theorem 3.2
           are strict; x = 59 is direct.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_3_2_theta
     declaration: Johnston.v1.theorem_3_2_theta
@@ -76,6 +80,10 @@ conclusions:
           theorem_3_2_psi stands for it as an edge. Buthe's theta line starts strictly above 599; x = 599
           is direct.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_3_2_li_minus_riemann_pi
     declaration: Johnston.v1.theorem_3_2_li_minus_riemann_pi
@@ -97,6 +105,10 @@ conclusions:
           Buthe2016.v1.theorem_2_li_minus_riemann_pi is refuted and is what carries the failure here; it is
           left out as an edge so that no reroute is queued for a conclusion that is itself refuted.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
     refuted:
       corrected: Johnston.v2.theorem_3_2_li_minus_riemann_pi
       issue: 284
@@ -136,6 +148,10 @@ conclusions:
           starts strictly above 2657; x = 2657 is direct. The threshold is sharp: the bound fails on (2653.55,
           2657).
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: corollary_3_3_psi
     declaration: Johnston.v1.corollary_3_3_psi
@@ -155,6 +171,10 @@ conclusions:
           Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
           3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: corollary_3_3_theta
     declaration: Johnston.v1.corollary_3_3_theta
@@ -174,6 +194,10 @@ conclusions:
           Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
           3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: corollary_3_3_li_minus_riemann_pi
     declaration: Johnston.v1.corollary_3_3_li_minus_riemann_pi
@@ -191,6 +215,10 @@ conclusions:
           Read from the arXiv:2109.02249v2 LaTeX source. Theorem 3.2 at T = 3e12.
           theorem_3_2_li_minus_riemann_pi is refuted, so it is not drawn as an edge.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
     refuted:
       corrected: Johnston.v2.corollary_3_3_li_minus_riemann_pi
       issue: 284
@@ -220,6 +248,10 @@ conclusions:
           Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Theorem 3.2 at T =
           3e12: at x = 1.101e26 the left side of its range condition is 2.99888e12.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_4_1_psi
     declaration: Johnston.v1.theorem_4_1_psi
@@ -240,6 +272,10 @@ conclusions:
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_4_1_theta
     declaration: Johnston.v1.theorem_4_1_theta
@@ -265,6 +301,10 @@ conclusions:
           writes out a = 1 only and calls the other rows essentially identical. theta is obtained from psi as
           in Theorem 3.2.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_4_1_li_minus_riemann_pi
     declaration: Johnston.v1.theorem_4_1_li_minus_riemann_pi
@@ -292,6 +332,10 @@ conclusions:
           larger and is not affected. Johnston.v2's form of that line, from 97 on, is drawn in place of the
           refuted one; below 97 it is a direct check.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_4_1_li_minus_pi
     declaration: Johnston.v1.theorem_4_1_li_minus_pi
@@ -314,6 +358,10 @@ conclusions:
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
   - id: theorem_5_1
     declaration: Johnston.v1.theorem_5_1
@@ -338,6 +386,10 @@ conclusions:
           log x, using Theorem 3.2 up to e^59 and then Theorem 4.1 with each a of Table 2. The grid
           computation is not an edge.
     designated: johnston-paper
+    progress:
+      solution: Solutions/Johnston.v1/
+      state: in-progress
+      remaining_holes: 10
 
 sources:
   - title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"

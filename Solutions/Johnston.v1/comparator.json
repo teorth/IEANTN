@@ -1,0 +1,25 @@
+{
+  "challenge_module": "IEANTN.Nodes.Johnston.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Johnston.v1.challenge_theorem_3_2_psi",
+    "Johnston.v1.challenge_theorem_3_2_theta",
+    "Johnston.v1.challenge_theorem_3_2_li_minus_riemann_pi",
+    "Johnston.v1.challenge_theorem_3_2_li_minus_pi",
+    "Johnston.v1.challenge_corollary_3_3_psi",
+    "Johnston.v1.challenge_corollary_3_3_theta",
+    "Johnston.v1.challenge_corollary_3_3_li_minus_riemann_pi",
+    "Johnston.v1.challenge_corollary_3_3_li_minus_pi",
+    "Johnston.v1.challenge_theorem_4_1_psi",
+    "Johnston.v1.challenge_theorem_4_1_theta",
+    "Johnston.v1.challenge_theorem_4_1_li_minus_riemann_pi",
+    "Johnston.v1.challenge_theorem_4_1_li_minus_pi",
+    "Johnston.v1.challenge_theorem_5_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
