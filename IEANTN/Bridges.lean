@@ -65,6 +65,7 @@ import IEANTN.Bridges.Saouter1998.V2ToV1
 import IEANTN.Bridges.Schoenfeld1976.VerifiedToV1
 import IEANTN.Bridges.ZeroCount.V2ToV1
 import IEANTN.Bridges.ZeroFree.ClassicalMono
+import IEANTN.Bridges.ZetaZeroLocations.HalvesToV10
 import IEANTN.Bridges.ZetaZeroLocations.HalvesToV9
 import IEANTN.Bridges.ZetaZeroLocations.ToLowZeroes
 
