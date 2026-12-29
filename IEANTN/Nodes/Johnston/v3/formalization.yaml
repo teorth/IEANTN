@@ -1,0 +1,146 @@
+version: "v0.4"
+
+node:
+  id: Johnston.v3
+  family: Johnston
+  version: v3
+  kind: paper
+  status: awaiting-verification
+
+project:
+  name: "Johnston's Theorem 4.1 via Chirre and Helfgott"
+  description: >-
+    All four bounds in Theorem 4.1 for all eight rows of Table 2.
+    Above 10^19 use CH2 Corollary 1.2 at a height capped by sqrt(x).
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: theorem_4_1_psi
+  declaration: Johnston.v3.theorem_4_1_psi
+  challenge: Johnston.v3.challenge_theorem_4_1_psi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Johnston.v3 awaits Comparator verification.
+  designated: pending
+
+  progress:
+    solution: Solutions/Johnston.v3/
+    state: in-progress
+    remaining_holes: 0
+- id: theorem_4_1_theta
+  declaration: Johnston.v3.theorem_4_1_theta
+  challenge: Johnston.v3.challenge_theorem_4_1_theta
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Johnston.v3 awaits Comparator verification.
+  designated: pending
+
+  progress:
+    solution: Solutions/Johnston.v3/
+    state: in-progress
+    remaining_holes: 0
+- id: theorem_4_1_li_minus_riemann_pi
+  declaration: Johnston.v3.theorem_4_1_li_minus_riemann_pi
+  challenge: Johnston.v3.challenge_theorem_4_1_li_minus_riemann_pi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  - node: ButheTheorem2RiemannPi.v1
+    conclusion: theorem_2_li_minus_riemann_pi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Johnston.v3 awaits Comparator verification.
+  designated: pending
+
+  progress:
+    solution: Solutions/Johnston.v3/
+    state: in-progress
+    remaining_holes: 0
+- id: theorem_4_1_li_minus_pi
+  declaration: Johnston.v3.theorem_4_1_li_minus_pi
+  challenge: Johnston.v3.challenge_theorem_4_1_li_minus_pi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  - node: ButheTheorem2RiemannPi.v1
+    conclusion: theorem_2_li_minus_riemann_pi
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Johnston.v3 awaits Comparator verification.
+  designated: pending
+
+  progress:
+    solution: Solutions/Johnston.v3/
+    state: in-progress
+    remaining_holes: 0
+sources:
+- title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+  authors: ["Daniel R. Johnston"]
+  type: paper
+  id: "arXiv:2109.02249v2"
+  location: "Theorem 4.1 and Table 2"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Reuses the statements and table from Johnston.v1. See also Terence Tao's
+    treatment of the main factor in Solutions/CH2.v1/Section9Limit.lean.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote the height selection argument, Lean proofs and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Conditional on the stated imports. This proof does not reconstruct the
+  choice of smoothing parameters in Johnston's proof. It uses Joshua
+  Pinckard’s Stieltjes identity in Solutions/ButheNumericsRiemannPi.v1.
