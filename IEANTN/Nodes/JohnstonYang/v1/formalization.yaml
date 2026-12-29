@@ -70,6 +70,10 @@ conclusions:
           L^0.015 >= 1 + 0.015 log L >= 0.9896. FKS covers x > 2; at x = 2, psi(2) = log 2 and the
           bound is checked directly. Not designated: an independent route, not the paper's.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: theorem_1_1_table_classical
     declaration: JohnstonYang.v1.theorem_1_1_table_classical
@@ -99,6 +103,10 @@ conclusions:
           Ford's (1.6) replaced by Hiary's 0.77, and Ford's paper has no node. Other inputs as for theorem_1_1, plus the
           bounds on t0 and T in Appendix A.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: theorem_1_1_table_numerical
     declaration: JohnstonYang.v1.theorem_1_1_table_numerical
@@ -128,6 +136,10 @@ conclusions:
           value at x = e^X rounded up.
           Inputs as for theorem_1_1_table_classical.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: corollary_1_2
     declaration: JohnstonYang.v1.corollary_1_2
@@ -162,6 +174,10 @@ conclusions:
           RosserSchoenfeld1962.v4.equation_3_36 alone. Not designated until JohnstonYang.v3 has a
           receipt.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: corollary_1_3
     declaration: JohnstonYang.v1.corollary_1_3
@@ -189,6 +205,10 @@ conclusions:
           first piece is a direct computation (<= 5.43), the second uses Lemma 2.2's theta line. Against
           li, the integral from 0, as the paper defines it. The two computations are not edges.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: theorem_1_4_psi
     declaration: JohnstonYang.v1.theorem_1_4_psi
@@ -219,6 +239,10 @@ conclusions:
           at both one-sided limits of every prime power up to 1e8 passes; the closest approach is just
           below 29, by 0.750.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
   - id: theorem_1_4_theta
     declaration: JohnstonYang.v1.theorem_1_4_theta
@@ -243,6 +267,10 @@ conclusions:
           Corollary 1.2's with (1.7) in place of (1.3), so the range 23 <= x <= 599 rests on a direct
           computation like Corollary 1.2's, which for this bound fails.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
     refuted:
       corrected: JohnstonYang.v2.theorem_1_4_theta
       issue: 284
@@ -288,6 +316,10 @@ conclusions:
           an edge so that no reroute is queued for a conclusion that is itself refuted; the part above
           e^58 is not a conclusion of its own.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
     refuted:
       corrected: JohnstonYang.v2.theorem_1_4_pi
       issue: 284
@@ -330,6 +362,10 @@ conclusions:
           The same inequality for x > e^3159, which contains x >= e^3361. Not designated: an independent
           route, not the paper's.
     designated: jy-paper
+    progress:
+      solution: Solutions/JohnstonYang.v1/
+      state: in-progress
+      remaining_holes: 7
 
 sources:
   - title: "Some explicit estimates for the error term in the prime number theorem"

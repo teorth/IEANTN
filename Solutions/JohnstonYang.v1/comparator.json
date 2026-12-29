@@ -1,0 +1,21 @@
+{
+  "challenge_module": "IEANTN.Nodes.JohnstonYang.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JohnstonYang.v1.challenge_theorem_1_1",
+    "JohnstonYang.v1.challenge_theorem_1_1_table_classical",
+    "JohnstonYang.v1.challenge_theorem_1_1_table_numerical",
+    "JohnstonYang.v1.challenge_corollary_1_2",
+    "JohnstonYang.v1.challenge_corollary_1_3",
+    "JohnstonYang.v1.challenge_theorem_1_4_psi",
+    "JohnstonYang.v1.challenge_theorem_1_4_theta",
+    "JohnstonYang.v1.challenge_theorem_1_4_pi",
+    "JohnstonYang.v1.challenge_theorem_1_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
