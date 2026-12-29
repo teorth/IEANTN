@@ -23,12 +23,9 @@ hypothesis from `.v4`'s conclusion instead, i.e. ultimately from the explicit li
   (pi_two_sided_footnote_of_v4 (DudekPlattNumerics.v4.challenge_pi_two_sided_footnote mt))`
 
 is a term of `DudekPlatt.v4.ramanujan_inequality_9401` given only `crit : DudekPlatt.v3.criterion`
-and `mt : MT.v2.corollary_1` — no numerical certificate needed anywhere in that chain. This bridge
-IS registered, as the non-designated alternate justification `bridge-from-v4` on
-`DudekPlattNumerics.v3`'s own node: `.v3` keeps its certificate-based `numerical` justification as
-the designated ground of record, and this bridge's entry there records that an independent,
-literature-grounded route to the same statement is now also machine-checked — see `.v3`'s own
-`formalization.yaml` for the exact registration.
+and `mt : MT.v2.corollary_1` — no numerical certificate needed anywhere in that chain. The designated justification
+`bridge-from-v4` on `DudekPlattNumerics.v3` follows this route. Its numerical certificate
+remains available as an alternative.
 -/
 
 theorem DudekPlattNumerics.v4.pi_two_sided_footnote_of_v4

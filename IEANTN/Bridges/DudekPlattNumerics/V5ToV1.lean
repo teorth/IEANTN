@@ -15,7 +15,7 @@ and `3341 < 3343.48` and `x / (log x)⁶ > 0` for `x > exp(9656.8)`, this strict
 `DudekPlattNumerics.v1.pi_two_sided_paper` (`mₐ = −3103.33`, `Mₐ = 3343.48`).
 
 **This bridge imports only `Conclusions.lean` files — no `Challenge`, no `Solution`, no `sorry`.**
-Registered as a non-designated `bridged` justification on `DudekPlattNumerics.v1`. -/
+Registered as the designated `bridged` justification on `DudekPlattNumerics.v1`. -/
 
 /-- Route A's tighter constants (`−3101`, `3341`) strictly imply `DudekPlattNumerics.v1`'s
 printed constants (`−3103.33`, `3343.48`) above `exp(9656.8)`. -/
