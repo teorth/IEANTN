@@ -1,0 +1,15 @@
+name = "solution_FKS2Cor22Mid_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "PartialSummation"
+srcDir = "../FKS2.v2"
+roots = ["Growth", "Dawson", "PsiToTheta", "Integral", "Stieltjes"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Curve", "Rates", "Deriv", "Small", "Theta", "Transfer", "Solution"]

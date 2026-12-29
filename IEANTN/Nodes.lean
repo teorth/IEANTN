@@ -83,6 +83,7 @@ import IEANTN.Nodes.FKS.v3.Challenge
 import IEANTN.Nodes.FKS2.v1.Challenge
 import IEANTN.Nodes.FKS2.v1.Examples
 import IEANTN.Nodes.FKS2.v2.Challenge
+import IEANTN.Nodes.FKS2Cor22Mid.v1.Challenge
 import IEANTN.Nodes.FKS2Cor23Mid.v1.Challenge
 import IEANTN.Nodes.FKS2NuAsymp.v1.Challenge
 import IEANTN.Nodes.FKS2NuAsymp.v1.Examples
@@ -95,6 +96,7 @@ import IEANTN.Nodes.FKS2ThetaFloor.v1.Examples
 import IEANTN.Nodes.FKSAsymptotic.v1.Challenge
 import IEANTN.Nodes.FKSInputs.v1.Challenge
 import IEANTN.Nodes.FKSNumerics.v1.Challenge
+import IEANTN.Nodes.FKSNumerics.v2.Challenge
 import IEANTN.Nodes.FKSRescaling.v1.Challenge
 import IEANTN.Nodes.FKSRescaling.v1.Examples
 import IEANTN.Nodes.FKSTransfer.v1.Challenge
