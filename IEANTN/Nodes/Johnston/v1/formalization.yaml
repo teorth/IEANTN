@@ -6,7 +6,7 @@ node:
   family: Johnston
   version: v1
   kind: paper
-  status: stub
+  status: awaiting-verification
 
 project:
   name: "Johnston: improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
@@ -411,6 +411,9 @@ automation:
       role: >-
         Transcribed the statements from the arXiv source, traced what their proofs rest on, and ran the
         direct checks behind the refuted blocks and the thresholds. No proof of any conclusion is claimed.
+    - method: agent
+      role: >-
+        Derived the three corollaries for psi, theta and pi from Theorem 3.2 and finite RH.
 
 review:
   status: self-assessed
@@ -422,8 +425,8 @@ review:
 
 limitations:
   - >-
-    Every conclusion rests on the paper; none is proved in Lean here. The negations behind the two
-    refuted blocks are proved in JohnstonCounterexamples.v1.
+    The partial solution derives three lines of Corollary 3.3. The paper remains designated.
+    JohnstonCounterexamples.v1 proves the negations behind the two refuted blocks.
   - >-
     The arXiv v2 text was read, not the journal version.
   - >-
