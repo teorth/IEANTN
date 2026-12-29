@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.Johnston.v4.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Johnston.v4.challenge_theorem_3_2_psi",
+    "Johnston.v4.challenge_theorem_3_2_theta",
+    "Johnston.v4.challenge_theorem_3_2_li_minus_riemann_pi",
+    "Johnston.v4.challenge_theorem_3_2_li_minus_pi"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -49,6 +49,11 @@ conclusions:
           and 5 and Lemma 3. None of these five is stated by a node, so none is an edge. Buthe's theorem
           starts strictly above 59 and is non-strict, while Johnston's Proposition 3.1 and Theorem 3.2
           are strict; x = 59 is direct.
+      - id: proved-v4
+        kind: bridged
+        from: Johnston.v4.theorem_3_2_psi
+        bridge: IEANTN/Bridges/Johnston/V4ToV1.lean
+        note: Same bound via Chirre and Helfgott, pending verification.
     designated: johnston-paper
 
   - id: theorem_3_2_theta
@@ -75,6 +80,11 @@ conclusions:
           proof, minus psi - theta by BKLNW Corollary 5.1. That sharper estimate is internal to the proof;
           theorem_3_2_psi stands for it as an edge. Buthe's theta line starts strictly above 599; x = 599
           is direct.
+      - id: proved-v4
+        kind: bridged
+        from: Johnston.v4.theorem_3_2_theta
+        bridge: IEANTN/Bridges/Johnston/V4ToV1.lean
+        note: Same bound via Chirre and Helfgott, pending verification.
     designated: johnston-paper
 
   - id: theorem_3_2_li_minus_riemann_pi
@@ -135,6 +145,11 @@ conclusions:
           pi) for theta, internal to the proof, for which theorem_3_2_theta stands as an edge. Buthe's theorem
           starts strictly above 2657; x = 2657 is direct. The threshold is sharp: the bound fails on (2653.55,
           2657).
+      - id: proved-v4
+        kind: bridged
+        from: Johnston.v4.theorem_3_2_li_minus_pi
+        bridge: IEANTN/Bridges/Johnston/V4ToV1.lean
+        note: Same bound via Chirre and Helfgott, pending verification.
     designated: johnston-paper
 
   - id: corollary_3_3_psi

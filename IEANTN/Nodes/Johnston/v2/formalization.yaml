@@ -62,6 +62,11 @@ conclusions:
           margin is 0.0357, as x -> 101 from below (left side 1.8097, right side 1.8455). At x = 97 the
           margin is 0.8535. The near miss just below 67 noted on Johnston.v1 is outside the range.
           The range is closed, 97 <= x, because pi* has already jumped at 97.
+      - id: proved-v4
+        kind: bridged
+        from: Johnston.v4.theorem_3_2_li_minus_riemann_pi
+        bridge: IEANTN/Bridges/Johnston/V4ToV2.lean
+        note: Same bound via Chirre and Helfgott, pending verification.
     designated: threshold-asserted
 
   - id: corollary_3_3_li_minus_riemann_pi

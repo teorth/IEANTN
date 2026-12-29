@@ -120,6 +120,7 @@ import IEANTN.Nodes.Ingham1940.v1.Examples
 import IEANTN.Nodes.Johnston.v1.Tables
 import IEANTN.Nodes.Johnston.v1.Challenge
 import IEANTN.Nodes.Johnston.v2.Challenge
+import IEANTN.Nodes.Johnston.v4.Challenge
 import IEANTN.Nodes.JohnstonCounterexamples.v1.Challenge
 import IEANTN.Nodes.JohnstonYang.v1.Tables
 import IEANTN.Nodes.JohnstonYang.v1.Challenge
