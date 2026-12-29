@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.FKS.v4.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FKS.v4.challenge_psi_bound_all_x",
+    "FKS.v4.challenge_psi_classical_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
