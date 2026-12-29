@@ -159,6 +159,7 @@ import IEANTN.Nodes.Platt2015.v1.Examples
 import IEANTN.Nodes.Platt2016.v1.Challenge
 import IEANTN.Nodes.Platt2016.v1.Examples
 import IEANTN.Nodes.Platt2017.v1.Challenge
+import IEANTN.Nodes.Platt2017.v1.Examples
 import IEANTN.Nodes.PlattTrudgian.v1.Challenge
 import IEANTN.Nodes.PlattTrudgian.v1.Examples
 import IEANTN.Nodes.PlattTrudgian2015.v1.Challenge
