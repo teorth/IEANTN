@@ -6729,6 +6729,15 @@ def reactivate(node_id: str) -> bool:
         print(f"error: `{node_id}` references inactive {', '.join(still_off)}; reactivate those first")
         return False
 
+    # A bridge may have been removed to let its source retire from the core build.
+    for bridge in bridges_in({node_id: everything[node_id]}):
+        if not bridge["file"]:
+            print(f"error: `{bridge['id']}` must name a bridge file")
+            return False
+        if not (ROOT / bridge["file"]).is_file():
+            print(f"error: `{node_id}` needs bridge file `{bridge['file']}`; restore it first")
+            return False
+
     lean_blockers = _lean_import_blockers(
         list(everything[node_id]["_dir"].glob("*.lean")),
         {other for other, node in everything.items() if other != node_id and is_inactive(node)},
