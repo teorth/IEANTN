@@ -109,6 +109,7 @@ import IEANTN.Nodes.GuthMaynard2024.v1.Examples
 import IEANTN.Nodes.HelfgottMajorArcs.v1.Challenge
 import IEANTN.Nodes.HelfgottMajorArcs.v2.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v1.Challenge
+import IEANTN.Nodes.HelfgottPlatt2013.v1.Examples
 import IEANTN.Nodes.HelfgottPlatt2013.v2.Challenge
 import IEANTN.Nodes.HelfgottPlatt2013.v2.Examples
 import IEANTN.Nodes.HelfgottTernary.v1.Challenge
