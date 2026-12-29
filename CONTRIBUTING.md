@@ -566,7 +566,7 @@ letting a node slide from yellow to orange, because that is where the cost jumps
 ## 10. Housekeeping
 
 Simplifying the graph: collapsing versions, migrating dependants off deprecated nodes, refreshing
-stale verifications, deleting what nothing imports.
+stale verifications, deleting versions with no live references.
 
 ```bash
 python scripts/ieantn.py housekeeping

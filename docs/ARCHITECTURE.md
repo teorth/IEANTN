@@ -397,7 +397,9 @@ conclusion needs no archiving step, no content-hash naming, and no special statu
 4. **Downstream nodes do nothing.** They still import `Lcm.v1`, which still exists and is still
    verified. No large solution is re-run.
 5. *Optionally*, `python scripts/ieantn.py deprecate Lcm.v1 --for Lcm.v2` signals that dependants
-   should migrate; once nothing imports it, the housekeeping queue proposes deleting it.
+   should migrate. Housekeeping proposes deletion only after all live references are gone.
+   For example, if step 3 used a bridge from `Lcm.v1`, even as a spare justification, both the
+   evidence record and the bridge's Lean imports must be migrated before deleting `Lcm.v1`.
 
 **Versions are variants, not a succession.** Step 5 is a separate and often unwanted decision: a
 newer version does not make an older one obsolete. Two versions of a family routinely serve
@@ -543,7 +545,7 @@ whose issue has been closed while the work remains outstanding.
 
 | Task | Trigger | Rough cost |
 |---|---|---|
-| Delete a deprecated version | `X.v1` deprecated, nothing imports it | free |
+| Delete a deprecated version | `X.v1` deprecated, no live references | free |
 | Promote a definition to Vocabulary | a second node needs a node-local definition | free |
 | Migrate off a deprecated version | `C_new → C_old` verified for its import | one node-sized run |
 | Refresh a stale verification | environment drift | one node-sized run |
