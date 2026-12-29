@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.HiaryPatelYang.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HiaryPatelYang.v1.challenge_zeta_half_line_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

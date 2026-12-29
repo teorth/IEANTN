@@ -1,0 +1,14 @@
+name = "solution_HiaryPatelYang_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[require]]
+name = "solution_Hiary2016_v1"
+path = "../Hiary2016.v1"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "MiddleRange"]
