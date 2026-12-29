@@ -127,6 +127,14 @@ conclusions:
           log x = (2B/C)^2, about 13.41, and from X = 3000 on, where the bound is decreasing, it is the
           value at x = e^X rounded up.
           Inputs as for theorem_1_1_table_classical.
+      - id: from-classical
+        kind: bridged
+        from: JohnstonYangNumerics.v1.theorem_1_1_table_numerical
+        bridge: IEANTN/Bridges/JohnstonYang/TableNumericalFromClassical.lean
+        note: >-
+          The pipeline checks the epsilon_0 column from theorem_1_1_table_classical alone,
+          including the interior maximum in the first row. Not designated: the pipeline awaits
+          verification and its classical input still rests on the paper.
     designated: jy-paper
 
   - id: corollary_1_2

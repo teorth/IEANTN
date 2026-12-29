@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.JohnstonYangNumerics.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "JohnstonYangNumerics.v1.challenge_theorem_1_1_table_numerical"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
