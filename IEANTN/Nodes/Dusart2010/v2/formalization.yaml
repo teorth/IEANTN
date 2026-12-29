@@ -1,0 +1,99 @@
+version: "v0.4"
+
+node:
+  id: Dusart2010.v2
+  family: Dusart2010
+  version: v2
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Dusart's strict theta bound from prime endpoints and explicit estimates"
+  description: >-
+    The k = 2, eta = 0.05 column of Theorem 5.2, unchanged from Dusart2010.v1.
+    Use a one-sided computation up to 201182287, then analytic bounds alone.
+  authors: ["Steve Hubbard", "Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: theorem_5_2_k2_005
+  declaration: Dusart2010.v2.theorem_5_2_k2_005
+  challenge: Dusart2010.v2.challenge_theorem_5_2_k2_005
+  imports:
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  - node: Buthe.v1
+    conclusion: theorem_2_theta_lower
+  - node: BKLNW.v2
+    conclusion: table8_psi_bound_above
+  - node: FKS2.v1
+    conclusion: corollary_14
+  - node: Dusart2010Numerics.v1
+    conclusion: endpoints
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: >-
+      Solutions/Dusart2010.v2 contains a conditional proof awaiting Comparator
+      verification. Use the sign from Buthe.v1 and left limits at primes below
+      the cutoff (including the limit at the cutoff). Then apply the corrected
+      Buthe.v4 estimate up to exp(40), BKLNW Table 8 at b = 40 with Mathlib's
+      psi minus theta bound through exp(1450), and FKS2 thereafter.
+  designated: pending
+
+sources:
+- title: "Estimates of some functions over primes without R.H."
+  authors: ["Pierre Dusart"]
+  type: paper
+  id: "arXiv:1002.0442"
+  location: "arXiv:1002.0442v1 (2010), Theorem 5.2, page 4"
+  relationship: formalizes
+  note: >-
+    The statement comes from Dusart2010.v1. The proof follows a different route.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Steve Hubbard's Dusart2010.v1 supplies the statement and Joshua Pinckard's
+    Solutions/MT.v3/Solution.lean supplies the antitonicity lemma.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: Wizard
+    role: >-
+      Completed and checked the conditional solution from the existing statement
+      and prior OpenAI reduction in DusartLarge.lean. Wrote the bridge and
+      metadata and ran local builds and audits.
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Original statement transcription, as recorded by Dusart2010.v1.
+  - method: agent
+    models: ["Gemini (Google)"]
+    framework: "TEHarness (discovered via ToolsEnabled HALO)"
+    role: >-
+      Original MT.v3 solution, from which the antitonicity lemma was adapted.
+
+review:
+  status: self-assessed
+  reviewers: ["OpenAI ChatGPT"]
+  notes: >-
+    Checked against the v1 statement, not a new review of the paper.
+
+limitations:
+- >-
+  Only the stated column. The proof assumes all five imports; the finite
+  computation has external numerical evidence, not a Lean proof.

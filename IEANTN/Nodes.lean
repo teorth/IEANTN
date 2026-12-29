@@ -69,6 +69,7 @@ import IEANTN.Nodes.DudekPlattNumerics.v4.Challenge
 import IEANTN.Nodes.DudekPlattNumerics.v5.Challenge
 import IEANTN.Nodes.Dusart2010.v1.Challenge
 import IEANTN.Nodes.Dusart2010.v1.Examples
+import IEANTN.Nodes.Dusart2010.v2.Challenge
 import IEANTN.Nodes.Dusart2010Numerics.v1.Challenge
 import IEANTN.Nodes.Dusart2018.v1.Challenge
 import IEANTN.Nodes.Dusart2018.v1.Examples
