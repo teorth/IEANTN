@@ -10,7 +10,7 @@ node:
   family: JohnstonYang
   version: v2
   kind: paper
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "Johnston-Yang Theorem 1.4, theta and pi - li lines with thresholds that work"
@@ -63,6 +63,10 @@ conclusions:
           The last failure interval is (58.0085, 59). The range is closed, 59 <= x, because theta has
           already jumped at 59.
     designated: threshold-asserted
+    progress:
+      solution: Solutions/JohnstonYang.v2/
+      state: in-progress
+      remaining_holes: 0
 
   - id: theorem_1_4_pi
     declaration: JohnstonYang.v2.theorem_1_4_pi
@@ -94,6 +98,10 @@ conclusions:
           The last failure interval is (68.7057, 71). The range is closed, 71 <= x, because pi has
           already jumped at 71.
     designated: threshold-asserted
+    progress:
+      solution: Solutions/JohnstonYang.v2/
+      state: in-progress
+      remaining_holes: 0
 
 sources:
   - title: "Some explicit estimates for the error term in the prime number theorem"
@@ -122,6 +130,9 @@ automation:
       role: >-
         Stated the two bounds with the raised thresholds, read Sections 4 and 5 of the arXiv source for
         what rests on what, and wrote and ran the direct checks. No proof is claimed.
+    - method: agent
+      role: >-
+        Proved both corrected bounds from the declared hypotheses, including the small ranges.
 
 review:
   status: self-assessed
@@ -132,10 +143,9 @@ review:
 
 limitations:
   - >-
-    Asserted, not proved. Below 599 for theta and 2657 for pi - li the only support is a numerical
-    check, and above it the paper's argument.
+    The assertions remain designated while the Lean solution awaits verification.
   - >-
-    The check is floating point, not interval arithmetic.
+    The original check used floating point. The Lean solution does not rely on it.
   - >-
     The thresholds are not claimed to be optimal as real numbers. 59 and 71 are the primes that close
     the last failure intervals found.
