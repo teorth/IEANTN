@@ -44,6 +44,11 @@ conclusions:
           according to the paper, a direct computation for 0.2 <= t < 128 pi. The right side of (1.2)
           is below 0.732 t^(1/6) log t between t = 226.709 and t = 5.8674e9. Neither the computation nor
           Lehman's bound is a node.
+      - id: from-v2
+        kind: bridged
+        from: PlattTrudgian2015.v2.lemma_small_t
+        bridge: IEANTN/Bridges/PlattTrudgian2015/V2ToV1.lean
+        note: An alternative using Hiary, Patel and Yang above 3. Keep the citation designated.
     designated: pt-paper
 
   - id: theorem_1

@@ -1,0 +1,67 @@
+# Node metadata for `PlattTrudgian2015.v2`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: PlattTrudgian2015.v2
+  family: PlattTrudgian2015
+  version: v2
+  kind: pipeline
+  status: awaiting-verification
+
+project:
+  name: "Platt and Trudgian, Lemma 4 from Hiary, Patel and Yang"
+  description: >-
+    The strict bound with coefficient 0.732 on [2, 5.867e9]. An order-six
+    Euler-Maclaurin estimate handles [2, 3] without a numerical grid.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11Y35"]
+
+conclusions:
+- id: lemma_small_t
+  declaration: PlattTrudgian2015.v2.lemma_small_t
+  challenge: PlattTrudgian2015.v2.challenge_lemma_small_t
+  imports:
+  - node: HiaryPatelYang.v1
+    conclusion: zeta_half_line_bound
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution awaits Comparator verification.
+  designated: pending
+
+sources:
+- title: "An improved explicit bound on |zeta(1/2 + it)|"
+  authors: ["David J. Platt", "Timothy S. Trudgian"]
+  type: "paper"
+  id: "https://arxiv.org/abs/1402.3953"
+  location: "J. Number Theory 147 (2015), 842-851; preprint arXiv:1402.3953"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    The statement is PlattTrudgian2015.v1's. The proof adapts Wenzhuo Zhao's
+    order-six formula in Solutions/Hiary2016.v1/Hiary/EulerMaclaurin6.lean.
+
+automation:
+  methods:
+  - method: agent
+    role: Developed the weighted remainder estimate, the main term bound and the bridge.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: The coefficient and endpoints agree with PlattTrudgian2015.v1.
+
+limitations:
+- The estimate above 3 is conditional on Hiary, Patel and Yang's Theorem 1.1.

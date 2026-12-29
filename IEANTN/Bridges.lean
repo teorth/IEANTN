@@ -55,6 +55,7 @@ import IEANTN.Bridges.Platt.PlattTrudgianExactToRounded
 import IEANTN.Bridges.Platt.PlattTrudgianToHistoric
 import IEANTN.Bridges.Platt.PlattTrudgianToLower
 import IEANTN.Bridges.PlattTrudgian2015.FromHiaryPatelYang
+import IEANTN.Bridges.PlattTrudgian2015.V2ToV1
 import IEANTN.Bridges.PlattTrudgian2021.FromFKS
 import IEANTN.Bridges.Ramare1995.V2ToV1
 import IEANTN.Bridges.RamareSaouter2003.V2ToV1
