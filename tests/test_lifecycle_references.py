@@ -1,5 +1,5 @@
 """Lifecycle commands must preserve metadata references as well as import edges."""
-from test_ieantn import FixtureRepo, LITERATURE, bridged, ieantn
+from test_ieantn import FixtureRepo, LITERATURE, bridged, ieantn, REFUTED
 
 
 class TestLifecycleReferences(FixtureRepo):
@@ -37,4 +37,15 @@ class TestLifecycleReferences(FixtureRepo):
         self.write_node("A.v2", LITERATURE)
         self.assertTrue(ieantn.deprecate("A.v1", "A.v2"))
         self.assertFalse(ieantn.deactivate(["A.v2"], "Retired."))
+        self.assertTrue(ieantn.check_graph())
+
+    def test_correction_must_be_live_while_the_refutation_is_live(self):
+        self.write_node("A.v1", REFUTED + "    corrected: A.v2.main\n")
+        self.write_node("A.v2", LITERATURE)
+        self.assertTrue(ieantn.check_graph())
+        self.assertFalse(ieantn.deactivate(["A.v2"], "Retired."))
+        self.assertTrue(ieantn.deactivate(["A.v1", "A.v2"], "Retired."))
+        self.assertFalse(ieantn.reactivate("A.v1"))
+        self.assertTrue(ieantn.reactivate("A.v2"))
+        self.assertTrue(ieantn.reactivate("A.v1"))
         self.assertTrue(ieantn.check_graph())

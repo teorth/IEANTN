@@ -6619,6 +6619,10 @@ def referenced_nodes(node: dict) -> set[str]:
         for c in conclusions_of(node) for j in justifications_of(c)
         if j.get("kind") == "bridged" for source in bridge_sources(j)
     )
+    for conclusion in conclusions_of(node):
+        corrected = (conclusion.get("refuted") or {}).get("corrected")
+        if corrected:
+            references.add(str(corrected).rpartition(".")[0])
     replacement = (node.get("node") or {}).get("superseded_by")
     if replacement:
         references.add(replacement)
