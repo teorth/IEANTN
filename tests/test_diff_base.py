@@ -1,6 +1,7 @@
-"""A failed Git read is not an empty network baseline."""
+"""Network impact against a committed Git baseline."""
 import contextlib
 import io
+import json
 import shutil
 import subprocess
 from test_ieantn import LITERATURE, REFUTED, FixtureRepo, bridged, ieantn, importing
@@ -46,6 +47,106 @@ class TestDiffBase(_DiffGit):
         self.write_node("A.v1", LITERATURE)
         self.assertTrue(ieantn.diff("HEAD"))
         self.assertEqual(ieantn.state_at("HEAD")["conclusions"], {})
+
+
+class TestReceiptDrift(_DiffGit):
+    def consumer(self, *imports):
+        edges = "".join(f"    - node: {node}\n      conclusion: main\n" for node in imports)
+        body = LITERATURE.replace("kind: literature", "kind: lean-comparator")
+        if edges:
+            body = body.replace("  imports: []\n", "  imports:\n" + edges)
+        self.write_node("B.v1", body)
+
+    def fingerprints(self, *, digest="a", version="v1"):
+        values = {"A.v1.main": digest, "A.v2.main": "a", f"B.{version}.main": "b"}
+        ieantn.FINGERPRINTS.write_text(json.dumps(values), encoding="utf-8")
+        return values
+
+    def verified(self, *imports):
+        self.write_node("A.v1", LITERATURE)
+        self.write_node("A.v2", LITERATURE)
+        self.consumer(*imports)
+        fingerprints = self.fingerprints()
+        ieantn.RECEIPTS.mkdir()
+        ieantn.receipt_path("B.v1.main").write_text(json.dumps({
+            "conclusion": "B.v1.main",
+            "statement": {f"{node}.main": fingerprints[f"{node}.main"]
+                          for node in ("B.v1", *imports)},
+            "environment": ieantn.current_environment(),
+        }), encoding="utf-8")
+        self.commit_all("verified")
+
+    def test_dropping_a_hypothesis_degrades_the_receipt_without_moving_a_digest(self):
+        self.verified("A.v1")
+        self.consumer()
+        text = self.report()
+        self.assertTrue(self._last_ok)
+        self.assertIn("### Degraded", text)
+        self.assertIn("Receipt for `B.v1.main` is now **BROKEN**", text)
+        self.assertIn("still records `A.v1.main`", text)
+
+    def test_adding_a_hypothesis_not_in_the_receipt(self):
+        self.verified()
+        self.consumer("A.v1")
+        text = self.report()
+        self.assertTrue(self._last_ok)
+        self.assertIn("does not record `A.v1.main`", text)
+
+    def test_migration_between_identical_statements_names_both_keys_once(self):
+        self.verified("A.v1")
+        self.consumer("A.v2", "A.v2")
+        text = self.report()
+        self.assertTrue(self._last_ok)
+        self.assertEqual(text.count("Receipt for `B.v1.main`"), 1)
+        self.assertIn("does not record `A.v2.main`; still records `A.v1.main`", text)
+
+    def test_a_fresh_receipt_for_the_replacement_import_stands(self):
+        self.verified("A.v1")
+        self.consumer("A.v2")
+        path = ieantn.receipt_path("B.v1.main")
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+        receipt["statement"]["A.v2.main"] = receipt["statement"].pop("A.v1.main")
+        path.write_text(json.dumps(receipt), encoding="utf-8")
+        self.assertNotIn("BROKEN", self.report())
+
+    def test_an_old_receipt_does_not_belong_to_the_new_consumer_version(self):
+        self.verified("A.v1")
+        shutil.rmtree(self.root / "IEANTN/Nodes/B/v1")
+        self.write_node("B.v2", importing("A.v2"))
+        self.fingerprints(version="v2")
+        self.assertNotIn("BROKEN", self.report())
+
+    def test_reordering_and_repeating_imports_changes_nothing(self):
+        self.verified("A.v1", "A.v2")
+        self.consumer("A.v2", "A.v1", "A.v1")
+        self.assertNotIn("BROKEN", self.report())
+
+    def test_a_receipt_already_broken_at_base_is_not_a_degradation(self):
+        self.verified("A.v1")
+        self.consumer()
+        self.commit_all("already broken")
+        self.assertNotIn("BROKEN", self.report())
+
+    def test_acknowledging_a_digest_change_does_not_hide_an_import_change(self):
+        self.verified("A.v1")
+        self.fingerprints(digest="new")
+        ieantn.CHANGES.mkdir()
+        (ieantn.CHANGES / "edit.yaml").write_text(
+            "acknowledge:\n  - conclusion: A.v1.main\n    reason: Corrected a typo.\n",
+            encoding="utf-8")
+        self.assertNotIn("BROKEN", self.report())
+        self.consumer()
+        self.assertIn("still records `A.v1.main`", self.report())
+        self.assertTrue(self._last_ok)
+
+    def test_one_warning_even_when_the_recorded_digest_also_moves(self):
+        self.verified("A.v1")
+        self.consumer()
+        self.fingerprints(digest="new")
+        self.assertEqual(self.report().count("Receipt for `B.v1.main`"), 1)
+        self.assertFalse(self._last_ok)  # The imported statement was edited in place.
+        self.commit_all("already broken")
+        self.assertNotIn("BROKEN", self.report())
 
 
 class TestRemovedConclusions(_DiffGit):
