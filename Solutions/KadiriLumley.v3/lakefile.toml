@@ -1,0 +1,14 @@
+name = "solution_KadiriLumley_v3"
+defaultTargets = ["TableSolution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+# Provides LeanLab and the conversions in the module named Solution.
+[[require]]
+name = "solution_KadiriLumley_v2"
+path = "../KadiriLumley.v2"
+
+[[lean_lib]]
+name = "TableSolution"

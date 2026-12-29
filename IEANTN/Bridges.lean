@@ -45,6 +45,7 @@ import IEANTN.Bridges.JohnstonYang.V3ToV1
 import IEANTN.Bridges.KLN.FromHiary2016
 import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
+import IEANTN.Bridges.KadiriLumley.V3ToV1
 import IEANTN.Bridges.Lcm.V2ToV1
 import IEANTN.Bridges.LowZeroes.ToPlattZeroSum
 import IEANTN.Bridges.MT.V3ToV2
