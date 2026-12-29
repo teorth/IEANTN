@@ -178,6 +178,7 @@ import IEANTN.Nodes.Ramare1995.v2.Challenge
 import IEANTN.Nodes.RamareSaouter2003.v1.Challenge
 import IEANTN.Nodes.RamareSaouter2003.v1.Examples
 import IEANTN.Nodes.RamareSaouter2003.v2.Challenge
+import IEANTN.Nodes.RamareSaouter2003.v2.Examples
 import IEANTN.Nodes.Richstein2001.v1.Challenge
 import IEANTN.Nodes.Richstein2001.v1.Examples
 import IEANTN.Nodes.Rosser1941.v1.Challenge
