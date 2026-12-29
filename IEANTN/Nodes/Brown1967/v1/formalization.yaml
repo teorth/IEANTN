@@ -6,7 +6,7 @@ node:
   family: Brown1967
   version: v1
   kind: paper
-  status: active
+  status: awaiting-verification
 project:
   name: 'Brown: the aliasing error in the sampling theorem'
   description: >-
@@ -65,6 +65,10 @@ conclusions:
       the theorem has no external inputs: it is a self-contained piece of real analysis whose hypotheses a
       consumer supplies.
   designated: brown-paper
+  progress:
+    solution: Solutions/Brown1967.v1/
+    state: in-progress
+    remaining_holes: 0
 sources:
 - title: On the error in reconstructing a non-bandlimited function by means of the bandpass sampling
     theorem
@@ -96,6 +100,9 @@ automation:
     role: >-
       Transcribed Theorem 1 from the paper and its erratum, read at first hand, into Lean, and wrote the
       justification note, at the request of mrmario2202. No proof is claimed.
+  - method: agent
+    role: >-
+      Proved Theorem 1 in Lean using symmetric Fourier sums and dominated convergence.
 review:
   status: self-assessed
   reviewers:
@@ -108,9 +115,7 @@ review:
     been reviewed by anyone but its author.
 limitations:
 - >-
-  The conclusion rests on the cited paper; it is not proved in Lean here. A proof is within reach of
-  Mathlib (Fourier series of a periodic exponential, uniform boundedness of its partial sums, dominated
-  convergence), but none has been written.
+  The paper remains designated until the proof in Solutions/Brown1967.v1 has been verified.
 - >-
   Platt2017 does not yet import this conclusion; its Theorem 4.4 is still named in prose there. Drawing
   that edge needs a statement of Weiss's form, or a bridge from Theorem 1 to it, and a new Platt2017
