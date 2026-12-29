@@ -6,7 +6,7 @@ node:
   family: PlattTrudgian2015
   version: v1
   kind: paper
-  status: stub
+  status: awaiting-verification
 
 project:
   name: "Platt-Trudgian: an improved explicit bound on zeta on the critical line"
@@ -164,6 +164,9 @@ automation:
         Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the
         bridge in IEANTN/Bridges/PlattTrudgian2015/, and recomputed the two crossover points and the
         values at Q = 4.678 with mpmath. No proof of the paper's computation or analysis is claimed.
+    - method: agent
+      role: >-
+        Proved Corollary 2 using Theorem 1 and a direct estimate near zero.
 
 review:
   status: self-assessed
