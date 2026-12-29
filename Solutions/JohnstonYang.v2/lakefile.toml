@@ -1,0 +1,60 @@
+name = "solution_JohnstonYang_v2"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+[[lean_lib]]
+name = "JYDefs"
+roots = ["JYDefs"]
+
+[[lean_lib]]
+name = "JYSmallTheta"
+roots = ["JYSmallTheta"]
+
+[[lean_lib]]
+name = "JYLargeTheta"
+roots = ["JYLargeTheta"]
+
+[[lean_lib]]
+name = "JYMid"
+roots = ["JYMid"]
+
+[[lean_lib]]
+name = "JYFactor"
+roots = ["JYFactor"]
+
+[[lean_lib]]
+name = "JYTransfer"
+roots = ["JYTransfer"]
+
+[[lean_lib]]
+name = "JYSmallPi"
+roots = ["JYSmallPi"]
+
+[[lean_lib]]
+name = "JYSmallBound"
+roots = ["JYSmallBound"]
+
+[[lean_lib]]
+name = "JYLi"
+roots = ["JYLi"]
+
+[[lean_lib]]
+name = "JYLog"
+roots = ["JYLog"]
+
+[[lean_lib]]
+name = "JYPartial"
+roots = ["JYPartial"]
+
+[[lean_lib]]
+name = "JYAnchor"
+roots = ["JYAnchor"]
