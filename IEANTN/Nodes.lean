@@ -168,6 +168,8 @@ import IEANTN.Nodes.PlattTrudgian2021.v1.Challenge
 import IEANTN.Nodes.PlattTrudgian2021.v1.Examples
 import IEANTN.Nodes.PlattZeroSum.v1.Challenge
 import IEANTN.Nodes.Pomerance2011.v1.Challenge
+import IEANTN.Nodes.PrimeGapRecords.v1.Challenge
+import IEANTN.Nodes.PrimeGapRecords.v1.Examples
 import IEANTN.Nodes.PrimeInterval.v1.Challenge
 import IEANTN.Nodes.PrimeInterval.v1.Examples
 import IEANTN.Nodes.PrimesBetweenCubes.v1.Challenge
