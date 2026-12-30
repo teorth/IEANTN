@@ -55,8 +55,10 @@ conclusions:
 
           A Lean proof is in Solutions/Dudek2015.v1/ and has not yet been verified here. It follows
           the paper: the explicit formula for psi_1, the second difference, and the split of the
-          zero sum at 2x/h. It differs in three places. The tail of the zero sum comes from the
-          count by partial summation, and near T = 70 the slack in the count below T pays for it.
+          zero sum at 2x/h. It differs in four places. The explicit formula for psi_1 is proved by
+          contour integration, where the paper integrates the one for psi. The tail of the zero
+          sum comes from the count by partial summation, and near T = 70 the slack in the count
+          below T pays for it.
           The prime powers in the interval are bounded directly instead of through Schoenfeld. The
           x below 67001 are checked in the Lean kernel.
     designated: dudek-paper
@@ -107,7 +109,13 @@ automation:
 
 review:
   status: self-assessed
-  reviewers: ["The AI agent that wrote this node; not a human reviewer"]
+  reviewers:
+    - "The AI agent that wrote this node; not a human reviewer"
+    - "A separate AI agent, Claude Opus 5.6, that did not write this node; not a human reviewer"
+  notes: >-
+    The separate agent compared the statement with arXiv:1402.6417v2, checked this metadata against
+    the paper and the Lean source, and corrected the description of the proof and two comments that
+    misnamed a cited paper. It did not rebuild the solution. No human has reviewed the node.
 
 limitations:
   - >-

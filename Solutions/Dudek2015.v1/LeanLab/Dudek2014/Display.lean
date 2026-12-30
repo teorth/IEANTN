@@ -41,7 +41,7 @@ def SigmaBd (S : ℝ → ℝ → ℝ) : Prop :=
     |S x (hD x)| ≤ (2 * x * hD x / (π * √(x - hD x)) +
       4 * hD x * (x + hD x) ^ (3 / 2 : ℝ) / (π * 2 * x)) * log (2 * x / hD x)
 
-/-- Cited, Schoenfeld 1976 Theorem 14 and (5.5), page 6. -/
+/-- Cited, Rosser and Schoenfeld 1962, Theorem 14 and (5.5), page 6. -/
 def Schoenfeld : Prop :=
   ∀ y : ℝ, 121 ≤ y →
     0.98 * √y < psiF y - thetaF y ∧ psiF y - thetaF y < 1.11 * √y + 3 * y ^ (1 / 3 : ℝ)

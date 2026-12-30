@@ -6,7 +6,8 @@ import LeanLab.PrimePowerWindow.Count
 I-5230, unit U-6601, CLOUD 20261020T1618Z-cloud46: the Schoenfeld step of Dudek 2014 without
 Schoenfeld.
 
-Dudek's page 6 display uses Schoenfeld 1976, `0.98 √y < ψ(y) - θ(y) < 1.11 √y + 3 y^{1/3}`,
+Dudek's page 6 display uses Rosser and Schoenfeld 1962,
+`0.98 √y < ψ(y) - θ(y) < 1.11 √y + 3 y^{1/3}`,
 only through the DIFFERENCE of `ψ - θ` across the window `(x - h, x + h]`, `h = (2/π) √x log x`.
 That difference is the mass of the prime powers `p^k`, `k ≥ 2`, inside the window, and
 `window_holds` bounds it elementarily for every `x ≥ 65000`:
