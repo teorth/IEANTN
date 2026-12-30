@@ -5,7 +5,7 @@ node:
   family: PrimeGapRecords
   version: v1
   kind: computation
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Checking the individual prime gaps in Table 8"
@@ -33,12 +33,11 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: The solution awaits Comparator verification.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791863345'
+  designated: comparator
 
-  progress:
-    solution: Solutions/PrimeGapRecords.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4
     x 10^18"
