@@ -5,7 +5,7 @@ node:
   family: Buthe2016
   version: v4
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Büthe (2016), Theorem 2 for psi and theta"
@@ -36,7 +36,10 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The solution in Solutions/Buthe2016.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791929911'
+  designated: comparator
 - id: theorem_2_theta
   declaration: Buthe2016.v4.theorem_2_theta
   challenge: Buthe2016.v4.challenge_theorem_2_theta
@@ -52,7 +55,10 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The solution in Solutions/Buthe2016.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791929911'
+  designated: comparator
 
 sources:
 - title: "Estimating pi(x) and related functions under partial RH assumptions"
