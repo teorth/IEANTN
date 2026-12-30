@@ -11,7 +11,7 @@ node:
   family: Johnston
   version: v2
   kind: paper
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "Johnston Theorem 3.2 and Corollary 3.3, the pi* line from 97"
@@ -63,6 +63,10 @@ conclusions:
           margin is 0.8535. The near miss just below 67 noted on Johnston.v1 is outside the range.
           The range is closed, 97 <= x, because pi* has already jumped at 97.
     designated: threshold-asserted
+    progress:
+      solution: Solutions/Johnston.v2/
+      state: in-progress
+      remaining_holes: 1
 
   - id: corollary_3_3_li_minus_riemann_pi
     declaration: Johnston.v2.corollary_3_3_li_minus_riemann_pi
@@ -81,6 +85,10 @@ conclusions:
           as Theorem 3.2 at T = 3e12; at x = 1.101e26 the left side of the range condition is 2.99888e12.
           So this node's theorem_3_2_li_minus_riemann_pi is the edge, which Johnston.v1 could not draw.
     designated: threshold-asserted
+    progress:
+      solution: Solutions/Johnston.v2/
+      state: in-progress
+      remaining_holes: 1
 
 sources:
   - title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
@@ -110,6 +118,10 @@ automation:
       role: >-
         Stated the two bounds with the raised threshold, chose the edges from Proposition 3.1 of the arXiv
         source, and wrote and ran the direct check. No proof is claimed.
+    - method: agent
+      role: >-
+        Adapted the range calculation from the Johnston.v1 solution in PR #593 and proved
+        Corollary 3.3 from Theorem 3.2 at the Platt-Trudgian height.
 
 review:
   status: self-assessed
@@ -120,8 +132,8 @@ review:
 
 limitations:
   - >-
-    Asserted, not proved. Below 1e8 the only support is a numerical check, and above it the paper's
-    argument.
+    Theorem 3.2 remains asserted. Below 1e8 the only support is a numerical check, and above it
+    the paper's argument. The corollary proof assumes Theorem 3.2 and the finite RH result.
   - >-
     The check is floating point, with the tightest points recomputed in mpmath; it is not interval
     arithmetic.
