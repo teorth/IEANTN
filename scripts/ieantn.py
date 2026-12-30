@@ -2625,29 +2625,21 @@ def imported_conclusion_keys(conclusion: dict) -> list[str]:
     return keys
 
 
-def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
-           consult_history: bool = True, imports: list[str] | None = None) -> tuple[str, str]:
-    """Grade one receipt against the world as it is now.
-
-    Two axes, deliberately not collapsed (ARCHITECTURE section 4):
-
-    * a **statement** that has moved is a *broken edge* -- the verified implication no longer
-      connects to what is now claimed. Binary and fatal, however small the edit;
-    * an **environment** that has moved is ordinary staleness. Graduated, and expected.
-
-    `consult_history` decides whether `churn` may be distinguished from `BROKEN`, and the views
-    must pass `False`. Telling those apart means asking git whether a file changed since the
-    receipt's commit, and a generated view that depends on git history is not reproducible: CI
-    checks out a shallow tree where the commit is unreachable, grades `BROKEN` where a full clone
-    grades `churn`, and `pages` then differs from what is committed. `status` is run by a human in
-    a real clone and does ask.
-    """
+def _statement_drift(
+    conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
+    consult_history: bool, imports: list[str] | None, excused: frozenset[str] = frozenset(),
+) -> tuple[str, str] | None:
+    """The statement axis of `assess`, also usable on either Git snapshot without its environment."""
     recorded = receipt.get("statement") or {}
     if conclusion_key not in recorded:
         return "BROKEN", f"receipt records no fingerprint for `{conclusion_key}`"
     commit = (receipt.get("repository") or {}).get("commit")
     churn: str | None = None
     for name, digest in sorted(recorded.items()):
+        # In diff an acknowledged restatement is already reported at its source. That
+        # excuses the digest change, not a separate change to the set of hypotheses.
+        if name in excused:
+            continue
         now = fingerprints.get(name)
         if now is None:
             return "BROKEN", f"`{name}` no longer exists"
@@ -2688,6 +2680,30 @@ def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
                     "still records " + ", ".join(f"`{name}`" for name in extra)
                 )
             return "BROKEN", "hypotheses no longer match the receipt: " + "; ".join(parts)
+    return None
+
+
+def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
+           consult_history: bool = True, imports: list[str] | None = None) -> tuple[str, str]:
+    """Grade one receipt against the world as it is now.
+
+    Two axes, deliberately not collapsed (ARCHITECTURE section 4):
+
+    * a **statement** that has moved is a *broken edge* -- the verified implication no longer
+      connects to what is now claimed. Binary and fatal, however small the edit;
+    * an **environment** that has moved is ordinary staleness. Graduated, and expected.
+
+    `consult_history` decides whether `churn` may be distinguished from `BROKEN`, and the views
+    must pass `False`. Telling those apart means asking git whether a file changed since the
+    receipt's commit, and a generated view that depends on git history is not reproducible: CI
+    checks out a shallow tree where the commit is unreachable, grades `BROKEN` where a full clone
+    grades `churn`, and `pages` then differs from what is committed. `status` is run by a human in
+    a real clone and does ask.
+    """
+    drift = _statement_drift(conclusion_key, receipt, fingerprints,
+                             consult_history=consult_history, imports=imports)
+    if drift is not None:
+        return drift
 
     environment = receipt.get("environment") or {}
     current = current_environment()
@@ -5199,10 +5215,7 @@ def state_at(ref: str | None) -> dict:
         for conclusion in conclusions_of(node):
             designated = designated_of(conclusion) or {}
             conclusions[f"{node_id}.{conclusion.get('id')}"] = {
-                "imports": [
-                    f"{d.get('node')}.{d.get('conclusion')}"
-                    for d in (conclusion.get("imports") or [])
-                ],
+                "imports": imported_conclusion_keys(conclusion),
                 "kind": designated.get("kind"),
                 # Recorded separately from `kind`, because a refutation does not change what the
                 # conclusion designates -- it overrides it. Without this, `diff` compares the
@@ -5365,19 +5378,22 @@ def diff(base: str, head_sha: str | None = None, report_json: str | None = None)
                 f"acknowledgement (see CONTRIBUTING.md)."
             )
 
-    for key, receipt in sorted(after["receipts"].items()):
-        for name, digest in (receipt.get("statement") or {}).items():
-            if after["fingerprints"].get(name) != digest:
-                if name in excused:
-                    # A receipt breaking is the CONSEQUENCE of the restatement acknowledged above,
-                    # not a second event. Reporting both made an acknowledgement that covered the
-                    # cause still fail the branch, which reads as the mechanism not working.
-                    continue
-                warnings.append(
-                    f"Receipt for `{key}` is now **BROKEN**: `{name}` no longer matches what was "
-                    "verified."
-                )
-                break
+    # Compare each receipt with its own snapshot. A retained receipt for a retired
+    # conclusion does not describe its replacement, even if their digests match.
+    acknowledged_keys = frozenset(excused)
+
+    def receipt_drift(state: dict, key: str) -> tuple[str, str] | None:
+        receipt = state["receipts"].get(key)
+        entry = state["conclusions"].get(key)
+        if receipt is None or entry is None:
+            return None
+        return _statement_drift(key, receipt, state["fingerprints"], consult_history=False,
+                                imports=entry["imports"], excused=acknowledged_keys)
+
+    for key in sorted(after["receipts"]):
+        drift = receipt_drift(after, key)
+        if drift is not None and receipt_drift(before, key) is None:
+            warnings.append(f"Receipt for `{key}` is now **BROKEN**: {drift[1]}.")
 
     for key, entry in sorted(after["conclusions"].items()):
         if key not in before["conclusions"]:
