@@ -16,7 +16,7 @@ class TestLifecycleReferences(FixtureRepo):
         self.assertFalse(ieantn.deactivate(["A.v1"], "Retired."))
         self.assertTrue(ieantn.check_graph())
 
-    def test_reactivation_requires_bridge_sources_first(self):
+    def test_reactivation_requires_bridge_sources_and_file(self):
         self.setup_bridge()
         # Bridges are always in the core build. Retire this one before its
         # source, and restore it only once that source is live again.
@@ -27,6 +27,14 @@ class TestLifecycleReferences(FixtureRepo):
         self.assertTrue(ieantn.check_closure())
         self.assertFalse(ieantn.reactivate("B.v1"))
         self.assertTrue(ieantn.reactivate("A.v1"))
+
+        metadata = self.root / "IEANTN" / "Nodes" / "B" / "v1" / "formalization.yaml"
+        umbrella = self.root / "IEANTN" / "Nodes.lean"
+        before = metadata.read_bytes(), umbrella.read_bytes()
+        self.assertFalse(ieantn.reactivate("B.v1"))
+        self.assertEqual((metadata.read_bytes(), umbrella.read_bytes()), before)
+        self.assertTrue(ieantn.check_graph())
+
         bridge.write_bytes(source)
         self.assertTrue(ieantn.reactivate("B.v1"))
         self.assertTrue(ieantn.check_graph())

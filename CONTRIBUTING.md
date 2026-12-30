@@ -607,7 +607,9 @@ The guards:
   `check-closure` fails a Lean `import` of one of its modules -- the one way it could otherwise be
   pulled back into the build.
 * **`reactivate` restores the status the node had** (recorded as `status_before_deactivation`)
-  and refuses while one of its own imports is still inactive; reactivate those first.
+  and refuses while one of its own imports is still inactive; reactivate those first. If you
+  removed a bridge to retire its source, reactivate the source, restore the bridge file, then
+  reactivate the target.
 
 Both commands regenerate the challenges and the umbrella. Then run `fingerprint`, `state`,
 `graph`, `pages` and `check` as usual; `diff` reports the node's conclusions as deactivated.
