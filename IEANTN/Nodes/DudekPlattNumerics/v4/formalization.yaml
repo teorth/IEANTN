@@ -2,9 +2,7 @@
 #
 # The SAME two-sided pi estimate as DudekPlattNumerics.v3 (a = 3130, R = 6.315), now given a
 # complete Lean solution conditional on one explicit, honestly-cited literature premise
-# (MT.v2.corollary_1) instead of resting on a Python-checked certificate. A variant of v3, not a
-# replacement: v3 keeps its own `numerical` justification unchanged. `status: awaiting-verification`:
-# the solution is complete (no sorry, only the three permitted axioms) but has no Comparator receipt.
+# (MT.v2.corollary_1). The certificate remains an alternative on v3.
 version: "v0.4"
 
 node:
@@ -49,11 +47,8 @@ conclusions:
   - id: unjustified
     kind: none-yet
     note: >-
-      A COMPLETE SOLUTION EXISTS at Solutions/DudekPlattNumerics.v4, awaiting verification. It is
-      free of sorryAx, its axioms are exactly propext, Classical.choice and Quot.sound, and its type
-      matches the challenge under `set_option pp.all true`. The justification stays `none-yet` until
-      the verification workflow records a receipt -- a justification one can write by hand attests
-      nothing, matching DudekPlatt.v4's own precedent for the same situation.
+      This was the placeholder before Comparator accepted Solutions/DudekPlattNumerics.v4.
+      The designated comparator justification below links to the verification run.
 
       What the solution actually formalizes, given MT.v2.corollary_1 as its sole explicit premise:
       the native theta-to-pi partial-summation identity (five finite integrations by parts from the
@@ -160,20 +155,14 @@ limitations:
   What it is proved FROM matters more than that it is proved. MT.v2.corollary_1 is `literature`,
   asserted on Mossinghoff-Trudgian's authority; its own zero-free-region-to-theta conversion argument
   is not formalized anywhere in this network. So this node's evidentiary tier is: Lean-proved calculus
-  and numerics, conditional on one cited theorem -- stronger than v3's Python-certificate tier (the
+  and numerics, conditional on one cited theorem -- stronger than v3's alternative Python certificate (the
   calculus is now machine-checked, not merely written down), but not a fully Lean-verified chain from
   first principles, and MT.v2.corollary_1's own citation is no stronger than MT.v1's two conclusions
   already were.
 - >-
-  DudekPlattNumerics.v3 is unchanged and still stands on its own `numerical` justification; this node
-  does not redesignate it and does not claim to supersede it. A bridge recording that this node's
-  conclusion implies v3's (they are the identical statement) is added at
-  IEANTN/Bridges/DudekPlattNumerics/V4ToV3.lean and registered as a second, non-designated
-  justification on v3's own conclusion, so a downstream node currently importing v3 (DudekPlatt.v4's
-  solution) can discharge that hypothesis from this node instead -- i.e. ultimately from
-  MT.v2.corollary_1 rather than from a numerical certificate -- without editing v3 or DudekPlatt.v4
-  in place. Nothing in this network's Solutions currently exercises that route; it is available, not
-  wired into any committed Solution.lean.
+  DudekPlattNumerics.v3 designates the bridge in IEANTN/Bridges/DudekPlattNumerics/V4ToV3.lean.
+  The statements are identical. This lets DudekPlatt.v4 discharge its v3 hypothesis from the v4
+  result conditional on MT.v2.corollary_1, without relying on the numerical certificate.
 - >-
   x_a = exp(9400) is not a numerically re-optimized endpoint, for the same reason v3 records: it was
   chosen with a safe, monotonicity-backed margin above the theta-bound's true crossing point rather

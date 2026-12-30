@@ -71,9 +71,9 @@ conclusions:
       A second, independent ground, added for issue #63 (Route A): DudekPlattNumerics.v5 proves the
       strictly stronger integer constants m_a = -3101, M_a = 3341 on the same range x > exp(9656.8)
       directly in Lean from Trudgian2016.v1.theorem_1_theta (R = 6.455), this node's one import,
-      and holds a Comparator receipt (run 50516293746). Not yet designated; with the import drawn,
-      designating it removes this node's own leaf and adds none.
-  designated: dudek-platt-computation
+      and holds a Comparator receipt (run 50516293746). Designated because it discharges the
+      numerical leaf without adding any unproved dependencies.
+  designated: bridge-from-v5
 
 sources:
 - title: "On solving a curious inequality of Ramanujan"
@@ -107,8 +107,7 @@ review:
 
 limitations:
 - >-
-  A computation asserted on the paper's authority. Nothing here is proved in Lean and the check has not
-  been re-run.
+  The bridge weakens v5's bounds to the printed constants; it does not verify the paper's rounding.
 - >-
   It quantifies over an unbounded range and rests on Trudgian's explicit theta error term
   (Trudgian2016.v1.theorem_1_theta), so it is not
