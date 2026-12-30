@@ -473,8 +473,8 @@ and adds the new version to the build. Then:
    `python scripts/ieantn.py deprecate Lcm.v1 --for Lcm.v2`
 
 **Downstream nodes need no action at any point.** They still import the old version, which still
-exists and is still verified. Migrating them, and deleting the old version once nothing imports it,
-appears in `python scripts/ieantn.py housekeeping` and can wait for whenever there is compute.
+exists and is still verified. `python scripts/ieantn.py housekeeping` queues migration and, once
+no live references remain, deletion. Both can wait for whenever there is compute.
 
 ### Bridges
 

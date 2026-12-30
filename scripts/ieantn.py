@@ -3592,6 +3592,36 @@ def closed_issues(numbers: set[int]) -> set[int]:
     return closed
 
 
+def migration_users(nodes: dict[str, dict], target: str) -> list[str]:
+    """External references that would dangle if we deleted a deprecated node.
+
+    Unlike importers_of, this needs the owners of *all* live references, including
+    spare bridges. Even a justification that carries no trust must resolve.
+    """
+    users: set[str] = set()
+    for node_id, node in nodes.items():
+        if node_id == target:
+            continue
+        if (node.get("node") or {}).get("superseded_by") == target:
+            users.add(node_id)
+        for conclusion in conclusions_of(node):
+            references = import_keys_of(conclusion)
+            for justification in justifications_of(conclusion):
+                if justification.get("kind") == "bridged":
+                    references.extend(bridge_sources(justification))
+            corrected = (conclusion.get("refuted") or {}).get("corrected")
+            if corrected:
+                references.append(str(corrected))
+            if any(key.rpartition(".")[0] == target for key in references):
+                users.add(f"{node_id}.{conclusion.get('id')}")
+    if users:
+        return sorted(users)
+
+    # Even after the metadata has been migrated, a Lean file may still import the
+    # old module. As in deactivate, bridges compile even when no node lists them.
+    return _lean_import_blockers(_remaining_core_files(nodes, {target}), {target})
+
+
 def housekeeping() -> bool:
     """The task queue, derived from graph state rather than maintained by hand."""
     nodes = load_nodes()
@@ -3631,16 +3661,13 @@ def housekeeping() -> bool:
     for node_id, node in sorted(nodes.items()):
         meta = node.get("node") or {}
         if meta.get("status") == "deprecated":
-            users = sorted(
-                {u for c in conclusions_of(node)
-                 for u in importers.get(f"{node_id}.{c.get('id')}", [])}
-            )
+            users = migration_users(nodes, node_id)
             replacement = meta.get("superseded_by")
             if users:
                 for user in users:
                     tasks.append(f"migrate  {user}  off deprecated {node_id} -> {replacement}")
             else:
-                tasks.append(f"delete   {node_id}  (deprecated, nothing imports it)")
+                tasks.append(f"delete   {node_id}  (deprecated, no live references)")
         # A node with no conclusions states nothing yet. That is a legitimate starting point --
         # a stub records that a paper is in scope before anyone has transcribed a claim from it --
         # but every other report here iterates conclusions, so such a node is invisible in all of
@@ -6650,6 +6677,15 @@ def referenced_nodes(node: dict) -> set[str]:
     return references
 
 
+def _remaining_core_files(nodes: dict[str, dict], going: set[str]) -> list[pathlib.Path]:
+    """Live node files outside the retiring set, plus every bridge in the core."""
+    return [
+        path for node_id, node in nodes.items()
+        if node_id not in going and not is_inactive(node)
+        for path in node["_dir"].glob("*.lean")
+    ] + list(BRIDGES_DIR.rglob("*.lean"))
+
+
 def _lean_import_blockers(paths: list[pathlib.Path], node_ids: set[str]) -> list[str]:
     """Lean consumers of the nodes, including edges not recorded in metadata."""
     prefixes = [f"IEANTN.Nodes.{node_id}" for node_id in node_ids]
@@ -6695,12 +6731,7 @@ def deactivate(node_ids: list[str], reason: str) -> bool:
     # Bridges remain in the core umbrella even when their target node retires.
     # Their imports must be migrated or removed before deactivation, including
     # imports in bridges recorded by the nodes being deactivated themselves.
-    live_files = [
-        path for node_id, node in everything.items()
-        if node_id not in going and not is_inactive(node)
-        for path in node["_dir"].glob("*.lean")
-    ] + list(BRIDGES_DIR.rglob("*.lean"))
-    blockers += _lean_import_blockers(live_files, going)
+    blockers += _lean_import_blockers(_remaining_core_files(everything, going), going)
     if blockers:
         print("error: still imported or referenced by live nodes:")
         for line in blockers:
