@@ -6,7 +6,7 @@ node:
   family: JohnstonYangNumerics
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Johnston and Yang: Table 1 numerical bounds from the classical bounds"
@@ -39,12 +39,11 @@ conclusions:
     note: >-
       Solutions/JohnstonYangNumerics.v1 checks the rounded bounds in logarithmic form.
       Awaiting Comparator verification.
-  designated: unjustified
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791801695'
+  designated: comparator
 
-  progress:
-    solution: Solutions/JohnstonYangNumerics.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Some explicit estimates for the error term in the prime number theorem"
   authors: ["Daniel R. Johnston", "Andrew Yang"]

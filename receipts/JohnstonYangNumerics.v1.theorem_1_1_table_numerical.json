@@ -1,0 +1,30 @@
+{
+  "challenge": "JohnstonYangNumerics.v1.challenge_theorem_1_1_table_numerical",
+  "conclusion": "JohnstonYangNumerics.v1.theorem_1_1_table_numerical",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "9157413060b92cbffa0fba7cc2a249784ca3ebe1"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:15:23Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791801695"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/JohnstonYangNumerics.v1"
+  },
+  "statement": {
+    "JohnstonYang.v1.theorem_1_1_table_classical": "80820401a0874b8854a7dddcb322a77a25183e20274adb1cdfab629e9bd4dd2a",
+    "JohnstonYangNumerics.v1.theorem_1_1_table_numerical": "0846e444c03dbfb1c636d2db2030bd893a44c0200f360d2007d089dbaa6e21d8"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
