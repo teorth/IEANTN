@@ -62,26 +62,26 @@ noncomputable def pi_two_sided_paper : Prop :=
 | Lean name | `DudekPlattNumerics.v1.pi_two_sided_paper` |
 | Challenge | `DudekPlattNumerics.v1.challenge_pi_two_sided_paper` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/DudekPlattNumerics/v1/Conclusions.lean#L93) |
-| Evidence | computation (`numerical`) |
+| Evidence | bridged (`bridged`) |
 | Sources traced | identified |
 | Assumes | [`Trudgian2016.v1.theorem_1_theta`](Trudgian2016-v1.md#theorem_1_theta) |
 | Assumed by | [`DudekPlatt.v1.ramanujan_inequality`](DudekPlatt-v1.md#ramanujan_inequality) |
 
-**Justification `dudek-platt-computation`** — **designated** — numerical, Section 2, the paragraph choosing a = 3223
+**Justification `dudek-platt-computation`** — numerical, Section 2, the paragraph choosing a = 3223
 
 > The constants come from evaluating an explicit formula at a chosen a rather than from an argument, so `numerical`. From the paper: "It can be verified that choosing a = 3223 gives x_a = exp(9656.8) with the values m_a = -3103.33, M_a = 3343.48. One then computes, using Lemma 2.1, that x_a = exp(9657.8) will work." The second value is e times the first, which is what confirms Lemma 2.1's threshold is e*x_a rather than e^(x_a), and exp(9657.8) rounded up is the exp(9658) of Theorem 1.2. NOT a bounded-range check like ButheNumerics.v1's: this quantifies over all x > exp(9656.8) and rests on Trudgian's explicit theta error term, the paper's Lemma 2.2 with R = 6.455. That is Trudgian2016.v1.theorem_1_theta, the same constants for x >= 149, drawn as the import. Everything else is the paper's own partial summation, so `identified`; DudekPlattNumerics.v5 derives stronger constants in Lean from that one import. The printed M_a rounds toward the stronger bound: formula (M) at a = 3223 and x_a = exp(9656.8) gives M_a = 3343.4840.... Formula (m) as printed has -1792/log^2 x_a where the derivation gives -1792a/log^2 x_a (the -a times integral of dt/log^7 t term, the same 1792a as in (M)). Printed it gives m_a = -3103.3337...; corrected, -3103.3957..., so the printed -3103.33 is about 0.066 stronger than the method gives at a = 3223. The stated constants still follow, with room: the paper's inequality for x_a already holds at exp(9656.8) with a = 3219.82 (R = 6.455), giving M_a ~ 3340.30 and, with the corrected (m), m_a ~ -3100.22 (issue #323 has -3100.15, from (m) as printed).
 
-**Justification `bridge-from-v5`** — bridged
+**Justification `bridge-from-v5`** — **designated** — bridged
   
   Bridged from DudekPlattNumerics.v5.pi_two_sided_route_a via `IEANTN/Bridges/DudekPlattNumerics/V5ToV1.lean`.
 
-> A second, independent ground, added for issue #63 (Route A): DudekPlattNumerics.v5 proves the strictly stronger integer constants m_a = -3101, M_a = 3341 on the same range x > exp(9656.8) directly in Lean from Trudgian2016.v1.theorem_1_theta (R = 6.455), this node's one import, and holds a Comparator receipt (run 50516293746). Not yet designated; with the import drawn, designating it removes this node's own leaf and adds none.
+> A second, independent ground, added for issue #63 (Route A): DudekPlattNumerics.v5 proves the strictly stronger integer constants m_a = -3101, M_a = 3341 on the same range x > exp(9656.8) directly in Lean from Trudgian2016.v1.theorem_1_theta (R = 6.455), this node's one import, and holds a Comparator receipt (run 50516293746). Designated because it discharges the numerical leaf without adding any unproved dependencies.
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- A computation asserted on the paper's authority. Nothing here is proved in Lean and the check has not been re-run.
+- The bridge weakens v5's bounds to the printed constants; it does not verify the paper's rounding.
 - It quantifies over an unbounded range and rests on Trudgian's explicit theta error term (Trudgian2016.v1.theorem_1_theta), so it is not purely finite arithmetic the way ButheNumerics.v1's conclusions are. Calling it `numerical` records where its constants came from, not that the claim is a bounded check.
 - The paper's footnote 1 records that Mossinghoff-Trudgian's improved R = 6.315 "can be used with a = 3130 to prove Theorem 1.2 for all x >= exp(9394)" -- a better threshold on the paper's own authority, with different m and M. Those parameters are not stated here because the paper does not print them. That R is MT.v2.corollary_1, and DudekPlattNumerics.v3 states the estimate at a = 3130 from it.
 - PrimeNumberTheoremAnd reaches exp(3915) with sharper inputs still. Its constants are functions evaluated at exp(3914) rather than literals, and are not transcribed here; that is what stands between DudekPlatt.v2 and a stated numerical input of its own.

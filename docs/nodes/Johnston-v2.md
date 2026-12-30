@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | awaiting-solution |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -39,6 +39,7 @@ def theorem_3_2_li_minus_riemann_pi : Prop :=
 | Lean name | `Johnston.v2.theorem_3_2_li_minus_riemann_pi` |
 | Challenge | `Johnston.v2.challenge_theorem_3_2_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v2/Conclusions.lean#L39) |
+| Solution | [`Solutions/Johnston.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v2) |
 | Evidence | asserted (`asserted`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_psi`](Johnston-v1.md#theorem_3_2_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v2.theorem_2_li_minus_riemann_pi`](Buthe2016-v2.md#theorem_2_li_minus_riemann_pi) |
@@ -66,6 +67,7 @@ def corollary_3_3_li_minus_riemann_pi : Prop :=
 | Lean name | `Johnston.v2.corollary_3_3_li_minus_riemann_pi` |
 | Challenge | `Johnston.v2.challenge_corollary_3_3_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v2/Conclusions.lean#L47) |
+| Solution | [`Solutions/Johnston.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v2) |
 | Evidence | asserted (`asserted`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v2.theorem_3_2_li_minus_riemann_pi`](Johnston-v2.md#theorem_3_2_li_minus_riemann_pi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -79,13 +81,14 @@ def corollary_3_3_li_minus_riemann_pi : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Asserted, not proved. Below 1e8 the only support is a numerical check, and above it the paper's argument.
+- Theorem 3.2 remains asserted. Below 1e8 the only support is a numerical check, and above it the paper's argument. The corollary proof assumes Theorem 3.2 and the finite RH result.
 - The check is floating point, with the tightest points recomputed in mpmath; it is not interval arithmetic.
 - No novelty is claimed. The estimates are Johnston's.
 
 ## How this node was made
 
 - **agent** (Claude Opus 5.5 (Anthropic)) — Stated the two bounds with the raised threshold, chose the edges from Proposition 3.1 of the arXiv source, and wrote and ran the direct check. No proof is claimed.
+- **agent** — Adapted the range calculation from the Johnston.v1 solution in PR #593 and proved Corollary 3.3 from Theorem 3.2 at the Platt-Trudgian height.
 
 ---
 

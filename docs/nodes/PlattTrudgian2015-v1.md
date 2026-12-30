@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -35,6 +35,7 @@ def lemma_small_t : Prop :=
 | Lean name | `PlattTrudgian2015.v1.lemma_small_t` |
 | Challenge | `PlattTrudgian2015.v1.challenge_lemma_small_t` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/PlattTrudgian2015/v1/Conclusions.lean#L30) |
+| Solution | [`Solutions/PlattTrudgian2015.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/PlattTrudgian2015.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -59,6 +60,7 @@ def theorem_1 : Prop :=
 | Lean name | `PlattTrudgian2015.v1.theorem_1` |
 | Challenge | `PlattTrudgian2015.v1.challenge_theorem_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/PlattTrudgian2015/v1/Conclusions.lean#L35) |
+| Solution | [`Solutions/PlattTrudgian2015.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/PlattTrudgian2015.v1) |
 | Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
@@ -93,6 +95,7 @@ def corollary_q : Prop :=
 | Lean name | `PlattTrudgian2015.v1.corollary_q` |
 | Challenge | `PlattTrudgian2015.v1.challenge_corollary_q` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/PlattTrudgian2015/v1/Conclusions.lean#L43) |
+| Solution | [`Solutions/PlattTrudgian2015.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/PlattTrudgian2015.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian2015.v1.theorem_1`](PlattTrudgian2015-v1.md#theorem_1), [`PlattTrudgian2015.v1.lemma_small_t`](PlattTrudgian2015-v1.md#lemma_small_t) |
@@ -124,6 +127,7 @@ def corollary_1 : Prop :=
 | Lean name | `PlattTrudgian2015.v1.corollary_1` |
 | Challenge | `PlattTrudgian2015.v1.challenge_corollary_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/PlattTrudgian2015/v1/Conclusions.lean#L55) |
+| Solution | [`Solutions/PlattTrudgian2015.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/PlattTrudgian2015.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian2015.v1.theorem_1`](PlattTrudgian2015-v1.md#theorem_1), [`PlattTrudgian2015.v1.corollary_q`](PlattTrudgian2015-v1.md#corollary_q) |
@@ -144,6 +148,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Sonnet 5.6 (Anthropic), Claude Opus 5.5 (Anthropic)) — Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the bridge in IEANTN/Bridges/PlattTrudgian2015/, and recomputed the two crossover points and the values at Q = 4.678 with mpmath. No proof of the paper's computation or analysis is claimed.
+- **agent** — Proved Corollary 2 using Theorem 1 and a direct estimate near zero.
 
 ---
 

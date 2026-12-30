@@ -107,6 +107,12 @@ def zero_density : Prop :=
 
 > Asserted on the authority of the paper. Stated in the shape Platt-Trudgian consume rather than the paper's own: KLN's Theorem 1.1 carries nine parameters and asserts the existence of constants given by formulas several pages away, and nothing downstream uses that generality. Platt-Trudgian's Lemma 5 states exactly the consequence recorded here and attributes it to this paper, remarking that 'Kadiri, Lumley, and Ng produce slightly superior versions of (8), but we have opted for the simpler version'. A node wanting the sharper form should state Theorem 1.1 separately. Imports: the paper fixes H_0 = 3.0610046e10 throughout and cites Platt's Isolating some non-trivial zeros of zeta for it, which is Platt2017.v1; Theorem 1.1 concludes 'for any T >= H_0'. That threshold is kept here, though Platt-Trudgian's Lemma 5 drops it, because without it the bound would be asserted at heights the paper never considered and log T would not be guaranteed positive for the real exponent 5 - 2 sigma. Note the counting convention: zetaN' counts real part in the OPEN (sigma, 1) and imaginary part in the OPEN (0, T), where the paper counts sigma < beta <= 1 and 0 <= gamma <= T. Ours counts no more zeroes, so the conclusion is implied by the paper's rather than overreaching.
 
+**Justification `from-guth-maynard-2024`** — bridged
+  
+  Bridged from GuthMaynard2024.v1.zero_density via `IEANTN/Bridges/KLN/FromGuthMaynard2024.lean`.
+
+> Independent alternative for the simplified bound only. Fixing sigma before the constants lets us take epsilon = 4(1 - sigma)/9 in Guth and Maynard's Theorem 1.2. The resulting power of T suffices even without the logarithmic factors. Keep kln-paper designated: it is the direct source, and this route would introduce a new literature dependency without providing explicit constants.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

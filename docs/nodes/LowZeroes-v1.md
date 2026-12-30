@@ -56,6 +56,10 @@ noncomputable def sum_inv_ordinates_below_2e4 : Prop :=
 
 > Asserted on the authority of a computation, not of an argument. CH2 write "by a brief computation using the location of all rho with gamma = Im rho <= t_0 (furnished by D. Platt)", and give the value as 10.319317... The authority is therefore the computation together with Platt's zero data, which is what `numerical` records: re-establishing this means re-running something, not re-reading something. STATED AS A TWO-SIDED BRACKET rather than an equality. CH2 write "= 10.319317...", which asserts that the displayed digits are correct, so the value lies in [10.319317, 10.319318). An equality to the truncated decimal would be false, and a one-sided bound would discard half of what the source gives. A consumer needing one side takes it. Both bounds carry a `margin 0` site, so they say exactly what the paper says while marking the numbers as computationally provenanced -- see IEANTN.margin. Raising a margin later is then a change of one numeral rather than of shape. Imports `none`, and that is a real none: a fact about zeta with no network input.
 
+**Justification `arb-recomputation`** — numerical, IEANTN/Nodes/LowZeroes/v1/check_sum.py
+
+> Independent of Platt's list. From the repository root run `uv run --with python-flint==0.9.0 python IEANTN/Nodes/LowZeroes/v1/check_sum.py`. FLINT counts 22491 zeroes with multiplicity in 0 < Im rho <= 20000. The script checks that many disjoint ordinate balls strictly inside the interval and sums 2/gamma in Arb, giving [10.31931723071351 +/- 3.47e-15] with FLINT 3.6.0. It also checks the count by the exact Riemann-von Mangoldt formula and brackets each zero by a sign change of Hardy Z. These disjoint brackets exhaust the count, so each accounts for one simple zero and none can be missing off the line. Even summing over the wider sign brackets gives [10.319317231 +/- 9.73e-10], strictly between both printed bounds (margin 0 = 1). Kept as a cross-check of the designated CH2 computation, not a change of provenance.
+
 ### `no_zeroes_below_first_ordinate`
 
 **No zeroes below the first nontrivial ordinate.** `ζ` has no zeroes with
@@ -111,15 +115,16 @@ noncomputable def no_zeroes_below_first_ordinate : Prop :=
 
 Recorded by the node itself, not derived.
 
-- THE TWO CONCLUSIONS NO LONGER REST ON THE SAME KIND OF EVIDENCE, so a consumer must not read one for the other. The reciprocal-ordinate sum is asserted on a computation and not proved: nothing in Lean checks it, anything downstream inherits that, and re-establishing it means re-running a computation over Platt's zero data. The first-ordinate bound is no longer in that position -- it is designated to a kernel-checked bridge off ZetaZeroLocations.v1, which holds a lean-comparator receipt, and the computational assertion is kept as its spare.
-- THE UNDERLYING DATA IS NOT IN THE NETWORK, for the reciprocal-ordinate sum. CH2 credit David Platt for the list of low zeroes; that list is not a node, and that conclusion cannot be checked against anything the repository holds. If more facts come to rest on the same data, a node for the data itself would be the right structure. The first-ordinate bound is now the exception: the ordinates it is designated through are ZetaZeroLocations.v1's own table, which is in the network and in the core build.
+- THE TWO CONCLUSIONS NO LONGER REST ON THE SAME KIND OF EVIDENCE, so a consumer must not read one for the other. The reciprocal-ordinate sum still rests on a numerical computation, not a Lean proof. The two checks in check_sum.py share FLINT's ball arithmetic and special functions; they are not independent implementations. The first-ordinate bound is designated to a kernel-checked bridge off ZetaZeroLocations.v1, which holds a lean-comparator receipt, and the computational assertion is kept as its spare.
+- CH2 credit David Platt for the list of low zeroes. That list is not in the network: check_sum.py checks the result, not Platt's data. If more facts rest on the same data, a node for the data itself would be the right structure. The first-ordinate bound is now the exception: the ordinates it is designated through are ZetaZeroLocations.v1's own table, which is in the network and in the core build.
 - TWO FACTS, both from low-lying zero data. Further reciprocal-power sums over low zeroes appear throughout the explicit-formula literature and belong here when a consumer needs them; a consumer wanting anything else will not find it yet.
-- The reciprocal-sum value is a truncation, so the bracket is 10^-6 wide. That is the precision CH2 print, not the precision of the computation, and a consumer needing more must go back to the data rather than to this node. The first-ordinate bound truncates the same way: it is a safe lower bound on the actual ordinate, not an equality.
-- No novelty is claimed. The computation is Chirre and Helfgott's, over Platt's data.
+- The reciprocal-sum value is a truncation, so the bracket is 10^-6 wide. That is the precision CH2 print, not the precision of the computation. A tighter enclosure in the script does not change the exported bracket. The first-ordinate bound truncates the same way: it is a safe lower bound on the actual ordinate, not an equality.
+- No novelty is claimed. Chirre and Helfgott give the original computation over Platt's data.
 
 ## How this node was made
 
-- **agent** (Claude Opus 5 (Anthropic)) — Traced the derivation of C_T back through the paper to find which inputs it actually needs, identified this computation as one of them, and transcribed it from the LaTeX source, under the direction of the maintainer. No proof or computation is claimed.
+- **agent** (Claude Opus 5 (Anthropic)) — Traced the derivation of C_T back through the paper to find which inputs it actually needs, identified this computation as one of them, and transcribed it from the LaTeX source, under the direction of the maintainer. That transcription did not run the computation.
+- **agent** (OpenAI ChatGPT) — Wrote and ran check_sum.py to check the reciprocal-sum bracket independently of the source data, and recorded the numerical evidence and its limitations.
 
 ---
 

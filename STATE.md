@@ -14,11 +14,11 @@ adds the environment detail.
 | Designated justification | Conclusions |
 |---|---:|
 | `asserted` | 8 |
-| `bridged` | 26 |
+| `bridged` | 29 |
 | `lean-comparator` | 216 |
-| `literature` | 87 |
+| `literature` | 86 |
 | `none-yet` | 5 |
-| `numerical` | 33 |
+| `numerical` | 31 |
 
 ## Nodes
 
@@ -103,7 +103,7 @@ adds the environment detail.
 | `ChengGraham2004.v1` | stub | *(none yet)* | - | - | - |
 | `ContourIntegration.v1` | active | `residue_theorem_rectangle` | lean-comparator | 0 | #64 |
 | `CotangentSeries.v1` | active | `cot_series_zeta_values` | lean-comparator | 0 | #257 |
-| `DudekPlatt.v1` | stub | `ramanujan_inequality` | literature | 2 | - |
+| `DudekPlatt.v1` | stub | `ramanujan_inequality` | bridged | 2 | - |
 | `DudekPlatt.v1` | stub | `largest_counterexample_on_rh` | literature | 0 | - |
 | `DudekPlatt.v2` | active | `ramanujan_inequality_3915` | lean-comparator | 3 | #54 |
 | `DudekPlatt.v3` | active | `criterion` | lean-comparator-stale | 0 | #54 |
@@ -113,10 +113,10 @@ adds the environment detail.
 | `DudekPlatt.v6` | active | `ramanujan_inequality_9393` | lean-comparator | 2 | #63 |
 | `DudekPlatt.v7` | active | `ramanujan_gap` | lean-comparator | 2 | - |
 | `DudekPlatt.v7` | active | `ramanujan_inequality_3158_442` | lean-comparator | 1 | - |
-| `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | numerical | 1 | - |
+| `DudekPlattNumerics.v1` | stub | `pi_two_sided_paper` | bridged | 1 | - |
 | `DudekPlattNumerics.v2` | active | `pi_lower_pnt` | lean-comparator | 1 | - |
 | `DudekPlattNumerics.v2` | active | `pi_upper_pnt` | lean-comparator | 1 | - |
-| `DudekPlattNumerics.v3` | stub | `pi_two_sided_footnote` | numerical | 1 | #63 |
+| `DudekPlattNumerics.v3` | stub | `pi_two_sided_footnote` | bridged | 1 | #63 |
 | `DudekPlattNumerics.v4` | active | `pi_two_sided_footnote` | lean-comparator | 1 | #63 |
 | `DudekPlattNumerics.v5` | active | `pi_two_sided_route_a` | lean-comparator | 1 | #63 |
 | `DudekPlattNumerics.v5` | active | `pi_two_sided_footnote_9392` | lean-comparator | 1 | #63 |
@@ -155,8 +155,8 @@ adds the environment detail.
 | `FKSAsymptotic.v1` | active | `coefficient_doubling` | lean-comparator | 0 | - |
 | `FKSAsymptotic.v1` | active | `coefficient_ray` | lean-comparator | 0 | - |
 | `FKSAsymptotic.v1` | active | `coefficient_failure` | lean-comparator | 0 | - |
-| `FKSInputs.v1` | active | `perron` | literature | 0 | - |
-| `FKSInputs.v1` | active | `density_bound` | none-yet | 2 | #52 |
+| `FKSInputs.v1` | awaiting-verification | `perron` | literature | 0 | - |
+| `FKSInputs.v1` | awaiting-verification | `density_bound` | none-yet | 2 | #52 |
 | `FKSNumerics.v1` | stub | `psi_classical_mid_range` | numerical | 0 | - |
 | `FKSNumerics.v1` | stub | `psi_classical_above_e200000` | literature | 3 | - |
 | `FKSRescaling.v1` | active | `rescaled_A_exceeds_printed` | lean-comparator | 0 | - |
@@ -180,34 +180,34 @@ adds the environment detail.
 | `HelfgottPlatt2013.v2` | active | `odd_up_to_8_875e30` | lean-comparator | 2 | - |
 | `HelfgottTernary.v1` | stub | `zero_count_3_95` | asserted | 0 | - |
 | `Hiary2016.v1` | active | `zeta_half_line_bound` | lean-comparator | 0 | - |
-| `HiaryPatelYang.v1` | stub | `zeta_half_line_bound` | literature | 0 | - |
+| `HiaryPatelYang.v1` | awaiting-verification | `zeta_half_line_bound` | literature | 0 | - |
 | `Ingham1940.v1` | active | `zero_density` | literature | 0 | - |
-| `Johnston.v1` | stub | `theorem_3_2_psi` | literature | 2 | - |
-| `Johnston.v1` | stub | `theorem_3_2_theta` | literature | 4 | - |
-| `Johnston.v1` | stub | `theorem_3_2_li_minus_riemann_pi` | refuted | 2 | - |
-| `Johnston.v1` | stub | `theorem_3_2_li_minus_pi` | literature | 3 | - |
-| `Johnston.v1` | stub | `corollary_3_3_psi` | literature | 2 | - |
-| `Johnston.v1` | stub | `corollary_3_3_theta` | literature | 2 | - |
-| `Johnston.v1` | stub | `corollary_3_3_li_minus_riemann_pi` | refuted | 1 | - |
-| `Johnston.v1` | stub | `corollary_3_3_li_minus_pi` | literature | 2 | - |
-| `Johnston.v1` | stub | `theorem_4_1_psi` | literature | 1 | - |
-| `Johnston.v1` | stub | `theorem_4_1_theta` | literature | 3 | - |
-| `Johnston.v1` | stub | `theorem_4_1_li_minus_riemann_pi` | literature | 3 | - |
-| `Johnston.v1` | stub | `theorem_4_1_li_minus_pi` | literature | 2 | - |
-| `Johnston.v1` | stub | `theorem_5_1` | literature | 3 | - |
-| `Johnston.v2` | awaiting-solution | `theorem_3_2_li_minus_riemann_pi` | asserted | 3 | - |
-| `Johnston.v2` | awaiting-solution | `corollary_3_3_li_minus_riemann_pi` | asserted | 2 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_3_2_psi` | literature | 2 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_3_2_theta` | literature | 4 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_3_2_li_minus_riemann_pi` | refuted | 2 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_3_2_li_minus_pi` | literature | 3 | - |
+| `Johnston.v1` | awaiting-verification | `corollary_3_3_psi` | literature | 2 | - |
+| `Johnston.v1` | awaiting-verification | `corollary_3_3_theta` | literature | 2 | - |
+| `Johnston.v1` | awaiting-verification | `corollary_3_3_li_minus_riemann_pi` | refuted | 1 | - |
+| `Johnston.v1` | awaiting-verification | `corollary_3_3_li_minus_pi` | literature | 2 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_4_1_psi` | literature | 1 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_4_1_theta` | literature | 3 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_4_1_li_minus_riemann_pi` | literature | 3 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_4_1_li_minus_pi` | literature | 2 | - |
+| `Johnston.v1` | awaiting-verification | `theorem_5_1` | literature | 3 | - |
+| `Johnston.v2` | awaiting-verification | `theorem_3_2_li_minus_riemann_pi` | asserted | 3 | - |
+| `Johnston.v2` | awaiting-verification | `corollary_3_3_li_minus_riemann_pi` | asserted | 2 | - |
 | `JohnstonCounterexamples.v1` | active | `theorem_3_2_li_minus_riemann_pi_false` | lean-comparator | 1 | #284 |
 | `JohnstonCounterexamples.v1` | active | `corollary_3_3_li_minus_riemann_pi_false` | lean-comparator | 0 | #284 |
-| `JohnstonYang.v1` | stub | `theorem_1_1` | literature | 5 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_1_table_classical` | literature | 5 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_1_table_numerical` | literature | 5 | - |
-| `JohnstonYang.v1` | stub | `corollary_1_2` | literature | 4 | - |
-| `JohnstonYang.v1` | stub | `corollary_1_3` | literature | 4 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_4_psi` | literature | 5 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_4_theta` | refuted | 4 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_4_pi` | refuted | 3 | - |
-| `JohnstonYang.v1` | stub | `theorem_1_5` | literature | 1 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_1` | literature | 5 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_1_table_classical` | literature | 5 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_1_table_numerical` | literature | 5 | - |
+| `JohnstonYang.v1` | awaiting-verification | `corollary_1_2` | literature | 4 | - |
+| `JohnstonYang.v1` | awaiting-verification | `corollary_1_3` | literature | 4 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_4_psi` | literature | 5 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_4_theta` | refuted | 4 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_4_pi` | refuted | 3 | - |
+| `JohnstonYang.v1` | awaiting-verification | `theorem_1_5` | literature | 1 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_theta` | asserted | 4 | - |
 | `JohnstonYang.v2` | awaiting-solution | `theorem_1_4_pi` | asserted | 4 | - |
 | `JohnstonYang.v3` | active | `corollary_1_2` | lean-comparator | 2 | - |
@@ -232,9 +232,9 @@ adds the environment detail.
 | `MT.v1` | active | `zero_free_region_sharpened` | literature | 2 | - |
 | `MT.v2` | active | `corollary_1` | literature | 1 | - |
 | `MT.v3` | active | `corollary_1` | lean-comparator | 5 | - |
-| `MTY.v1` | stub | `classical_zero_free_region` | literature | 1 | - |
-| `MTY.v1` | stub | `korobov_vinogradov_region` | literature | 3 | - |
-| `MTY.v1` | stub | `intermediate_zero_free_region` | literature | 0 | - |
+| `MTY.v1` | awaiting-verification | `classical_zero_free_region` | literature | 1 | - |
+| `MTY.v1` | awaiting-verification | `korobov_vinogradov_region` | literature | 3 | - |
+| `MTY.v1` | awaiting-verification | `intermediate_zero_free_region` | literature | 0 | - |
 | `MontgomeryVaughan1973.v1` | active | `theorem_2` | lean-comparator | 0 | - |
 | `OliveiraESilva2014.v1` | active | `even_up_to_4e18` | numerical | 0 | - |
 | `OliveiraESilva2014.v1` | active | `maximal_prime_gaps` | numerical | 0 | - |
@@ -246,10 +246,10 @@ adds the environment detail.
 | `Platt2017.v1` | stub | `rh_up_to` | numerical | 2 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to` | literature | 0 | - |
 | `PlattTrudgian.v1` | active | `rh_up_to_exact` | literature | 0 | - |
-| `PlattTrudgian2015.v1` | stub | `lemma_small_t` | literature | 0 | - |
-| `PlattTrudgian2015.v1` | stub | `theorem_1` | bridged | 0 | - |
-| `PlattTrudgian2015.v1` | stub | `corollary_q` | literature | 2 | - |
-| `PlattTrudgian2015.v1` | stub | `corollary_1` | literature | 2 | - |
+| `PlattTrudgian2015.v1` | awaiting-verification | `lemma_small_t` | literature | 0 | - |
+| `PlattTrudgian2015.v1` | awaiting-verification | `theorem_1` | bridged | 0 | - |
+| `PlattTrudgian2015.v1` | awaiting-verification | `corollary_q` | literature | 2 | - |
+| `PlattTrudgian2015.v1` | awaiting-verification | `corollary_1` | literature | 2 | - |
 | `PlattTrudgian2021.v1` | stub | `theorem_1_classical` | literature | 3 | - |
 | `PlattTrudgian2021.v1` | stub | `theorem_1_numerical` | literature | 3 | - |
 | `PlattZeroSum.v1` | active | `inv_ordinate_sum_le` | literature | 0 | - |

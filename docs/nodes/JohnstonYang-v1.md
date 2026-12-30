@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,6 +37,7 @@ def theorem_1_1 : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_1` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L38) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
@@ -68,6 +69,7 @@ def theorem_1_1_table_classical : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_1_table_classical` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_1_table_classical` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L43) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
@@ -93,6 +95,7 @@ def theorem_1_1_table_numerical : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_1_table_numerical` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_1_table_numerical` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L49) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
@@ -118,6 +121,7 @@ def corollary_1_2 : Prop :=
 | Lean name | `JohnstonYang.v1.corollary_1_2` |
 | Challenge | `JohnstonYang.v1.challenge_corollary_1_2` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L55) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.theorem_1_1_table_classical`](JohnstonYang-v1.md#theorem_1_1_table_classical), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1) |
@@ -150,6 +154,7 @@ def corollary_1_3 : Prop :=
 | Lean name | `JohnstonYang.v1.corollary_1_3` |
 | Challenge | `JohnstonYang.v1.challenge_corollary_1_3` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L61) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`Buthe2016.v1.theorem_2_li_minus_pi`](Buthe2016-v1.md#theorem_2_li_minus_pi) |
@@ -175,6 +180,7 @@ def theorem_1_4_psi : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_4_psi` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_4_psi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L69) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.theorem_1_1`](JohnstonYang-v1.md#theorem_1_1), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
@@ -202,6 +208,7 @@ def theorem_1_4_theta : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_4_theta` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_4_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L77) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.theorem_1_4_psi`](JohnstonYang-v1.md#theorem_1_4_psi), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1) |
@@ -238,6 +245,7 @@ def theorem_1_4_pi : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_4_pi` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_4_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L91) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`Buthe2016.v1.theorem_2_li_minus_pi`](Buthe2016-v1.md#theorem_2_li_minus_pi) |
@@ -266,6 +274,7 @@ def theorem_1_5 : Prop :=
 | Lean name | `JohnstonYang.v1.theorem_1_5` |
 | Challenge | `JohnstonYang.v1.challenge_theorem_1_5` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v1/Conclusions.lean#L102) |
+| Solution | [`Solutions/JohnstonYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2) |
@@ -285,7 +294,7 @@ def theorem_1_5 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Every conclusion rests on the paper; none is proved in Lean here. Several inputs are named in the notes but are not edges: an unpublished rerun of Buthe's Section 6, Cully-Hugill and Johnston's explicit formula, Ford's zero-free regions, and the authors' recomputed zero-density table.
+- The paper remains designated, including for the two corollaries with Lean proofs. Some inputs in the notes are not edges: an unpublished rerun of Buthe's Section 6, Cully-Hugill and Johnston's explicit formula, Ford's zero-free regions, and the authors' recomputed zero-density table.
 - The arXiv v2 text was read, not the journal version. If the journal corrected Theorem 1.4, the two refuted conclusions describe the preprint only.
 - The corrected forms of the two refuted lines, from 59 for theta and 71 for pi - li, are in JohnstonYang.v2. The paper does not state those thresholds.
 - No novelty is claimed. The results are Johnston and Yang's.
@@ -293,6 +302,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Opus 5.5 (Anthropic)) — Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the two bridges in IEANTN/Bridges/JohnstonYang/, ran the direct checks behind the two refuted blocks, and ported the Lean proofs of their negations. No proof of any conclusion is claimed.
+- **agent** — Proved Corollaries 1.2 and 1.3 from their declared inputs.
 
 ---
 

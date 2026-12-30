@@ -48,6 +48,12 @@ def theorem_1_theta : Prop :=
 
 > Asserted on the authority of Trudgian (2016), Ramanujan J. 39 (2016), no. 2, 225-234 (arXiv:1401.2689), Theorem 1: for x >= 149, \|theta(x) - x\| <= x sqrt(8/(17 pi)) X^(1/2) exp(-X) with X = sqrt(log x / 6.455). This is also quoted verbatim as Lemma 2.2 in Dudek and Platt (2015) and reused in Mossinghoff-Trudgian (2015) Section 7 Corollary 1 (MT.v2). Imports, traced from the arXiv source. Section 1 gets the region sigma >= 1 - 1/(6.455 log(t/17)), t >= 24, from Kadiri's R_0 = 5.69693 (Kadiri2005.v1) and Platt's H = 3.061e10 (Platt2015.v1), and reruns Schoenfeld's argument (pp. 342-348 of his 1976 paper) to get the bound for log x >= 1163. Below that: Faber and Kadiri's Table 3 with Schoenfeld's (5.3*), psi(x) - theta(x) < 1.001093 x^(1/2) + 3 x^(1/3), on [e^25, e^1163]; Rosser and Schoenfeld 1962, Theorem 10, theta(x) > 0.93 x for x >= 599, for the lower side; their Theorem 12, psi(x) <= 1.04 x, for the upper side on [2, e^25]; and a direct check below 599. Theorem 12 is drawn as RosserSchoenfeld1962.v1.equation_3_35, psi(x) < 1.03883 x for x > 0, which gives 1.04 x. The rest are not nodes: Schoenfeld1976.v1 states his Theorem 11, not the argument behind it or (5.3*), and no node states Faber and Kadiri's table or Theorem 10. Hence `imports_status: traced`.
 
+**Justification `from-mt-v3`** — bridged
+  
+  Bridged from MT.v3.corollary_1 via `IEANTN/Bridges/Trudgian2016/FromMT.lean`.
+
+> For x >= 149, raising R from 6.315 to 6.455 decreases t = sqrt(log x / R) but keeps t >= 1/2, where sqrt(t) exp(-t) is decreasing. Thus MT.v3 implies the theta bound at the same threshold. Not designated: the MT.v3 route adds unverified dependencies beyond those of the paper.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

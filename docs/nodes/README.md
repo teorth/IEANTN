@@ -51,9 +51,9 @@ One page per node: what it claims, in Lean and in prose, and everything recorded
 | [`DudekPlatt.v5`](DudekPlatt-v5.md) | paper | 1 | verified |
 | [`DudekPlatt.v6`](DudekPlatt-v6.md) | paper | 2 | verified |
 | [`DudekPlatt.v7`](DudekPlatt-v7.md) | paper | 2 | verified |
-| [`DudekPlattNumerics.v1`](DudekPlattNumerics-v1.md) | computation | 1 | computation |
+| [`DudekPlattNumerics.v1`](DudekPlattNumerics-v1.md) | computation | 1 | bridged |
 | [`DudekPlattNumerics.v2`](DudekPlattNumerics-v2.md) | computation | 2 | verified |
-| [`DudekPlattNumerics.v3`](DudekPlattNumerics-v3.md) | computation | 1 | computation |
+| [`DudekPlattNumerics.v3`](DudekPlattNumerics-v3.md) | computation | 1 | bridged |
 | [`DudekPlattNumerics.v4`](DudekPlattNumerics-v4.md) | computation | 1 | verified |
 | [`DudekPlattNumerics.v5`](DudekPlattNumerics-v5.md) | computation | 2 | verified |
 | [`Dusart2010.v1`](Dusart2010-v1.md) | paper | 1 | cited |

@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | active |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -39,6 +39,7 @@ def perron : Prop :=
 | Lean name | `FKSInputs.v1.perron` |
 | Challenge | `FKSInputs.v1.challenge_perron` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSInputs/v1/Conclusions.lean#L24) |
+| Solution | [`Solutions/FKSInputs.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKSInputs.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -67,6 +68,7 @@ def density_bound : Prop :=
 | Lean name | `FKSInputs.v1.density_bound` |
 | Challenge | `FKSInputs.v1.challenge_density_bound` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/FKSInputs/v1/Conclusions.lean#L33) |
+| Solution | [`Solutions/FKSInputs.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/FKSInputs.v1) |
 | Evidence | unjustified (`none-yet`) |
 | Sources traced | traced |
 | Assumes | [`KLN.v1.subconvexity_bound`](KLN-v1.md#subconvexity_bound), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -80,12 +82,13 @@ def density_bound : Prop :=
 
 Recorded by the node itself, not derived.
 
-- The CHJ derivation is on paper, not checked in Lean. It concerns the positive majorant only, not the signed sum at the original cutoff in FKS Proposition 3.4.
+- The partial solution assumes the CHJ signed formula. It derives the positive majorant only, not the signed sum at the original cutoff in FKS Proposition 3.4.
 - The density parameter mismatch concerns the application of a theorem, not a counterexample. Separately, we have not recomputed Table 8 with rigorous rounding.
 
 ## How this node was made
 
 - **agent** (OpenAI ChatGPT) — Compared the statements with the paper and wrote the node as part of the reduction of the upper tail to cumulative counts and a mesh estimate.
+- **agent** (OpenAI ChatGPT) — Proved the reduction from the signed explicit formula to the positive majorant, including finiteness, conjugation with multiplicity and the change of cutoff.
 
 ---
 

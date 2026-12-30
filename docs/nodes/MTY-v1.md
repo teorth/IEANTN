@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | awaiting-verification |
 | Maintainers | Terence Tao |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -37,6 +37,7 @@ def classical_zero_free_region : Prop :=
 | Lean name | `MTY.v1.classical_zero_free_region` |
 | Challenge | `MTY.v1.challenge_classical_zero_free_region` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/MTY/v1/Conclusions.lean#L28) |
+| Solution | [`Solutions/MTY.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/MTY.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -66,6 +67,7 @@ def korobov_vinogradov_region : Prop :=
 | Lean name | `MTY.v1.korobov_vinogradov_region` |
 | Challenge | `MTY.v1.challenge_korobov_vinogradov_region` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/MTY/v1/Conclusions.lean#L36) |
+| Solution | [`Solutions/MTY.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/MTY.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`MTY.v1.classical_zero_free_region`](MTY-v1.md#classical_zero_free_region), [`MTY.v1.intermediate_zero_free_region`](MTY-v1.md#intermediate_zero_free_region) |
@@ -95,6 +97,7 @@ def intermediate_zero_free_region : Prop :=
 | Lean name | `MTY.v1.intermediate_zero_free_region` |
 | Challenge | `MTY.v1.challenge_intermediate_zero_free_region` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/MTY/v1/Conclusions.lean#L50) |
+| Solution | [`Solutions/MTY.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/MTY.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -117,6 +120,7 @@ Recorded by the node itself, not derived.
 
 - **agent** (Claude Opus 5 (Anthropic)) — Created this stub and transcribed its bibliographic record from the PNT+ bibliography, under the direction of the maintainer. No mathematical claim is made and no statement has been transcribed from the paper.
 - **agent** (Claude Opus 5.5 (Anthropic)) — Found that the C_4 term in section 9's proof of thmClassical is taken at height k T0, redid the optimisation with it at the right height, and wrote the notes about it here. No change to any statement.
+- **agent** — Proved the finite part of Theorem Main through log t = 52238 in Lean from the classical and intermediate regions. The higher range and both input regions remain open.
 
 ---
 

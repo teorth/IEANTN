@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -35,6 +35,7 @@ def theorem_3_2_psi : Prop :=
 | Lean name | `Johnston.v1.theorem_3_2_psi` |
 | Challenge | `Johnston.v1.challenge_theorem_3_2_psi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L49) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi) |
@@ -60,6 +61,7 @@ def theorem_3_2_theta : Prop :=
 | Lean name | `Johnston.v1.theorem_3_2_theta` |
 | Challenge | `Johnston.v1.challenge_theorem_3_2_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L55) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_psi`](Johnston-v1.md#theorem_3_2_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1) |
@@ -89,6 +91,7 @@ def theorem_3_2_li_minus_riemann_pi : Prop :=
 | Lean name | `Johnston.v1.theorem_3_2_li_minus_riemann_pi` |
 | Challenge | `Johnston.v1.challenge_theorem_3_2_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L65) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_psi`](Johnston-v1.md#theorem_3_2_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -116,6 +119,7 @@ def theorem_3_2_li_minus_pi : Prop :=
 | Lean name | `Johnston.v1.theorem_3_2_li_minus_pi` |
 | Challenge | `Johnston.v1.challenge_theorem_3_2_li_minus_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L73) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Buthe2016.v1.theorem_2_li_minus_pi`](Buthe2016-v1.md#theorem_2_li_minus_pi) |
@@ -140,6 +144,7 @@ def corollary_3_3_psi : Prop :=
 | Lean name | `Johnston.v1.corollary_3_3_psi` |
 | Challenge | `Johnston.v1.challenge_corollary_3_3_psi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L78) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_psi`](Johnston-v1.md#theorem_3_2_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -164,6 +169,7 @@ def corollary_3_3_theta : Prop :=
 | Lean name | `Johnston.v1.corollary_3_3_theta` |
 | Challenge | `Johnston.v1.challenge_corollary_3_3_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L84) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -190,6 +196,7 @@ def corollary_3_3_li_minus_riemann_pi : Prop :=
 | Lean name | `Johnston.v1.corollary_3_3_li_minus_riemann_pi` |
 | Challenge | `Johnston.v1.challenge_corollary_3_3_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L91) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | refuted (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -214,6 +221,7 @@ def corollary_3_3_li_minus_pi : Prop :=
 | Lean name | `Johnston.v1.corollary_3_3_li_minus_pi` |
 | Challenge | `Johnston.v1.challenge_corollary_3_3_li_minus_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L97) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_3_2_li_minus_pi`](Johnston-v1.md#theorem_3_2_li_minus_pi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -241,6 +249,7 @@ def theorem_4_1_psi : Prop :=
 | Lean name | `Johnston.v1.theorem_4_1_psi` |
 | Challenge | `Johnston.v1.challenge_theorem_4_1_psi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L104) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.corollary_3_3_psi`](Johnston-v1.md#corollary_3_3_psi) |
@@ -268,6 +277,7 @@ def theorem_4_1_theta : Prop :=
 | Lean name | `Johnston.v1.theorem_4_1_theta` |
 | Challenge | `Johnston.v1.challenge_theorem_4_1_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L112) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.corollary_3_3_theta`](Johnston-v1.md#corollary_3_3_theta), [`Johnston.v1.theorem_4_1_psi`](Johnston-v1.md#theorem_4_1_psi), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1) |
@@ -295,6 +305,7 @@ def theorem_4_1_li_minus_riemann_pi : Prop :=
 | Lean name | `Johnston.v1.theorem_4_1_li_minus_riemann_pi` |
 | Challenge | `Johnston.v1.challenge_theorem_4_1_li_minus_riemann_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L120) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.theorem_4_1_psi`](Johnston-v1.md#theorem_4_1_psi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to), [`Johnston.v2.corollary_3_3_li_minus_riemann_pi`](Johnston-v2.md#corollary_3_3_li_minus_riemann_pi) |
@@ -322,6 +333,7 @@ def theorem_4_1_li_minus_pi : Prop :=
 | Lean name | `Johnston.v1.theorem_4_1_li_minus_pi` |
 | Challenge | `Johnston.v1.challenge_theorem_4_1_li_minus_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L128) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.corollary_3_3_li_minus_pi`](Johnston-v1.md#corollary_3_3_li_minus_pi), [`Johnston.v1.theorem_4_1_theta`](Johnston-v1.md#theorem_4_1_theta) |
@@ -350,6 +362,7 @@ def theorem_5_1 : Prop :=
 | Lean name | `Johnston.v1.theorem_5_1` |
 | Challenge | `Johnston.v1.challenge_theorem_5_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Johnston/v1/Conclusions.lean#L138) |
+| Solution | [`Solutions/Johnston.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Johnston.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Johnston.v1.corollary_3_3_li_minus_pi`](Johnston-v1.md#corollary_3_3_li_minus_pi), [`Johnston.v1.theorem_4_1_li_minus_pi`](Johnston-v1.md#theorem_4_1_li_minus_pi), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
@@ -363,7 +376,7 @@ def theorem_5_1 : Prop :=
 
 Recorded by the node itself, not derived.
 
-- Every conclusion rests on the paper; none is proved in Lean here. The negations behind the two refuted blocks are proved in JohnstonCounterexamples.v1.
+- The partial solution derives three lines of Corollary 3.3. The paper remains designated. JohnstonCounterexamples.v1 proves the negations behind the two refuted blocks.
 - The arXiv v2 text was read, not the journal version.
 - Proposition 3.1's two sharper internal estimates and the table of constants for larger T in Section 4.1 are not stated.
 - The refuted pi* lines are restated from 97 in Johnston.v2, as asserted conclusions; the paper does not state that threshold.
@@ -372,6 +385,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Sonnet 5.6 (Anthropic)) — Transcribed the statements from the arXiv source, traced what their proofs rest on, and ran the direct checks behind the refuted blocks and the thresholds. No proof of any conclusion is claimed.
+- **agent** — Derived the three corollaries for psi, theta and pi from Theorem 3.2 and finite RH.
 
 ---
 

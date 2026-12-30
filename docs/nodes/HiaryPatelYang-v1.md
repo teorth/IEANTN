@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | stub |
+| Status | awaiting-verification |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -36,6 +36,7 @@ def zeta_half_line_bound : Prop :=
 | Lean name | `HiaryPatelYang.v1.zeta_half_line_bound` |
 | Challenge | `HiaryPatelYang.v1.challenge_zeta_half_line_bound` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/HiaryPatelYang/v1/Conclusions.lean#L32) |
+| Solution | [`Solutions/HiaryPatelYang.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/HiaryPatelYang.v1) |
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
@@ -56,6 +57,7 @@ Recorded by the node itself, not derived.
 ## How this node was made
 
 - **agent** (Claude Opus 5.5 (Anthropic)) — Transcribed Theorem 1.1 from the arXiv source, traced what its proof rests on, and wrote the bridge in IEANTN/Bridges/HiaryPatelYang/. No proof of the theorem is claimed.
+- **agent** — Adapted the approximate functional equation argument in Hiary2016.v1 and proved the middle range, 4096 <= t <= 16777216, with the smaller constant.
 
 ---
 

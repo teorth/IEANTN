@@ -194,20 +194,21 @@ def logDeriv_laurent_alternating : Prop :=
 
 **Justification `ch2-kalmynin`** — **designated** — numerical, Lemma A.7 (`lem:kalmynin`)
 
-> Asserted on the authority of an interval-arithmetic computation, not of an argument alone. The proof runs the maximum modulus principle on G(s) = -zeta'/zeta(s) - 1/(s-1) + 1/(s+2), bounding \|G\| <= 1.396 on the boundary of [-3,5] + i[-4,4] by bisection in FLINT/Arb; Cauchy then gives \|b_n\| < 1.4/4^n, the pole at -2 contributes (-1)^n 3^{-(n+1)} and dominates for n >= 5, and the first five coefficients are computed separately. So re-establishing this means re-running something, not re-reading something -- which is what `numerical` records. CH2 attribute the argument to A. Kalmynin (MathOverflow 501199). CHECKED INDEPENDENTLY HERE: the Taylor coefficients of -zeta'/zeta(s) - 1/(s-1) at s = 1 were computed with mpmath through n = 8 and alternate as claimed, with a_0 = 0.577215664902 matching Euler's constant to twelve places and a_8 = 5.1345e-5 against the predicted 3^{-9} = 5.0805e-5. a_0 = gamma IS PART OF THE CLAIM rather than a remark, because a consumer needs it: it is the leading coefficient of every estimate built on this expansion, and identifying it otherwise would mean redoing the limit at s = 1 that the expansion already encodes. Real.eulerMascheroniConstant is Mathlib's, and comes with numerical bounds attached. NO MARGIN SITE: the claim is a sign pattern with no rounded numeral in it, so a multiplicative factor could not weaken it. Imports `none`.
+> Asserted on the authority of an interval-arithmetic computation, not of an argument alone. The proof runs the maximum modulus principle on G(s) = -zeta'/zeta(s) - 1/(s-1) + 1/(s+2), bounding \|G\| <= 1.396 on the boundary of [-3,5] + i[-4,4] by bisection in FLINT/Arb; Cauchy then gives \|b_n\| < 1.4/4^n, the pole at -2 contributes (-1)^(n+1) 3^{-(n+1)} and dominates for n >= 5, and the first five coefficients are computed separately. So re-establishing this means re-running something, not re-reading something -- which is what `numerical` records. CH2 attribute the argument to A. Kalmynin (MathOverflow 501199). CHECKED INDEPENDENTLY HERE: the Taylor coefficients of -zeta'/zeta(s) - 1/(s-1) at s = 1 were computed with mpmath through n = 8 and alternate as claimed, with a_0 = 0.577215664902 matching Euler's constant to twelve places and a_8 = 5.1345e-5 against the predicted 3^{-9} = 5.0805e-5. a_0 = gamma IS PART OF THE CLAIM rather than a remark, because a consumer needs it: it is the leading coefficient of every estimate built on this expansion, and identifying it otherwise would mean redoing the limit at s = 1 that the expansion already encodes. Real.eulerMascheroniConstant is Mathlib's, and comes with numerical bounds attached. NO MARGIN SITE: the claim is a sign pattern with no rounded numeral in it, so a multiplicative factor could not weaken it. The replay in arb/check.py checks the first five signs and the full boundary bound. It also excludes interior poles by checking a winding number. See arb/README.md. Imports `none`.
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
 - STATED BUT NOT PROVED, and not provable in Lean from Mathlib as it stands: there is no numerical evaluation of zeta'/zeta anywhere in Mathlib. Nothing downstream may treat these as established. A consumer importing them carries them as hypotheses and inherits their unjustified status.
-- THE AUTHORITY IS A COMPUTATION. Four of the five values were recomputed here with mpmath and three of them agree with digits CH2 state; the fifth conclusion, the alternating signs, rests on CH2's interval-arithmetic argument, of which only the first nine coefficients were checked here. Re-establishing any of it means re-running something.
+- The Arb replay in arb/check.py covers all four point estimates and the alternating signs via CH2's box argument. This numerical evidence is not a Comparator receipt.
 - FOUR POINTS ONLY, and one expansion. The node is named for the class because it is intended to grow: other explicit arguments want zeta'/zeta at other real points, and the same computation supplies them.
 - No novelty is claimed. These are standard constants.
 
 ## How this node was made
 
 - **agent** (Claude Opus 5 (Anthropic)) — Identified the five facts as a common missing input across section 8 of CH2, checked what Mathlib actually supplies before asserting absence, chose the statement forms, and recomputed every value independently with mpmath at 30 decimal places, under the direction of the maintainer. No proof is claimed.
+- **agent** (OpenAI ChatGPT) — Replayed the numerical argument for all five claims with FLINT and documented the argument principle check and coefficient estimates.
 
 ---
 

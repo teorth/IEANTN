@@ -100,9 +100,9 @@ graph LR
   NDudekPlatt_2e_v5["<b>DudekPlatt.v5</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NDudekPlatt_2e_v6["<b>DudekPlatt.v6</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NDudekPlatt_2e_v7["<b>DudekPlatt.v7</b><br/>2 claims<br/><i>weakest: verified</i>"]
-  NDudekPlattNumerics_2e_v1["<b>DudekPlattNumerics.v1</b><br/>1 claim<br/><i>weakest: computation</i>"]
+  NDudekPlattNumerics_2e_v1["<b>DudekPlattNumerics.v1</b><br/>1 claim<br/><i>weakest: bridged</i>"]
   NDudekPlattNumerics_2e_v2["<b>DudekPlattNumerics.v2</b><br/>2 claims<br/><i>weakest: verified</i>"]
-  NDudekPlattNumerics_2e_v3["<b>DudekPlattNumerics.v3</b><br/>1 claim<br/><i>weakest: computation</i>"]
+  NDudekPlattNumerics_2e_v3["<b>DudekPlattNumerics.v3</b><br/>1 claim<br/><i>weakest: bridged</i>"]
   NDudekPlattNumerics_2e_v4["<b>DudekPlattNumerics.v4</b><br/>1 claim<br/><i>weakest: verified</i>"]
   NDudekPlattNumerics_2e_v5["<b>DudekPlattNumerics.v5</b><br/>2 claims<br/><i>weakest: verified</i>"]
   NDusart2010_2e_v1["<b>Dusart2010.v1</b><br/>1 claim<br/><i>weakest: cited</i>"]
@@ -499,6 +499,7 @@ graph LR
   NFKS2ThetaFloor_2e_v1 ==>|bridge| NFKS2Numerics_2e_v1
   NFKSRescaling_2e_v1 ==>|bridge| NFKS_2e_v1
   NFKSTransfer_2e_v1 ==>|bridge| NFKSNumerics_2e_v1
+  NGuthMaynard2024_2e_v1 ==>|bridge| NKLN_2e_v1
   NHelfgottMajorArcs_2e_v2 ==>|bridge| NHelfgottMajorArcs_2e_v1
   NHelfgottPlatt2013_2e_v2 ==>|bridge| NHelfgottPlatt2013_2e_v1
   NHiary2016_2e_v1 ==>|bridge| NKLN_2e_v1
@@ -511,6 +512,7 @@ graph LR
   NLcm_2e_v2 ==>|bridge| NLcm_2e_v1
   NLowZeroes_2e_v1 ==>|bridge| NPlattZeroSum_2e_v1
   NMT_2e_v3 ==>|bridge| NMT_2e_v2
+  NMT_2e_v3 ==>|bridge| NTrudgian2016_2e_v1
   NMTY_2e_v1 ==>|bridge| NKadiri2005_2e_v1
   NMTY_2e_v1 ==>|bridge| NMT_2e_v1
   NOliveiraESilva2014_2e_v1 ==>|bridge| NRichstein2001_2e_v1
@@ -584,8 +586,8 @@ graph LR
   class NChengGraham2004_2e_v1,NFKSInputs_2e_v1,NZetaZeroLocations_2e_v10 none_2d_yet;
   class NBKLNW_2e_v4,NButhe2016_2e_v2,NHelfgottTernary_2e_v1,NJohnston_2e_v2,NJohnstonYang_2e_v2,NWedeniwski_2e_v1 asserted;
   class NBrown1967_2e_v1,NButhe_2e_v4,NButhe2016_2e_v3,NButhe2016Psi_2e_v1,NDudekPlatt_2e_v1,NDusart2010_2e_v1,NDusart2018_2e_v1,NFKS_2e_v1,NFKSNumerics_2e_v1,NGuthMaynard2024_2e_v1,NHiaryPatelYang_2e_v1,NIngham1940_2e_v1,NKLN_2e_v1,NKadiri2005_2e_v1,NKadiriLumley_2e_v1,NMT_2e_v1,NMT_2e_v2,NMTY_2e_v1,NPlattTrudgian_2e_v1,NPlattTrudgian2015_2e_v1,NPlattTrudgian2021_2e_v1,NPlattZeroSum_2e_v1,NPrimesBetweenCubes_2e_v1,NRamare1995_2e_v1,NRamareSaouter2003_2e_v1,NRosserSchoenfeld_2e_v1,NSchoenfeld1976_2e_v1,NTrudgian2011_2e_v1,NTrudgian2016_2e_v1,NZeroCount_2e_v1 literature;
-  class NBKLNWNumerics_2e_v1,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v3,NFKBJ_2e_v1,NHelfgottPlatt2013_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2016_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NSaouter1998_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
-  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NFKS_2e_v2,NHelfgottMajorArcs_2e_v1,NZetaZeroLocations_2e_v9 bridged;
+  class NBKLNWNumerics_2e_v1,NFKBJ_2e_v1,NHelfgottPlatt2013_2e_v1,NLowZeroes_2e_v1,NOliveiraESilva2014_2e_v1,NPlatt2015_2e_v1,NPlatt2016_2e_v1,NPlatt2017_2e_v1,NRichstein2001_2e_v1,NRosserYoheSchoenfeld_2e_v1,NSaouter1998_2e_v1,NZetaLogDerivValues_2e_v1 numerical;
+  class NChebyshevNumerics_2e_v1,NChebyshevNumerics_2e_v2,NDudekPlattNumerics_2e_v1,NDudekPlattNumerics_2e_v3,NFKS_2e_v2,NHelfgottMajorArcs_2e_v1,NZetaZeroLocations_2e_v9 bridged;
   class NCH2_2e_v2,NDudekPlatt_2e_v3,NFKS2_2e_v2,NLcm_2e_v1,NLcm_2e_v2,NPrimeInterval_2e_v1,NZeroFreeHeight_2e_v1 lean_2d_comparator_2d_stale;
   class NBKLNW_2e_v2,NBKLNW_2e_v3,NBKLNWTable8LastRow_2e_v1,NButhe_2e_v3,NButhe_2e_v5,NButhe_2e_v6,NButhe2016Repair_2e_v1,NButheCounterexamples_2e_v1,NButheNumerics_2e_v2,NButheNumerics_2e_v3,NButheNumericsPi_2e_v1,NButheNumericsRiemannPi_2e_v1,NButheTable2_2e_v1,NButheTheorem2_2e_v1,NButheTheorem2Pi_2e_v1,NButheTheorem2Pi_2e_v2,NButheTheorem2RiemannPi_2e_v1,NCH2_2e_v1,NCH2_2e_v3,NChebyshev_2e_v1,NContourIntegration_2e_v1,NCotangentSeries_2e_v1,NDudekPlatt_2e_v2,NDudekPlatt_2e_v4,NDudekPlatt_2e_v5,NDudekPlatt_2e_v6,NDudekPlatt_2e_v7,NDudekPlattNumerics_2e_v2,NDudekPlattNumerics_2e_v4,NDudekPlattNumerics_2e_v5,NDusart2018Prop54_2e_v1,NErdos392_2e_v1,NFKS_2e_v3,NFKS2_2e_v1,NFKS2Cor23Mid_2e_v1,NFKS2NuAsymp_2e_v1,NFKS2PiFloor_2e_v1,NFKS2ThetaFloor_2e_v1,NFKSAsymptotic_2e_v1,NFKSRescaling_2e_v1,NFKSTransfer_2e_v1,NGammaAsymptotics_2e_v1,NGammaAsymptotics_2e_v2,NGoldbach_2e_v1,NGoldbach_2e_v2,NHelfgottMajorArcs_2e_v2,NHelfgottPlatt2013_2e_v2,NHiary2016_2e_v1,NJohnstonCounterexamples_2e_v1,NJohnstonYang_2e_v3,NJohnstonYangCounterexamples_2e_v1,NKadiriLumley_2e_v2,NKadiriLumley60_2e_v1,NKadiriLumley60_2e_v2,NLeanCertTheta_2e_v1,NMT_2e_v3,NMontgomeryVaughan1973_2e_v1,NPatel2020_2e_v1,NPomerance2011_2e_v1,NRamare1995_2e_v2,NRamareSaouter2003_2e_v2,NRosser1941_2e_v1,NRosserSchoenfeld_2e_v2,NRosserSchoenfeld_2e_v3,NRosserSchoenfeld1962_2e_v1,NRosserSchoenfeld1962_2e_v2,NRosserSchoenfeld1962_2e_v3,NRosserSchoenfeld1962_2e_v4,NRosserSchoenfeld1962_2e_v5,NRosserSchoenfeld1962_2e_v6,NRosserSchoenfeld1962_2e_v7,NRosserSchoenfeld1962_2e_v8,NRosserSchoenfeld1962Lemma9_2e_v1,NRosserSchoenfeld1962MertensConstant_2e_v1,NRosserSchoenfeld1962MertensLimit_2e_v1,NRosserSchoenfeld1962PartialSummation_2e_v1,NRosserSchoenfeld1962Theorem5_2e_v1,NRosserSchoenfeld1962Theorem5Finite_2e_v1,NRosserSchoenfeld1962Theorem5Middle_2e_v1,NSaouter1998_2e_v2,NSchoenfeld1976_2e_v2,NSchoenfeld1976Numerics_2e_v1,NSchoenfeld1976PsiLog_2e_v1,NSchoenfeld1976Theorem11_2e_v1,NTruncatedPerron_2e_v1,NWeilExplicitFormula_2e_v1,NZeroCount_2e_v2,NZeroCountOpen_2e_v1,NZetaGoodHeights_2e_v1,NZetaHadamard_2e_v1,NZetaLogDeriv_2e_v1,NZetaLogDerivLaurent_2e_v1,NZetaLogDerivNegOne_2e_v1,NZetaLowReciprocal_2e_v1,NZetaZeroLocations_2e_v1,NZetaZeroLocations_2e_v11,NZetaZeroLocations_2e_v12,NZetaZeroLocations_2e_v13,NZetaZeroLocations_2e_v2,NZetaZeroLocations_2e_v3,NZetaZeroLocations_2e_v4,NZetaZeroLocations_2e_v5,NZetaZeroLocations_2e_v6,NZetaZeroLocations_2e_v7,NZetaZeroLocations_2e_v8,NZetaZeroes_2e_v1 lean_2d_comparator;
   click NBKLNW_2e_v1 href "https://github.com/teorth/IEANTN/blob/main/docs/nodes/BKLNW-v1.md" _blank
@@ -1004,8 +1006,8 @@ A line is one claim, indented under whatever assumes it.
 
 - [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) — cited — *sources known, not all drawable*
 
-- [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) — cited
-  - [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) — computation
+- [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) — bridged
+  - [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) — bridged
     - [`Trudgian2016.v1.theorem_1_theta`](docs/nodes/Trudgian2016-v1.md#theorem_1_theta) — cited — *sources known, not all drawable*
       - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
         - [`RosserSchoenfeld.v1.zero_free_region_classical`](docs/nodes/RosserSchoenfeld-v1.md#zero_free_region_classical) — bridged
@@ -1032,7 +1034,7 @@ A line is one claim, indented under whatever assumes it.
 
 - [`DudekPlatt.v4.ramanujan_inequality_9401`](docs/nodes/DudekPlatt-v4.md#ramanujan_inequality_9401) — verified
   - [`DudekPlatt.v3.criterion`](docs/nodes/DudekPlatt-v3.md#criterion) — verified, stale
-  - [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) — computation
+  - [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) — bridged
     - [`MT.v2.corollary_1`](docs/nodes/MT-v2.md#corollary_1) — cited
       - [`MT.v1.zero_free_region`](docs/nodes/MT-v1.md#zero_free_region) — cited
         - [`Kadiri2005.v1.zero_free_region`](docs/nodes/Kadiri2005-v1.md#zero_free_region) — cited
@@ -2266,8 +2268,8 @@ rather than maintained.
 | [`Buthe2016Psi.v1.strong_psi`](docs/nodes/Buthe2016Psi-v1.md#strong_psi) | cited | 1 | none |
 | [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](docs/nodes/ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7) | computation | 1 | none |
 | [`ChebyshevNumerics.v1.psi_le_below_11723`](docs/nodes/ChebyshevNumerics-v1.md#psi_le_below_11723) | bridged | 1 | none |
-| [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | computation | 1 | traced |
-| [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) | computation | 1 | traced |
+| [`DudekPlattNumerics.v1.pi_two_sided_paper`](docs/nodes/DudekPlattNumerics-v1.md#pi_two_sided_paper) | bridged | 1 | traced |
+| [`DudekPlattNumerics.v3.pi_two_sided_footnote`](docs/nodes/DudekPlattNumerics-v3.md#pi_two_sided_footnote) | bridged | 1 | traced |
 | [`Dusart2010.v1.theorem_5_2_k2_005`](docs/nodes/Dusart2010-v1.md#theorem_5_2_k2_005) | cited | 1 | known, not all drawable |
 | [`Dusart2018.v1.proposition_5_4`](docs/nodes/Dusart2018-v1.md#proposition_5_4) | cited | 1 | known, not all drawable |
 | [`FKSInputs.v1.density_bound`](docs/nodes/FKSInputs-v1.md#density_bound) | unjustified | 1 | known, not all drawable |
@@ -2317,7 +2319,7 @@ rather than maintained.
 | [`ButheNumerics.v1.lemma_3_constant_nonpos`](docs/nodes/ButheNumerics-v1.md#lemma_3_constant_nonpos) | bridged | 0 | none |
 | [`ChebyshevNumerics.v2.psi_le_all`](docs/nodes/ChebyshevNumerics-v2.md#psi_le_all) | bridged | 0 | none |
 | [`DudekPlatt.v1.largest_counterexample_on_rh`](docs/nodes/DudekPlatt-v1.md#largest_counterexample_on_rh) | cited | 0 | known, not all drawable |
-| [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) | cited | 0 | traced |
+| [`DudekPlatt.v1.ramanujan_inequality`](docs/nodes/DudekPlatt-v1.md#ramanujan_inequality) | bridged | 0 | traced |
 | [`FKS.v1.psi_bound_all_x`](docs/nodes/FKS-v1.md#psi_bound_all_x) | cited | 0 | known, not all drawable |
 | [`FKS.v1.rescaled_A_exceeds_printed`](docs/nodes/FKS-v1.md#rescaled_A_exceeds_printed) | bridged | 0 | none |
 | [`FKS.v1.rescaled_C_is_short_of_two`](docs/nodes/FKS-v1.md#rescaled_C_is_short_of_two) | bridged | 0 | none |
