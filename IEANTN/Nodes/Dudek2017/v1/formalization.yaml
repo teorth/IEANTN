@@ -6,7 +6,7 @@ node:
   family: Dudek2017
   version: v1
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Dudek: the sum of a prime and a square-free number"
@@ -26,95 +26,94 @@ classification:
   msc2020: ["11P32", "11N13"]
 
 conclusions:
-  - id: theorem_1
-    declaration: Dudek2017.v1.theorem_1
-    challenge: Dudek2017.v1.challenge_theorem_1
-    imports:
-      - node: OliveiraESilva2014.v1
-        conclusion: even_up_to_4e18
-    imports_status: traced
-    justifications:
-      - id: dudek-paper
-        kind: literature
-        source: Dudek2017
-        locator: "Theorem 1, page 2 of arXiv:1410.7459v1; proof in section 2, pages 2 to 7"
-        note: >-
-          The statement is as printed: "Every integer greater than two is the sum of a prime and a
-          square-free number." Page 1 defines square-free for positive integers, so 1 counts and 0
-          does not, as with Mathlib's Squarefree. Page numbers are those of the arXiv version; the
-          journal pages were not seen.
+- id: theorem_1
+  declaration: Dudek2017.v1.theorem_1
+  challenge: Dudek2017.v1.challenge_theorem_1
+  imports:
+  - node: OliveiraESilva2014.v1
+    conclusion: even_up_to_4e18
+  imports_status: traced
+  justifications:
+  - id: dudek-paper
+    kind: literature
+    source: Dudek2017
+    locator: "Theorem 1, page 2 of arXiv:1410.7459v1; proof in section 2, pages 2 to 7"
+    note: >-
+      The statement is as printed: "Every integer greater than two is the sum of a prime and a
+      square-free number." Page 1 defines square-free for positive integers, so 1 counts and 0
+      does not, as with Mathlib's Squarefree. Page numbers are those of the arXiv version; the
+      journal pages were not seen.
 
-          What the paper rests on. For even n below 10^10, page 7 cites the verification by
-          Oliveira e Silva, Herzog and Pardi that every even integer up to 4 x 10^18 is a sum of
-          two primes; that is the import. The other inputs are not drawn as edges. For
-          n >= 10^10, pages 4 and 5 use Theorem 1 and Table 1 of Ramare and Rumely, Primes in
-          arithmetic progressions, for the square moduli a^2 with a <= 13, and the Brun-Titchmarsh
-          theorem in arithmetic progressions, cited from Montgomery and Vaughan, The large sieve.
-          MontgomeryVaughan1973.v1.theorem_2 is the case of modulus 1 only and does not supply it.
-          Page 5 also takes Artin's constant from Wrench, and page 6 a bound for a sum over
-          square-free a from Ramare. For odd n up to 10^10, page 7 reports the author's own
-          Mathematica computation of just under 3 days.
+      What the paper rests on. For even n below 10^10, page 7 cites the verification by
+      Oliveira e Silva, Herzog and Pardi that every even integer up to 4 x 10^18 is a sum of
+      two primes; that is the import. The other inputs are not drawn as edges. For
+      n >= 10^10, pages 4 and 5 use Theorem 1 and Table 1 of Ramare and Rumely, Primes in
+      arithmetic progressions, for the square moduli a^2 with a <= 13, and the Brun-Titchmarsh
+      theorem in arithmetic progressions, cited from Montgomery and Vaughan, The large sieve.
+      MontgomeryVaughan1973.v1.theorem_2 is the case of modulus 1 only and does not supply it.
+      Page 5 also takes Artin's constant from Wrench, and page 6 a bound for a sum over
+      square-free a from Ramare. For odd n up to 10^10, page 7 reports the author's own
+      Mathematica computation of just under 3 days.
 
-          A Lean proof is in Solutions/Dudek2017.v1/ and has not yet been verified here. It does
-          not use the import or any other cited input, and it is not the paper's proof line by
-          line. Up to 10^9 it checks every n in the Lean kernel. Above that it counts the primes p
-          for which some r^2 divides n - p, with a Brun-Titchmarsh bound from Montgomery's large
-          sieve for small r and a trivial count for large r, against an elementary Chebyshev lower bound for the primes up to n, or, for odd
-          n, for the primes in a reduced class modulo 12.
-    designated: dudek-paper
-    issue: 451
-    progress:
-      solution: Solutions/Dudek2017.v1/
-      state: in-progress
-      remaining_holes: 0
-
+      A Lean proof is in Solutions/Dudek2017.v1/ and has not yet been verified here. It does
+      not use the import or any other cited input, and it is not the paper's proof line by
+      line. Up to 10^9 it checks every n in the Lean kernel. Above that it counts the primes p
+      for which some r^2 divides n - p, with a Brun-Titchmarsh bound from Montgomery's large
+      sieve for small r and a trivial count for large r, against an elementary Chebyshev lower bound for
+      the primes up to n, or, for odd
+      n, for the primes in a reduced class modulo 12.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791712138'
+  designated: comparator
+  issue: 451
 sources:
-  - title: "On the sum of a prime and a square-free number"
-    authors: ["Adrian W. Dudek"]
-    type: "paper"
-    id: "https://doi.org/10.1007/s11139-015-9736-2"
-    location: >-
-      Ramanujan J. 42 (2017), no. 1, 233-240; arXiv:1410.7459v1, Theorem 1, page 2
-    relationship: formalizes
-    note: >-
-      Read in the arXiv version, dated 27 October 2014, the only one posted.
-  - title: "Primes in arithmetic progressions"
-    authors: ["Olivier Ramare", "Robert Rumely"]
-    type: "paper"
-    id: "Math. Comp. 65 (1996), no. 213, 397-425"
-    location: "Theorem 1 and Table 1, as cited by Dudek on page 4"
-    relationship: background
-    note: >-
-      An input of the paper's proof that is not a node here. Not read for this node.
+- title: "On the sum of a prime and a square-free number"
+  authors: ["Adrian W. Dudek"]
+  type: "paper"
+  id: "https://doi.org/10.1007/s11139-015-9736-2"
+  location: >-
+    Ramanujan J. 42 (2017), no. 1, 233-240; arXiv:1410.7459v1, Theorem 1, page 2
+  relationship: formalizes
+  note: >-
+    Read in the arXiv version, dated 27 October 2014, the only one posted.
+- title: "Primes in arithmetic progressions"
+  authors: ["Olivier Ramare", "Robert Rumely"]
+  type: "paper"
+  id: "Math. Comp. 65 (1996), no. 213, 397-425"
+  location: "Theorem 1 and Table 1, as cited by Dudek on page 4"
+  relationship: background
+  note: >-
+    An input of the paper's proof that is not a node here. Not read for this node.
 
 related_formalizations:
-  - id: "https://github.com/sthubbar/goldbach-lean"
-    relationship: builds-on
-    note: >-
-      The solution is the proof of the entry entries/dudek2017 there, moved to this repository's
-      toolchain.
+- id: "https://github.com/sthubbar/goldbach-lean"
+  relationship: builds-on
+  note: >-
+    The solution is the proof of the entry entries/dudek2017 there, moved to this repository's
+    toolchain.
 
 automation:
   methods:
-    - method: agent
-      models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Codex, OpenAI"]
-      framework: "Claude Cowork and Codex"
-      role: >-
-        Wrote the Lean proof under the direction of the maintainer. Codex wrote
-        LeanLab/AlmostPrimes/AP12Theta.lean and Claude the other files.
-    - method: agent
-      models: ["Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
-      framework: "Claude Code"
-      role: >-
-        Ported the proof to this repository's toolchain, taking LeanLab/Compat/LogSum.lean from the
-        HelfgottMajorArcs.v2 solution, transcribed the statement from the paper and wrote this
-        metadata.
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic", "Codex, OpenAI"]
+    framework: "Claude Cowork and Codex"
+    role: >-
+      Wrote the Lean proof under the direction of the maintainer. Codex wrote
+      LeanLab/AlmostPrimes/AP12Theta.lean and Claude the other files.
+  - method: agent
+    models: ["Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Ported the proof to this repository's toolchain, taking LeanLab/Compat/LogSum.lean from the
+      HelfgottMajorArcs.v2 solution, transcribed the statement from the paper and wrote this
+      metadata.
 
 review:
   status: self-assessed
   reviewers: ["AI statement auditor: a separate AI agent; not a human reviewer"]
 
 limitations:
-  - >-
-    The lower bound for the weighted count of representations of n >= 10^10, page 7, is not
-    recorded.
+- >-
+  The lower bound for the weighted count of representations of n >= 10^10, page 7, is not
+  recorded.
