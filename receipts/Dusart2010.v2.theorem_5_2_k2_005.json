@@ -1,0 +1,34 @@
+{
+  "challenge": "Dusart2010.v2.challenge_theorem_5_2_k2_005",
+  "conclusion": "Dusart2010.v2.theorem_5_2_k2_005",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "76771c29ba368e24f85e19bb532e5bf0bb45b8a9"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:14:44Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791909209"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Dusart2010.v2"
+  },
+  "statement": {
+    "BKLNW.v2.table8_psi_bound_above": "82db1a5f1d93030d6af49b8fee381dec3d4e9e3cf67570c7ad4da1e097247c49",
+    "Buthe.v1.theorem_2_theta_lower": "35ce365b117b8b012e43d64b94970b2b5b9f3e259ddaec8ae8aea60725583f0e",
+    "Buthe.v4.theorem_2_theta": "2119fb5dc2d9d33270f96afdf76e0f2e14405d5daba8bea07e434737d095ac7c",
+    "Dusart2010.v2.theorem_5_2_k2_005": "9deda89d2820c0f6117d51e817ebe88821c47aa7b08476f0cb912a54d4920a5e",
+    "Dusart2010Numerics.v1.endpoints": "1d5895108d0990ff7fd27905335e4eec2976c74f90641efe726ee59c0c775a00",
+    "FKS2.v1.corollary_14": "16fe74e035b77aff8ccd9a02ecd9092d834b22b239894a2d0c10cb8455360a0b"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

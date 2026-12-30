@@ -5,7 +5,7 @@ node:
   family: Dusart2010
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Dusart's strict theta bound from prime endpoints and explicit estimates"
@@ -48,7 +48,10 @@ conclusions:
       the cutoff (including the limit at the cutoff). Then apply the corrected
       Buthe.v4 estimate up to exp(40), BKLNW Table 8 at b = 40 with Mathlib's
       psi minus theta bound through exp(1450), and FKS2 thereafter.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791909209'
+  designated: comparator
 
 sources:
 - title: "Estimates of some functions over primes without R.H."
