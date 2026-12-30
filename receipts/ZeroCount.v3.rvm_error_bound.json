@@ -1,0 +1,42 @@
+{
+  "challenge": "ZeroCount.v3.challenge_rvm_error_bound",
+  "conclusion": "ZeroCount.v3.rvm_error_bound",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "55910d0e76c064010f447f15764cba29ad854ca5"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:16:15Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791756572"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/ZeroCount.v3"
+  },
+  "statement": {
+    "Rosser1941.v1.theorem_19": "fc74958955a35a8e205eccc6af2f8a41d59c942adb319997c010b8126d5493e6",
+    "ZeroCount.v3.rvm_error_bound": "5593f2903bba21a0a152a55bd53f0a3d269c616d064430c23d23c566d1560f48",
+    "ZetaZeroLocations.v1.located_0_1000": "076e19ec00dfda257dad83070860214f1c07f628a59e76ce89336fe288172375",
+    "ZetaZeroLocations.v1.unique_0_1000": "93445e345535b1379fa136b7446c7346306021c31947f9f5a3654651cc98b73d",
+    "ZetaZeroLocations.v2.located_1000_2000": "6698ab8332fd6a8c3167f3ab3525e6238352ac8014b532d2cccdef60a5976979",
+    "ZetaZeroLocations.v2.unique_1000_2000": "2c810ff8d116432ede0a027040faa0454244a218a108244a6953df828490a0b9",
+    "ZetaZeroLocations.v3.located_2000_3000": "9ba694aff218fd46d4804a0da2feb154b946906e1088bdb1296c1eb089004aae",
+    "ZetaZeroLocations.v3.unique_2000_3000": "943ffd5cbe65f195d5b59430ae36565cd956c031cbe197cfbd36c534bd289a27",
+    "ZetaZeroLocations.v4.located_3000_4000": "4cc03064240b0b16c662c8bd0a5d261f1e64e6a2305d75b2a571c698f51dd0bb",
+    "ZetaZeroLocations.v4.unique_3000_4000": "f2e093e86b69a76cc2d8178f40e0f0179c4c79572ea848c535dfd1660d2fdc1c",
+    "ZetaZeroLocations.v5.located_4000_5000": "c5a413902ebd270ddf5e3009dbba24bbb5ebd55b4f58adf2323a146df514de8d",
+    "ZetaZeroLocations.v5.unique_4000_5000": "5e0a8302a50ceea63cbaffa761f34002ba59ab31fced2a02d8e8c11531951d6e",
+    "ZetaZeroLocations.v6.located_5000_6000": "dce7ce1fc1e5a171c0c91a5a24b2521211801943288a82dadfcdd2a8c5aefb3c",
+    "ZetaZeroLocations.v6.unique_5000_6000": "d10ec18689f7024bd9e7f5d3eea8351fdc4d2146ed486360d430a32baff95eea"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
