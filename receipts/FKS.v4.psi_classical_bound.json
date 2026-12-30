@@ -1,0 +1,33 @@
+{
+  "challenge": "FKS.v4.challenge_psi_classical_bound",
+  "conclusion": "FKS.v4.psi_classical_bound",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "73acaf21c8f8624297fe9571b8de145ce9fb276e"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:15:51Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52792057763"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/FKS.v4"
+  },
+  "statement": {
+    "Buthe2016.v1.theorem_1_table2": "4e9396955355cbff316d36b618c92a6ec3c67e63d8f487eded10b421d6875a49",
+    "FKS.v4.psi_classical_bound": "d93570a11c5afdd179e3666a075dbf3bd5c8a475d3061b5fe3ca30d8808ad00d",
+    "FKSNumerics.v1.psi_classical_above_e200000": "a65b2f543776da2016852e786bc67500a199cf7a5987851b25b025a148ba157e",
+    "FKSNumerics.v1.psi_classical_mid_range": "1b5e1649cd4b4a67136691317d5abca0f92c4c9843c05c46fe1bf78ed8a06f03",
+    "PlattTrudgian.v1.rh_up_to": "73439a92990285f0e57e065923c3ab443344e83550d452c73fba5467776160eb"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

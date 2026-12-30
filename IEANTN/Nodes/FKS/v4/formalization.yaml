@@ -5,7 +5,7 @@ node:
   family: FKS
   version: v4
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Fiori, Kadiri and Swidinsky via one row of Buthe (2016)"
@@ -44,12 +44,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/FKS.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792057763'
+  designated: comparator
 
-  progress:
-    solution: Solutions/FKS.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: psi_classical_bound
   declaration: FKS.v4.psi_classical_bound
   challenge: FKS.v4.challenge_psi_classical_bound
@@ -67,12 +66,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/FKS.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792057763'
+  designated: comparator
 
-  progress:
-    solution: Solutions/FKS.v4/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Sharper bounds for the Chebyshev function psi(x)"
   authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
