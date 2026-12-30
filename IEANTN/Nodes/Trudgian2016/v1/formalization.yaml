@@ -62,6 +62,15 @@ conclusions:
       RosserSchoenfeld1962.v1.equation_3_35, psi(x) < 1.03883 x for x > 0, which gives 1.04 x. The rest
       are not nodes: Schoenfeld1976.v1 states his Theorem 11, not the argument behind it or (5.3*), and
       no node states Faber and Kadiri's table or Theorem 10. Hence `imports_status: traced`.
+  - id: from-mt-v3
+    kind: bridged
+    from: MT.v3.corollary_1
+    bridge: IEANTN/Bridges/Trudgian2016/FromMT.lean
+    note: >-
+      For x >= 149, raising R from 6.315 to 6.455 decreases t = sqrt(log x / R) but keeps
+      t >= 1/2, where sqrt(t) exp(-t) is decreasing. Thus MT.v3 implies the theta bound
+      at the same threshold. Not designated: the MT.v3 route adds unverified dependencies
+      beyond those of the paper.
   designated: trudgian-2016-paper
 
 sources:
