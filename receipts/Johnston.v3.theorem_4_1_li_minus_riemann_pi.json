@@ -1,0 +1,33 @@
+{
+  "challenge": "Johnston.v3.challenge_theorem_4_1_li_minus_riemann_pi",
+  "conclusion": "Johnston.v3.theorem_4_1_li_minus_riemann_pi",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "1445394650b916afee00fc3e48b187836d96abb6"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:18:17Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791997539"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Johnston.v3"
+  },
+  "statement": {
+    "ButheTheorem2.v1.theorem_2_psi": "447800284eca373b603b7a9eeaaf2698f358b3e38e08f28e2be4a4b6266f2816",
+    "ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi": "48f94104deec978b966123bbbdcbfcb9a2f75d7a2914dc659c0faf656a7310d8",
+    "CH2.v1.corollary_1_2_psi": "0557464ffe5d3914abe33ddd739db7827a0a67b91e65c33d36b85702132a3008",
+    "Johnston.v3.theorem_4_1_li_minus_riemann_pi": "5f346df2a59fd7a5171bfd5c6faed348ee48df8233d6013e92b5c8ce40e6c8da",
+    "PlattTrudgian.v1.rh_up_to": "73439a92990285f0e57e065923c3ab443344e83550d452c73fba5467776160eb"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
