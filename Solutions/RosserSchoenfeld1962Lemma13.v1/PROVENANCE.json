@@ -1,0 +1,862 @@
+{
+  "schema": 1,
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+  "upstream": {
+    "url": "https://github.com/AndrewVSutherland/schoenfeld-rh-lean",
+    "commit": "0e52d7b1a83fb548f6395546828a923a2e3d9627",
+    "original_lean": "v4.35.0",
+    "original_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "vendored_pnt_commit": "a4fb6989b07e9c76b511807ae93e33e25b820e9b"
+  },
+  "parent_audits": {
+    "schoenfeld_sha256": "c1e1df1486fc9aeb04a8c5227606e13439df88b274c9bc7d1a8ab055ac0b90c5",
+    "consequences_sha256": "abfbe1b664289c2bdbd5f2c514edf2c7ee225146db557083e38cf54d329568ed",
+    "schoenfeld_theorems": 1107,
+    "consequences_new_theorems": 67,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "Historical local checks of the inputs, not verification of the new assembled solution or an official receipt."
+  },
+  "files": {
+    "SchoenfeldRH/Defs.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "2078037856468577fbf7b111659cb77e14245c468a420d43e941d7e5ebc624fc",
+      "audited_object_sha256": "72936b875fff692a2774a1e69784ca8ce0f40539f794417a85b939e4a146f471",
+      "source_sha256": "2078037856468577fbf7b111659cb77e14245c468a420d43e941d7e5ebc624fc",
+      "upstream_source_sha256": "2078037856468577fbf7b111659cb77e14245c468a420d43e941d7e5ebc624fc",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Lemmas/p6/Perron.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "f6d695fccb4962516e18f98250dfa39b722d7adc6c0d412ab166999f28b5b6fa",
+      "audited_object_sha256": "1da670da973037917aa407743b625bede9bcac4bac90a36e7227c7998224640e",
+      "source_sha256": "12b0b4193fe28df190cca331a065542148d47a7d4ead37bd54615daec45a8082",
+      "upstream_source_sha256": "0f83a49973e58b6391832dda9bd3499720e06414d87f65362b644df05a97698d",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Explicit/Kernel.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "46200a42e5823ec77ca410695c041300b903a92390e30473af9e31a647448b06",
+      "audited_object_sha256": "a8b0cff0d6e8df207bc14d6fcb15175f28d6ca1287046fc3e8e5989ef52c0fbb",
+      "source_sha256": "4ed174a9b4c7e9c7df351e147509398d247cea5665af6747486f846d8741452b",
+      "upstream_source_sha256": "25d837905f864dacf62923ced4fc85317786504af1a8c086d5ee0bad9ae93cbb",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Explicit/Weighted.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "d860ec011531db95031104c061caea34b93376f296d5aef6cc9850dd0b3cd421",
+      "audited_object_sha256": "5efdf8df6ab5f7b4e4225d3b7773ed6aa8d94004fb8743849bfcdf165c90d900",
+      "source_sha256": "05052d5a5fca6c3639452e73680cce760a92f2aa5e0894ecbfed1ea3896ea816",
+      "upstream_source_sha256": "3f98b41157b0bb982e216e0e1f24f4b8ed4c6350f8ff7458b59eac90843fd55f",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Lemmas/p4/DigammaAux.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "1772805e2ec2f3c5cd6c75c29276cbc38509f58e5e9de7b08b82273cbb7216d5",
+      "audited_object_sha256": "588880479c97237bd9a6fb06cd917722596927f3cd0e0b3668d3654756ffed61",
+      "source_sha256": "ee6e99f27faff0d5d4a122d18529af5f81ec2eb8aed3ac23c47ed41c56ed52db",
+      "upstream_source_sha256": "39b05106aace9849a8e619ea6fdb8fb65af761654e92a1b01a15b0ce1ed88b74",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "fbf87552005e163d104d8cca8b6077589d661d4845e9b139dede275a040bd848",
+      "audited_object_sha256": "8a8a5ed93192aeb62291a1ebeba617702262bbda813086558b5b738727e25575",
+      "source_sha256": "fbf87552005e163d104d8cca8b6077589d661d4845e9b139dede275a040bd848",
+      "upstream_source_sha256": "fbf87552005e163d104d8cca8b6077589d661d4845e9b139dede275a040bd848",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "2ef3c5113ea813e4ea8186cfc977b894e18d89a7d0a284125f41f1e1acacb098",
+      "audited_object_sha256": "d341084f64ee968f850b8d4b835f1116a2a340af6067df26c411f4f7f1377adb",
+      "source_sha256": "2ef3c5113ea813e4ea8186cfc977b894e18d89a7d0a284125f41f1e1acacb098",
+      "upstream_source_sha256": "2ef3c5113ea813e4ea8186cfc977b894e18d89a7d0a284125f41f1e1acacb098",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "708ee42d01623d8069706070abd6d280ca9720da2a7e879c081ef53991725fb4",
+      "audited_object_sha256": "98d5710b9f11a83ebf66a434ea33c593ac8d16bde51c6830bed4627ea4d4a56a",
+      "source_sha256": "708ee42d01623d8069706070abd6d280ca9720da2a7e879c081ef53991725fb4",
+      "upstream_source_sha256": "708ee42d01623d8069706070abd6d280ca9720da2a7e879c081ef53991725fb4",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "f5918ff0fb49b8c0ed8a9d1dbe6539dc99e5ae8eff4d5a8d66e9c9450f944c03",
+      "audited_object_sha256": "dfa7133919e9a146581d22ebb6aa8d5000b1e4eebc9d5a2aa63a89333446a741",
+      "source_sha256": "f5918ff0fb49b8c0ed8a9d1dbe6539dc99e5ae8eff4d5a8d66e9c9450f944c03",
+      "upstream_source_sha256": "f5918ff0fb49b8c0ed8a9d1dbe6539dc99e5ae8eff4d5a8d66e9c9450f944c03",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "fd1f0e1bbb4ca0d93b273b2cc301277b7084180d989e47a71796dd146db0cac1",
+      "audited_object_sha256": "5d53cd5f027fd17e2f866c61617785568cfab91fed257871103aa9325b3f534b",
+      "source_sha256": "fd1f0e1bbb4ca0d93b273b2cc301277b7084180d989e47a71796dd146db0cac1",
+      "upstream_source_sha256": "fd1f0e1bbb4ca0d93b273b2cc301277b7084180d989e47a71796dd146db0cac1",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "e97aa456b5d77aa4ebbc03032252c09e7ba48b791205653fa108e54e25e03428",
+      "audited_object_sha256": "bd3e12412aaaf832a09402478c58cdd1cd52faf6e4b9a7b512a5fc1c2350b345",
+      "source_sha256": "e97aa456b5d77aa4ebbc03032252c09e7ba48b791205653fa108e54e25e03428",
+      "upstream_source_sha256": "e97aa456b5d77aa4ebbc03032252c09e7ba48b791205653fa108e54e25e03428",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "183cf35e182c8d5977218ca05e25f7eb4fdb34685cdfa1631122698977492ec8",
+      "audited_object_sha256": "a6a4c41dac87c5aa51d1912d4dfbee78e629bd301a1aadaddaffc525a0701bf9",
+      "source_sha256": "183cf35e182c8d5977218ca05e25f7eb4fdb34685cdfa1631122698977492ec8",
+      "upstream_source_sha256": "183cf35e182c8d5977218ca05e25f7eb4fdb34685cdfa1631122698977492ec8",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "6f1354205c4b7312f937dc4ea6d613872fb82779af87abc5b1addb2caaf3ab9a",
+      "audited_object_sha256": "a3e32481d3f983d3988626b389cd7def0150a3e84e8418021aa3bc5678844b5a",
+      "source_sha256": "6f1354205c4b7312f937dc4ea6d613872fb82779af87abc5b1addb2caaf3ab9a",
+      "upstream_source_sha256": "6f1354205c4b7312f937dc4ea6d613872fb82779af87abc5b1addb2caaf3ab9a",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a4a934f86c5a9301336213b9c6f4de8670ae103aeaea17048c2e700282ebe74c",
+      "audited_object_sha256": "a5bb2c275f46be23e5a3fe032e406f8431a6691412dfbd5907926e6da654c514",
+      "source_sha256": "a4a934f86c5a9301336213b9c6f4de8670ae103aeaea17048c2e700282ebe74c",
+      "upstream_source_sha256": "a4a934f86c5a9301336213b9c6f4de8670ae103aeaea17048c2e700282ebe74c",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "844ffdd4e4e04144494a50cce1ddf4ebf930ce8a7696c2a0b0fcada7410d8c59",
+      "audited_object_sha256": "15a9d66b887906680ecfdf9d33c0ec7a417310213f367dd07e0e5084b20c04e6",
+      "source_sha256": "844ffdd4e4e04144494a50cce1ddf4ebf930ce8a7696c2a0b0fcada7410d8c59",
+      "upstream_source_sha256": "844ffdd4e4e04144494a50cce1ddf4ebf930ce8a7696c2a0b0fcada7410d8c59",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "761f611c55c40b6ef55d9ac638545593ceb947bf8a826817220e3d8c4c5a4648",
+      "audited_object_sha256": "03fe3cc2ab6a690703ad2da9b7ac942fba8b5f5290e205e1974186b266778170",
+      "source_sha256": "761f611c55c40b6ef55d9ac638545593ceb947bf8a826817220e3d8c4c5a4648",
+      "upstream_source_sha256": "761f611c55c40b6ef55d9ac638545593ceb947bf8a826817220e3d8c4c5a4648",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a412dafbdcc4da3d1f50798a64ffbfca171b166865658dae0b9cfe9167ce03eb",
+      "audited_object_sha256": "b33c3b50a772f59e9359159a3ae00c3d96b04a1f93dd44b3fd55dc54b19e54c1",
+      "source_sha256": "a412dafbdcc4da3d1f50798a64ffbfca171b166865658dae0b9cfe9167ce03eb",
+      "upstream_source_sha256": "a412dafbdcc4da3d1f50798a64ffbfca171b166865658dae0b9cfe9167ce03eb",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "417322eba6b461a9992559609b7780df6841bb67b3ee52b47d86637b6531ce08",
+      "audited_object_sha256": "d90c1e80b4a82e44c97e4a7a6937585fbd4e4491eede9a7f74097f2b6f1371d8",
+      "source_sha256": "417322eba6b461a9992559609b7780df6841bb67b3ee52b47d86637b6531ce08",
+      "upstream_source_sha256": "417322eba6b461a9992559609b7780df6841bb67b3ee52b47d86637b6531ce08",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "0f13f9c7b5b8b804b759e3d581f38f88a4bf7a76c76f7f8b10f0fcdaafb0a966",
+      "audited_object_sha256": "bcfea38aa5a19f7a93ea234ce83b541618cc5530541a066888d7e6b45246c82f",
+      "source_sha256": "0f13f9c7b5b8b804b759e3d581f38f88a4bf7a76c76f7f8b10f0fcdaafb0a966",
+      "upstream_source_sha256": "0f13f9c7b5b8b804b759e3d581f38f88a4bf7a76c76f7f8b10f0fcdaafb0a966",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c58700c9835c4f2323e1746ef26acbd335655e8c68ae5ee6340ce9186f4e4c72",
+      "audited_object_sha256": "247bd719cdd451916cf3b93d4c11f200709b176dee0d1bb4e4c99fd1c7a89aec",
+      "source_sha256": "c58700c9835c4f2323e1746ef26acbd335655e8c68ae5ee6340ce9186f4e4c72",
+      "upstream_source_sha256": "c58700c9835c4f2323e1746ef26acbd335655e8c68ae5ee6340ce9186f4e4c72",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "9a77239ef06c3ab55fb21a13f9c0359bc354774d02feccf219e941264c999eb3",
+      "audited_object_sha256": "01e15f8418dae0716c69271b4a36a370f86683d7c511b4eb9721550a5a23c760",
+      "source_sha256": "c82c6cce241ed32e3fcc656f3cbcea01ab22ef39b6f238e1ac92fa3f670ef5d6",
+      "upstream_source_sha256": "c25971a789e548c49e7dbae7cfee97ef4980a2d418805860158ea1e6ce7505c3",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "012e7212ff5809f61ead3792e1eb56839b6652079cdedb0b12a8c4d3374c14d3",
+      "audited_object_sha256": "65ba248ea89f9d991f886548cf0f679591dc2eb5450e87b19858736eadeb393b",
+      "source_sha256": "012e7212ff5809f61ead3792e1eb56839b6652079cdedb0b12a8c4d3374c14d3",
+      "upstream_source_sha256": "012e7212ff5809f61ead3792e1eb56839b6652079cdedb0b12a8c4d3374c14d3",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "bfade9ca2307b6c487430da99fdba5777cace94c5eafd9dd9553b332c3db3211",
+      "audited_object_sha256": "d1874e2d97473aa65f2f59ace5ad2153231779240f38cbc63d600efe20a9dc67",
+      "source_sha256": "bfade9ca2307b6c487430da99fdba5777cace94c5eafd9dd9553b332c3db3211",
+      "upstream_source_sha256": "bfade9ca2307b6c487430da99fdba5777cace94c5eafd9dd9553b332c3db3211",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "6859adaca57af1bada5c21a3555334b1849b2368797d9622856158b253b090a9",
+      "audited_object_sha256": "adfcbfee26dd1e31f1050f34c17d115e8a0465b07aa0e740dbeb83b6c2dae5ed",
+      "source_sha256": "6859adaca57af1bada5c21a3555334b1849b2368797d9622856158b253b090a9",
+      "upstream_source_sha256": "6859adaca57af1bada5c21a3555334b1849b2368797d9622856158b253b090a9",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a8228ccf1321af80c613c43ffa5868e7cd487f0e5d142c2ed5bc8b355af9ec05",
+      "audited_object_sha256": "f240dac46038c3e472114ae31e212223bc425958ce4f07d681472638fe69465b",
+      "source_sha256": "a8228ccf1321af80c613c43ffa5868e7cd487f0e5d142c2ed5bc8b355af9ec05",
+      "upstream_source_sha256": "a8228ccf1321af80c613c43ffa5868e7cd487f0e5d142c2ed5bc8b355af9ec05",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "8c4a1e7a4e70ab37c43226832b73d42ea194325645ce97e1cbe607cf95a8fd8a",
+      "audited_object_sha256": "543e8b4528fc224c07305553d19063bb597334695647eda1b04b9155c30f9117",
+      "source_sha256": "8c4a1e7a4e70ab37c43226832b73d42ea194325645ce97e1cbe607cf95a8fd8a",
+      "upstream_source_sha256": "8c4a1e7a4e70ab37c43226832b73d42ea194325645ce97e1cbe607cf95a8fd8a",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c921b080c18a4d07f001587351d611537ca57609a9564380fdaed27532e2c7fc",
+      "audited_object_sha256": "5e7acf7b4fbbc89d546612d1fb33623dab800ba80a012c4422c4d81167b1721a",
+      "source_sha256": "9560927048767636c42e4ba4a8e57e74e567094f44aeb34e8ad5fa95c8fa7c20",
+      "upstream_source_sha256": "1dc05110fe8f370c117b44b512f1ca360d271af8361554e287e50e3829831332",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "659acca72481754f11695bb3ffdaad1737a85bdaa31f92466194349d8b9a44a9",
+      "audited_object_sha256": "4565d70e990c22270ecad15b1daa1edc5e1e98cb6b10163ed18866d5b496cf0f",
+      "source_sha256": "659acca72481754f11695bb3ffdaad1737a85bdaa31f92466194349d8b9a44a9",
+      "upstream_source_sha256": "659acca72481754f11695bb3ffdaad1737a85bdaa31f92466194349d8b9a44a9",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "485adc8786e3bb1887d0aa2e28393813ed622dfafccb2bdd7f5c99f06c2c8252",
+      "audited_object_sha256": "c54ca9885ccfa2b5647fecc11ad487d570ca2bf43cb7d04743507941336074a9",
+      "source_sha256": "485adc8786e3bb1887d0aa2e28393813ed622dfafccb2bdd7f5c99f06c2c8252",
+      "upstream_source_sha256": "485adc8786e3bb1887d0aa2e28393813ed622dfafccb2bdd7f5c99f06c2c8252",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "e164d69469aafdb0617c6f959b0b1d0825664c1fdb169eda320ba23cb8634f75",
+      "audited_object_sha256": "bd98f1ed8acc28946cff1dfaff88b5691a4f9d624e9e58f6962c6deeede8f0f7",
+      "source_sha256": "e164d69469aafdb0617c6f959b0b1d0825664c1fdb169eda320ba23cb8634f75",
+      "upstream_source_sha256": "e164d69469aafdb0617c6f959b0b1d0825664c1fdb169eda320ba23cb8634f75",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "9bb65e2edb20c4a83d35946ae2abd41ca423f17569c33c30bc7bb1bbe607b892",
+      "audited_object_sha256": "4ea50c693bf462a03e5b0bb9bc21991b4c51219d8eed5813f676e71e913c1b1e",
+      "source_sha256": "9bb65e2edb20c4a83d35946ae2abd41ca423f17569c33c30bc7bb1bbe607b892",
+      "upstream_source_sha256": "9bb65e2edb20c4a83d35946ae2abd41ca423f17569c33c30bc7bb1bbe607b892",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a2e6d11cecd4310ab51815e6bb980f51624beb0d39839e5c89b526af2c385806",
+      "audited_object_sha256": "2f3a6642ba615b99316594fa0f056e943d6d195aeb6adb8664f3076092158a77",
+      "source_sha256": "a2e6d11cecd4310ab51815e6bb980f51624beb0d39839e5c89b526af2c385806",
+      "upstream_source_sha256": "a2e6d11cecd4310ab51815e6bb980f51624beb0d39839e5c89b526af2c385806",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "8cc0786aa999c34f58270971a8f3a871b58a32043e0bf50dc077a41d5e4655d1",
+      "audited_object_sha256": "d8836cb56c1c9527042f3eec95fd90e10d001873a4909f96796e94ea3c429143",
+      "source_sha256": "8cc0786aa999c34f58270971a8f3a871b58a32043e0bf50dc077a41d5e4655d1",
+      "upstream_source_sha256": "8cc0786aa999c34f58270971a8f3a871b58a32043e0bf50dc077a41d5e4655d1",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "cea9abfb7e82b8256631f308f2b599490d852303df04e951c780c0c91d8c149a",
+      "audited_object_sha256": "3ca650e2a0ad69b9a556c5b2874e4089daa6ca68fbe98e0d09bdeb2d39840674",
+      "source_sha256": "cea9abfb7e82b8256631f308f2b599490d852303df04e951c780c0c91d8c149a",
+      "upstream_source_sha256": "cea9abfb7e82b8256631f308f2b599490d852303df04e951c780c0c91d8c149a",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "e7a1530af081558533cb2fd9bd35ab5c6c92c30e4f42e0857b7abaad8d40858d",
+      "audited_object_sha256": "6ed697ef5bef98e4ec7ad4eddf0cf623940423a0f8b3e57af6fc32353cf3dcf8",
+      "source_sha256": "e7a1530af081558533cb2fd9bd35ab5c6c92c30e4f42e0857b7abaad8d40858d",
+      "upstream_source_sha256": "e7a1530af081558533cb2fd9bd35ab5c6c92c30e4f42e0857b7abaad8d40858d",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a803de1efa382c23295f1e87ad5e77cc8c36d3ec44bf1c68f019f3d3b8ae56fb",
+      "audited_object_sha256": "94258918bf78bfa286f49098f4569b31b5e87adae10d40f657b8e2e23ceae954",
+      "source_sha256": "a803de1efa382c23295f1e87ad5e77cc8c36d3ec44bf1c68f019f3d3b8ae56fb",
+      "upstream_source_sha256": "a803de1efa382c23295f1e87ad5e77cc8c36d3ec44bf1c68f019f3d3b8ae56fb",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "9f0746ffb029dbbb071dbfcca3b12660b4c459ec6789f4d99e83c1b32eddb3f0",
+      "audited_object_sha256": "56fa86ab8b2c8b8ddf0ad02213cd7fdfe9dd3fbb81dc53830aec0522721f15ed",
+      "source_sha256": "9f0746ffb029dbbb071dbfcca3b12660b4c459ec6789f4d99e83c1b32eddb3f0",
+      "upstream_source_sha256": "9f0746ffb029dbbb071dbfcca3b12660b4c459ec6789f4d99e83c1b32eddb3f0",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "07248e3c9192712a5994728ed6e0d9f8fb483b398a093f114f8e0b787a8dd1de",
+      "audited_object_sha256": "eecb3e606fe4678c519fecefe8325d24062234f45155298c5900299ee7e69a64",
+      "source_sha256": "07248e3c9192712a5994728ed6e0d9f8fb483b398a093f114f8e0b787a8dd1de",
+      "upstream_source_sha256": "07248e3c9192712a5994728ed6e0d9f8fb483b398a093f114f8e0b787a8dd1de",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "05260c35be5067121d448e90f3098034e611798c900ed424dc1dd54276196f55",
+      "audited_object_sha256": "db17e7e2c3b30e54d2b1855f3006f970c87fafe2c44118bf9a313ec1f8767ce3",
+      "source_sha256": "05260c35be5067121d448e90f3098034e611798c900ed424dc1dd54276196f55",
+      "upstream_source_sha256": "05260c35be5067121d448e90f3098034e611798c900ed424dc1dd54276196f55",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "b6ea09c3d6899d20a4bdda914ecd95d697f98e78025341b833ca11d5f41175ff",
+      "audited_object_sha256": "c452850162a243aef88ab6b4343cb2ee47b30baf9736c3cf920e57f03dea6319",
+      "source_sha256": "b6ea09c3d6899d20a4bdda914ecd95d697f98e78025341b833ca11d5f41175ff",
+      "upstream_source_sha256": "b6ea09c3d6899d20a4bdda914ecd95d697f98e78025341b833ca11d5f41175ff",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "22b9b94aa6b61755dc1d361fb6b980f97117a623f78cfa96bb2c4fa99f57c70c",
+      "audited_object_sha256": "0b5bec0042ea51f7a4d1806e6f6b4740c98e3ccaaede303b642a9a1ee8f23e25",
+      "source_sha256": "22b9b94aa6b61755dc1d361fb6b980f97117a623f78cfa96bb2c4fa99f57c70c",
+      "upstream_source_sha256": "22b9b94aa6b61755dc1d361fb6b980f97117a623f78cfa96bb2c4fa99f57c70c",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/ZetaFunctionalEquation.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c509b65d04e064d1ecc717ef7d969b17bcc9a92ed1456d65e2fd9c809c6582cd",
+      "audited_object_sha256": "37569b1340c0b57fb58915f6a009d7bcfcb08a348c2f7aafa49b4ef55c348447",
+      "source_sha256": "c509b65d04e064d1ecc717ef7d969b17bcc9a92ed1456d65e2fd9c809c6582cd",
+      "upstream_source_sha256": "c509b65d04e064d1ecc717ef7d969b17bcc9a92ed1456d65e2fd9c809c6582cd",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/CompletedXi.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "876304a59f0f4cd591d0a885b97ef21e073d19f02790849de3a39f44bf7ffc06",
+      "audited_object_sha256": "6ee8d9f35ba3926614c241f3d42c40bd7b3fcaf1970ef39e2b6d3831594a9632",
+      "source_sha256": "876304a59f0f4cd591d0a885b97ef21e073d19f02790849de3a39f44bf7ffc06",
+      "upstream_source_sha256": "876304a59f0f4cd591d0a885b97ef21e073d19f02790849de3a39f44bf7ffc06",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Basic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "8ed7ac38eff609c22d0731d514775796bab399f0750b8266193a346895140b24",
+      "audited_object_sha256": "0cb78a5940c454368005f166de84d7509d6831136bc15de4bd9120d75dc68d5d",
+      "source_sha256": "8ed7ac38eff609c22d0731d514775796bab399f0750b8266193a346895140b24",
+      "upstream_source_sha256": "8ed7ac38eff609c22d0731d514775796bab399f0750b8266193a346895140b24",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Trigonometric.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "06551e46c3cd818e0336bf65e4ac5397097acb4b2502c5e04a40b0dd46e7a97e",
+      "audited_object_sha256": "8ee2de923bd7ca877ed0a784d9b34e8eb665fa4cf1efc95b2a105f86c164b66a",
+      "source_sha256": "06551e46c3cd818e0336bf65e4ac5397097acb4b2502c5e04a40b0dd46e7a97e",
+      "upstream_source_sha256": "06551e46c3cd818e0336bf65e4ac5397097acb4b2502c5e04a40b0dd46e7a97e",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/IntegralBounds.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "dc81062e1fe9be0839cdf74b5b16dd886f9acc050fe6dfa33cccb47819404fab",
+      "audited_object_sha256": "7f32b78c067b1eadb564b60196e16690c7ce2660d071d10d261133b87f4844de",
+      "source_sha256": "dc81062e1fe9be0839cdf74b5b16dd886f9acc050fe6dfa33cccb47819404fab",
+      "upstream_source_sha256": "dc81062e1fe9be0839cdf74b5b16dd886f9acc050fe6dfa33cccb47819404fab",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/GammaBounds.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "397333f5962832871c15edf472e244a22d173a35601f51a82f9615035ccdc16f",
+      "audited_object_sha256": "9a2a21926aa61b27a9c6af604838571dd3b11f03ccfd7bf35db284a3263965a2",
+      "source_sha256": "397333f5962832871c15edf472e244a22d173a35601f51a82f9615035ccdc16f",
+      "upstream_source_sha256": "397333f5962832871c15edf472e244a22d173a35601f51a82f9615035ccdc16f",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/GammaStirlingAux.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "a2caea631d99c3983b93a700c05ef628e43206ff85df93636ec2b36916002679",
+      "audited_object_sha256": "4c5d6b0c3258b5b56d0f44b64aeadde073fb13093e03838abada3a440cb99468",
+      "source_sha256": "a2caea631d99c3983b93a700c05ef628e43206ff85df93636ec2b36916002679",
+      "upstream_source_sha256": "a2caea631d99c3983b93a700c05ef628e43206ff85df93636ec2b36916002679",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Gamma/StripBounds.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "ea5a701e53964c60401e1ed00376557fa382e5e8ef8989a15ea752bb8ef40c54",
+      "audited_object_sha256": "b762b4d12ec5eaef4115561ceb1d54faa2c30c43041b3b480b16beeedab3f935",
+      "source_sha256": "ea5a701e53964c60401e1ed00376557fa382e5e8ef8989a15ea752bb8ef40c54",
+      "upstream_source_sha256": "ea5a701e53964c60401e1ed00376557fa382e5e8ef8989a15ea752bb8ef40c54",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "288f20a277b435542df635dc303c283303ece011abbc8dc8f6b68fce566b1aa1",
+      "audited_object_sha256": "d6017152a3c8b1d6e7535b623bcaed6c3276da2d3a61b5504ba73713b0fc22b9",
+      "source_sha256": "288f20a277b435542df635dc303c283303ece011abbc8dc8f6b68fce566b1aa1",
+      "upstream_source_sha256": "288f20a277b435542df635dc303c283303ece011abbc8dc8f6b68fce566b1aa1",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZeta.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "7b5c22893c06d25a88c9337938b56fc7c6cd81a904bcacc2a32d91eef22de4dd",
+      "audited_object_sha256": "b051eae0f5393c1d48d401a43cbefd21a3ea16c9e8d513e95517b1ece63895ee",
+      "source_sha256": "7b5c22893c06d25a88c9337938b56fc7c6cd81a904bcacc2a32d91eef22de4dd",
+      "upstream_source_sha256": "7b5c22893c06d25a88c9337938b56fc7c6cd81a904bcacc2a32d91eef22de4dd",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Convex.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "cbd07488134f4389cebc237330080094533c6f9e23ccf8c99ff4b7143a3b7fcb",
+      "audited_object_sha256": "c7ec7364574f676f7886ab1bc3f5c344b4556caf9bff635072b212076157f028",
+      "source_sha256": "cbd07488134f4389cebc237330080094533c6f9e23ccf8c99ff4b7143a3b7fcb",
+      "upstream_source_sha256": "cbd07488134f4389cebc237330080094533c6f9e23ccf8c99ff4b7143a3b7fcb",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/MeasureTheory/Integral/IntegrableOn.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "fc826b689db5e32f2d52d2804c07f3e2662c3b9ef55ced5d6bec3f015e11dac3",
+      "audited_object_sha256": "ce98348ce919ad6099fd01f4207ffa82fda77f08a84b6e3dc349fd7b6e33f34f",
+      "source_sha256": "fc826b689db5e32f2d52d2804c07f3e2662c3b9ef55ced5d6bec3f015e11dac3",
+      "upstream_source_sha256": "fc826b689db5e32f2d52d2804c07f3e2662c3b9ef55ced5d6bec3f015e11dac3",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/ImproperIntegrals.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "7bcc3a0a28498bb0d2c38c47ba170f5a472e5e00ebb9238859872cb692dbd2f4",
+      "audited_object_sha256": "84d2e92d2838bac076753149746c826d7992389223993236a5e0b00b259e6825",
+      "source_sha256": "7bcc3a0a28498bb0d2c38c47ba170f5a472e5e00ebb9238859872cb692dbd2f4",
+      "upstream_source_sha256": "7bcc3a0a28498bb0d2c38c47ba170f5a472e5e00ebb9238859872cb692dbd2f4",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Algebra/Order/Floor/Ring.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "dc4f212bf46352e3b9f6f2cd229a7c5b989ad1b92ee600e50cabd6865f19b099",
+      "audited_object_sha256": "b346e5e1d3a5e986f88bb16d778d3fc787a80bfa75d47f79eb5a31bd77f18161",
+      "source_sha256": "dc4f212bf46352e3b9f6f2cd229a7c5b989ad1b92ee600e50cabd6865f19b099",
+      "upstream_source_sha256": "dc4f212bf46352e3b9f6f2cd229a7c5b989ad1b92ee600e50cabd6865f19b099",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "f35f4d598d8d8997d0767d1911e2b415b967a44b1a2c5e37333320549b4fa2c9",
+      "audited_object_sha256": "5c22444b09c778da862598642647b036c4f4b56c1f923fe4b6b3e03bd4c4e5ec",
+      "source_sha256": "f35f4d598d8d8997d0767d1911e2b415b967a44b1a2c5e37333320549b4fa2c9",
+      "upstream_source_sha256": "f35f4d598d8d8997d0767d1911e2b415b967a44b1a2c5e37333320549b4fa2c9",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "6ead6e30d72884267697d688078bd646ee3926c546b83937a0a89e8ae91fa20f",
+      "audited_object_sha256": "712d92efb893c5f31c74f163de26c99429a5c68786f04ab4409fbdf3c1a9a322",
+      "source_sha256": "6ead6e30d72884267697d688078bd646ee3926c546b83937a0a89e8ae91fa20f",
+      "upstream_source_sha256": "6ead6e30d72884267697d688078bd646ee3926c546b83937a0a89e8ae91fa20f",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelKernel.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "43c5fb443b577aae47c515cac5c685e569ec7b8271b0214ed94fc1eb308a9de2",
+      "audited_object_sha256": "2216ecf96fcb5a0614b0354c83a4a6f602a4db05f3c6b0c4d9370201b3619b9b",
+      "source_sha256": "43c5fb443b577aae47c515cac5c685e569ec7b8271b0214ed94fc1eb308a9de2",
+      "upstream_source_sha256": "43c5fb443b577aae47c515cac5c685e569ec7b8271b0214ed94fc1eb308a9de2",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/AbelSummation.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "593e0e79704cc8f00422536257d5fc1f0c88258317a0cebf1ae2125e8e295f12",
+      "audited_object_sha256": "2f92989d1cc6d3c8080722c141ce5bbbf06239359103fe376cc4ebc521acca3c",
+      "source_sha256": "593e0e79704cc8f00422536257d5fc1f0c88258317a0cebf1ae2125e8e295f12",
+      "upstream_source_sha256": "593e0e79704cc8f00422536257d5fc1f0c88258317a0cebf1ae2125e8e295f12",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaPartialSum.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "76f49760e8eb55d3dd7b86bcdc519aeed89e314ec4e5c1415e7a6eb5d000834c",
+      "audited_object_sha256": "d1912d02606c9b9e923a88b6d5e59615cbfa4ef6798d5dbe4055fd80fba8d13f",
+      "source_sha256": "76f49760e8eb55d3dd7b86bcdc519aeed89e314ec4e5c1415e7a6eb5d000834c",
+      "upstream_source_sha256": "76f49760e8eb55d3dd7b86bcdc519aeed89e314ec4e5c1415e7a6eb5d000834c",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaAbelContinuation.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "bea6fcfee6d8789bdf8623c390d031b60d01cc64fa616f56b9400f1d683ef607",
+      "audited_object_sha256": "932948a45856320eba2f23059cf011a4ea180cb70c8a9838c36a42b8bc84ec7b",
+      "source_sha256": "bea6fcfee6d8789bdf8623c390d031b60d01cc64fa616f56b9400f1d683ef607",
+      "upstream_source_sha256": "bea6fcfee6d8789bdf8623c390d031b60d01cc64fa616f56b9400f1d683ef607",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaConvexity.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "eee771e22aa4e6dcd93fc7180e22915afedc70831360a2ace85607b32bd74997",
+      "audited_object_sha256": "f058b7e403ec02231f4bac4b27725040dd10fbbe435d19f3b38951bc8c7116c9",
+      "source_sha256": "eee771e22aa4e6dcd93fc7180e22915afedc70831360a2ace85607b32bd74997",
+      "upstream_source_sha256": "eee771e22aa4e6dcd93fc7180e22915afedc70831360a2ace85607b32bd74997",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaStripBound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "dbc96839d177522e05b40d2b63e1fc4f544fcd85556fc4b2ab10a915cb2d2ef9",
+      "audited_object_sha256": "3f81aaf9ded351a0c9a51635ac479bb4a2e232e34dbd8b303d7aca1040d64b5f",
+      "source_sha256": "dbc96839d177522e05b40d2b63e1fc4f544fcd85556fc4b2ab10a915cb2d2ef9",
+      "upstream_source_sha256": "dbc96839d177522e05b40d2b63e1fc4f544fcd85556fc4b2ab10a915cb2d2ef9",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/ZetaFiniteOrder.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c70c57068da1e5e038f94cb3f3c9bfdf4c17c2bca1989908305809370f6b07fa",
+      "audited_object_sha256": "cccd22a3018c1a349d892a44f65bb4d0ffd26c9790193ef9ad730f7f22b55839",
+      "source_sha256": "7d147dc26691a71764e35cbd943f8aebf67537f7642060b9ceb1326bbdd8dbb6",
+      "upstream_source_sha256": "ae5fb7ae50775d5c3267acf12f20abc12d7661071c22a66e1c841e4712f3e6f5",
+      "compatibility_notice_appended": true,
+      "proof_repairs": [
+        [
+          "_ = (Real.pi / 2) * ‖w‖ := by simp [Real.pi_pos.le]",
+          "_ = (Real.pi / 2) * ‖w‖ := by simp"
+        ]
+      ]
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaValues.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "2b8f2c2711f442a87796e7672c1ddec71ce35389fbd14edf30f677b99564018d",
+      "audited_object_sha256": "e8dd54604b0d11d6225a3f41e57a8b744ffd3b7e4c3a31d47cf5ace5335863e3",
+      "source_sha256": "2b8f2c2711f442a87796e7672c1ddec71ce35389fbd14edf30f677b99564018d",
+      "upstream_source_sha256": "2b8f2c2711f442a87796e7672c1ddec71ce35389fbd14edf30f677b99564018d",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "PrimeNumberTheoremAnd/Mathlib/NumberTheory/LSeries/RiemannZetaHadamard.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c1940345f19e64c974545d077f90b84c203a85927ca88e0374eebd3b90c44670",
+      "audited_object_sha256": "78488a4f7fb7c5704d766108ad66870bf6721d22fc8e74256f2f06d4cff22ed3",
+      "source_sha256": "c1940345f19e64c974545d077f90b84c203a85927ca88e0374eebd3b90c44670",
+      "upstream_source_sha256": "c1940345f19e64c974545d077f90b84c203a85927ca88e0374eebd3b90c44670",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Xi/Basic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "d48adc50436b536484243e23783efcd2a019baf90b228bb4f86fc1f5931f85bb",
+      "audited_object_sha256": "98f822dfb4acb828b993d4296f3c2493ff9c45672227fc7fe166dd6a7aee0ed9",
+      "source_sha256": "1d831151dbff2619132e295e190077c354aa4225b864b919d0fb6a10c5c1bc0e",
+      "upstream_source_sha256": "b0af38999bccf9a79c20970219a1d33107e7a61904b2b563a1b3b54cd5512550",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Xi/Hadamard.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "c407ac368f0f48bdcdb4488e5974d25319ef84890467341237d2b0b824aade05",
+      "audited_object_sha256": "cee7ab183fa7c2e621c3b2ef5cd243504ea05ac3f87ee44a012548f0d0c8677c",
+      "source_sha256": "4f6246f88a3cfbdf82e2244b3ce4bee6c26d1b20f087d48a74962a20faf5a01f",
+      "upstream_source_sha256": "a1327b17686a4ab8626c3bc09f8085a6cf70b4533853e86e45e7e2d6ed1e4eb2",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Xi/LogDeriv.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "7b5d3db6400a71276924f3f6029a7d677902e63ab2ffcd16379d94a63ba666ae",
+      "audited_object_sha256": "e1df10011259da752daea65aa9a6c8c055e287e52bbbcb080f98d4645f352b7a",
+      "source_sha256": "ff4ac1be017e537d4f70e610b0a36b7725a8a029a8cae09f8c4e262ced3e0d98",
+      "upstream_source_sha256": "9cbc34bd5239047889c6ec5d6713232f2d4617d716f032beeb84bbc09bcb2770",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Xi/Compat.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "44f5f89c0e582db09384dc0b0969a38ec6015171e6808d2279ff69d692e743d9",
+      "audited_object_sha256": "c43c456477197dc9b3ce258c9be26bb55bf3d0b5120149f5262501097c1524d1",
+      "source_sha256": "44f5f89c0e582db09384dc0b0969a38ec6015171e6808d2279ff69d692e743d9",
+      "upstream_source_sha256": "44f5f89c0e582db09384dc0b0969a38ec6015171e6808d2279ff69d692e743d9",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/ZeroSum/Defs.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "e32e2d32dd721b71da7f9ef9842029d81bef7e6692b01bc9ffd76b6b30b3b69b",
+      "audited_object_sha256": "7765e49fa681f10e02a65652a75c64d2ff942db0254c1f09a4f5695f350bf03f",
+      "source_sha256": "e32e2d32dd721b71da7f9ef9842029d81bef7e6692b01bc9ffd76b6b30b3b69b",
+      "upstream_source_sha256": "e32e2d32dd721b71da7f9ef9842029d81bef7e6692b01bc9ffd76b6b30b3b69b",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/ZeroSum/Basic.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "f6b72b6ca32af7c4d627ce8fc8be46220da7c6c355adae7b00be79bc1443c739",
+      "audited_object_sha256": "427d0691b92866b621ce36faa786af6096e469e7767754d8b5f9af7ff5eeb621",
+      "source_sha256": "1082c4454845cccf1fe51a160aa8a5539e7bf52fcac86fc26aa1aff4bcb1d76c",
+      "upstream_source_sha256": "c074986881347250d421b7a4f73516620e919b5d40dc5e489c9bba68bf0f7085",
+      "compatibility_notice_appended": true,
+      "proof_repairs": [
+        [
+          "convert! h3 using 1",
+          "convert h3 using 1"
+        ]
+      ]
+    },
+    "SchoenfeldRH/Explicit/LogDeriv.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "9ddec66f0abef39c6636b2291725dcb5809332263724c57257a83d7f74bcb1e6",
+      "audited_object_sha256": "fa13b93bdd2766375a1f0fabdff9ce8e783b2a2d15fc7bc5d4da8e09714f7726",
+      "source_sha256": "0aceb0ff50b8eaffde7ca45fe6201cc2defe0f432f8b8618c0698a813e86f663",
+      "upstream_source_sha256": "07e384ecada90cf42853fce79affe065bc92cb7922ff7dbd79c7c315866cff3c",
+      "compatibility_notice_appended": true,
+      "proof_repairs": [
+        [
+          "convert! h using 1",
+          "convert h using 1"
+        ]
+      ]
+    },
+    "SchoenfeldRH/Lemmas/p8/TsumIntegrable.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "19846f1bc7be3de30c7f8ae42a3c0801973352e9fcb51fe020e2c48ef9671d27",
+      "audited_object_sha256": "2229586cd2d1342d7ba46914209dd05ba29e879268bab128edf18e8ed0b72cc1",
+      "source_sha256": "cd6801f490f52a1d44b115fe2a0e8b64882535d46cab6659f021387b953b68b9",
+      "upstream_source_sha256": "9a3d44286fb74f0ca3acda2c98c1d893431884e0572d77093cf7d78112bda27b",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Explicit/Formula.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "6a9459ea5b7622d31d22cb57dcc57976c15678b866ca0fcc42156449995b90e7",
+      "audited_object_sha256": "94c3402abac1ecd7abe136f40a188b035382c1a9225f7d748ba1de8e7b47b47e",
+      "source_sha256": "db18dee5f736884948b72ed9d36d05e1b6ca721326d865ff1691f5cea714c6f6",
+      "upstream_source_sha256": "2ca493ea9067f55f2720cb1068649ad97469b0afbab7897a7849fe0cf85da903",
+      "compatibility_notice_appended": true,
+      "proof_repairs": [
+        [
+          "convert! this using 1",
+          "convert this using 1"
+        ]
+      ]
+    },
+    "SchoenfeldRH/Explicit.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "ed39f6064810d1be27fe2d8338d7633a214f51f835c8d757126cd240c761c448",
+      "audited_object_sha256": "db6be7dc4af50552da906cf5abdd2fa636c04589b4e5deecbc4c4e78520118c9",
+      "source_sha256": "60ee43a095cbccdfa524f2e4106497d9c6d2556f67d2d929049c19ff37e1852a",
+      "upstream_source_sha256": "4aa46eb9d9768dcbf2117631e0e2c447718bd8a24b93dce63635afceabffff52",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/ZeroSum/RealAxis.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "6581fc8051293b9b1696d65f0c6d26c14354245c4782093a0c3b30ecc7e755a7",
+      "audited_object_sha256": "1ecd64c3baf84b4950b740aec84f820b774a244cf4e33169714c3a9d9189f934",
+      "source_sha256": "6581fc8051293b9b1696d65f0c6d26c14354245c4782093a0c3b30ecc7e755a7",
+      "upstream_source_sha256": "6581fc8051293b9b1696d65f0c6d26c14354245c4782093a0c3b30ecc7e755a7",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/ZeroSum/Bound.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "e14aaf6e6e660dc6f01c8bf0659224ca4eedadc1a3aab22884a5ad8f81f29083",
+      "audited_object_sha256": "6aca42ef7c70c03f084f7e8f437e12c5959423572738b5809149c7564b15d71e",
+      "source_sha256": "c874c5364cfbbba9fd25e54bc2f1c21acbe2e8516ca1306ba58283d78ae4fa92",
+      "upstream_source_sha256": "8c27f23c5a52e9df24b9be0fe16ade1799708583adf22546416098d5fbf45b5a",
+      "compatibility_notice_appended": true,
+      "proof_repairs": [
+        [
+          "      simpa only [Real.tan_arctan] using\n        Real.le_tan (Real.arctan_nonneg.mpr (show (0 : ℝ) ≤ x⁻¹ by positivity))\n          (Real.arctan_lt_pi_div_two (x⁻¹))",
+          "      exact Real.arctan_le_self (by positivity)"
+        ]
+      ]
+    },
+    "SchoenfeldRH/Large.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "ac47747c073367b338c2b33928c72eba840f59242ce05a10eeaaa3239dc4f3e5",
+      "audited_object_sha256": "dc39094dcc0f0b4d8ae926c333e5802e3b55030c3470c6485d82a8104dbf7b78",
+      "source_sha256": "6161ba35b6db68b769e7582c024427eaaa7639e3df60f23ebff96cbf37ae7a15",
+      "upstream_source_sha256": "44695e5aff4e48e3108630abb46096b74b53d50e1d8c5cd3a3a3e3ed2ca0d792",
+      "compatibility_notice_appended": true,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/LargeRH.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "1834f07a418bfa08cdc75e7fc2b01c6d4a4ffdaa94727af934054ff031aea854",
+      "audited_object_sha256": "3bf4a56f7f47475c97f0107f371beabbf87b99bddb71081f87ca3cb4f76db5a0",
+      "source_sha256": "1834f07a418bfa08cdc75e7fc2b01c6d4a4ffdaa94727af934054ff031aea854",
+      "upstream_source_sha256": "1834f07a418bfa08cdc75e7fc2b01c6d4a4ffdaa94727af934054ff031aea854",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Small/Check.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "7650d5f3ca13bdeaab46faab775600c62f5c2cf91018d543390d4c0486d721c7",
+      "audited_object_sha256": "9801ef5289303df61d70d9d58dc0cd0bb811f424ed848ae8ec1fa0cd0ac91ca7",
+      "source_sha256": "7650d5f3ca13bdeaab46faab775600c62f5c2cf91018d543390d4c0486d721c7",
+      "upstream_source_sha256": "7650d5f3ca13bdeaab46faab775600c62f5c2cf91018d543390d4c0486d721c7",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Small/Data.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "7ff44b2333801f56eaa99c77a748e9a17d7996b79e51314ab8c4fc3b9c1b2ebe",
+      "audited_object_sha256": "b0c1f175fdcae3762d34726b276b11e9268ad0351d4fcc2907e208b02b99f386",
+      "source_sha256": "7ff44b2333801f56eaa99c77a748e9a17d7996b79e51314ab8c4fc3b9c1b2ebe",
+      "upstream_source_sha256": "7ff44b2333801f56eaa99c77a748e9a17d7996b79e51314ab8c4fc3b9c1b2ebe",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldRH/Small.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "5b95db3a9d4eca677548fd3ef1a92dc71a2f2ab83ba71eba66685fcbaf6db054",
+      "audited_object_sha256": "b4b88d8bd7dfd1fe93d1ae88b4b8c9ea00efb9e2a365565e3b2d37fb5240f954",
+      "source_sha256": "5b95db3a9d4eca677548fd3ef1a92dc71a2f2ab83ba71eba66685fcbaf6db054",
+      "upstream_source_sha256": "5b95db3a9d4eca677548fd3ef1a92dc71a2f2ab83ba71eba66685fcbaf6db054",
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "SchoenfeldForward.lean": {
+      "origin": "Schoenfeld compatibility port",
+      "audited_source_sha256": "09573b0edeb4ddfc3f9c70626b26ffa29a00cd895db8e0ff51150fd603e42e56",
+      "audited_object_sha256": "3ee09de25dbaf31ea57005a426b58789c1bc4789c61427cbd6e1cf0f7da88717",
+      "source_sha256": "09573b0edeb4ddfc3f9c70626b26ffa29a00cd895db8e0ff51150fd603e42e56",
+      "upstream_source_sha256": null,
+      "compatibility_notice_appended": false,
+      "proof_repairs": []
+    },
+    "RS1962Assembly/SevenScalar.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "16e20a984fc831b86cc22f17dfbfc9636a1cb56f3eaef6ad62226c685b683b50",
+      "audited_object_sha256": "80227f74fd0971fe1b09df8a54b4f0688c53c449029f0d623e20a3c951ffab73",
+      "source_sha256": "16e20a984fc831b86cc22f17dfbfc9636a1cb56f3eaef6ad62226c685b683b50",
+      "transformation": "byte-identical"
+    },
+    "RS1962Assembly/PrimePowerSeven.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "94dd9fb2148ec5f89ea022b88985a39d0ce9f7b886928ec0c5f1fb48f1343c0c",
+      "audited_object_sha256": "dcddb4ac75d509d7a87dbabf68255bb166253ba4356882d433e6abdc7db3c0d1",
+      "source_sha256": "94dd9fb2148ec5f89ea022b88985a39d0ce9f7b886928ec0c5f1fb48f1343c0c",
+      "transformation": "byte-identical"
+    },
+    "RS1962Assembly/SevenEnvelope.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "f09e7a5f65069515b090b97f6d092a3bccbefbb863564af106fb14596ba8775c",
+      "audited_object_sha256": "d9b27013a1f0882c30c4a2a166196a56c71b14195c72ffbef498193da950103e",
+      "source_sha256": "f09e7a5f65069515b090b97f6d092a3bccbefbb863564af106fb14596ba8775c",
+      "transformation": "byte-identical"
+    },
+    "RS1962Assembly/TailAnalysis.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "4efd2c299013b0edefcd51b7dc8a49d220dae9efc76cd89408403c4b6c1d8731",
+      "audited_object_sha256": "a49b66ab2f8e02759c0de0bf46a4f2612af6d3e159b741d349749b046199b8b8",
+      "source_sha256": "7d611441d3833305d1eb59a757904286aee93e88171b624cfd0852f541b16dc0",
+      "transformation": "byte-identical; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "4efd2c299013b0edefcd51b7dc8a49d220dae9efc76cd89408403c4b6c1d8731",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import Mathlib.MeasureTheory.Integral.IntegralEqImproper\npublic import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\npublic import Mathlib.Tactic\npublic import IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport Mathlib.MeasureTheory.Integral.IntegralEqImproper\nimport Mathlib.Analysis.SpecialFunctions.ImproperIntegrals\nimport Mathlib.Tactic\nimport IEANTN.Nodes.RosserSchoenfeld1962PartialSummation.v1.Conclusions\n\n"
+      }
+    },
+    "RS1962Assembly/ThetaTailSolution.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "e76a37197eb1a082567d1c316fe33b2ed82a22669b216528aa1ee4d0c9f6be24",
+      "source_sha256": "971534fa5c9ab3667fbc4377940230fc4116275ebd74c443c18bdf5d8f7c45a7",
+      "transformation": "Keep reciprocal_error body unchanged; define thetaLogSqBound in solution namespace; drop Theorem 5 and other challenge declarations.; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "0cbceedd546e76f3787666c7f09c1437a9a535cd9547fc40f15040bcf4da91d6",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import RS1962Assembly.TailAnalysis\npublic import IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport RS1962Assembly.TailAnalysis\nimport IEANTN.Nodes.RosserSchoenfeld1962MertensLimit.v1.Conclusions\n\n"
+      }
+    },
+    "SchoenfeldConsequences.lean": {
+      "origin": "Audited RS1962 analytic helpers",
+      "audited_source_sha256": "6959a0914b77a964e4332cc702ded6990f8a0fafda284bc6a066ac298882a773",
+      "source_sha256": "b56d18cdcc60223c2dd9e3b4eec098918a436edd16744034e526c29261286693",
+      "transformation": "Keep theta and original Lemma 13 argument; expose identity/limit as inputs; omit T5 assembly and its imports.; replace the module-system header with ordinary imports to match the IEANTN core; declaration bodies unchanged.",
+      "module_header_normalization": {
+        "preparation_source_sha256": "fb83d874a886de7a02fb24bf992083761af206325576e29e769afae9d905ab75",
+        "before": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nmodule\n\npublic import RS1962Assembly.SevenEnvelope\npublic import RS1962Assembly.ThetaTailSolution\n\n@[expose] public section\n\n",
+        "after": "/-\nCopyright (c) 2026 IEANTN contributors. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthors: Håkon Xue-Lønmo\n-/\nimport RS1962Assembly.SevenEnvelope\nimport RS1962Assembly.ThetaTailSolution\n\n"
+      }
+    }
+  }
+}

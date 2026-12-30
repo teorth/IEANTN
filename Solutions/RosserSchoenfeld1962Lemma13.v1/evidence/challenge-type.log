@@ -1,0 +1,6 @@
+RosserSchoenfeld1962Lemma13.v1.challenge_lemma13 : ∀
+  (alpoge2026rh_v1_riemann_hypothesis : Alpoge2026RH.v1.riemann_hypothesis)
+  (rosserschoenfeld1962mertenslimit_v1_reciprocal_limit : RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit)
+  (rosserschoenfeld1962partialsummation_v1_equation_4_20_from_mertens_limit :
+    RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit),
+  RosserSchoenfeld1962Lemma13.v1.lemma13

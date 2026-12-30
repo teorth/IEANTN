@@ -1,0 +1,12 @@
+{
+  "status": "PASS_TARGETED_CANONICAL_FINGERPRINTS",
+  "algorithm_source_sha256": "3cd026967833023f5edfd29909cf0b410892455ebe2afb2515294d2cb9c463c6",
+  "fingerprints": {
+    "Alpoge2026RH.v1.riemann_hypothesis": "62cd8cc59ed4f00dfb5bc44ec21d2b36d2e3c6a3c676cd513674ea9c4d2276e9",
+    "RosserSchoenfeld1962Lemma13.v1.lemma13": "bfe4eaf7266b55bff3d7b9f73d35664889c7d9d0bffec2a26d6afb8197115fa4",
+    "RosserSchoenfeld1962MertensLimit.v1.reciprocal_limit": "1ede5eb65b4362ccf477afb581bac94a7872c230fe6bb50f758f5449db535aa0",
+    "RosserSchoenfeld1962PartialSummation.v1.equation_4_20_from_mertens_limit": "c75de6f0712b9790b9666b2b3230abeffff701074840024a7aed0f5dfe18e1f8"
+  },
+  "existing_input_fingerprints_matched": 3,
+  "all_repository_fingerprint_run": false
+}

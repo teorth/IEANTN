@@ -1,0 +1,93 @@
+version: "v0.4"
+node:
+  id: RosserSchoenfeld1962Lemma13.v1
+  family: RosserSchoenfeld1962Lemma13
+  version: v1
+  kind: pipeline
+  status: awaiting-verification
+project:
+  name: "RS1962 Lemma 13: formal proof conditional on RH"
+  description: >-
+    The complete original Lemma 13 inequality at the Meissel–Mertens series
+    constant, derived from the explicit RH node input via Schoenfeld's strict
+    psi estimate. The Mertens reciprocal limit and partial-summation identity
+    are separate node inputs. No unconditional RH proof is imported.
+  authors: ["Håkon Xue-Lønmo"]
+  license: Apache-2.0
+  responsible_maintainers: ["Håkon Xue-Lønmo"]
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+conclusions:
+  - id: lemma13
+    declaration: RosserSchoenfeld1962Lemma13.v1.lemma13
+    challenge: RosserSchoenfeld1962Lemma13.v1.challenge_lemma13
+    imports:
+      - node: Alpoge2026RH.v1
+        conclusion: riemann_hypothesis
+      - node: RosserSchoenfeld1962MertensLimit.v1
+        conclusion: reciprocal_limit
+      - node: RosserSchoenfeld1962PartialSummation.v1
+        conclusion: equation_4_20_from_mertens_limit
+    imports_status: identified
+    justifications:
+      - id: pending-verification
+        kind: none-yet
+        note: >-
+          The solution reuses Schoenfeld and RS1962 analytic arguments. Local
+          compilation, exact generated-challenge type comparison and the
+          transitive axiom audit passed on the core's Lean and Mathlib pins.
+          All 91 proof modules and 1154 theorem constants were audited; only
+          propext, Classical.choice and Quot.sound occur. Comparator remains
+          outstanding; local kernel checks are not an independent receipt.
+          The two non-RH input conclusions have existing Comparator receipts;
+          those receipts do not verify this new implication. No official
+          verification or unconditional Lemma 13 proof is claimed here.
+    designated: pending-verification
+sources:
+  - title: Approximate formulas for some functions of prime numbers
+    authors: [J. Barkley Rosser, Lowell Schoenfeld]
+    type: paper
+    id: "https://doi.org/10.1215/ijm/1255631807"
+    location: "Illinois J. Math. 6 (1962), 64–94; Lemma 13, (8.9), p. 86; (2.7), p. 65"
+    relationship: formalizes
+    note: >-
+      The conclusion is the original statement. This pipeline supplies a
+      different proof using RH; it does not attribute that extra assumption
+      to Rosser and Schoenfeld's original result.
+  - title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
+    authors: [Lowell Schoenfeld]
+    type: paper
+    id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+    location: "Math. Comp. 30 (1976), 337–360; Theorem 10, (6.2)"
+    relationship: background
+  - title: "Schoenfeld's bound for psi is equivalent to the Riemann hypothesis (Lean 4)"
+    authors: [Andrew V. Sutherland, "Claude Code Fable 5.2 and GPT 6.2 Astra (AI agents)"]
+    type: other
+    id: "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/tree/0e52d7b1a83fb548f6395546828a923a2e3d9627"
+    location: "Forward implication only; source-level Lean 4.34 compatibility port"
+    relationship: adapts
+    note: >-
+      The proof-only sources are vendored with license, notices, immutable
+      origin revisions, compatibility-change records and source hashes.
+      The upstream reports no line-by-line human review. The reverse
+      implication and the compact RH proof are not included.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      role: >-
+        Compatibility port, reuse of audited analytic proofs, explicit node
+        dependency extraction and local submission preparation.
+review:
+  status: self-assessed
+  reviewers: ["Håkon Xue-Lønmo"]
+  notes: >-
+    A separate stacked contribution over RH PR 580. Final node structure,
+    dependencies and checks require review before publication. No independent
+    review, receipt or maintainer acceptance is claimed for this node.
+limitations:
+  - "RH is a node premise; this solution does not prove RH."
+  - "The imported RH node remains a draft with scope and verification outstanding."
+  - "Local kernel/type/axiom checks passed using matching pinned dependency caches; a complete clean dependency rebuild and independent Comparator verification remain outstanding."
+  - "Theorem 5, Theorem 20 and additional finite certificates are outside this contribution."

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Alpoge2026RH.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Alpoge2026RH.v1.challenge_riemann_hypothesis"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

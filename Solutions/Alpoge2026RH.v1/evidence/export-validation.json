@@ -1,0 +1,164 @@
+{
+  "status": "PINNED_EXPORTER_BUILD_AND_SMOKE_PASS_RH_EXPORT_GUARD_STOP",
+  "exporter_revision": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+  "exporter_binary_sha256": "4fa9e14cada304109e85da5048bcd411cf781a03539b3e50953e5c537074bd9e",
+  "exporter_metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6a10ac8c22beadecabdbb0919c2b50214762f91d",
+      "version": "4.34.0-rc2"
+    }
+  },
+  "node_revision": "ec807d25041208e0e77f85e02840c3051842c23a",
+  "package_revision": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "theorem": "Alpoge2026RH.v1.challenge_riemann_hypothesis",
+  "checks": {
+    "exporter-native-build": {
+      "name": "exporter-native-build",
+      "command": [
+        "lake",
+        "build",
+        "lean4export"
+      ],
+      "cwd": "isolated local delivery checkout",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 6.075625055003911,
+      "peak_group_rss_kib": 1760488,
+      "min_available_kib": 12814492,
+      "memory_before": {
+        "available_kib": 13248480,
+        "swapout_pages": 46440639,
+        "stall_us": 1267040324
+      },
+      "memory_after": {
+        "available_kib": 13499196,
+        "swapout_pages": 46440639,
+        "stall_us": 1267300678
+      },
+      "log_sha256": "415a55346d4573a64730d9a6e0605d6bb2133fdc2402f42d9d48388877c73880",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "exporter-smoke": {
+      "name": "exporter-smoke",
+      "command": [
+        "python3",
+        "export-selected.py",
+        "smoke"
+      ],
+      "cwd": "isolated local delivery checkout",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 1.3337610810995102,
+      "peak_group_rss_kib": 668168,
+      "min_available_kib": 12773984,
+      "memory_before": {
+        "available_kib": 13013144,
+        "swapout_pages": 46440639,
+        "stall_us": 1267300691
+      },
+      "memory_after": {
+        "available_kib": 13179468,
+        "swapout_pages": 46440639,
+        "stall_us": 1267445816
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "rh-solution-export": {
+      "name": "rh-solution-export",
+      "command": [
+        "python3",
+        "export-selected.py",
+        "solution"
+      ],
+      "cwd": "isolated local delivery checkout",
+      "exit_code": -15,
+      "stop_reason": "memory pressure",
+      "elapsed_seconds": 6.3650709730573,
+      "peak_group_rss_kib": 1773936,
+      "min_available_kib": 12782096,
+      "memory_before": {
+        "available_kib": 13573624,
+        "swapout_pages": 46440639,
+        "stall_us": 1267448319
+      },
+      "memory_after": {
+        "available_kib": 13410692,
+        "swapout_pages": 46440639,
+        "stall_us": 1268450277
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "rh-solution-export-warm": {
+      "name": "rh-solution-export-warm",
+      "command": [
+        "python3",
+        "export-selected-warm.py",
+        "solution"
+      ],
+      "cwd": "isolated local delivery checkout",
+      "exit_code": -15,
+      "stop_reason": "memory pressure",
+      "elapsed_seconds": 4.022288218140602,
+      "peak_group_rss_kib": 5245096,
+      "min_available_kib": 12962048,
+      "memory_before": {
+        "available_kib": 13563060,
+        "swapout_pages": 46440639,
+        "stall_us": 1268464074
+      },
+      "memory_after": {
+        "available_kib": 13790864,
+        "swapout_pages": 46440639,
+        "stall_us": 1269487862
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    }
+  },
+  "outputs": {
+    "export-smoke.ndjson": {
+      "bytes": 36387,
+      "sha256": "f7d4b2f5f18ae2bbcfa881a492d05db5b6237033caa91fc6d54585d8a924a7f8"
+    },
+    "export-solution.ndjson": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "export-warm-solution.ndjson": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "fresh_rh_source_object_hashes_verified": 795,
+  "input_admission_sha256": "ea91170b0e48c13e81793a96b61fade199de50dfa5e4f879f7fdb6e23164c961",
+  "retry_admission_sha256": "47e52de790bb4ca8583f5a3c147a5d5798021bc8aba1486a27247eaeb0736bc4",
+  "retry_consumed": true,
+  "further_local_export_retries_admitted": false,
+  "guard_configuration_changed": false,
+  "source_bundle_validation_sha256": "e3553b961cddfe15e3ef5acc0f6d9668a57485ae98389cd8fa9a6f06a030ce9a",
+  "root_axiom_status": "UNCHANGED_LOCAL_PASS",
+  "proof_mismatch_observed": false,
+  "complete_rh_export": false,
+  "comparator_replay": false,
+  "nanoda_replay": false,
+  "official_receipt": false,
+  "resource_interpretation": "Both attempts exceeded the unchanged one-second cumulative system memory-pressure guard during import. No export bytes were emitted. Available memory stayed above 12 GiB, RSS stayed below the cap, and no swap-out occurred. This does not establish a minimum RAM requirement or a proof failure. Input warming was insufficient to resolve the stop.",
+  "next_action": "Preserve both attempts; measure export/replay on an admitted isolated runner, with matching-pin cache provenance. Do not repeat the same local attempt or relax its guard."
+}

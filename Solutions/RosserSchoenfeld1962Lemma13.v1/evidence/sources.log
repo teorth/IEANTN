@@ -1,0 +1,11 @@
+{
+  "status": "PASS_SOURCE_INVENTORY_AND_PINS",
+  "vendored_or_extracted_modules": 90,
+  "solution_modules": 91,
+  "shared_git_pins": 9,
+  "compact_RH_in_solution_closure": false,
+  "fresh_compilation": false,
+  "exact_type_audit": "PENDING",
+  "transitive_axiom_audit": "PENDING",
+  "official_comparator": false
+}

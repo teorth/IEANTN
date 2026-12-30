@@ -1,0 +1,3 @@
+Alpoge2026RH.v1.challenge_riemann_hypothesis : Alpoge2026RH.v1.riemann_hypothesis
+'Alpoge2026RH.v1.challenge_riemann_hypothesis' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+RH_NODE_EXACT_TYPE_AND_AXIOMS_PASS
