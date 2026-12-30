@@ -95,6 +95,16 @@ conclusions:
       convention: zetaN' counts real part in the OPEN (sigma, 1) and imaginary part in the OPEN (0, T),
       where the paper counts sigma < beta <= 1 and 0 <= gamma <= T. Ours counts no more zeroes, so the
       conclusion is implied by the paper's rather than overreaching.
+  - id: from-guth-maynard-2024
+    kind: bridged
+    from: GuthMaynard2024.v1.zero_density
+    bridge: IEANTN/Bridges/KLN/FromGuthMaynard2024.lean
+    note: >-
+      Independent alternative for the simplified bound only. Fixing sigma before the constants
+      lets us take epsilon = 4(1 - sigma)/9 in Guth and Maynard's Theorem 1.2. The resulting
+      power of T suffices even without the logarithmic factors. Keep kln-paper designated:
+      it is the direct source, and this route would introduce a new literature dependency
+      without providing explicit constants.
   designated: kln-paper
 sources:
 - title: "Explicit zero density for the Riemann zeta function"
