@@ -5,7 +5,7 @@ node:
   family: BKLNW
   version: v5
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "BKLNW Table 8 without the Platt-Trudgian error term"
@@ -42,11 +42,10 @@ conclusions:
   - id: pending
     kind: none-yet
     note: Solutions/BKLNW.v5 awaits Comparator verification.
-  designated: pending
-  progress:
-    solution: Solutions/BKLNW.v5/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792083411'
+  designated: comparator
 sources:
 - title: "Sharper bounds for the Chebyshev function theta(x)"
   authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
