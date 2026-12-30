@@ -70,8 +70,9 @@ conclusions:
       inside the hypothesis x0 >= 100. For c >= 1 and T >= 10^4 c^3 it holds whenever x0 >= 446.
       So the tables hold as printed even though the Proposition 3 the paper cites does not give
       them. Over the rest of Theorem 1's range the gap stays: the bound for zeros off the line is
-      too crude once c^2 eps is near 1. E1, the explicit formula and the E3 values were not
-      rechecked. No edge to ZeroCount.v1 is drawn, since the designated justification is the paper
+      too crude once c^2 eps is near 1. The e2/ check did not revisit E1, the explicit formula or E3. The separate
+      outputs/ check includes E1 and E3 at the table parameters. No edge to ZeroCount.v1 is drawn,
+      since the designated justification is the paper
       and its argument does not use that bound. The statement here is what the paper prints and is
       unchanged.
   designated: buthe2016-paper
@@ -96,7 +97,11 @@ conclusions:
       inputs are named here, but a computation cannot be drawn as an edge. Unlike
       Buthe2016.v1.theorem_1_table1, this conclusion has no RH hypothesis. It is a statement about
       numbers, including a sum over the zeros up to T, and not yet about psi. margin 0 is a site
-      on the computed delta_0.
+      on the computed delta_0. For a separate informal check see outputs/PROOF.md and
+      outputs/check.py. They enclose both kernel integrals and bound the weighted zero sum
+      using PlattZeroSum.v1.inv_ordinate_sum_le through height 20000 and
+      ZeroCount.v1.rvm_error_bound above it. These inputs are for the check, not edges of
+      the designated computation.
   designated: buthe2016-table1
 - id: table2_theorem_1_output
   issue: 56
@@ -113,7 +118,8 @@ conclusions:
       Same claim as table1_theorem_1_output, for the rows of Table 2, at heights up to 2.445e12.
       The paper attributes that height to Gourdon (2004). It enters this conclusion only as the
       range of the zero sum in E3, not as a hypothesis. Imports `traced` for the same reason as
-      Table 1.
+      Table 1. The same separate check in outputs/PROOF.md covers every Table 2 row, using
+      PlattZeroSum.v1.inv_ordinate_sum_le and ZeroCount.v1.rvm_error_bound as for Table 1.
   designated: buthe2016-table2
 
 sources:
@@ -145,6 +151,10 @@ automation:
       Found that the tail bound the proof of Theorem 1 cites carries a factor log(3c) that E2 lacks.
       Wrote the proof in e2/PROOF.md that the printed E2 holds at the tables' parameters, and the Arb
       check in e2/tail_bound.py. No change to any statement.
+  - method: agent
+    role: >-
+      Adapted an exploratory computation into outputs/check.py and wrote the informal argument
+      in outputs/PROOF.md, including truncation bounds and the zero-counting error estimate.
 
 review:
   status: self-assessed
@@ -156,11 +166,16 @@ review:
     0.99874 and 0.99995 of the printed delta_0 for all 25 rows, never above it. A misread
     definition, such as nu_c, (mu_c)_+ or the grouping of E2, or a mistyped c, alpha or delta_0,
     would have shown up there. The closest agreement is in the rows where E1 dominates.
+    The separate Arb check in outputs/ includes the zero-counting error, tests all numerical
+    hypotheses and gives relative slack above 45 parts per million in Table 1 and 12 in Table 2
+    (outputs/check.out).
 
 limitations:
 - >-
   Nothing is proved in Lean here. Theorem 1 rests on the cited paper and the table conclusions
-  on its computations.
+  on its computations. The additional informal check in outputs/ relies on Arb and takes
+  the two cited zero bounds as inputs, not as results verified by the script. It evaluates
+  Theorem 1's expressions but does not prove its estimate for psi.
 - >-
   The published version could not be retrieved for comparison, and the transcription follows
   arXiv:1410.7015v4. Buthe2016.v1 was transcribed from the same version.
