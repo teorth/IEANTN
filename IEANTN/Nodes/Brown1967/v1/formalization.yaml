@@ -6,13 +6,14 @@ node:
   family: Brown1967
   version: v1
   kind: paper
-  status: awaiting-verification
+  status: active
 project:
   name: 'Brown: the aliasing error in the sampling theorem'
   description: >-
     The aliasing bound Platt2017 uses as its Theorem 4.4. States Brown's own Theorem 1, which is stronger
     than the form Platt uses: for any absolutely integrable F, the sampling series of its inverse transform
-    misses f(t) by at most (1/pi) times the integral of |F| beyond the band. The series is encoded as the
+    misses f(t) by at most (1/pi) times the integral of |F| beyond the band. The series is encoded as
+    the
     limit of its symmetric partial sums, which is how Brown's Lemma 2 defines and evaluates it.
   authors:
   - Terence Tao
@@ -44,31 +45,37 @@ conclusions:
     note: >-
       Read at first hand from the paper (pp. 75-84) and the erratum. Theorem 1: if F is complex-valued
       and measurable on the line with integral of |F| finite, and f(t) = (1/2pi) integral of F(omega)
-      e^{i t omega}, then |f(t) - sum over n of f(n/2W) g(t - n/2W)| <= (1/pi) integral over |omega| > 2piW
-      of |F(omega)|, with g(t) = sin(2piWt)/(2piWt) (eq. (2)) and W > 0. The proof is complete in the paper:
+      e^{i t omega}, then |f(t) - sum over n of f(n/2W) g(t - n/2W)| <= (1/pi) integral over |omega| >
+      2piW
+      of |F(omega)|, with g(t) = sin(2piWt)/(2piWt) (eq. (2)) and W > 0. The proof is complete in the
+      paper:
       Lemma 1 is the Fourier series of the 4piW-periodic extension (e^{it omega})_p of e^{it omega} from
       (-2piW, 2piW]; Lemma 2 shows by dominated convergence that the symmetric partial sums of the sampling
-      series converge, for every real t, to (1/2pi) integral of (e^{it omega})_p F(omega), the uniform bound
+      series converge, for every real t, to (1/2pi) integral of (e^{it omega})_p F(omega), the uniform
+      bound
       on the partial sums of that Fourier series being left to the reader (it is the standard uniform
-      boundedness of Fourier partial sums of a function of bounded variation); the bound then follows from
+      boundedness of Fourier partial sums of a function of bounded variation); the bound then follows
+      from
       |(e^{it omega})_p| <= 1. The conclusion states the series as that symmetric limit, asserting that
-      it exists and obeys (10); writing a tsum over Z would assert a summability Brown does not prove and,
+      it exists and obeys (10); writing a tsum over Z would assert a summability Brown does not prove
+      and,
       tsum of a non-summable family being 0, would be a different claim. The erratum deletes the last
       sentence of p. 78 (L^1 on [-2piW, 2piW] does not imply L^2), adds square integrability on
       [-2piW, 2piW] to Lemma 3's hypotheses, and notes that Theorem 1's proof 'may be simplified somewhat
       by employing Lemma 2 directly', giving the opening display that way; the rest of the proof is
       unaltered. Since the corrected Lemma 3 needs an L^2 hypothesis Theorem 1 does not make, that route
       through Lemma 2 is the one that stands (our inference, not the erratum's words). Theorem 1's statement
-      and single hypothesis stand as printed. Brown's Note on p. 81 shows the constant 1/pi cannot be reduced, so
+      and single hypothesis stand as printed. Brown's Note on p. 81 shows the constant 1/pi cannot be
+      reduced, so
       the statement is sharp rather than vacuous. Weiss's form (eq. (5), Platt2017's Theorem 4.4) is the
       case F(omega) = F*(-omega), as Brown remarks at the end of the proof. imports_status is none because
-      the theorem has no external inputs: it is a self-contained piece of real analysis whose hypotheses a
+      the theorem has no external inputs: it is a self-contained piece of real analysis whose hypotheses
+      a
       consumer supplies.
-  designated: brown-paper
-  progress:
-    solution: Solutions/Brown1967.v1/
-    state: in-progress
-    remaining_holes: 0
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791891093'
+  designated: comparator
 sources:
 - title: On the error in reconstructing a non-bandlimited function by means of the bandpass sampling
     theorem
@@ -82,7 +89,8 @@ sources:
     Held and read. Brown states the result Platt uses as 'Weiss's theorem', citing P. Weiss, An estimate
     of the error arising from misapplication of the sampling theorem, Amer. Math. Soc. Notices 10 (1963),
     351, Abstract No. 601-54 -- an abstract with no proof. Brown's own Theorem 1 is stronger and is proved
-    in the paper. The erratum, J. Math. Anal. Appl. 21 (1968), 699 (doi:10.1016/0022-247X(68)90271-0), corrects
+    in the paper. The erratum, J. Math. Anal. Appl. 21 (1968), 699 (doi:10.1016/0022-247X(68)90271-0),
+    corrects
     Lemma 3 and the opening of Theorem 1's proof, not Theorem 1's statement; it is held and read too.
 automation:
   methods:
@@ -110,7 +118,8 @@ review:
   notes: >-
     The identification of Platt's Theorem 4.4 with Brown's equation (5) was checked hypothesis by hypothesis
     and constant by constant, including the Fourier convention conversion. Theorem 1 was transcribed from
-    the scanned paper (p. 79) and checked against the erratum, which leaves it unchanged. What has not been
+    the scanned paper (p. 79) and checked against the erratum, which leaves it unchanged. What has not
+    been
     checked is the Weiss abstract itself, which is not held. The transcription of Theorem 1 has not yet
     been reviewed by anyone but its author.
 limitations:
