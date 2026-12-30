@@ -817,7 +817,7 @@ def check_receipts(online: bool = True) -> bool:
             try:
                 jobs = subprocess.run(
                     ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
-                     "--jq", ".jobs[].name"],
+                     "--paginate", "--jq", ".jobs[].name"],
                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                 )
                 run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.splitlines(),
