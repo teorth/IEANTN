@@ -1,0 +1,12 @@
+{
+  "package": "compactRH",
+  "commit": "38189a436476520aa61a927ca093b993360cdc03",
+  "entry_module": "CompactRH",
+  "root_declaration": "riemannHypothesis",
+  "root_type": "RiemannHypothesis",
+  "https_repository": "https://github.com/hakonlonmo/compact-rh-ieantn.git",
+  "public_fetchability": "PASS_ANONYMOUS_HTTPS_SOURCE_CHECK",
+  "source_manifest": "provenance/SOURCE_MANIFEST.json",
+  "audited_proof_commit": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "production_sources_and_pins_identical_to_audited_commit": true
+}

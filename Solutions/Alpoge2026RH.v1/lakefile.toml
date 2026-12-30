@@ -1,0 +1,16 @@
+name = "solution_Alpoge2026RH_v1"
+defaultTargets = ["Solution"]
+moreLeanArgs = ["-j1", "-M6500", "--tstack=400000"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[require]]
+name = "compactRH"
+git = "https://github.com/hakonlonmo/compact-rh-ieantn.git"
+rev = "38189a436476520aa61a927ca093b993360cdc03"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

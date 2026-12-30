@@ -1,0 +1,34 @@
+Current publication checks on base 1db4c997145c1153aec092d237a5e69141e61276 (2026-12-28)
+
+pins
+ok  verification pins
+
+closure
+ok  import closure
+
+graph
+ok  node graph
+
+generation
+ok  generated challenges
+
+aggregate-offline
+ok  import closure
+ok  node graph
+ok  verification pins
+warn receipt provenance: receipts: offline: only the shape of each recorded run URL was checked across 70 cited run(s), not that any run exists, succeeded, or verified the node claiming it. Drop `--offline`, or run `ieantn.py check-receipts`, to check the binding.
+ok  receipt provenance
+ok  generated challenges
+warn network state: STATE.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py state` refreshes it locally.
+ok  network state
+warn network graph: GRAPH.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py graph` refreshes it locally.
+warn network graph: docs/graph.html: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py graph` refreshes it locally.
+ok  network graph
+warn node pages: docs/nodes/Alpoge2026RH-v1.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+warn node pages: docs/nodes/README.md: out of date. This is a view, regenerated on `main` by .github/workflows/derived.yml; a pull request does not need to include it. `python scripts/ieantn.py pages` refreshes it locally.
+ok  node pages
+
+metadata
+All 181 nodes passed, including:
+ok    Alpoge2026RH.v1  (result_origin: source-based)
+Validator: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8

@@ -1,0 +1,267 @@
+{
+  "status": "REPOSITORY_CHECKS_PASS_WITH_COMPARATOR_PREREQUISITE_BLOCK",
+  "checked_node_revision": "38bd1b29f0730c3b9e668cb73bce3b75a1e544e4",
+  "lean": "leanprover/lean4:v4.34.0-rc2",
+  "mathlib": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+  "full_fingerprint_conclusions": 228,
+  "recorded_fingerprint_files": 109,
+  "metadata": {
+    "repository": "https://github.com/PalomarRegistry/PalomarSubmission",
+    "revision": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "profile_version": 4,
+    "validated_nodes": 110,
+    "exit_code": 0,
+    "log_sha256": "ff9669b7f6439297c679f9b63fd0721c51cf6b2a05d9aff34afa4f523c1fee55",
+    "fetch_provenance_sha256": "2bfb4fcde5170a3b438eb45eccd66448c300bc93f652263da499e845d88042c2"
+  },
+  "bounded_checks": {
+    "core-cache-trace-check": {
+      "name": "core-cache-trace-check",
+      "command": [
+        "lake",
+        "--no-build",
+        "build",
+        "ieantn_hash"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 3,
+      "stop_reason": null,
+      "elapsed_seconds": 5.05398978991434,
+      "peak_group_rss_kib": 955532,
+      "min_available_kib": 13258336,
+      "memory_before": {
+        "available_kib": 13400672,
+        "swapout_pages": 46419669,
+        "stall_us": 1264839638
+      },
+      "memory_after": {
+        "available_kib": 13484876,
+        "swapout_pages": 46420212,
+        "stall_us": 1264995284
+      },
+      "log_sha256": "329b7124d221dfee7ca09831427b88936a571095a4616eac55d9a65e1084b74b",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "core-rh-conclusion-build": {
+      "name": "core-rh-conclusion-build",
+      "command": [
+        "lake",
+        "build",
+        "IEANTN.Nodes.Alpoge2026RH.v1.Conclusions"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 4.013318601995707,
+      "peak_group_rss_kib": 4203740,
+      "min_available_kib": 13199508,
+      "memory_before": {
+        "available_kib": 13478480,
+        "swapout_pages": 46420212,
+        "stall_us": 1265002493
+      },
+      "memory_after": {
+        "available_kib": 13704268,
+        "swapout_pages": 46421591,
+        "stall_us": 1265262089
+      },
+      "log_sha256": "05eecadf563216deec87d213ffc13cc8d5485cbd937a0b3bd34dde84298ca8a5",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "core-rh-challenge-build": {
+      "name": "core-rh-challenge-build",
+      "command": [
+        "lake",
+        "build",
+        "IEANTN.Nodes.Alpoge2026RH.v1.Challenge"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 4.10820519272238,
+      "peak_group_rss_kib": 4223416,
+      "min_available_kib": 13049444,
+      "memory_before": {
+        "available_kib": 13445792,
+        "swapout_pages": 46421591,
+        "stall_us": 1265262383
+      },
+      "memory_after": {
+        "available_kib": 13588280,
+        "swapout_pages": 46424833,
+        "stall_us": 1265550723
+      },
+      "log_sha256": "640dd4ed752184d5574153e3ee95d6dc710903bff4f963e9f8a298301e1a667d",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "core-nodes-build": {
+      "name": "core-nodes-build",
+      "command": [
+        "lake",
+        "-q",
+        "build",
+        "IEANTN.Nodes"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 5.1991192125715315,
+      "peak_group_rss_kib": 4613772,
+      "min_available_kib": 12796572,
+      "memory_before": {
+        "available_kib": 13252516,
+        "swapout_pages": 46424833,
+        "stall_us": 1265550723
+      },
+      "memory_after": {
+        "available_kib": 13585656,
+        "swapout_pages": 46428726,
+        "stall_us": 1266306445
+      },
+      "log_sha256": "f5911dbb67fd5a4f4c748c1bc35dc839122ac5ec89146029a1152e48c66cf5fc",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "core-umbrella-build": {
+      "name": "core-umbrella-build",
+      "command": [
+        "lake",
+        "build",
+        "IEANTN"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 4.115776281338185,
+      "peak_group_rss_kib": 4631148,
+      "min_available_kib": 12841816,
+      "memory_before": {
+        "available_kib": 13459312,
+        "swapout_pages": 46428726,
+        "stall_us": 1266306445
+      },
+      "memory_after": {
+        "available_kib": 13623256,
+        "swapout_pages": 46432448,
+        "stall_us": 1266504084
+      },
+      "log_sha256": "8ec9eb6570f7011851ac9e9e78240f3815ef58ca9efebf97ad37ab8169e108c9",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "core-hash-tool-build": {
+      "name": "core-hash-tool-build",
+      "command": [
+        "lake",
+        "build",
+        "ieantn_hash"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 9.274277885910124,
+      "peak_group_rss_kib": 5100096,
+      "min_available_kib": 12803900,
+      "memory_before": {
+        "available_kib": 13814332,
+        "swapout_pages": 46432448,
+        "stall_us": 1266504084
+      },
+      "memory_after": {
+        "available_kib": 13381892,
+        "swapout_pages": 46438262,
+        "stall_us": 1266925946
+      },
+      "log_sha256": "9e2651ef8df84c7797d2edf711b0ab42b1a8e6db911000b8f64e03d42bfc26ce",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "full-fingerprint-check": {
+      "name": "full-fingerprint-check",
+      "command": [
+        "python3",
+        "scripts/ieantn.py",
+        "fingerprint",
+        "--check"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 0,
+      "stop_reason": null,
+      "elapsed_seconds": 7.655784193892032,
+      "peak_group_rss_kib": 4329304,
+      "min_available_kib": 12463548,
+      "memory_before": {
+        "available_kib": 13288372,
+        "swapout_pages": 46438262,
+        "stall_us": 1266926136
+      },
+      "memory_after": {
+        "available_kib": 13616224,
+        "swapout_pages": 46440639,
+        "stall_us": 1267035672
+      },
+      "log_sha256": "447f3fdbf68cdfed75b6a54a66136bd20f717bc7a6f64aab8c1b892ee10c0fe1",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    },
+    "comparator-local-preflight": {
+      "name": "comparator-local-preflight",
+      "command": [
+        "bash",
+        "scripts/verify-comparator.sh",
+        "Alpoge2026RH.v1"
+      ],
+      "cwd": "separate detached checkout of the recorded node revision",
+      "exit_code": 1,
+      "stop_reason": null,
+      "elapsed_seconds": 0.11157651618123055,
+      "peak_group_rss_kib": 0,
+      "min_available_kib": 13609380,
+      "memory_before": {
+        "available_kib": 13609812,
+        "swapout_pages": 46440639,
+        "stall_us": 1267037173
+      },
+      "memory_after": {
+        "available_kib": 13609684,
+        "swapout_pages": 46440639,
+        "stall_us": 1267037173
+      },
+      "log_sha256": "2c17f2882605bf9d48f5c42ad32993594044aec1bfcd441a6b5b6726db3f8bf9",
+      "steering_unchanged": true,
+      "runner_sha256": "d333129c93bc753a80dcd966cde6a759e30480bde3fb36461aa51794605198c6",
+      "official_comparator": false
+    }
+  },
+  "aggregate_offline": {
+    "exit_code": 0,
+    "origin_context": "https://github.com/teorth/IEANTN.git",
+    "fresh_independent_local_clone": true,
+    "existing_remotes_changed": false,
+    "online_receipt_binding_checked": false,
+    "log_sha256": "444029e4cb2169084ed11d5a109df1d884c35fbd357f7afe9e9bc7fac5abb18c"
+  },
+  "official_comparator": false,
+  "comparator_execution_reached": false,
+  "comparator_prerequisite_error": "cargo is required",
+  "evidence_hashes": {
+    "aggregate-upstream-offline.txt": "444029e4cb2169084ed11d5a109df1d884c35fbd357f7afe9e9bc7fac5abb18c",
+    "challenge-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f",
+    "comparator-prerequisite-failure.txt": "2c17f2882605bf9d48f5c42ad32993594044aec1bfcd441a6b5b6726db3f8bf9",
+    "full-fingerprint-check.txt": "447f3fdbf68cdfed75b6a54a66136bd20f717bc7a6f64aab8c1b892ee10c0fe1",
+    "palomar-metadata.txt": "ff9669b7f6439297c679f9b63fd0721c51cf6b2a05d9aff34afa4f523c1fee55",
+    "root-audit.txt": "dd4351a3b0e491a434dfd6900bc04c34b0cb9ce7b13f385fb0ac46a71b5b66de",
+    "solution-audit.txt": "c3b64c591bb09724c81662abd9701683a3300c11a127429a9834d958deebb8c2",
+    "solution-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f"
+  }
+}

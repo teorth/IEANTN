@@ -1,0 +1,199 @@
+{
+  "recorded_at_utc": "2026-12-28T08:28:42.707696+00:00",
+  "status": "PUBLIC_DEPENDENCY_AND_DRAFT_SUBMISSION_CHECKS_PASS",
+  "node": "Alpoge2026RH.v1",
+  "upstream_base_commit": "1db4c997145c1153aec092d237a5e69141e61276",
+  "public_dependency": {
+    "status": "PUBLIC_HTTPS_SOURCE_INTEGRITY_PASS",
+    "url": "https://github.com/hakonlonmo/compact-rh-ieantn.git",
+    "revision": "38189a436476520aa61a927ca093b993360cdc03",
+    "credential_helpers_disabled": true,
+    "global_and_system_git_configuration_disabled": true,
+    "tracked_files_identical": 823,
+    "source_check_output": "PASS: 794 source modules, stable entry, 9 matching pins, local root-audit provenance\n",
+    "manifest_sha256": "aec2ba725f8da6f37654574b0b60921dd8324a144620555696eea244e637bb3d",
+    "clean_proof_rebuild": false,
+    "official_comparator": false
+  },
+  "audited_proof_commit": "fa7b8ae9e066665a48004c76390244c98691d5df",
+  "proof_pin_provenance_and_license_paths_identical_to_audited_commit": [
+    "src",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "lean-toolchain",
+    "LICENSE",
+    "NOTICE",
+    "ATTRIBUTION.md",
+    "provenance"
+  ],
+  "shared_dependency_pins": {
+    "mathlib": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6",
+    "plausible": "d9598f07b1bc701f1e3aae163d2681c1fd978793",
+    "LeanSearchClient": "ba67e212be1197b84c1f1f6299488a10a3002713",
+    "importGraph": "1681d78dd6e65e38b143f9740d829c826673807c",
+    "proofwidgets": "a8acbfd87375ff4abe14ce09db5b7664d383bc7f",
+    "aesop": "18889deb9e83ea7420ef51c160d6f88552e744e3",
+    "Qq": "507746ab8f4b643ccdacb2ec4cdb5853fa9f8ab3",
+    "batteries": "4cac2177c37f5530c4da76aa8e4307f3fc9e4dcb",
+    "Cli": "ab3a82db9fea14cf0fd7f5a2de650f4b534640af"
+  },
+  "lean": "leanprover/lean4:v4.34.0-rc2",
+  "manifest_resolution": {
+    "status": "PASS",
+    "command": "MATHLIB_NO_CACHE_ON_UPDATE=1 LEAN_NUM_THREADS=1 lake --no-cache update compactRH",
+    "shared_git_source_objects_reused": true,
+    "RH_compilation_performed": false,
+    "manifest_sha256": "4fc54627e5c747a6f61741b475b4e0f6cffa96d32b68339d30dfe63ff70800ae"
+  },
+  "unchanged_audited_statement_and_proof_hashes": {
+    "IEANTN/Nodes/Alpoge2026RH/v1/Conclusions.lean": "20921153b9f7cdcbdc4f75cf2d208bc3b3290a4fff58e38fd173f0e099d6d678",
+    "IEANTN/Nodes/Alpoge2026RH/v1/Challenge.lean": "047074b7b1ee2066a60c6168916ea26692369d7e831002bfc72cd41c06e188be",
+    "IEANTN/Nodes/Alpoge2026RH/v1/fingerprints.json": "7a2c4b9fd36fbef560fc4a8a044c45c72c12a5a3d2d49972d47c577fe0d9a2cb",
+    "Solutions/Alpoge2026RH.v1/Solution.lean": "550458c2244f6558cde47380c068d4e04d0d1b987366beca88e8518777617af2",
+    "Solutions/Alpoge2026RH.v1/Audit.lean": "7a5e8b0bde0f9ba405e311f221937fd6b41ef63eb361078c15c9b0755c9ced1b",
+    "Solutions/Alpoge2026RH.v1/lean-toolchain": "8190e75a201741065fe508b28955dd64dd72d090babe5f70ce6848879d68ae88",
+    "Solutions/Alpoge2026RH.v1/comparator.json": "82af27abe4ab5e47aacf4717dcb47856834743d535fa80f17313ea49c8794509"
+  },
+  "historical_audit_evidence_hashes_rechecked": {
+    "challenge-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f",
+    "solution-audit.txt": "c3b64c591bb09724c81662abd9701683a3300c11a127429a9834d958deebb8c2",
+    "solution-type.txt": "fe004e845fad961946ce0d09d9a4e0b9328c1b07dc36fc4907cde09009cbf53f",
+    "root-audit.txt": "dd4351a3b0e491a434dfd6900bc04c34b0cb9ce7b13f385fb0ac46a71b5b66de",
+    "aggregate-upstream-offline.txt": "444029e4cb2169084ed11d5a109df1d884c35fbd357f7afe9e9bc7fac5abb18c",
+    "comparator-prerequisite-failure.txt": "2c17f2882605bf9d48f5c42ad32993594044aec1bfcd441a6b5b6726db3f8bf9",
+    "full-fingerprint-check.txt": "447f3fdbf68cdfed75b6a54a66136bd20f717bc7a6f64aab8c1b892ee10c0fe1",
+    "palomar-metadata.txt": "ff9669b7f6439297c679f9b63fd0721c51cf6b2a05d9aff34afa4f523c1fee55",
+    "repository-checks.json": "adc0fe44d8e8f675f87bb90efbbe85c3033f77fb14addd93e404e6dc7913f323",
+    "export-validation.json": "b657e6753c1a085366cf445072a2ede3630488d83062e6221ba9bc0d84dd18f6",
+    "package-bundle-validation.json": "e3553b961cddfe15e3ef5acc0f6d9668a57485ae98389cd8fa9a6f06a030ce9a"
+  },
+  "repository_checks": {
+    "pins": {
+      "exit_code": 0,
+      "log_sha256": "36e916e2585a4e2189f8b642eda154c82f846efc775bae51c4400adbd1e09564"
+    },
+    "closure": {
+      "exit_code": 0,
+      "log_sha256": "80bf5bf97da519fb2b85eca2a6af226fc34a72d46dbc7fc9f65dfcd90de4d38c"
+    },
+    "graph": {
+      "exit_code": 0,
+      "log_sha256": "5f1508bc5a710abad9b45cef9c3374a7250c064329be82d251a3d6d1f4e9a909"
+    },
+    "generation": {
+      "exit_code": 0,
+      "log_sha256": "a7f8435baa87f14a84033816cb9a499739e8f97f4dfdcbdbe7d5c825a1d65358"
+    },
+    "metadata": {
+      "exit_code": 0,
+      "log_sha256": "8a920117be675afa8b59c412d51ed471769106d38b5f66d11ed4e061fed10d70"
+    },
+    "aggregate_offline": {
+      "exit_code": 0,
+      "log_sha256": "9268a62de3b0365f2f83c956bf5bd6bf1a2a469b91ee31ad1f4a9955105feafc",
+      "origin": "https://github.com/teorth/IEANTN.git",
+      "online_receipt_binding_checked": false
+    }
+  },
+  "metadata": {
+    "validator_repository": "PalomarRegistry/PalomarSubmission",
+    "current_main_checked_on": "2026-12-28",
+    "revision": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
+    "all_fetched_file_git_blob_hashes_rechecked": true,
+    "validated_nodes": 181
+  },
+  "fingerprints": {
+    "status": "PRESERVED_TARGET_AND_HISTORICAL_FULL_CHECK",
+    "target_source_and_fingerprint_unchanged": true,
+    "hash_tool_and_core_pins_unchanged": true,
+    "historical_full_check_revision": "38bd1b29f0730c3b9e668cb73bce3b75a1e544e4",
+    "fresh_full_check_at_current_base": false,
+    "reason": "Historical full-command peak 4329304 KiB does not fit current available RAM with the retained 8-GiB reserve."
+  },
+  "guarded_checks": [
+    {
+      "name": "publication-challenge-generation",
+      "exit_code": 0,
+      "elapsed_seconds": 2.2698907325975597,
+      "peak_group_rss_kib": 37144,
+      "min_available_kib": 9308596,
+      "log_sha256": "801b77371a01810545b47c13c68815fed55a9b062634f967cef0f6b9982a95c5",
+      "runner_sha256": "015b993d0b5e583738049912b040df8d2cec569c15f7f2d7335a82d866d039f7"
+    },
+    {
+      "name": "publication-package-integrity",
+      "exit_code": 0,
+      "elapsed_seconds": 0.486020527780056,
+      "peak_group_rss_kib": 22780,
+      "min_available_kib": 9397976,
+      "log_sha256": "fb0d7dd100414541acbb87338d62db30a820e083673d5f8c09141503186b8347",
+      "runner_sha256": "015b993d0b5e583738049912b040df8d2cec569c15f7f2d7335a82d866d039f7"
+    },
+    {
+      "name": "public-dependency-fetch-integrity",
+      "exit_code": 0,
+      "elapsed_seconds": 2.820810309611261,
+      "peak_group_rss_kib": 46600,
+      "min_available_kib": 8723936,
+      "log_sha256": "7c528349c2cdff662a0e92934a723a8d7cc299994fc7e9b12b25978fcd35e9e7",
+      "runner_sha256": "015b993d0b5e583738049912b040df8d2cec569c15f7f2d7335a82d866d039f7"
+    },
+    {
+      "name": "public-solution-manifest-resolution",
+      "exit_code": 0,
+      "elapsed_seconds": 11.180371369700879,
+      "peak_group_rss_kib": 842560,
+      "min_available_kib": 8680528,
+      "log_sha256": "6983c66a5826c78016c002b58ea92fd500c64d719d5d413f6ad53459855d8486",
+      "runner_sha256": "015b993d0b5e583738049912b040df8d2cec569c15f7f2d7335a82d866d039f7"
+    },
+    {
+      "name": "publication-repository-checks-small",
+      "exit_code": 0,
+      "elapsed_seconds": 98.54975151270628,
+      "peak_group_rss_kib": 80988,
+      "min_available_kib": 8473612,
+      "log_sha256": "379a42328f5b2a11e2885b3b54c33b4a8e9531e0a8a56886f75c5565913eeb3f",
+      "runner_sha256": "31afaf88be3d2ea305e50c360cebc76c220a4a1a0dfa2b3bb5611120b2b1fc03"
+    }
+  ],
+  "interrupted_initial_repository_check": {
+    "cause": "8-GiB availability floor",
+    "peak_group_rss_kib": 52552,
+    "record_sha256": "2e67585807db378352603196a477d1298d17942a3f8c916cbd72dca9fb6c6466"
+  },
+  "small_repository_check_exception": {
+    "startup_memavailable_kib": 4718592,
+    "runtime_floor_kib": 1048576,
+    "process_group_RSS_limit_kib": 2621440,
+    "pressure_and_swap_guards_unchanged": true,
+    "only_python_repository_check_admitted": true,
+    "full_RH_guard_unchanged": true
+  },
+  "tooling_progress": {
+    "date": "2026-12-28",
+    "nanoda_revision": "68d5ca9db226849b41a6fff59d796ff19d0a8840",
+    "landrun_revision": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "small_export": {
+      "theorem": "Nat.add_zero",
+      "declarations_checked": 38,
+      "direct_replay_pass": true,
+      "comparator_sandbox_arguments_replay_pass": true,
+      "strict_landrun_default_test_pass": false,
+      "strict_failure": "Host ABI 4; strict default requests ABI 9. Pinned Comparator already selects best-effort; its exact baseline flags pass.",
+      "zero_sampled_rss_means": "Short commands completed between samples; zero is not a measured memory requirement."
+    },
+    "local_record_sha256": "c7fe785da29d84d29b0649a8b106c23686514dc3d46aba154cbdd30fec178d1d"
+  },
+  "current_check_summary_sha256": "7477a1575c583197e263a90e058faab5d0b7b6b6d4a72ff5498a8d56cfb8a79c",
+  "scope_issue": "https://github.com/teorth/IEANTN/issues/579",
+  "limitations": {
+    "full_clean_proof_rebuild": false,
+    "lake_managed_RH_library_build": false,
+    "fresh_kernel_audit_at_publication_commit": false,
+    "full_local_comparator": false,
+    "official_comparator_receipt": false,
+    "maintainer_scope_approval": false,
+    "completed_human_mathematical_review": false
+  }
+}
