@@ -5,7 +5,7 @@ node:
   family: FKS2Cor22Mid
   version: v1
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "FKS2 Corollary 22 by partial summation"
@@ -43,12 +43,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The solution in Solutions/FKS2Cor22Mid.v1 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791979910'
+  designated: comparator
 
-  progress:
-    solution: Solutions/FKS2Cor22Mid.v1/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Sharper bounds for the error term in the Prime Number Theorem"
   authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
