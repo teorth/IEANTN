@@ -16,7 +16,7 @@ and own `xₐ = exp(9656.8)` via the repaired `DudekPlatt.v3.criterion`. Since
 `DudekPlatt.v1.ramanujan_inequality` and settling Issue #63 Route A affirmatively.
 
 **This bridge imports only `Conclusions.lean` files — no `Challenge`, no `Solution`, no `sorry`.**
-Registered as a non-designated `bridged` justification on `DudekPlatt.v1`. -/
+Registered as the designated `bridged` justification on `DudekPlatt.v1`. -/
 
 /-- Route A (`x > exp 9657.8`) implies `DudekPlatt.v1.ramanujan_inequality` (`x ≥ exp 9658`). -/
 theorem DudekPlatt.v6.ramanujan_inequality_of_9657_8_to_v1

@@ -6,7 +6,7 @@ node:
   family: PlattTrudgian2015
   version: v1
   kind: paper
-  status: stub
+  status: awaiting-verification
 
 project:
   name: "Platt-Trudgian: an improved explicit bound on zeta on the critical line"
@@ -45,6 +45,10 @@ conclusions:
           is below 0.732 t^(1/6) log t between t = 226.709 and t = 5.8674e9. Neither the computation nor
           Lehman's bound is a node.
     designated: pt-paper
+    progress:
+      solution: Solutions/PlattTrudgian2015.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: theorem_1
     declaration: PlattTrudgian2015.v1.theorem_1
@@ -78,6 +82,10 @@ conclusions:
           correction to Cheng-Graham's Lemma 2. Not designated: the statement is covered without that
           argument by the bridge.
     designated: from-hpy-and-small-t
+    progress:
+      solution: Solutions/PlattTrudgian2015.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: corollary_q
     declaration: PlattTrudgian2015.v1.corollary_q
@@ -101,6 +109,10 @@ conclusions:
           condition on Q is tight: |zeta(1/2)| = 1.4603545, while 0.732 Q^(1/6) log Q is 1.4605530 at
           Q = 4.678 and 1.4602985 at Q = 4.677 (equality near Q = 4.677220).
     designated: pt-paper
+    progress:
+      solution: Solutions/PlattTrudgian2015.v1/
+      state: in-progress
+      remaining_holes: 3
 
   - id: corollary_1
     declaration: PlattTrudgian2015.v1.corollary_1
@@ -128,6 +140,10 @@ conclusions:
           edges. Stated only away from ordinates of zeros, where zetaS
           agrees with -S.
     designated: pt-paper
+    progress:
+      solution: Solutions/PlattTrudgian2015.v1/
+      state: in-progress
+      remaining_holes: 3
 
 sources:
   - title: "An improved explicit bound on |zeta(1/2 + it)|"
@@ -148,6 +164,9 @@ automation:
         Transcribed the statements from the arXiv source, traced what their proofs rest on, wrote the
         bridge in IEANTN/Bridges/PlattTrudgian2015/, and recomputed the two crossover points and the
         values at Q = 4.678 with mpmath. No proof of the paper's computation or analysis is claimed.
+    - method: agent
+      role: >-
+        Proved Corollary 2 using Theorem 1 and a direct estimate near zero.
 
 review:
   status: self-assessed

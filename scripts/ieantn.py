@@ -817,7 +817,7 @@ def check_receipts(online: bool = True) -> bool:
             try:
                 jobs = subprocess.run(
                     ["gh", "api", f"repos/{repository}/actions/runs/{run_id}/jobs",
-                     "--jq", ".jobs[].name"],
+                     "--paginate", "--jq", ".jobs[].name"],
                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                 )
                 run_jobs[run_id] = (None if jobs.returncode != 0 else jobs.stdout.splitlines(),
@@ -2625,29 +2625,21 @@ def imported_conclusion_keys(conclusion: dict) -> list[str]:
     return keys
 
 
-def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
-           consult_history: bool = True, imports: list[str] | None = None) -> tuple[str, str]:
-    """Grade one receipt against the world as it is now.
-
-    Two axes, deliberately not collapsed (ARCHITECTURE section 4):
-
-    * a **statement** that has moved is a *broken edge* -- the verified implication no longer
-      connects to what is now claimed. Binary and fatal, however small the edit;
-    * an **environment** that has moved is ordinary staleness. Graduated, and expected.
-
-    `consult_history` decides whether `churn` may be distinguished from `BROKEN`, and the views
-    must pass `False`. Telling those apart means asking git whether a file changed since the
-    receipt's commit, and a generated view that depends on git history is not reproducible: CI
-    checks out a shallow tree where the commit is unreachable, grades `BROKEN` where a full clone
-    grades `churn`, and `pages` then differs from what is committed. `status` is run by a human in
-    a real clone and does ask.
-    """
+def _statement_drift(
+    conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
+    consult_history: bool, imports: list[str] | None, excused: frozenset[str] = frozenset(),
+) -> tuple[str, str] | None:
+    """The statement axis of `assess`, also usable on either Git snapshot without its environment."""
     recorded = receipt.get("statement") or {}
     if conclusion_key not in recorded:
         return "BROKEN", f"receipt records no fingerprint for `{conclusion_key}`"
     commit = (receipt.get("repository") or {}).get("commit")
     churn: str | None = None
     for name, digest in sorted(recorded.items()):
+        # In diff an acknowledged restatement is already reported at its source. That
+        # excuses the digest change, not a separate change to the set of hypotheses.
+        if name in excused:
+            continue
         now = fingerprints.get(name)
         if now is None:
             return "BROKEN", f"`{name}` no longer exists"
@@ -2688,6 +2680,30 @@ def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
                     "still records " + ", ".join(f"`{name}`" for name in extra)
                 )
             return "BROKEN", "hypotheses no longer match the receipt: " + "; ".join(parts)
+    return None
+
+
+def assess(conclusion_key: str, receipt: dict, fingerprints: dict[str, str], *,
+           consult_history: bool = True, imports: list[str] | None = None) -> tuple[str, str]:
+    """Grade one receipt against the world as it is now.
+
+    Two axes, deliberately not collapsed (ARCHITECTURE section 4):
+
+    * a **statement** that has moved is a *broken edge* -- the verified implication no longer
+      connects to what is now claimed. Binary and fatal, however small the edit;
+    * an **environment** that has moved is ordinary staleness. Graduated, and expected.
+
+    `consult_history` decides whether `churn` may be distinguished from `BROKEN`, and the views
+    must pass `False`. Telling those apart means asking git whether a file changed since the
+    receipt's commit, and a generated view that depends on git history is not reproducible: CI
+    checks out a shallow tree where the commit is unreachable, grades `BROKEN` where a full clone
+    grades `churn`, and `pages` then differs from what is committed. `status` is run by a human in
+    a real clone and does ask.
+    """
+    drift = _statement_drift(conclusion_key, receipt, fingerprints,
+                             consult_history=consult_history, imports=imports)
+    if drift is not None:
+        return drift
 
     environment = receipt.get("environment") or {}
     current = current_environment()
@@ -3424,19 +3440,23 @@ def report() -> bool:
             return set()
         stack.append(key)
         _, conclusion = index[key]
-        justification = designated_of(conclusion) or {}
-        kind = justification.get("kind")
-        health = receipt_state(key, conclusion)
-        if health is not None and health[0] == "BROKEN":
-            kind = "lean-comparator-drifted"
-        spares = len(justifications_of(conclusion)) - 1
         result: set[str] = set()
-        if kind == "bridged":
-            for source in bridge_sources(justification):
-                result |= leaves(source, seen, stack)
-        elif kind not in VERIFIED_KINDS:
-            note = f"  [{kind}]" + (f", {spares} other justification(s) available" if spares else "")
-            result.add(f"{key}{note}")
+        if conclusion.get("refuted"):
+            # A refutation rules out every justification, not the declared imports.
+            result.add(f"{key}  [{REFUTED_KIND}]")
+        else:
+            justification = designated_of(conclusion) or {}
+            kind = justification.get("kind")
+            health = receipt_state(key, conclusion)
+            if health is not None and health[0] == "BROKEN":
+                kind = "lean-comparator-drifted"
+            if kind == "bridged":
+                for source in bridge_sources(justification):
+                    result |= leaves(source, seen, stack)
+            elif kind not in VERIFIED_KINDS:
+                spares = len(justifications_of(conclusion)) - 1
+                note = f", {spares} other justification(s) available" if spares else ""
+                result.add(f"{key}  [{kind}]{note}")
         for dependency in conclusion.get("imports") or []:
             result |= leaves(f"{dependency.get('node')}.{dependency.get('conclusion')}", seen, stack)
         stack.pop()
@@ -3446,7 +3466,8 @@ def report() -> bool:
     def _report_bridged(name: str) -> bool:
         if name not in index:
             return False
-        return (designated_of(index[name][1]) or {}).get("kind") == "bridged"
+        _, conclusion = index[name]
+        return not conclusion.get("refuted") and designated_kind(conclusion) == "bridged"
 
     print("Unproved-in-Lean dependencies, per conclusion")
     print("=" * 62)
@@ -3571,6 +3592,36 @@ def closed_issues(numbers: set[int]) -> set[int]:
     return closed
 
 
+def migration_users(nodes: dict[str, dict], target: str) -> list[str]:
+    """External references that would dangle if we deleted a deprecated node.
+
+    Unlike importers_of, this needs the owners of *all* live references, including
+    spare bridges. Even a justification that carries no trust must resolve.
+    """
+    users: set[str] = set()
+    for node_id, node in nodes.items():
+        if node_id == target:
+            continue
+        if (node.get("node") or {}).get("superseded_by") == target:
+            users.add(node_id)
+        for conclusion in conclusions_of(node):
+            references = import_keys_of(conclusion)
+            for justification in justifications_of(conclusion):
+                if justification.get("kind") == "bridged":
+                    references.extend(bridge_sources(justification))
+            corrected = (conclusion.get("refuted") or {}).get("corrected")
+            if corrected:
+                references.append(str(corrected))
+            if any(key.rpartition(".")[0] == target for key in references):
+                users.add(f"{node_id}.{conclusion.get('id')}")
+    if users:
+        return sorted(users)
+
+    # Even after the metadata has been migrated, a Lean file may still import the
+    # old module. As in deactivate, bridges compile even when no node lists them.
+    return _lean_import_blockers(_remaining_core_files(nodes, {target}), {target})
+
+
 def housekeeping() -> bool:
     """The task queue, derived from graph state rather than maintained by hand."""
     nodes = load_nodes()
@@ -3610,16 +3661,13 @@ def housekeeping() -> bool:
     for node_id, node in sorted(nodes.items()):
         meta = node.get("node") or {}
         if meta.get("status") == "deprecated":
-            users = sorted(
-                {u for c in conclusions_of(node)
-                 for u in importers.get(f"{node_id}.{c.get('id')}", [])}
-            )
+            users = migration_users(nodes, node_id)
             replacement = meta.get("superseded_by")
             if users:
                 for user in users:
                     tasks.append(f"migrate  {user}  off deprecated {node_id} -> {replacement}")
             else:
-                tasks.append(f"delete   {node_id}  (deprecated, nothing imports it)")
+                tasks.append(f"delete   {node_id}  (deprecated, no live references)")
         # A node with no conclusions states nothing yet. That is a legitimate starting point --
         # a stub records that a paper is in scope before anyone has transcribed a claim from it --
         # but every other report here iterates conclusions, so such a node is invisible in all of
@@ -5194,10 +5242,7 @@ def state_at(ref: str | None) -> dict:
         for conclusion in conclusions_of(node):
             designated = designated_of(conclusion) or {}
             conclusions[f"{node_id}.{conclusion.get('id')}"] = {
-                "imports": [
-                    f"{d.get('node')}.{d.get('conclusion')}"
-                    for d in (conclusion.get("imports") or [])
-                ],
+                "imports": imported_conclusion_keys(conclusion),
                 "kind": designated.get("kind"),
                 # Recorded separately from `kind`, because a refutation does not change what the
                 # conclusion designates -- it overrides it. Without this, `diff` compares the
@@ -5360,19 +5405,22 @@ def diff(base: str, head_sha: str | None = None, report_json: str | None = None)
                 f"acknowledgement (see CONTRIBUTING.md)."
             )
 
-    for key, receipt in sorted(after["receipts"].items()):
-        for name, digest in (receipt.get("statement") or {}).items():
-            if after["fingerprints"].get(name) != digest:
-                if name in excused:
-                    # A receipt breaking is the CONSEQUENCE of the restatement acknowledged above,
-                    # not a second event. Reporting both made an acknowledgement that covered the
-                    # cause still fail the branch, which reads as the mechanism not working.
-                    continue
-                warnings.append(
-                    f"Receipt for `{key}` is now **BROKEN**: `{name}` no longer matches what was "
-                    "verified."
-                )
-                break
+    # Compare each receipt with its own snapshot. A retained receipt for a retired
+    # conclusion does not describe its replacement, even if their digests match.
+    acknowledged_keys = frozenset(excused)
+
+    def receipt_drift(state: dict, key: str) -> tuple[str, str] | None:
+        receipt = state["receipts"].get(key)
+        entry = state["conclusions"].get(key)
+        if receipt is None or entry is None:
+            return None
+        return _statement_drift(key, receipt, state["fingerprints"], consult_history=False,
+                                imports=entry["imports"], excused=acknowledged_keys)
+
+    for key in sorted(after["receipts"]):
+        drift = receipt_drift(after, key)
+        if drift is not None and receipt_drift(before, key) is None:
+            warnings.append(f"Receipt for `{key}` is now **BROKEN**: {drift[1]}.")
 
     for key, entry in sorted(after["conclusions"].items()):
         if key not in before["conclusions"]:
@@ -6619,10 +6667,23 @@ def referenced_nodes(node: dict) -> set[str]:
         for c in conclusions_of(node) for j in justifications_of(c)
         if j.get("kind") == "bridged" for source in bridge_sources(j)
     )
+    for conclusion in conclusions_of(node):
+        corrected = (conclusion.get("refuted") or {}).get("corrected")
+        if corrected:
+            references.add(str(corrected).rpartition(".")[0])
     replacement = (node.get("node") or {}).get("superseded_by")
     if replacement:
         references.add(replacement)
     return references
+
+
+def _remaining_core_files(nodes: dict[str, dict], going: set[str]) -> list[pathlib.Path]:
+    """Live node files outside the retiring set, plus every bridge in the core."""
+    return [
+        path for node_id, node in nodes.items()
+        if node_id not in going and not is_inactive(node)
+        for path in node["_dir"].glob("*.lean")
+    ] + list(BRIDGES_DIR.rglob("*.lean"))
 
 
 def _lean_import_blockers(paths: list[pathlib.Path], node_ids: set[str]) -> list[str]:
@@ -6670,12 +6731,7 @@ def deactivate(node_ids: list[str], reason: str) -> bool:
     # Bridges remain in the core umbrella even when their target node retires.
     # Their imports must be migrated or removed before deactivation, including
     # imports in bridges recorded by the nodes being deactivated themselves.
-    live_files = [
-        path for node_id, node in everything.items()
-        if node_id not in going and not is_inactive(node)
-        for path in node["_dir"].glob("*.lean")
-    ] + list(BRIDGES_DIR.rglob("*.lean"))
-    blockers += _lean_import_blockers(live_files, going)
+    blockers += _lean_import_blockers(_remaining_core_files(everything, going), going)
     if blockers:
         print("error: still imported or referenced by live nodes:")
         for line in blockers:
@@ -6728,6 +6784,15 @@ def reactivate(node_id: str) -> bool:
     if still_off:
         print(f"error: `{node_id}` references inactive {', '.join(still_off)}; reactivate those first")
         return False
+
+    # A bridge may have been removed to let its source retire from the core build.
+    for bridge in bridges_in({node_id: everything[node_id]}):
+        if not bridge["file"]:
+            print(f"error: `{bridge['id']}` must name a bridge file")
+            return False
+        if not (ROOT / bridge["file"]).is_file():
+            print(f"error: `{node_id}` needs bridge file `{bridge['file']}`; restore it first")
+            return False
 
     lean_blockers = _lean_import_blockers(
         list(everything[node_id]["_dir"].glob("*.lean")),

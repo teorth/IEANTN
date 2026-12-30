@@ -39,8 +39,9 @@ class BatchedReceipts(FixtureRepo):
             target = args[2]
             calls.append(target)
             if target.endswith("/jobs"):
+                names = job_names if "--paginate" in args else job_names[:30]
                 return ieantn.subprocess.CompletedProcess(
-                    args, 0, "\n".join(job_names), "")
+                    args, 0, "\n".join(names), "")
             return ieantn.subprocess.CompletedProcess(
                 args, 0, f"{conclusion}\t.github/workflows/verify.yml\n", "")
 
@@ -83,6 +84,12 @@ class TestOneRunSeveralNodes(BatchedReceipts):
         self.assertFalse(passed)
         self.assertIn("Forged.v9", output)
 
+    def test_a_named_job_on_page_two_rules_out_the_legacy_fallback(self) -> None:
+        self.receipt("Forged.v9.main")
+        passed, output, _ = self.verdict(["Setup"] * 30 + ["Run Comparator (A.v1)"])
+        self.assertFalse(passed)
+        self.assertIn("not `Forged.v9`", output)
+
     def test_a_run_from_before_the_convention_still_covers_one_node(self) -> None:
         """No parenthesised job name means no per-node record, so the older rule is all there is
         and it still applies. Such runs cannot be re-run, which is why they are tolerated at all."""
@@ -118,10 +125,11 @@ class TestRunIsAskedAboutOnce(BatchedReceipts):
     """A batched run has several receipts, and asking GitHub once per receipt multiplies the
     chance of the 5xx that failed this check once already."""
 
-    def test_three_receipts_on_one_run_ask_twice_not_six_times(self) -> None:
+    def test_three_receipts_on_one_paginated_run_ask_twice_not_six_times(self) -> None:
         for conclusion in ("A.v1.main", "B.v1.main", "C.v1.main"):
             self.receipt(conclusion)
-        passed, output, calls = self.verdict([
+        jobs = [f"Run Comparator (Node{i}.v1)" for i in range(28)]
+        passed, output, calls = self.verdict(jobs + [
             "Run Comparator (A.v1)", "Run Comparator (B.v1)", "Run Comparator (C.v1)"])
         self.assertTrue(passed, output)
         self.assertEqual(len(calls), 2, f"asked GitHub {len(calls)} times: {calls}")

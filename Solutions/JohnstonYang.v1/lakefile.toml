@@ -1,0 +1,32 @@
+name = "solution_JohnstonYang_v1"
+defaultTargets = ["Solution"]
+
+# The core library, for the node's `Conclusions`. Add whatever else the proof needs --
+# PNT+, LeanCert, PrimeCert -- here rather than in the core lakefile.
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "JCor12"
+
+[[lean_lib]]
+name = "JFactor"
+
+[[lean_lib]]
+name = "JMiddle"
+
+[[lean_lib]]
+name = "JLi"
+
+[[lean_lib]]
+name = "JPartial"
+
+[[lean_lib]]
+name = "JSmall"
+
+[[lean_lib]]
+name = "JTransfer"
+
+[[lean_lib]]
+name = "Solution"

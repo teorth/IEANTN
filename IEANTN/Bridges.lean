@@ -42,6 +42,7 @@ import IEANTN.Bridges.HiaryPatelYang.ToHiary2016
 import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
 import IEANTN.Bridges.JohnstonYang.FromFKS
 import IEANTN.Bridges.JohnstonYang.V3ToV1
+import IEANTN.Bridges.KLN.FromGuthMaynard2024
 import IEANTN.Bridges.KLN.FromHiary2016
 import IEANTN.Bridges.KadiriLumley.Row60ToV1
 import IEANTN.Bridges.KadiriLumley.V2ToV1
@@ -63,6 +64,7 @@ import IEANTN.Bridges.RosserSchoenfeld.ToClassical
 import IEANTN.Bridges.RosserSchoenfeld.V3ToV1
 import IEANTN.Bridges.Saouter1998.V2ToV1
 import IEANTN.Bridges.Schoenfeld1976.VerifiedToV1
+import IEANTN.Bridges.Trudgian2016.FromMT
 import IEANTN.Bridges.ZeroCount.V2ToV1
 import IEANTN.Bridges.ZeroFree.ClassicalMono
 import IEANTN.Bridges.ZetaZeroLocations.HalvesToV9

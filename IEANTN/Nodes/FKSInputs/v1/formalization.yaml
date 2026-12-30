@@ -6,7 +6,7 @@ node:
   family: FKSInputs
   version: v1
   kind: paper
-  status: active
+  status: awaiting-verification
 
 project:
   name: "Perron and zero density for the FKS upper tail"
@@ -51,6 +51,10 @@ conclusions:
           strip and isolated zeros. Even a zero at U is included; no limit at T.
           The remaining error is 6.431 L/U = 16.0775 L/T <= 2 L^2/T.
     designated: chj-majorant
+    progress:
+      solution: Solutions/FKSInputs.v1/
+      state: in-progress
+      remaining_holes: 2
   - id: density_bound
     issue: 52
     declaration: FKSInputs.v1.density_bound
@@ -85,6 +89,10 @@ conclusions:
           taken as given. Neither step is supplied by the two imports. Hence
           none-yet for this instance, not a claim that the source omits an argument.
     designated: unchecked-instance
+    progress:
+      solution: Solutions/FKSInputs.v1/
+      state: in-progress
+      remaining_holes: 2
 
 sources:
   - title: "Sharper bounds for the Chebyshev function psi(x)"
@@ -114,6 +122,13 @@ automation:
       role: >-
         Compared the statements with the paper and wrote the node as part of the
         reduction of the upper tail to cumulative counts and a mesh estimate.
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "Wizard"
+      role: >-
+        Proved the reduction from the signed explicit formula to the positive
+        majorant, including finiteness, conjugation with multiplicity and the
+        change of cutoff.
 
 review:
   status: self-assessed
@@ -126,7 +141,7 @@ review:
 
 limitations:
   - >-
-    The CHJ derivation is on paper, not checked in Lean. It concerns the positive
+    The partial solution assumes the CHJ signed formula. It derives the positive
     majorant only, not the signed sum at the original cutoff in FKS Proposition 3.4.
   - >-
     The density parameter mismatch concerns the application of a theorem, not a

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "IEANTN.Nodes.PlattTrudgian2015.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PlattTrudgian2015.v1.challenge_lemma_small_t",
+    "PlattTrudgian2015.v1.challenge_theorem_1",
+    "PlattTrudgian2015.v1.challenge_corollary_q",
+    "PlattTrudgian2015.v1.challenge_corollary_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

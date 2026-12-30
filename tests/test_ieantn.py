@@ -3363,3 +3363,59 @@ class TestRefutedConclusions(FixtureRepo):
             ieantn.housekeeping()
         self.assertIn("reroute   A.v1.main  off refuted Upstream.v1.main -> B.v1.main  [#260]",
                       printed.getvalue())
+
+
+class TestReportRefutations(FixtureRepo):
+    _verified = TestReceiptHealthInTheViews._verified
+    _refutation = "  refuted:\n    issue: 260\n    counterexample: False at 10.\n"
+
+    def _report(self) -> str:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertTrue(ieantn.report())
+        return output.getvalue()
+
+    def test_refutation_replaces_the_designation_and_spares_for_importers_too(self) -> None:
+        numerical = LITERATURE.replace(
+            "  designated: paper",
+            "    - id: computation\n      kind: numerical\n      note: A calculation.\n"
+            "  designated: computation")
+        self.write_node("Upstream.v1", numerical + self._refutation)
+        self.write_node("A.v1", IMPORTING)
+        self.write_node("B.v1", numerical)
+        report = self._report()
+        leaf = "  - Upstream.v1.main  [refuted]\n"
+        self.assertIn("\nUpstream.v1.main\n" + leaf, report)
+        self.assertIn("\nA.v1.main\n  - A.v1.main  [none-yet]\n" + leaf, report)
+        self.assertNotIn("Upstream.v1.main  [numerical]", report)
+        self.assertIn("B.v1.main  [numerical], 1 other justification(s) available", report)
+
+    def test_refuted_bridge_cannot_inherit_a_green_receipt(self) -> None:
+        source = self._verified("Source.v1")
+        bridge = bridged(source)
+        self.write_node("A.v1", bridge + self._refutation)
+        self.write_node("B.v1", bridge)
+        report = self._report()
+        self.assertIn("\nA.v1.main\n  - A.v1.main  [refuted]\n", report)
+        self.assertIn("\nB.v1.main\n  fully verified in Lean\n", report)
+
+    def test_refuted_bridge_keeps_its_imports_but_not_its_sources(self) -> None:
+        self.write_node("Source.v1", LITERATURE)
+        self.write_node("Upstream.v1", LITERATURE)
+        bridge = bridged("Source.v1.main").replace(
+            "  imports: []", "  imports:\n    - node: Upstream.v1\n      conclusion: main")
+        self.write_node("A.v1", bridge + self._refutation)
+        self.write_node("B.v1", bridge)
+        report = self._report()
+        imports = "  - Upstream.v1.main  [literature]\n"
+        self.assertIn("\nA.v1.main\n  - A.v1.main  [refuted]\n" + imports, report)
+        self.assertIn("\nB.v1.main\n  - Source.v1.main  [literature]\n" + imports, report)
+
+    def test_import_cycle_does_not_restore_a_refuted_bridge(self) -> None:
+        self.write_node("Upstream.v1", bridged("Source.v1.main").replace(
+            "  imports: []", "  imports:\n    - node: A.v1\n      conclusion: main") + self._refutation)
+        self.write_node("A.v1", IMPORTING)
+        self.write_node("Source.v1", LITERATURE)
+        report = self._report()
+        self.assertNotIn("[bridged cycle]", report)
+        self.assertEqual(report.count("Upstream.v1.main  [refuted]"), 2)

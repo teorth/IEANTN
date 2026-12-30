@@ -6,7 +6,7 @@ node:
   family: HiaryPatelYang
   version: v1
   kind: paper
-  status: stub
+  status: awaiting-verification
 
 project:
   name: "Hiary-Patel-Yang: an improved explicit estimate for zeta on the critical line"
@@ -49,6 +49,10 @@ conclusions:
           a different statement. None of these inputs is a node conclusion (Hiary2016.v1 states only
           the weaker t >= 3 bound with 0.77), so the conclusion imports nothing and is traced.
     designated: hpy-paper
+    progress:
+      solution: Solutions/HiaryPatelYang.v1/
+      state: in-progress
+      remaining_holes: 2
 
 sources:
   - title: "An improved explicit estimate for zeta(1/2 + it)"
@@ -69,6 +73,11 @@ automation:
       role: >-
         Transcribed Theorem 1.1 from the arXiv source, traced what its proof rests on, and wrote the
         bridge in IEANTN/Bridges/HiaryPatelYang/. No proof of the theorem is claimed.
+
+    - method: agent
+      role: >-
+        Adapted the approximate functional equation argument in Hiary2016.v1 and proved the
+        middle range, 4096 <= t <= 16777216, with the smaller constant.
 
 review:
   status: self-assessed
