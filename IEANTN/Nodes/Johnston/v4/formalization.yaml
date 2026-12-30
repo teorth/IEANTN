@@ -5,7 +5,7 @@ node:
   family: Johnston
   version: v4
   kind: paper
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Johnston's Theorem 3.2 via Chirre and Helfgott"
@@ -38,12 +38,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
 
-  progress:
-    solution: Solutions/Johnston.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: theorem_3_2_theta
   declaration: Johnston.v4.theorem_3_2_theta
   challenge: Johnston.v4.challenge_theorem_3_2_theta
@@ -61,12 +60,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
 
-  progress:
-    solution: Solutions/Johnston.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: theorem_3_2_li_minus_riemann_pi
   declaration: Johnston.v4.theorem_3_2_li_minus_riemann_pi
   challenge: Johnston.v4.challenge_theorem_3_2_li_minus_riemann_pi
@@ -80,12 +78,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
 
-  progress:
-    solution: Solutions/Johnston.v4/
-    state: in-progress
-    remaining_holes: 0
 - id: theorem_3_2_li_minus_pi
   declaration: Johnston.v4.theorem_3_2_li_minus_pi
   challenge: Johnston.v4.challenge_theorem_3_2_li_minus_pi
@@ -107,12 +104,11 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
 
-  progress:
-    solution: Solutions/Johnston.v4/
-    state: in-progress
-    remaining_holes: 0
 sources:
 - title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
   authors: ["Daniel R. Johnston"]
