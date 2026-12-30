@@ -3424,19 +3424,23 @@ def report() -> bool:
             return set()
         stack.append(key)
         _, conclusion = index[key]
-        justification = designated_of(conclusion) or {}
-        kind = justification.get("kind")
-        health = receipt_state(key, conclusion)
-        if health is not None and health[0] == "BROKEN":
-            kind = "lean-comparator-drifted"
-        spares = len(justifications_of(conclusion)) - 1
         result: set[str] = set()
-        if kind == "bridged":
-            for source in bridge_sources(justification):
-                result |= leaves(source, seen, stack)
-        elif kind not in VERIFIED_KINDS:
-            note = f"  [{kind}]" + (f", {spares} other justification(s) available" if spares else "")
-            result.add(f"{key}{note}")
+        if conclusion.get("refuted"):
+            # A refutation rules out every justification, not the declared imports.
+            result.add(f"{key}  [{REFUTED_KIND}]")
+        else:
+            justification = designated_of(conclusion) or {}
+            kind = justification.get("kind")
+            health = receipt_state(key, conclusion)
+            if health is not None and health[0] == "BROKEN":
+                kind = "lean-comparator-drifted"
+            if kind == "bridged":
+                for source in bridge_sources(justification):
+                    result |= leaves(source, seen, stack)
+            elif kind not in VERIFIED_KINDS:
+                spares = len(justifications_of(conclusion)) - 1
+                note = f", {spares} other justification(s) available" if spares else ""
+                result.add(f"{key}  [{kind}]{note}")
         for dependency in conclusion.get("imports") or []:
             result |= leaves(f"{dependency.get('node')}.{dependency.get('conclusion')}", seen, stack)
         stack.pop()
@@ -3446,7 +3450,8 @@ def report() -> bool:
     def _report_bridged(name: str) -> bool:
         if name not in index:
             return False
-        return (designated_of(index[name][1]) or {}).get("kind") == "bridged"
+        _, conclusion = index[name]
+        return not conclusion.get("refuted") and designated_kind(conclusion) == "bridged"
 
     print("Unproved-in-Lean dependencies, per conclusion")
     print("=" * 62)
