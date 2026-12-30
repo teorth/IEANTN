@@ -6,7 +6,7 @@ node:
   family: PlattTrudgian2015
   version: v2
   kind: pipeline
-  status: awaiting-verification
+  status: active
 
 project:
   name: "Platt and Trudgian, Lemma 4 from Hiary, Patel and Yang"
@@ -36,7 +36,10 @@ conclusions:
   - id: pending
     kind: none-yet
     note: The solution awaits Comparator verification.
-  designated: pending
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791773094'
+  designated: comparator
 
 sources:
 - title: "An improved explicit bound on |zeta(1/2 + it)|"
