@@ -1,0 +1,33 @@
+{
+  "challenge": "JohnstonYang.v2.challenge_theorem_1_4_pi",
+  "conclusion": "JohnstonYang.v2.theorem_1_4_pi",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "fbc443d62f2c49f76a7196a2de303c502a8acec3"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:22:31Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791738074"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/JohnstonYang.v2"
+  },
+  "statement": {
+    "Buthe2016.v1.theorem_2_li_minus_pi": "207c0810e6f0b32c2de0cdf221348833e8ef4a600e6f8a8cb7af2be923a125e3",
+    "Buthe2016.v1.theorem_2_theta": "e42d6b01041d0e584271ad5973428bfcdc80e18ee3df8b5b4d69928bb145f978",
+    "JohnstonYang.v2.theorem_1_4_pi": "86f22cf4e8a014524b56049322808f3bd050d69f41dc2cc328e83589a7919401",
+    "JohnstonYang.v2.theorem_1_4_theta": "ba5538783156d9da57170fa6e7d1086c4705534172e2ac0fc91ef6c529bad465",
+    "PlattTrudgian.v1.rh_up_to_exact": "84eeec50a0ca5cef6045cca455a1b137eeb1617e651084d1fc040a99195d4a7e"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
