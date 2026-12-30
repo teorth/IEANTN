@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.FKSInputs.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FKSInputs.v1.challenge_perron",
+    "FKSInputs.v1.challenge_density_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
