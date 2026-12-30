@@ -1,0 +1,15 @@
+{
+  "challenge_module": "IEANTN.Nodes.MTY.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MTY.v1.challenge_classical_zero_free_region",
+    "MTY.v1.challenge_korobov_vinogradov_region",
+    "MTY.v1.challenge_intermediate_zero_free_region"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

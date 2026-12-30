@@ -8,7 +8,7 @@ node:
   family: MTY
   version: v1
   kind: paper
-  status: stub
+  status: awaiting-verification
 
 project:
   name: "Mossinghoff-Trudgian-Yang: explicit zero-free regions for the Riemann zeta-function"
@@ -77,6 +77,10 @@ conclusions:
       any classical region with constant below 6 above that height (Kadiri's 5.69693 serves), and
       Yang's explicit Littlewood region above exp(76.463).
   designated: mty-classical
+  progress:
+    solution: Solutions/MTY.v1/
+    state: in-progress
+    remaining_holes: 3
 - id: korobov_vinogradov_region
   declaration: MTY.v1.korobov_vinogradov_region
   challenge: MTY.v1.challenge_korobov_vinogradov_region
@@ -107,6 +111,10 @@ conclusions:
       5.5587114 the inequality still holds up to log t = 8928.09, so this splice survives, with
       little room.
   designated: mty-korobov
+  progress:
+    solution: Solutions/MTY.v1/
+    state: in-progress
+    remaining_holes: 3
 - id: intermediate_zero_free_region
   declaration: MTY.v1.intermediate_zero_free_region
   challenge: MTY.v1.challenge_intermediate_zero_free_region
@@ -122,6 +130,10 @@ conclusions:
       sigma > 1 - 0.05035/h(t) + 0.0349/h(t)^2, with h(t) = (27/164) log|t| + 7.096. The inequality
       on sigma is strict in the preprint and is stated that way. Asserted on the paper's authority.
   designated: mty-intermediate
+  progress:
+    solution: Solutions/MTY.v1/
+    state: in-progress
+    remaining_holes: 3
 
 
 sources:
@@ -158,6 +170,11 @@ automation:
       Found that the C_4 term in section 9's proof of thmClassical is taken at height k T0,
       redid the optimisation with it at the right height, and wrote the notes about it here. No
       change to any statement.
+  - method: agent
+    framework: "OpenAI Codex"
+    role: >-
+      Proved the finite part of Theorem Main through log t = 52238 in Lean from the classical
+      and intermediate regions. The higher range and both input regions remain open.
 
 review:
   status: self-assessed
