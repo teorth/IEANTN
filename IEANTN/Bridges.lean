@@ -25,6 +25,7 @@ import IEANTN.Bridges.DudekPlatt.V6RouteBToV4
 import IEANTN.Bridges.DudekPlatt.V7ToV5
 import IEANTN.Bridges.DudekPlattNumerics.V4ToV3
 import IEANTN.Bridges.DudekPlattNumerics.V5ToV1
+import IEANTN.Bridges.Dusart2010.V2ToV1
 import IEANTN.Bridges.Dusart2018.Prop54ToV1
 import IEANTN.Bridges.FKS.ClassicalToAllX
 import IEANTN.Bridges.FKS.Rescaling

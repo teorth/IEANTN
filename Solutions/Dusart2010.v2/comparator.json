@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Dusart2010.v2.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Dusart2010.v2.challenge_theorem_5_2_k2_005"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
