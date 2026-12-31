@@ -1,0 +1,30 @@
+{
+  "challenge": "Dudek2015.v1.challenge_theorem_2",
+  "conclusion": "Dudek2015.v1.theorem_2",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "952496cc2c71d937fbe3777684398c3446cf5c43"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:35:48Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52792176778"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Dudek2015.v1"
+  },
+  "statement": {
+    "Dudek2015.v1.theorem_2": "be70fceeb7ef782b1af042be4cff0558e3ae305b1262810d7207d6ffeb781dbb",
+    "Rosser1941.v1.theorem_19": "fc74958955a35a8e205eccc6af2f8a41d59c942adb319997c010b8126d5493e6"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

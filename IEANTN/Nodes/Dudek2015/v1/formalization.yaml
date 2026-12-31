@@ -1,0 +1,120 @@
+# Node metadata for `Dudek2015.v1`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Dudek2015.v1
+  family: Dudek2015
+  version: v1
+  kind: paper
+  status: active
+
+project:
+  name: "Dudek: primes in short intervals on the Riemann hypothesis"
+  description: >-
+    Theorem 2 of Dudek's On the Riemann hypothesis and the difference between primes: on the
+    Riemann hypothesis there is a prime in the interval (x - (4/pi) sqrt(x) log x, x] for every
+    real x >= 2.
+  authors: ["Steve Hubbard"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Steve Hubbard"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: theorem_2
+  declaration: Dudek2015.v1.theorem_2
+  challenge: Dudek2015.v1.challenge_theorem_2
+  imports:
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  imports_status: traced
+  justifications:
+  - id: dudek-paper
+    kind: literature
+    source: Dudek2015
+    locator: "Theorem 2, page 2 of arXiv:1402.6417v2; proof in sections 2.1 and 2.2, pages 3 to 7"
+    note: >-
+      The statement is as printed: "Suppose the Riemann hypothesis is true. Then there is a
+      prime in the interval (x - (4/pi) sqrt(x) log x, x] for all x >= 2." Page numbers are
+      those of the arXiv version; the journal pages were not seen.
+
+      What the paper rests on. Page 5 takes N(T) < T log T/(2 pi) for T > 15 from Corollary 1
+      of Trudgian, An improved upper bound for the argument of the Riemann zeta-function on
+      the critical line, and a bound for the sum of 1/gamma^2 over gamma > T from Lemma 1 (ii)
+      of Skewes. Page 6 takes bounds for psi - theta from "Theorem 14 and equation (5.5) of
+      Schoenfeld [7]"; item 7 of the reference list is Rosser and Schoenfeld 1962. Page 4 takes
+      the sum of 1/|rho|^2 from Davenport. Page 7 checks the x below 66798.7 with Mathematica.
+      These are not drawn as edges. The import is the zero count that the Lean proof uses in
+      place of the first two, Rosser1941.v1.theorem_19. The proof needs only that the error
+      term of the count is at most 0.251 log T + 10.25 for T >= 70.
+
+      A Lean proof is in Solutions/Dudek2015.v1/ and has not yet been verified here. It follows
+      the paper: the explicit formula for psi_1, the second difference, and the split of the
+      zero sum at 2x/h. It differs in four places. The explicit formula for psi_1 is proved by
+      contour integration, where the paper integrates the one for psi. The tail of the zero
+      sum comes from the count by partial summation, and near T = 70 the slack in the count
+      below T pays for it.
+      The prime powers in the interval are bounded directly instead of through Schoenfeld. The
+      x below 67001 are checked in the Lean kernel.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792176778'
+  designated: comparator
+sources:
+- title: "On the Riemann hypothesis and the difference between primes"
+  authors: ["Adrian W. Dudek"]
+  type: "paper"
+  id: "https://doi.org/10.1142/S1793042115500426"
+  location: >-
+    Int. J. Number Theory 11 (2015), no. 3, 771-778; arXiv:1402.6417v2, Theorem 2, page 2
+  relationship: formalizes
+  note: >-
+    Read in the arXiv version of 20 May 2014, the later of the two posted. The DOI, volume and
+    pages are from Crossref.
+
+related_formalizations:
+- id: "https://github.com/sthubbar/goldbach-lean"
+  relationship: builds-on
+  note: >-
+    The solution is the proof of Theorem 2 in the entry entries/dudek2014 there, moved to this
+    repository's toolchain. That entry assumes the zero count of Hasanalizade, Shen and Wong;
+    here Rosser's count takes its place.
+- id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+  relationship: builds-on
+  note: >-
+    The files under LeanLab/PNTPort/StrongPNT/ are ported from this Apache-2.0 project, commit
+    c39a751132c88b6e8080b74c74023fd95b3d8be0, written by its contributors.
+
+automation:
+  methods:
+  - method: agent
+    models: ["Claude Opus 5.5 (claude-opus-5-5), Anthropic"]
+    framework: "Claude Cowork"
+    role: >-
+      Wrote the Lean proof under the direction of the maintainer.
+  - method: agent
+    models: ["Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Moved the proof to this repository's toolchain, reusing files of the KadiriLumley.v2
+      solution, changed the zero count to Rosser1941.v1.theorem_19, transcribed the statement
+      from the paper and wrote this metadata.
+
+review:
+  status: self-assessed
+  reviewers:
+  - "The AI agent that wrote this node; not a human reviewer"
+  - "A separate AI agent, Claude Opus 5.6, that did not write this node; not a human reviewer"
+  notes: >-
+    The separate agent compared the statement with arXiv:1402.6417v2, checked this metadata against
+    the paper and the Lean source, and corrected the description of the proof and two comments that
+    misnamed a cited paper. It did not rebuild the solution. No human has reviewed the node.
+
+limitations:
+- >-
+  Theorems 1 and 3 of the paper are not recorded.
