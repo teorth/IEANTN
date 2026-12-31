@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.PrimeGapRecords.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PrimeGapRecords.v1.challenge_consecutive"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
