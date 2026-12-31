@@ -271,6 +271,13 @@ conclusions:
           1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical.
+      - id: proved-v3
+        kind: bridged
+        from: Johnston.v3.theorem_4_1_psi
+        bridge: IEANTN/Bridges/Johnston/V3ToV1.lean
+        note: >-
+          Same statement via Chirre and Helfgott. Not designated while
+          Johnston.v3 awaits verification.
     designated: johnston-paper
     progress:
       solution: Solutions/Johnston.v1/
@@ -300,6 +307,13 @@ conclusions:
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical. theta is obtained from psi as
           in Theorem 3.2.
+      - id: proved-v3
+        kind: bridged
+        from: Johnston.v3.theorem_4_1_theta
+        bridge: IEANTN/Bridges/Johnston/V3ToV1.lean
+        note: >-
+          Same statement via Chirre and Helfgott. Not designated while
+          Johnston.v3 awaits verification.
     designated: johnston-paper
     progress:
       solution: Solutions/Johnston.v1/
@@ -331,6 +345,13 @@ conclusions:
           1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times
           larger and is not affected. Johnston.v2's form of that line, from 97 on, is drawn in place of the
           refuted one; below 97 it is a direct check.
+      - id: proved-v3
+        kind: bridged
+        from: Johnston.v3.theorem_4_1_li_minus_riemann_pi
+        bridge: IEANTN/Bridges/Johnston/V3ToV1.lean
+        note: >-
+          Same statement via Chirre and Helfgott. Not designated while
+          Johnston.v3 awaits verification.
     designated: johnston-paper
     progress:
       solution: Solutions/Johnston.v1/
@@ -357,6 +378,13 @@ conclusions:
           1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe
           2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It
           writes out a = 1 only and calls the other rows essentially identical.
+      - id: proved-v3
+        kind: bridged
+        from: Johnston.v3.theorem_4_1_li_minus_pi
+        bridge: IEANTN/Bridges/Johnston/V3ToV1.lean
+        note: >-
+          Same statement via Chirre and Helfgott. Not designated while
+          Johnston.v3 awaits verification.
     designated: johnston-paper
     progress:
       solution: Solutions/Johnston.v1/

@@ -42,6 +42,7 @@ import IEANTN.Bridges.GuthMaynard2024.ZeroDensity3013
 import IEANTN.Bridges.HelfgottMajorArcs.V2ToV1
 import IEANTN.Bridges.HelfgottPlatt2013.V2ToV1
 import IEANTN.Bridges.HiaryPatelYang.ToHiary2016
+import IEANTN.Bridges.Johnston.V3ToV1
 import IEANTN.Bridges.JohnstonYang.FromDudekPlatt
 import IEANTN.Bridges.JohnstonYang.FromFKS
 import IEANTN.Bridges.JohnstonYang.TableNumericalFromClassical
