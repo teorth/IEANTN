@@ -1,0 +1,140 @@
+version: "v0.4"
+
+node:
+  id: Johnston.v4
+  family: Johnston
+  version: v4
+  kind: paper
+  status: active
+
+project:
+  name: "Johnston's Theorem 3.2 via Chirre and Helfgott"
+  description: >-
+    The strict psi, theta and pi bounds from 59, 599 and 2657, and the corrected
+    pi* line from 97. The proof retains a logarithmic saving in psi
+    to cover both prime powers and the partial summation integral.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05"]
+
+conclusions:
+- id: theorem_3_2_psi
+  declaration: Johnston.v4.theorem_3_2_psi
+  challenge: Johnston.v4.challenge_theorem_3_2_psi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
+
+- id: theorem_3_2_theta
+  declaration: Johnston.v4.theorem_3_2_theta
+  challenge: Johnston.v4.challenge_theorem_3_2_theta
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
+
+- id: theorem_3_2_li_minus_riemann_pi
+  declaration: Johnston.v4.theorem_3_2_li_minus_riemann_pi
+  challenge: Johnston.v4.challenge_theorem_3_2_li_minus_riemann_pi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
+
+- id: theorem_3_2_li_minus_pi
+  declaration: Johnston.v4.theorem_3_2_li_minus_pi
+  challenge: Johnston.v4.challenge_theorem_3_2_li_minus_pi
+  imports:
+  - node: ButheTheorem2.v1
+    conclusion: theorem_2_psi
+  - node: CH2.v1
+    conclusion: corollary_1_2_psi
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  - node: ButheTheorem2Pi.v1
+    conclusion: theorem_2_li_minus_pi
+  - node: ButheTheorem2RiemannPi.v1
+    conclusion: theorem_2_li_minus_riemann_pi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/Johnston.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792020797'
+  designated: comparator
+
+sources:
+- title: "Improving bounds on prime counting functions by partial verification of the Riemann hypothesis"
+  authors: ["Daniel R. Johnston"]
+  type: paper
+  id: "arXiv:2109.02249v2"
+  location: "Theorem 3.2"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Uses the corrected statement in Johnston.v2, Joshua Pinckard's
+    numerical tools in ButheNumericsRiemannPi.v1 and the partial summation
+    argument in Buthe2016Repair.v1. See also Terence Tao's treatment of
+    the main factor in Solutions/CH2.v1/Section9Limit.lean and the Stieltjes
+    identity in Solutions/FKS2.v2/Stieltjes.lean.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote the Lean proofs, finite checks and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Conditional on the listed imports. This does not establish the refuted pi* estimate starting at 59.
