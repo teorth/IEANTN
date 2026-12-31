@@ -1,0 +1,11 @@
+name = "solution_Dusart2010Numerics_v1"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "Sieve", "Window", "Certificates"]
+globs = ["Solution", "Sieve", "Window", "Certificates.*"]

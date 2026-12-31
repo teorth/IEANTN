@@ -1,0 +1,300 @@
+/-
+Copyright (c) 2026 IEANTN contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Steve Hubbard
+-/
+import Certificates.B00
+import Certificates.B01
+import Certificates.B02
+import Certificates.B03
+import Certificates.B04
+import Certificates.B05
+import Certificates.B06
+import Certificates.B07
+import Certificates.B08
+import Certificates.B09
+import Certificates.B10
+import Certificates.B11
+import Certificates.B12
+
+/-! # All segments, written by generate.py -/
+
+namespace ThetaEndpoints
+
+open ThetaSieve Certificates
+
+theorem at_start : At 8197 148757105026008388962981 :=
+  startB_sound (W := 4097) (by decide +kernel)
+
+theorem ends : Ends 122568685 201182293 := by
+  have h0 := s0 at_start
+  have h1 := s1 h0
+  have h2 := s2 h1
+  have h3 := s3 h2
+  have h4 := s4 h3
+  have h5 := s5 h4
+  have h6 := s6 h5
+  have h7 := s7 h6
+  have h8 := s8 h7
+  have h9 := s9 h8
+  have h10 := s10 h9
+  have h11 := s11 h10
+  have h12 := s12 h11
+  have h13 := s13 h12
+  have h14 := s14 h13
+  have h15 := s15 h14
+  have h16 := s16 h15
+  have h17 := s17 h16
+  have h18 := s18 h17
+  have h19 := s19 h18
+  have h20 := s20 h19
+  have h21 := s21 h20
+  have h22 := s22 h21
+  have h23 := s23 h22
+  have h24 := s24 h23
+  have h25 := s25 h24
+  have h26 := s26 h25
+  have h27 := s27 h26
+  have h28 := s28 h27
+  have h29 := s29 h28
+  have h30 := s30 h29
+  have h31 := s31 h30
+  have h32 := s32 h31
+  have h33 := s33 h32
+  have h34 := s34 h33
+  have h35 := s35 h34
+  have h36 := s36 h35
+  have h37 := s37 h36
+  have h38 := s38 h37
+  have h39 := s39 h38
+  have h40 := s40 h39
+  have h41 := s41 h40
+  have h42 := s42 h41
+  have h43 := s43 h42
+  have h44 := s44 h43
+  have h45 := s45 h44
+  have h46 := s46 h45
+  have h47 := s47 h46
+  have h48 := s48 h47
+  have h49 := s49 h48
+  have h50 := s50 h49
+  have h51 := s51 h50
+  have h52 := s52 h51
+  have h53 := s53 h52
+  have h54 := s54 h53
+  have h55 := s55 h54
+  have h56 := s56 h55
+  have h57 := s57 h56
+  have h58 := s58 h57
+  have h59 := s59 h58
+  have h60 := s60 h59
+  have h61 := s61 h60
+  have h62 := s62 h61
+  have h63 := s63 h62
+  have h64 := s64 h63
+  have h65 := s65 h64
+  have h66 := s66 h65
+  have h67 := s67 h66
+  have h68 := s68 h67
+  have h69 := s69 h68
+  have h70 := s70 h69
+  have h71 := s71 h70
+  have h72 := s72 h71
+  have h73 := s73 h72
+  have h74 := s74 h73
+  have h75 := s75 h74
+  have h76 := s76 h75
+  have h77 := s77 h76
+  have h78 := s78 h77
+  have h79 := s79 h78
+  have h80 := s80 h79
+  have h81 := s81 h80
+  have h82 := s82 h81
+  have h83 := s83 h82
+  have h84 := s84 h83
+  have h85 := s85 h84
+  have h86 := s86 h85
+  have h87 := s87 h86
+  have h88 := s88 h87
+  have h89 := s89 h88
+  have h90 := s90 h89
+  have h91 := s91 h90
+  have h92 := s92 h91
+  have h93 := s93 h92
+  have h94 := s94 h93
+  have h95 := s95 h94
+  have h96 := s96 h95
+  have h97 := s97 h96
+  have h98 := s98 h97
+  have h99 := s99 h98
+  have h100 := s100 h99
+  have h101 := s101 h100
+  have h102 := s102 h101
+  have h103 := s103 h102
+  have h104 := s104 h103
+  have h105 := s105 h104
+  have h106 := s106 h105
+  have h107 := s107 h106
+  have h108 := s108 h107
+  have h109 := s109 h108
+  have h110 := s110 h109
+  have h111 := s111 h110
+  have h112 := s112 h111
+  have h113 := s113 h112
+  have h114 := s114 h113
+  have h115 := s115 h114
+  have h116 := s116 h115
+  have h117 := s117 h116
+  have h118 := s118 h117.1
+  have h119 := s119 h118.1
+  have h120 := s120 h119.1
+  have h121 := s121 h120.1
+  have h122 := s122 h121.1
+  have h123 := s123 h122.1
+  have h124 := s124 h123.1
+  have h125 := s125 h124.1
+  have h126 := s126 h125.1
+  have h127 := s127 h126.1
+  have h128 := s128 h127.1
+  have h129 := s129 h128.1
+  have h130 := s130 h129.1
+  have h131 := s131 h130.1
+  have h132 := s132 h131.1
+  have h133 := s133 h132.1
+  have h134 := s134 h133.1
+  have h135 := s135 h134.1
+  have h136 := s136 h135.1
+  have h137 := s137 h136.1
+  have h138 := s138 h137.1
+  have h139 := s139 h138.1
+  have h140 := s140 h139.1
+  have h141 := s141 h140.1
+  have h142 := s142 h141.1
+  have h143 := s143 h142.1
+  have h144 := s144 h143.1
+  have h145 := s145 h144.1
+  have h146 := s146 h145.1
+  have h147 := s147 h146.1
+  have h148 := s148 h147.1
+  have h149 := s149 h148.1
+  have h150 := s150 h149.1
+  have h151 := s151 h150.1
+  have h152 := s152 h151.1
+  have h153 := s153 h152.1
+  have h154 := s154 h153.1
+  have h155 := s155 h154.1
+  have h156 := s156 h155.1
+  have h157 := s157 h156.1
+  have h158 := s158 h157.1
+  have h159 := s159 h158.1
+  have h160 := s160 h159.1
+  have h161 := s161 h160.1
+  have h162 := s162 h161.1
+  have h163 := s163 h162.1
+  have h164 := s164 h163.1
+  have h165 := s165 h164.1
+  have h166 := s166 h165.1
+  have h167 := s167 h166.1
+  have h168 := s168 h167.1
+  have h169 := s169 h168.1
+  have h170 := s170 h169.1
+  have h171 := s171 h170.1
+  have h172 := s172 h171.1
+  have h173 := s173 h172.1
+  have h174 := s174 h173.1
+  have h175 := s175 h174.1
+  have h176 := s176 h175.1
+  have h177 := s177 h176.1
+  have h178 := s178 h177.1
+  have h179 := s179 h178.1
+  have h180 := s180 h179.1
+  have h181 := s181 h180.1
+  have h182 := s182 h181.1
+  have h183 := s183 h182.1
+  have h184 := s184 h183.1
+  have h185 := s185 h184.1
+  have h186 := s186 h185.1
+  have h187 := s187 h186.1
+  have h188 := s188 h187.1
+  have h189 := s189 h188.1
+  have h190 := s190 h189.1
+  have h191 := s191 h190.1
+  have h192 := s192 h191.1
+  have e0 := Ends.trans h117.2 h118.2
+  have e1 := Ends.trans e0 h119.2
+  have e2 := Ends.trans e1 h120.2
+  have e3 := Ends.trans e2 h121.2
+  have e4 := Ends.trans e3 h122.2
+  have e5 := Ends.trans e4 h123.2
+  have e6 := Ends.trans e5 h124.2
+  have e7 := Ends.trans e6 h125.2
+  have e8 := Ends.trans e7 h126.2
+  have e9 := Ends.trans e8 h127.2
+  have e10 := Ends.trans e9 h128.2
+  have e11 := Ends.trans e10 h129.2
+  have e12 := Ends.trans e11 h130.2
+  have e13 := Ends.trans e12 h131.2
+  have e14 := Ends.trans e13 h132.2
+  have e15 := Ends.trans e14 h133.2
+  have e16 := Ends.trans e15 h134.2
+  have e17 := Ends.trans e16 h135.2
+  have e18 := Ends.trans e17 h136.2
+  have e19 := Ends.trans e18 h137.2
+  have e20 := Ends.trans e19 h138.2
+  have e21 := Ends.trans e20 h139.2
+  have e22 := Ends.trans e21 h140.2
+  have e23 := Ends.trans e22 h141.2
+  have e24 := Ends.trans e23 h142.2
+  have e25 := Ends.trans e24 h143.2
+  have e26 := Ends.trans e25 h144.2
+  have e27 := Ends.trans e26 h145.2
+  have e28 := Ends.trans e27 h146.2
+  have e29 := Ends.trans e28 h147.2
+  have e30 := Ends.trans e29 h148.2
+  have e31 := Ends.trans e30 h149.2
+  have e32 := Ends.trans e31 h150.2
+  have e33 := Ends.trans e32 h151.2
+  have e34 := Ends.trans e33 h152.2
+  have e35 := Ends.trans e34 h153.2
+  have e36 := Ends.trans e35 h154.2
+  have e37 := Ends.trans e36 h155.2
+  have e38 := Ends.trans e37 h156.2
+  have e39 := Ends.trans e38 h157.2
+  have e40 := Ends.trans e39 h158.2
+  have e41 := Ends.trans e40 h159.2
+  have e42 := Ends.trans e41 h160.2
+  have e43 := Ends.trans e42 h161.2
+  have e44 := Ends.trans e43 h162.2
+  have e45 := Ends.trans e44 h163.2
+  have e46 := Ends.trans e45 h164.2
+  have e47 := Ends.trans e46 h165.2
+  have e48 := Ends.trans e47 h166.2
+  have e49 := Ends.trans e48 h167.2
+  have e50 := Ends.trans e49 h168.2
+  have e51 := Ends.trans e50 h169.2
+  have e52 := Ends.trans e51 h170.2
+  have e53 := Ends.trans e52 h171.2
+  have e54 := Ends.trans e53 h172.2
+  have e55 := Ends.trans e54 h173.2
+  have e56 := Ends.trans e55 h174.2
+  have e57 := Ends.trans e56 h175.2
+  have e58 := Ends.trans e57 h176.2
+  have e59 := Ends.trans e58 h177.2
+  have e60 := Ends.trans e59 h178.2
+  have e61 := Ends.trans e60 h179.2
+  have e62 := Ends.trans e61 h180.2
+  have e63 := Ends.trans e62 h181.2
+  have e64 := Ends.trans e63 h182.2
+  have e65 := Ends.trans e64 h183.2
+  have e66 := Ends.trans e65 h184.2
+  have e67 := Ends.trans e66 h185.2
+  have e68 := Ends.trans e67 h186.2
+  have e69 := Ends.trans e68 h187.2
+  have e70 := Ends.trans e69 h188.2
+  have e71 := Ends.trans e70 h189.2
+  have e72 := Ends.trans e71 h190.2
+  have e73 := Ends.trans e72 h191.2
+  have e74 := Ends.trans e73 h192.2
+  exact e74
+
+end ThetaEndpoints

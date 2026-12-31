@@ -5,7 +5,7 @@ node:
   family: Dusart2010Numerics
   version: v1
   kind: computation
-  status: awaiting-solution
+  status: awaiting-verification
 
 project:
   name: "Prime endpoints for Dusart's theta estimate"
@@ -13,7 +13,7 @@ project:
     Check p - theta(p - 1) <= 0.05 p / (log p)^2 at every prime p in
     (122568683, 201182287]. These are the left limits needed before the
     square-root estimate in Dusart2010.v2 takes over.
-  authors: ["Teddy Tennant"]
+  authors: ["Teddy Tennant", "Steve Hubbard"]
   license: "Apache-2.0"
   responsible_maintainers: ["Teddy Tennant"]
 
@@ -40,7 +40,22 @@ conclusions:
       checked before adding log p. All 4161459 endpoints passed. No external
       prime or theta data are assumed. See README.md beside check.cpp for the
       arithmetic bounds, reproduction command and output.
+  - id: lean-solution
+    kind: none-yet
+    note: >-
+      A complete Lean proof is in Solutions/Dusart2010Numerics.v1, awaiting Comparator
+      verification. It repeats the sieve in the kernel, in 193 segments of at most 2^19 odd
+      numbers, and carries a lower bound for 2^64 theta from 3 to 201182292. Windows of
+      consecutive odd numbers are summed by concavity of log from the number of primes in the
+      window and the sum of their positions, both read off the sieve bits by one reduction
+      mod (2^f - 1)^2. Above 122568683 each window [a, b) is accepted when
+      20 (b - 2 - theta(a - 1)) (log b')^2 <= a holds for the interval bounds, with b' the end of
+      the segment. This does not use check.cpp.
   designated: sieve
+  progress:
+    solution: Solutions/Dusart2010Numerics.v1/
+    state: in-progress
+    remaining_holes: 0
 
 sources:
 - title: "Prime endpoint check for Dusart2010.v2"
@@ -53,6 +68,13 @@ sources:
     This computation is specific to the new reduction, not a transcription
     of a numerical result from Dusart's paper.
 
+related_formalizations:
+- id: "https://prove2.me/theorems/38410dfa-1944-4a28-b98f-d217484e33c0"
+  relationship: adapts
+  note: >-
+    Solutions/Dusart2010Numerics.v1/Sieve.lean copies the sieve, the interval logarithms and their
+    soundness proofs from this Prove2Me entry by bwdaugherty, Apache 2.0.
+
 automation:
   methods:
   - method: agent
@@ -61,6 +83,12 @@ automation:
     role: >-
       Prepared the Lean statement, integer interval checker, documentation
       and metadata, and ran the exhaustive check.
+  - method: agent
+    models: ["Claude Opus 5.6 (claude-opus-5-6), Anthropic"]
+    framework: "Claude Code"
+    role: >-
+      Wrote the window sums, the endpoint check, the certificate generator and
+      the metadata of Solutions/Dusart2010Numerics.v1, and ran the local checks.
 
 review:
   status: self-assessed
@@ -72,5 +100,7 @@ review:
 
 limitations:
 - >-
-  External numerical evidence, not a Lean proof. This checks only the
-  one-sided left limits, not the real-variable estimate.
+  This checks only the one-sided left limits, not the real-variable estimate.
+- >-
+  The Lean solution has no Comparator receipt yet, so the designated
+  justification is still the external computation.
