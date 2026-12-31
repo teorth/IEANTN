@@ -288,6 +288,10 @@ import IEANTN.Nodes.ZetaZeroLocations.v12.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v12.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v13.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v13.Challenge
+import IEANTN.Nodes.ZetaZeroLocations.v14.Tables
+import IEANTN.Nodes.ZetaZeroLocations.v14.Challenge
+import IEANTN.Nodes.ZetaZeroLocations.v15.Tables
+import IEANTN.Nodes.ZetaZeroLocations.v15.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v2.Tables
 import IEANTN.Nodes.ZetaZeroLocations.v2.Challenge
 import IEANTN.Nodes.ZetaZeroLocations.v3.Tables
