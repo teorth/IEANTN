@@ -53,6 +53,13 @@ conclusions:
       supports, deliberately, following CH2's stated aim of minimising dependencies. A node wanting
       the sharper three-term form should state it directly rather than strengthening this one.
       Imports `none`, and that is a real none: this is a fact about zeta with no network input.
+  - id: from-v3
+    kind: bridged
+    from: ZeroCount.v3.rvm_error_bound
+    bridge: IEANTN/Bridges/ZeroCount/V3ToV1.lean
+    note: >-
+      The same bound from Rosser's Theorem 19 and the first six tables of ordinates.
+      Keep the citation designated until ZeroCount.v3 has a receipt.
   designated: ch2-b1
 - id: rvm_error_small
   declaration: ZeroCount.v1.rvm_error_small
