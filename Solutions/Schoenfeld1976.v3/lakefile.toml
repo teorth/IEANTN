@@ -1,0 +1,11 @@
+name = "solution_Schoenfeld1976_v3"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "Sound", "Pocklington", "LogBounds", "Checker", "Analytic", "Certificates"]
+globs = ["Solution", "Sound", "Pocklington", "LogBounds", "Checker", "Analytic", "Certificates.*"]

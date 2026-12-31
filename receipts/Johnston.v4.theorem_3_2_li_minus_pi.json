@@ -1,0 +1,35 @@
+{
+  "challenge": "Johnston.v4.challenge_theorem_3_2_li_minus_pi",
+  "conclusion": "Johnston.v4.theorem_3_2_li_minus_pi",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "e3b0cb7a00406ae6cdda19f55a1d1e1a3321d515"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:16:07Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52792020797"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Johnston.v4"
+  },
+  "statement": {
+    "Buthe.v4.theorem_2_theta": "2119fb5dc2d9d33270f96afdf76e0f2e14405d5daba8bea07e434737d095ac7c",
+    "ButheTheorem2.v1.theorem_2_psi": "447800284eca373b603b7a9eeaaf2698f358b3e38e08f28e2be4a4b6266f2816",
+    "ButheTheorem2Pi.v1.theorem_2_li_minus_pi": "e2c176561fc3b9501e1ca61c8e027906d616a6a6083d7bc3101a266f1dba6f8d",
+    "ButheTheorem2RiemannPi.v1.theorem_2_li_minus_riemann_pi": "48f94104deec978b966123bbbdcbfcb9a2f75d7a2914dc659c0faf656a7310d8",
+    "CH2.v1.corollary_1_2_psi": "0557464ffe5d3914abe33ddd739db7827a0a67b91e65c33d36b85702132a3008",
+    "Johnston.v4.theorem_3_2_li_minus_pi": "f240dfbbf30b7684361b7fffd2430b813f25baca1503ecb80af8eddf1d6edda7",
+    "RosserSchoenfeld1962.v4.equation_3_36": "af8b020b85f068c0ded97cb3348704d7dd07c5578816a93f144245a15286ac16"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

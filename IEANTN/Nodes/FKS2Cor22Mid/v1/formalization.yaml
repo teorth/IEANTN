@@ -1,0 +1,78 @@
+version: "v0.4"
+
+node:
+  id: FKS2Cor22Mid.v1
+  family: FKS2Cor22Mid
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "FKS2 Corollary 22 by partial summation"
+  description: >-
+    Transfer a two-range psi estimate to pi by majorizing the integral in
+    partial summation starting at exp 40. Use Table 6 row 2 below that point.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: corollary_22_mid_range
+  declaration: FKS2Cor22Mid.v1.corollary_22_mid_range
+  challenge: FKS2Cor22Mid.v1.challenge_corollary_22_mid_range
+  imports:
+  - node: FKSNumerics.v2
+    conclusion: psi_two_ranges
+  - node: BKLNW.v1
+    conclusion: corollary_5_1
+  - node: BKLNW.v1
+    conclusion: table8_psi_bound_above
+  - node: FKS2Numerics.v1
+    conclusion: table6_row2_floor
+  - node: FKS2Numerics.v1
+    conclusion: corollary_23_mid_range
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/FKS2Cor22Mid.v1 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791979910'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the error term in the Prime Number Theorem"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: paper
+  id: "https://arxiv.org/abs/2206.12557"
+  location: "Res. Number Theory 9 (2023), Paper No. 63, Corollary 22"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Uses Terence Tao's statement in FKS2Numerics.v1 and his partial summation
+    lemma in FKS2.v2. Adapts his small-argument estimates from FKS2.v1 and
+    Joshua Pinckard's prime-power estimates from FKS2Cor23Mid.v1.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote the partial summation argument, Lean proofs and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Conditional on FKSNumerics.v2 and the indicated BKLNW and Table 6 inputs.
+  This does not reproduce the paper's step-function interpolation for pi.

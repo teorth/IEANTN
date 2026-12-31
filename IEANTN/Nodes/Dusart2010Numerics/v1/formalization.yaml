@@ -1,0 +1,76 @@
+version: "v0.4"
+
+node:
+  id: Dusart2010Numerics.v1
+  family: Dusart2010Numerics
+  version: v1
+  kind: computation
+  status: awaiting-solution
+
+project:
+  name: "Prime endpoints for Dusart's theta estimate"
+  description: >-
+    Check p - theta(p - 1) <= 0.05 p / (log p)^2 at every prime p in
+    (122568683, 201182287]. These are the left limits needed before the
+    square-root estimate in Dusart2010.v2 takes over.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: endpoints
+  declaration: Dusart2010Numerics.v1.endpoints
+  challenge: Dusart2010Numerics.v1.challenge_endpoints
+  imports: []
+  imports_status: traced
+  justifications:
+  - id: sieve
+    kind: numerical
+    source: endpoint-check
+    locator: IEANTN/Nodes/Dusart2010Numerics/v1/check.cpp
+    note: >-
+      Exhaustive sieve with outward-rounded integer log intervals. The sum is
+      checked before adding log p. All 4161459 endpoints passed. No external
+      prime or theta data are assumed. See README.md beside check.cpp for the
+      arithmetic bounds, reproduction command and output.
+  designated: sieve
+
+sources:
+- title: "Prime endpoint check for Dusart2010.v2"
+  authors: ["Teddy Tennant"]
+  type: software
+  id: endpoint-check
+  location: IEANTN/Nodes/Dusart2010Numerics/v1/
+  relationship: formalizes
+  note: >-
+    This computation is specific to the new reduction, not a transcription
+    of a numerical result from Dusart's paper.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: Wizard
+    role: >-
+      Prepared the Lean statement, integer interval checker, documentation
+      and metadata, and ran the exhaustive check.
+
+review:
+  status: self-assessed
+  reviewers: ["OpenAI ChatGPT"]
+  notes: >-
+    Automated review of rounding and overflow bounds. A second local
+    calculation using the series for -log(1-y) and an odd-only sieve
+    also passed all 4161459 tests. No independent human review claimed.
+
+limitations:
+- >-
+  External numerical evidence, not a Lean proof. This checks only the
+  one-sided left limits, not the real-variable estimate.

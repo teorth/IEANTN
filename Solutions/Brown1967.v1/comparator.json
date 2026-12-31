@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Brown1967.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Brown1967.v1.challenge_theorem_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

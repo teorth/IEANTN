@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.Dudek2015.v1.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Dudek2015.v1.challenge_theorem_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

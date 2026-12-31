@@ -1,0 +1,68 @@
+# Node metadata for `JohnstonYangNumerics.v1`. See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: JohnstonYangNumerics.v1
+  family: JohnstonYangNumerics
+  version: v1
+  kind: pipeline
+  status: active
+
+project:
+  name: "Johnston and Yang: Table 1 numerical bounds from the classical bounds"
+  description: >-
+    Check all fifteen entries of the epsilon_0 column of Table 1 against the classical bound
+    of the same row. In u = sqrt(log x), the logarithm of that bound peaks at u = 2B/C for
+    the first row and at the lower endpoint sqrt(X) for all remaining rows.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: theorem_1_1_table_numerical
+  declaration: JohnstonYangNumerics.v1.theorem_1_1_table_numerical
+  challenge: JohnstonYangNumerics.v1.challenge_theorem_1_1_table_numerical
+  imports:
+  - node: JohnstonYang.v1
+    conclusion: theorem_1_1_table_classical
+  imports_status: traced
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Solutions/JohnstonYangNumerics.v1 checks the rounded bounds in logarithmic form.
+      Awaiting Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791801695'
+  designated: comparator
+
+sources:
+- title: "Some explicit estimates for the error term in the prime number theorem"
+  authors: ["Daniel R. Johnston", "Andrew Yang"]
+  type: "paper"
+  id: "https://doi.org/10.1016/j.jmaa.2023.127460"
+  location: "J. Math. Anal. Appl. 527 (2023), 127460; arXiv:2204.01980v2, Theorem 1.1, Table 1"
+  relationship: formalizes
+  note: >-
+    Reuses JohnstonYang.v1.table1 and the exact numerical statement of JohnstonYang.v1.
+
+automation:
+  methods:
+  - method: agent
+    role: Developed the logarithmic estimates, checked the table entries and wrote the bridge.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+
+limitations:
+- >-
+  The classical column is a hypothesis. No zero-free region or zero-density estimate is proved here.

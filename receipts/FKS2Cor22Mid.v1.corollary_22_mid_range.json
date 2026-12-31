@@ -1,0 +1,34 @@
+{
+  "challenge": "FKS2Cor22Mid.v1.challenge_corollary_22_mid_range",
+  "conclusion": "FKS2Cor22Mid.v1.corollary_22_mid_range",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "a8c09296f589897f27e665404ce2e0ad077b5b61"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T17:19:53Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791979910"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/FKS2Cor22Mid.v1"
+  },
+  "statement": {
+    "BKLNW.v1.corollary_5_1": "67e16d3cc5e1529c76d9543d30897c7db3c57b729b1387e6d7750a8fec1f185b",
+    "BKLNW.v1.table8_psi_bound_above": "82db1a5f1d93030d6af49b8fee381dec3d4e9e3cf67570c7ad4da1e097247c49",
+    "FKS2Cor22Mid.v1.corollary_22_mid_range": "e3b9e7d89ea2115fea405a25f8b0c874e33f55d929a5bac6d9adb455cfa6cdcb",
+    "FKS2Numerics.v1.corollary_23_mid_range": "abb216d460d550cdc48c012c8edfe5f560d8d36ff988e4d3edb195202352c7f6",
+    "FKS2Numerics.v1.table6_row2_floor": "9ffe27ea7d004b84edd59278b24954a63298b3459debab073a0bb8a3cd0dac22",
+    "FKSNumerics.v2.psi_two_ranges": "9e0cc52102bae5b116f47fee8ff2c3c5c5822c7b46c9dda6fdb5c89cce548864"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}

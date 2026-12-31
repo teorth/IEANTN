@@ -1,0 +1,22 @@
+name = "solution_Buthe2016_v4"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "RiemannPiTools"
+srcDir = "../ButheNumericsRiemannPi.v1"
+roots = ["LogBounds", "LogIntegral", "Stieltjes", "SmallRange"]
+
+[[lean_lib]]
+name = "Endpoint"
+srcDir = "../Buthe2016Repair.v1"
+roots = ["Right"]
+
+[[lean_lib]]
+name = "Initial"
+
+[[lean_lib]]
+name = "Solution"

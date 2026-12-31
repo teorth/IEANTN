@@ -1,0 +1,68 @@
+version: "v0.4"
+
+node:
+  id: PrimeGapRecords.v1
+  family: PrimeGapRecords
+  version: v1
+  kind: computation
+  status: active
+
+project:
+  name: "Checking the individual prime gaps in Table 8"
+  description: >-
+    For each of the 75 rows of Oliveira e Silva, Herzog and Pardi's Table 8, certify
+    both endpoints as prime and give a proper divisor of every integer between them.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y11"]
+
+conclusions:
+- id: consecutive
+  declaration: PrimeGapRecords.v1.consecutive
+  challenge: PrimeGapRecords.v1.challenge_consecutive
+  imports: []
+  imports_status: none
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: The solution awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791863345'
+  designated: comparator
+
+sources:
+- title: "Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4
+    x 10^18"
+  authors: ["Tomas Oliveira e Silva", "Siegfried Herzog", "Silvio Pardi"]
+  type: "paper"
+  id: "https://doi.org/10.1090/S0025-5718-2013-02787-1"
+  location: "Math. Comp. 83 (2014), no. 288, p. 2050, Table 8"
+  relationship: formalizes
+  note: Uses the existing transcription in OliveiraESilva2014.v1.Tables.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Adapts Joshua Pinckard's Pocklington verifier in Solutions/Schoenfeld1976PsiLog.v1
+    to the larger endpoints in Table 8.
+
+automation:
+  methods:
+  - method: agent
+    role: Adapted the certificate checker, generated witnesses and proved soundness.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+
+limitations:
+- The record property and completeness of the table are separate from this check.

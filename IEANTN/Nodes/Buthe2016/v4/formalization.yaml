@@ -1,0 +1,89 @@
+version: "v0.4"
+
+node:
+  id: Buthe2016.v4
+  family: Buthe2016
+  version: v4
+  kind: pipeline
+  status: active
+
+project:
+  name: "Büthe (2016), Theorem 2 for psi and theta"
+  description: >-
+    Deduce the two Schoenfeld bounds from (7.3). Check the small arguments
+    directly. For the lower bound on theta, use Büthe up to 10^19 and
+    Rosser and Schoenfeld's bound on psi minus theta thereafter.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: theorem_2_psi
+  declaration: Buthe2016.v4.theorem_2_psi
+  challenge: Buthe2016.v4.challenge_theorem_2_psi
+  imports:
+  - node: Buthe2016Psi.v1
+    conclusion: strong_psi
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Buthe2016.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791929911'
+  designated: comparator
+- id: theorem_2_theta
+  declaration: Buthe2016.v4.theorem_2_theta
+  challenge: Buthe2016.v4.challenge_theorem_2_theta
+  imports:
+  - node: Buthe2016Psi.v1
+    conclusion: strong_psi
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  - node: RosserSchoenfeld1962.v4
+    conclusion: equation_3_36
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Buthe2016.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791929911'
+  designated: comparator
+
+sources:
+- title: "Estimating pi(x) and related functions under partial RH assumptions"
+  authors: ["Jan Buthe"]
+  type: paper
+  id: "arXiv:1410.7015v4"
+  location: "Math. Comp. 85 (2016), no. 301, 2483-2498, Theorem 2 and section 7"
+  relationship: adapts
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Statements from Buthe2016.v1. Reuses Joshua Pinckard's prime-power and
+    logarithm bounds from ButheNumericsRiemannPi.v1 and the right-limit
+    lemma from Buthe2016Repair.v1. The small-range checker adapts PsiInitial
+    in the latter solution.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote the Lean proofs, statements and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- Assumes (7.3) at nonintegers from 5000 onward. This is not a proof of (7.3).

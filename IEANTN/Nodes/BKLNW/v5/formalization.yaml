@@ -1,0 +1,76 @@
+version: "v0.4"
+
+node:
+  id: BKLNW.v5
+  family: BKLNW
+  version: v5
+  kind: pipeline
+  status: active
+
+project:
+  name: "BKLNW Table 8 without the Platt-Trudgian error term"
+  description: >-
+    All 58 rows in the form used by Corollary 15.1, from Buthe and the FKS middle range.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y70"]
+
+conclusions:
+- id: table8_psi_bound_above
+  declaration: BKLNW.v5.table8_psi_bound_above
+  challenge: BKLNW.v5.challenge_table8_psi_bound_above
+  imports:
+  - node: Buthe.v1
+    conclusion: theorem_2_psi
+  - node: Buthe2016.v3
+    conclusion: theorem_1
+  - node: BKLNWTable8Inputs.v1
+    conclusion: theorem_1_output
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_mid_range
+  imports_status: traced
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: Solutions/BKLNW.v5 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792083411'
+  designated: comparator
+sources:
+- title: "Sharper bounds for the Chebyshev function theta(x)"
+  authors: ["Samuel Broadbent", "Habiba Kadiri", "Allysa Lumley", "Nathan Ng", "Kirsten Wilk"]
+  type: "paper"
+  id: "https://doi.org/10.1090/mcom/3643"
+  location: "Math. Comp. 90 (2021), no. 331, 2281-2315"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: port/adaptation
+  note: >-
+    Statement and data from BKLNW.v1. The large-row comparison adapts
+    Robert Sneiderman's proof in IEANTN/Bridges/PlattTrudgian2021/FromFKS.lean.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote and tested the conditional Lean proof and bridge.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Conditional on the five imports, including the interval calculations
+  at margin 0 and the assumptions discussed on FKSNumerics.v1. The proof
+  uses the finite RH verification, not the 2021 error-term paper.

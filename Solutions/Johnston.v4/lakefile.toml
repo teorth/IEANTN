@@ -1,0 +1,19 @@
+name = "solution_Johnston_v4"
+defaultTargets = ["Solution"]
+
+[[require]]
+name = "IEANTN"
+path = "../.."
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Initial", "Height", "MainTerm", "Range", "Strict", "PiMid", "PiCells", "PiTransfer", "Solution"]
+
+[[lean_lib]]
+name = "RiemannPiTools"
+srcDir = "../ButheNumericsRiemannPi.v1"
+roots = ["LogBounds", "LogIntegral", "Stieltjes", "SmallRange"]
+
+[[lean_lib]]
+name = "Transfer"
+srcDir = "../Buthe2016Repair.v1"

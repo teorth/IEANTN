@@ -1,0 +1,86 @@
+version: "v0.4"
+
+node:
+  id: KadiriLumley.v3
+  family: KadiriLumley
+  version: v3
+  kind: pipeline
+  status: active
+
+project:
+  name: "Kadiri and Lumley: primes in short intervals for every row of Table 2"
+  description: >-
+    Theorem 1.1 for all twenty rows, including equality at every threshold, from the
+    four inputs Steve Hubbard used for the row at log x_0 = 59 in KadiriLumley.v2.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: table_2
+  declaration: KadiriLumley.v3.table_2
+  challenge: KadiriLumley.v3.challenge_table_2
+  imports:
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to_exact
+  - node: Rosser1941.v1
+    conclusion: theorem_19
+  - node: MontgomeryVaughan1973.v1
+    conclusion: theorem_2
+  - node: Dusart2010.v1
+    conclusion: theorem_5_2_k2_005
+  imports_status: identified
+  justifications:
+  - id: unjustified
+    kind: none-yet
+    note: >-
+      Solutions/KadiriLumley.v3 proves this implication using the endpoint budget (2.64)
+      at the least normalized argument of each row. Awaiting Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791951146'
+  designated: comparator
+
+sources:
+- title: "Short effective intervals containing primes"
+  authors: ["Habiba Kadiri", "Allysa Lumley"]
+  type: "paper"
+  id: "https://mathscinet.ams.org/mathscinet-getitem?mr=3274183"
+  location: "Integers 14 (2014), A61, Theorem 1.1 and Table 2, p. 17"
+  relationship: formalizes
+  note: >-
+    As in KadiriLumley.v1, use the caption's closed thresholds and the table's
+    1966196911 for log x_0 = 60, not the number in the proof of Corollary 1.2.
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    The statement and data are from KadiriLumley.v1. The proof imports Steve Hubbard's
+    KadiriLumley.v2 conversions and his port of the LeanLab contributors' analytic
+    and numerical proofs. It adapts Decomp92, PalomarEntry and Row59Budget.
+
+automation:
+  methods:
+  - method: agent
+    models: ["OpenAI ChatGPT"]
+    framework: "Wizard"
+    role: >-
+      Adapted the closed-threshold proof, matched the twenty rows, and wrote the node,
+      bridge and solution metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  This uses the stronger verification height of Platt and Trudgian with Rosser's
+  count instead of the paper's zero-density argument, and derives the Costa estimate
+  from Dusart. It does not verify the four inputs.

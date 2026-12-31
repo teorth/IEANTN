@@ -45,6 +45,13 @@ conclusions:
       6.5. Those bounds rest on a verification of the Riemann hypothesis, a zero-free region and
       direct computation for small x; these are written down but not drawn, hence traced. The
       inequality is strict as printed in Theorem 5.2.
+  - id: bridge-from-v2
+    kind: bridged
+    from: Dusart2010.v2.theorem_5_2_k2_005
+    bridge: IEANTN/Bridges/Dusart2010/V2ToV1.lean
+    note: >-
+      Spare identity bridge. The v2 pipeline awaits Comparator verification
+      and assumes a numerical check. Keep the paper designated.
   designated: dusart-paper
 
 sources:
