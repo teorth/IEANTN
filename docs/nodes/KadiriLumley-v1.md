@@ -119,6 +119,12 @@ def table_2 : Prop :=
 
 > Read from arXiv:1407.7902, which is the preprint of Integers 14 (2014), A61. Theorem 1.1 says that each row gives a prime in (x(1 - 1/Δ), x) past that row's x₀. The table caption says x ≥ x₀. The theorem display says x > x₀. The closed form is stated, because that is the caption and it is what the two older conclusions already say. The opening threshold is 4·10^18, not exp of a printed integer. Δ is the integer in the last column. The other columns are the method, not the claim. All twenty Δ values were checked against the typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same four edges; the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which is not a node.
 
+**Justification `table-v3`** — bridged
+  
+  Bridged from KadiriLumley.v3.table_2 via `IEANTN/Bridges/KadiriLumley/V3ToV1.lean`.
+
+> Identical statement with the four imports of KadiriLumley.v2. Kept as a spare: v3 uses different inputs and awaits verification.
+
 ## Limitations
 
 Recorded by the node itself, not derived.

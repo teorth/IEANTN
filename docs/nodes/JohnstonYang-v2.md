@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Kind | paper |
-| Status | awaiting-solution |
+| Status | active |
 | Maintainers | Teddy Tennant |
 | Licence | Apache-2.0 |
 | Review | self-assessed |
@@ -38,14 +38,20 @@ def theorem_1_4_theta : Prop :=
 | Lean name | `JohnstonYang.v2.theorem_1_4_theta` |
 | Challenge | `JohnstonYang.v2.challenge_theorem_1_4_theta` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v2/Conclusions.lean#L37) |
-| Evidence | asserted (`asserted`) |
+| Solution | [`Solutions/JohnstonYang.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v2) |
+| Receipt | [`JohnstonYang.v2.theorem_1_4_theta.json`](https://github.com/teorth/IEANTN/blob/main/receipts/JohnstonYang.v2.theorem_1_4_theta.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | [`JohnstonYang.v1.theorem_1_4_psi`](JohnstonYang-v1.md#theorem_1_4_psi), [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`BKLNW.v1.corollary_5_1`](BKLNW-v1.md#corollary_5_1) |
 | Assumed by | [`JohnstonYang.v2.theorem_1_4_pi`](JohnstonYang-v2.md#theorem_1_4_pi) |
 
-**Justification `threshold-asserted`** — **designated** — asserted
+**Justification `threshold-asserted`** — asserted
 
 > `asserted` because no source prints this threshold. The constants and the shape are Johnston and Yang's (arXiv:2204.01980v2, equation (1.8)); they print x >= 23, which is false. Section 5.2 says the proof is Corollary 1.2's with (1.7) in place of (1.3). That proof has a direct computation for x <= 599, Lemma 2.2's theta line (Buthe's Theorem 2 at T = H) for 599 < x <= e^58, and BKLNW's Corollary 5.1 added to the psi bound above e^58. So x > 599 rests on the paper's argument and [59, 599] on the direct check. The check takes every cell between consecutive primes up to 1e8, at both one-sided limits, and bisects where needed so that every real x in [59, 1e8] is covered, using that the right side is increasing. It was run in long double arithmetic, and the tightest points found up to 1e7 were recomputed with mpmath at 40 digits. The smallest margin is 2.0368, as x -> 61 from below (left side 11.99, right side 14.03). At x = 59 the margin is 3.3995. The last failure interval is (58.0085, 59). The range is closed, 59 <= x, because theta has already jumped at 59.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791738074
 
 ### `theorem_1_4_pi`
 
@@ -70,27 +76,34 @@ def theorem_1_4_pi : Prop :=
 | Lean name | `JohnstonYang.v2.theorem_1_4_pi` |
 | Challenge | `JohnstonYang.v2.challenge_theorem_1_4_pi` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/JohnstonYang/v2/Conclusions.lean#L47) |
-| Evidence | asserted (`asserted`) |
+| Solution | [`Solutions/JohnstonYang.v2`](https://github.com/teorth/IEANTN/tree/main/Solutions/JohnstonYang.v2) |
+| Receipt | [`JohnstonYang.v2.theorem_1_4_pi.json`](https://github.com/teorth/IEANTN/blob/main/receipts/JohnstonYang.v2.theorem_1_4_pi.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_theta`](Buthe2016-v1.md#theorem_2_theta), [`Buthe2016.v1.theorem_2_li_minus_pi`](Buthe2016-v1.md#theorem_2_li_minus_pi), [`JohnstonYang.v2.theorem_1_4_theta`](JohnstonYang-v2.md#theorem_1_4_theta) |
 | Assumed by | nothing yet |
 
-**Justification `threshold-asserted`** — **designated** — asserted
+**Justification `threshold-asserted`** — asserted
 
 > `asserted` because no source prints this threshold. The constants and the shape are Johnston and Yang's (arXiv:2204.01980v2, equation (1.9), proved as (5.1) with li); they print x >= 23, which is false. Section 5.3 uses "a simple computation" and Lemma 2.2 up to e^58, without saying where the computation stops, and Lemma 2.2's pi line starts at x > 2657. Above e^58 it is the partial summation of Section 4.2 with (1.8), A1 = 0.027. So x > 2657 rests on the paper's argument and [71, 2657] on the direct check. Section 5.3 uses (1.8) only above e^58, where this node's theorem_1_4_theta states it, so that conclusion is the edge. The check is the same as for theorem_1_4_theta, over [71, 1e8]. The smallest margin is 0.2832, as x -> 73 from below (left side 4.064, right side 4.348). At x = 71 the margin is 0.6150. The last failure interval is (68.7057, 71). The range is closed, 71 <= x, because pi has already jumped at 71.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791738074
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- Asserted, not proved. Below 599 for theta and 2657 for pi - li the only support is a numerical check, and above it the paper's argument.
-- The check is floating point, not interval arithmetic.
+- The assertions remain designated while the Lean solution awaits verification.
+- The original check used floating point. The Lean solution does not rely on it.
 - The thresholds are not claimed to be optimal as real numbers. 59 and 71 are the primes that close the last failure intervals found.
 - No novelty is claimed. The estimates are Johnston and Yang's.
 
 ## How this node was made
 
 - **agent** (Claude Sonnet 5.6 (Anthropic)) — Stated the two bounds with the raised thresholds, read Sections 4 and 5 of the arXiv source for what rests on what, and wrote and ran the direct checks. No proof is claimed.
+- **agent** — Proved both corrected bounds from the declared hypotheses, including the small ranges.
 
 ---
 

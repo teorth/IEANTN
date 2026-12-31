@@ -44,7 +44,7 @@ def corollary_5_1 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | identified |
 | Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower) |
-| Assumed by | [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta), [`Johnston.v1.theorem_4_1_theta`](Johnston-v1.md#theorem_4_1_theta), [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v1.theorem_1_4_theta`](JohnstonYang-v1.md#theorem_1_4_theta), [`JohnstonYang.v2.theorem_1_4_theta`](JohnstonYang-v2.md#theorem_1_4_theta) |
+| Assumed by | [`FKS2Cor22Mid.v1.corollary_22_mid_range`](FKS2Cor22Mid-v1.md#corollary_22_mid_range), [`Johnston.v1.theorem_3_2_theta`](Johnston-v1.md#theorem_3_2_theta), [`Johnston.v1.theorem_4_1_theta`](Johnston-v1.md#theorem_4_1_theta), [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v1.theorem_1_4_theta`](JohnstonYang-v1.md#theorem_1_4_theta), [`JohnstonYang.v2.theorem_1_4_theta`](JohnstonYang-v2.md#theorem_1_4_theta) |
 
 **Justification `bklnw-paper`** — **designated** — literature, Corollary 5.1, equations (2.10) to (2.12), restricted to b <= 38 log 10
 
@@ -163,7 +163,7 @@ def table8_psi_bound_above : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`PlattTrudgian2021.v1.theorem_1_numerical`](PlattTrudgian2021-v1.md#theorem_1_numerical) |
-| Assumed by | [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound) |
+| Assumed by | [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound), [`FKS2Cor22Mid.v1.corollary_22_mid_range`](FKS2Cor22Mid-v1.md#corollary_22_mid_range) |
 
 **Justification `bklnw-paper`** — **designated** — literature, Table 8 in the form used by Corollaries 2.1 and 15.1
 
@@ -174,6 +174,12 @@ def table8_psi_bound_above : Prop :=
   Bridged from BKLNW.v2.table8_psi_bound_above via `IEANTN/Bridges/BKLNW/V2ToV1.lean`.
 
 > Core-compiled bridge from BKLNW.v2.table8_psi_bound_above, which carries a live lean-comparator receipt (run 47457552688). Both conclusions state the identical inequality over BKLNW.v1.table8 on [e^b, e^25000]. Kept non-designated so BKLNW.v1 does not gain BKLNWNumerics.v1 leaves before they are discharged.
+
+**Justification `from-v5`** — bridged
+  
+  Bridged from BKLNW.v5.table8_psi_bound_above via `IEANTN/Bridges/BKLNW/V5ToV1.lean`.
+
+> Spare proof using five new Logan kernel parameter choices. No receipt yet.
 
 ### `theta_error_le_one`
 

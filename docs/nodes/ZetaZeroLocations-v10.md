@@ -44,7 +44,13 @@ def located_9000_10000 : Prop :=
 
 **Justification `integration-pending`** — **designated** — none-yet
 
-> The statement `located` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, in the network's vocabulary, as for ZetaZeroLocations.v1. Proved there on Lean v4.35.0-rc2 with Mathlib 06535612 and not yet integrated here (it would have to be ported to the core's pin and given a solution under Solutions/ZetaZeroLocations.v10).
+> The statement `located` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, in the network's vocabulary, as for ZetaZeroLocations.v1.
+
+**Justification `from-halves`** — bridged
+  
+  Bridged from ZetaZeroLocations.v14.located_9000_9500, ZetaZeroLocations.v15.located_9500_10000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV10.lean`.
+
+> Core-compiled Lean bridge (`located_9000_10000_of_halves`) concatenating the two 500-height halves `ZetaZeroLocations.v14` (`9000 < Im s <= 9500`) and `ZetaZeroLocations.v15` (`9500 < Im s <= 10000`); `ordinates_9000_10000 = ordinates_9000_9500 ++ ordinates_9500_10000` holds by `rfl`. Not designated while `v14` and `v15` await Comparator receipts (as `v9` did in #524 before `v12` and `v13` were verified).
 
 ### `unique_9000_10000`
 
@@ -71,7 +77,13 @@ def unique_9000_10000 : Prop :=
 
 **Justification `integration-pending`** — **designated** — none-yet
 
-> The statement `unique` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, with `s ∈ zetaZeroes` for `riemannZeta s = 0`. Proved there and not yet integrated.
+> The statement `unique` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, with `s ∈ zetaZeroes` for `riemannZeta s = 0`.
+
+**Justification `from-halves`** — bridged
+  
+  Bridged from ZetaZeroLocations.v14.unique_9000_9500, ZetaZeroLocations.v15.unique_9500_10000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV10.lean`.
+
+> Core-compiled Lean bridge (`unique_9000_10000_of_halves`) splitting membership in `ordinates_9000_10000` across `ZetaZeroLocations.v14` and `ZetaZeroLocations.v15` via `List.mem_append`. Not designated while `v14` and `v15` await Comparator receipts.
 
 ### `count_9000_10000`
 
@@ -98,7 +110,13 @@ def count_9000_10000 : Prop :=
 
 **Justification `integration-pending`** — **designated** — none-yet
 
-> The statement `count` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, with zetaZeroesIn Set.univ (Set.Ioc 9000 10000) for zerosBetween 9000 10000 (equal sets). Proved there by the argument principle and not yet integrated.
+> The statement `count` of challenge/Zeros9000to10000.lean in Garald1/zeta-zero-locations, with zetaZeroesIn Set.univ (Set.Ioc 9000 10000) for zerosBetween 9000 10000 (equal sets).
+
+**Justification `from-halves`** — bridged
+  
+  Bridged from ZetaZeroLocations.v14.count_9000_9500, ZetaZeroLocations.v15.count_9500_10000 via `IEANTN/Bridges/ZetaZeroLocations/HalvesToV10.lean`.
+
+> Core-compiled Lean bridge (`count_9000_10000_of_halves`) adding `580 + 584 = 1164` across the disjoint finite zero sets of `ZetaZeroLocations.v14` and `ZetaZeroLocations.v15`. Not designated while `v14` and `v15` await Comparator receipts.
 
 ## Limitations
 

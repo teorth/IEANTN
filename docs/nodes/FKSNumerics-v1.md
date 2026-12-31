@@ -49,7 +49,7 @@ def psi_classical_mid_range : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`BKLNWTable8LastRow.v1.table8_last_row`](BKLNWTable8LastRow-v1.md#table8_last_row), [`DudekPlatt.v7.ramanujan_gap`](DudekPlatt-v7.md#ramanujan_gap), [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound) |
+| Assumed by | [`BKLNW.v5.table8_psi_bound_above`](BKLNW-v5.md#table8_psi_bound_above), [`BKLNWTable8LastRow.v1.table8_last_row`](BKLNWTable8LastRow-v1.md#table8_last_row), [`DudekPlatt.v7.ramanujan_gap`](DudekPlatt-v7.md#ramanujan_gap), [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound), [`FKS.v4.psi_bound_all_x`](FKS-v4.md#psi_bound_all_x), [`FKS.v4.psi_classical_bound`](FKS-v4.md#psi_classical_bound) |
 
 **Justification `fks-lemma-5-3-interpolation`** — numerical, the proof of Lemma 5.3 (arXiv:2204.02588 v2 and v3 numbering): its grid, its table, and the check 121.096 (b_{i+1}/R)^{3/2} exp(-2 sqrt(b_{i+1}/R)) > eps(exp(b_i))
 
@@ -93,7 +93,7 @@ def psi_classical_above_e200000 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`KLN.v1.subconvexity_bound`](KLN-v1.md#subconvexity_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`PlattTrudgian.v1.rh_up_to`](PlattTrudgian-v1.md#rh_up_to) |
-| Assumed by | [`DudekPlatt.v7.ramanujan_gap`](DudekPlatt-v7.md#ramanujan_gap), [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound) |
+| Assumed by | [`DudekPlatt.v7.ramanujan_gap`](DudekPlatt-v7.md#ramanujan_gap), [`FKS.v3.psi_bound_all_x`](FKS-v3.md#psi_bound_all_x), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound), [`FKS.v4.psi_bound_all_x`](FKS-v4.md#psi_bound_all_x), [`FKS.v4.psi_classical_bound`](FKS-v4.md#psi_classical_bound) |
 
 **Justification `fks-theorem-1-2-row`** — **designated** — literature, Theorem 1.2 (arXiv:2204.02588 v2 and v3 numbering) and its table of A(x0), the row log x0 = 200000
 

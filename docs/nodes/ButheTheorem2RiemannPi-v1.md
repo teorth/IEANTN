@@ -43,7 +43,7 @@ def theorem_2_li_minus_riemann_pi : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ButheNumerics.v1.li_minus_riemann_pi_below_1e7`](ButheNumerics-v1.md#li_minus_riemann_pi_below_1e7), [`ButheNumerics.v1.eq_6_2`](ButheNumerics-v1.md#eq_6_2), [`Buthe.v1.table_1_interval_bounds`](Buthe-v1.md#table_1_interval_bounds) |
-| Assumed by | nothing yet |
+| Assumed by | [`Johnston.v3.theorem_4_1_li_minus_pi`](Johnston-v3.md#theorem_4_1_li_minus_pi), [`Johnston.v3.theorem_4_1_li_minus_riemann_pi`](Johnston-v3.md#theorem_4_1_li_minus_riemann_pi), [`Johnston.v4.theorem_3_2_li_minus_pi`](Johnston-v4.md#theorem_3_2_li_minus_pi) |
 
 **Justification `unjustified`** — none-yet
 

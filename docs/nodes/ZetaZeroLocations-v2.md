@@ -43,7 +43,7 @@ def located_1000_2000 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) |
+| Assumed by | [`ZeroCount.v3.rvm_error_bound`](ZeroCount-v3.md#rvm_error_bound), [`ZetaZeroLocations.v11.on_line_and_simple_0_10000`](ZetaZeroLocations-v11.md#on_line_and_simple_0_10000) |
 
 **Justification `integration-pending`** — none-yet
 
@@ -77,7 +77,7 @@ def unique_1000_2000 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`ZeroCount.v3.rvm_error_bound`](ZeroCount-v3.md#rvm_error_bound) |
 
 **Justification `integration-pending`** — none-yet
 

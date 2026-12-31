@@ -77,7 +77,7 @@ def table8_psi_bound_above : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`BKLNWNumerics.v1.table8_psi_bound`](BKLNWNumerics-v1.md#table8_psi_bound), [`BKLNWNumerics.v1.table8_last_row`](BKLNWNumerics-v1.md#table8_last_row) |
-| Assumed by | [`Dusart2018Prop54.v1.proposition_5_4`](Dusart2018Prop54-v1.md#proposition_5_4), [`MT.v3.corollary_1`](MT-v3.md#corollary_1), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976.v2.theta_log_upper_5_6a`](Schoenfeld1976-v2.md#theta_log_upper_5_6a), [`Schoenfeld1976PsiLog.v1.psi_log_5_5a`](Schoenfeld1976PsiLog-v1.md#psi_log_5_5a), [`Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b`](Schoenfeld1976PsiLog-v1.md#psi_log_lower_5_5b) |
+| Assumed by | [`Dusart2010.v2.theorem_5_2_k2_005`](Dusart2010-v2.md#theorem_5_2_k2_005), [`Dusart2018Prop54.v1.proposition_5_4`](Dusart2018Prop54-v1.md#proposition_5_4), [`MT.v3.corollary_1`](MT-v3.md#corollary_1), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976.v2.theta_log_upper_5_6a`](Schoenfeld1976-v2.md#theta_log_upper_5_6a), [`Schoenfeld1976PsiLog.v1.psi_log_5_5a`](Schoenfeld1976PsiLog-v1.md#psi_log_5_5a), [`Schoenfeld1976PsiLog.v1.psi_log_lower_5_5b`](Schoenfeld1976PsiLog-v1.md#psi_log_lower_5_5b) |
 
 **Justification `from-table8`** — literature, Table 8 in the form used by Corollaries 2.1 and 15.1
 

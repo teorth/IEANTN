@@ -46,7 +46,7 @@ def theorem_2_li_minus_pi : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ButheNumerics.v1.li_minus_pi_below_1e7`](ButheNumerics-v1.md#li_minus_pi_below_1e7), [`Buthe.v4.theorem_2_theta`](Buthe-v4.md#theorem_2_theta), [`ButheNumerics.v1.eq_6_2`](ButheNumerics-v1.md#eq_6_2), [`BKLNW.v2.corollary_5_1`](BKLNW-v2.md#corollary_5_1) |
-| Assumed by | nothing yet |
+| Assumed by | [`Johnston.v4.theorem_3_2_li_minus_pi`](Johnston-v4.md#theorem_3_2_li_minus_pi) |
 
 **Justification `unjustified`** — none-yet
 

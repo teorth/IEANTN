@@ -43,7 +43,7 @@ def theorem_2 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
+| Assumed by | [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59), [`KadiriLumley.v3.table_2`](KadiriLumley-v3.md#table_2) |
 
 **Justification `montgomery-vaughan-paper`** — literature, Theorem 2, display (1.10), page 121
 

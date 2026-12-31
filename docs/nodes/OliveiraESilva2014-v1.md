@@ -43,7 +43,7 @@ def even_up_to_4e18 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Goldbach.v1.odd_up_to_1_1325e26`](Goldbach-v1.md#odd_up_to_1_1325e26), [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley), [`Goldbach.v2.odd_up_to_kadiri_lumley`](Goldbach-v2.md#odd_up_to_kadiri_lumley), [`HelfgottPlatt2013.v1.odd_up_to_8_875e30`](HelfgottPlatt2013-v1.md#odd_up_to_8_875e30), [`HelfgottPlatt2013.v2.odd_up_to_8_875e30`](HelfgottPlatt2013-v2.md#odd_up_to_8_875e30), [`Ramare1995.v1.theorem_1`](Ramare1995-v1.md#theorem_1), [`Ramare1995.v2.theorem_1`](Ramare1995-v2.md#theorem_1) |
+| Assumed by | [`Dudek2017.v1.theorem_1`](Dudek2017-v1.md#theorem_1), [`Goldbach.v1.odd_up_to_1_1325e26`](Goldbach-v1.md#odd_up_to_1_1325e26), [`Goldbach.v1.odd_up_to_kadiri_lumley`](Goldbach-v1.md#odd_up_to_kadiri_lumley), [`Goldbach.v2.odd_up_to_kadiri_lumley`](Goldbach-v2.md#odd_up_to_kadiri_lumley), [`HelfgottPlatt2013.v1.odd_up_to_8_875e30`](HelfgottPlatt2013-v1.md#odd_up_to_8_875e30), [`HelfgottPlatt2013.v2.odd_up_to_8_875e30`](HelfgottPlatt2013-v2.md#odd_up_to_8_875e30), [`Ramare1995.v1.theorem_1`](Ramare1995-v1.md#theorem_1), [`Ramare1995.v2.theorem_1`](Ramare1995-v2.md#theorem_1) |
 
 **Justification `eshp-computation`** — **designated** — numerical, the paper's main verification, stated in its title and abstract
 

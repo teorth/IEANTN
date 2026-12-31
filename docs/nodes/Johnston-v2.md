@@ -49,6 +49,12 @@ def theorem_3_2_li_minus_riemann_pi : Prop :=
 
 > `asserted` because no source prints this threshold for Johnston's statement. The constant, the shape and the range condition are Johnston's (arXiv:2109.02249v2, Theorem 3.2); he prints x >= 59, which is false on (96.2870, 97). The proof takes x <= 2.169e25 from Proposition 3.1, which is Buthe's (7.1) at T = 3e12, and above that uses partial summation on the psi line. Buthe's (7.1) has the same defect and is restated from 97 as Buthe2016.v2.theorem_2_li_minus_riemann_pi, which is now the edge in place of the refuted Buthe2016.v1 conclusion that Johnston.v1 had to leave out. That node states the bound with <=; the strict inequality is Johnston's. The direct check takes every prime power q up to 1e8, at x = q and as x -> q from below, and x = 1e8 itself. Between consecutive prime powers pi* is constant and li and the bound both increase, li faster, so these points cover every real x in [97, 1e8]. It was run in double precision, and the tightest points were recomputed with mpmath at 40 digits. The smallest margin is 0.0357, as x -> 101 from below (left side 1.8097, right side 1.8455). At x = 97 the margin is 0.8535. The near miss just below 67 noted on Johnston.v1 is outside the range. The range is closed, 97 <= x, because pi* has already jumped at 97.
 
+**Justification `proved-v4`** — bridged
+  
+  Bridged from Johnston.v4.theorem_3_2_li_minus_riemann_pi via `IEANTN/Bridges/Johnston/V4ToV2.lean`.
+
+> Same bound via Chirre and Helfgott, pending verification.
+
 ### `corollary_3_3_li_minus_riemann_pi`
 
 **Corollary 3.3, the `π*` line, from `97`.** `|π*(x) − li(x)| < √x log x / (8π)` for

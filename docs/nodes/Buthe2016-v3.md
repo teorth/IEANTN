@@ -45,7 +45,7 @@ def theorem_1 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`BKLNW.v5.table8_psi_bound_above`](BKLNW-v5.md#table8_psi_bound_above) |
 
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 1 and display (6.1), Section 6 'Bounds of Chebyshov type', arXiv:1410.7015v4 p. 10
 

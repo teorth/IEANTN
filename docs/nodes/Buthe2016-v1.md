@@ -47,6 +47,12 @@ def theorem_2_psi : Prop :=
 
 > Asserted on the authority of the paper, transcribed from arXiv:1410.7015v4. Imports none, and this is a real `none` rather than an untraced `undetermined`: Theorem 2 is stated as a conditional, universally quantified in the height T with the verification as a hypothesis, so a consumer supplies it rather than this node importing one. The paper notes that Platt's verification (T about 3.061e10) instantiates it, which is Platt2015.v1 -- but that is an instantiation a consumer makes, not a dependency of the statement. The paper proves this estimate on [e^18, e^44] with its own Theorem 1, at y_n = e^{n/4} for 72 <= n <= 175, c = n/8 + 5 and T = 2 sqrt(y_n) or 4 sqrt(y_n / log y_n). See Buthe2016.v3.theorem_1 about Theorem 1's E2 term. The printed E2 is proved at all 105 of those points (ratio at most 0.959436, Buthe2016/v3/e2/PROOF.md). The rest of each application was not rechecked.
 
+**Justification `bridge-from-v4`** — bridged
+  
+  Bridged from Buthe2016.v4.theorem_2_psi via `IEANTN/Bridges/Buthe2016/Schoenfeld.lean`.
+
+> Same statement from the intermediate psi estimate. Keep the paper designated pending verification.
+
 ### `theorem_2_theta`
 
 **Theorem 2, the `θ` estimate.** `|θ(x) − x| ≤ √x (log x)² / (8π)` for every `x > 599` within
@@ -73,6 +79,12 @@ def theorem_2_theta : Prop :=
 **Justification `buthe2016-paper`** — **designated** — literature, Theorem 2, the theta estimate
 
 > Asserted on the authority of the paper, transcribed from arXiv:1410.7015v4. Imports none, and this is a real `none` rather than an untraced `undetermined`: Theorem 2 is stated as a conditional, universally quantified in the height T with the verification as a hypothesis, so a consumer supplies it rather than this node importing one. The paper notes that Platt's verification (T about 3.061e10) instantiates it, which is Platt2015.v1 -- but that is an instantiation a consumer makes, not a dependency of the statement. Note the threshold is 599 here and 59 for psi.
+
+**Justification `bridge-from-v4`** — bridged
+  
+  Bridged from Buthe2016.v4.theorem_2_theta via `IEANTN/Bridges/Buthe2016/Schoenfeld.lean`.
+
+> Same statement from the intermediate psi estimate. Keep the paper designated pending verification.
 
 ### `theorem_2_li_minus_riemann_pi`
 
@@ -189,7 +201,7 @@ def theorem_1_table2 : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley60.v2.prime_in_interval_above_exp_60`](KadiriLumley60-v2.md#prime_in_interval_above_exp_60) |
+| Assumed by | [`FKS.v4.psi_bound_all_x`](FKS-v4.md#psi_bound_all_x), [`FKS.v4.psi_classical_bound`](FKS-v4.md#psi_classical_bound), [`KadiriLumley60.v1.prime_in_interval_above_exp_60`](KadiriLumley60-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley60.v2.prime_in_interval_above_exp_60`](KadiriLumley60-v2.md#prime_in_interval_above_exp_60) |
 
 **Justification `buthe2016-table2`** — **designated** — numerical, Theorem 1, via Table 2
 

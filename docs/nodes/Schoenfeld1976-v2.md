@@ -42,7 +42,7 @@ def theta_log_upper_5_6a : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above), [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
-| Assumed by | nothing yet |
+| Assumed by | [`Schoenfeld1976.v3.theta_log_5_6`](Schoenfeld1976-v3.md#theta_log_5_6) |
 
 **Justification `unjustified`** — none-yet
 
@@ -79,7 +79,7 @@ def psi_theta_log_5_6b : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`Buthe.v1.theorem_2_psi`](Buthe-v1.md#theorem_2_psi), [`Buthe.v1.theorem_2_theta_lower`](Buthe-v1.md#theorem_2_theta_lower), [`Buthe.v4.theorem_2_theta`](Buthe-v4.md#theorem_2_theta), [`BKLNW.v2.table8_psi_bound_above`](BKLNW-v2.md#table8_psi_bound_above), [`BKLNW.v2.corollary_5_1`](BKLNW-v2.md#corollary_5_1), [`FKS.v3.psi_classical_bound`](FKS-v3.md#psi_classical_bound), [`FKS2.v1.corollary_14`](FKS2-v1.md#corollary_14) |
-| Assumed by | nothing yet |
+| Assumed by | [`Schoenfeld1976.v3.theta_log_5_6`](Schoenfeld1976-v3.md#theta_log_5_6) |
 
 **Justification `unjustified`** — none-yet
 

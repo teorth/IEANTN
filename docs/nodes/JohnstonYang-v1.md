@@ -73,7 +73,7 @@ def theorem_1_1_table_classical : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`PlattTrudgian.v1.rh_up_to_exact`](PlattTrudgian-v1.md#rh_up_to_exact), [`Buthe2016.v1.theorem_2_psi`](Buthe2016-v1.md#theorem_2_psi), [`BKLNW.v1.table8_psi_bound`](BKLNW-v1.md#table8_psi_bound), [`MT.v1.zero_free_region_sharpened`](MT-v1.md#zero_free_region_sharpened), [`Hiary2016.v1.zeta_half_line_bound`](Hiary2016-v1.md#zeta_half_line_bound) |
-| Assumed by | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v3.corollary_1_2`](JohnstonYang-v3.md#corollary_1_2) |
+| Assumed by | [`JohnstonYang.v1.corollary_1_2`](JohnstonYang-v1.md#corollary_1_2), [`JohnstonYang.v3.corollary_1_2`](JohnstonYang-v3.md#corollary_1_2), [`JohnstonYangNumerics.v1.theorem_1_1_table_numerical`](JohnstonYangNumerics-v1.md#theorem_1_1_table_numerical) |
 
 **Justification `jy-paper`** — **designated** — literature, Theorem 1.1, equation (1.4), with Table 1
 
@@ -104,6 +104,12 @@ def theorem_1_1_table_numerical : Prop :=
 **Justification `jy-paper`** — **designated** — literature, Theorem 1.1, the epsilon_0 column of Table 1
 
 > Read from the arXiv:2204.01980v2 LaTeX source. Asserted on the paper's authority. The paper gives no separate argument for the epsilon_0 column. It is the largest value of the classical bound of the same row on log x >= X: for the first row that is the maximum at log x = (2B/C)^2, about 13.41, and from X = 3000 on, where the bound is decreasing, it is the value at x = e^X rounded up. Inputs as for theorem_1_1_table_classical.
+
+**Justification `from-classical`** — bridged
+  
+  Bridged from JohnstonYangNumerics.v1.theorem_1_1_table_numerical via `IEANTN/Bridges/JohnstonYang/TableNumericalFromClassical.lean`.
+
+> The pipeline checks the epsilon_0 column from theorem_1_1_table_classical alone, including the interior maximum in the first row. Not designated: the pipeline awaits verification and its classical input still rests on the paper.
 
 ### `corollary_1_2`
 

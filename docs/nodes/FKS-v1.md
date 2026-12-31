@@ -72,6 +72,12 @@ def psi_bound_all_x : Prop :=
 
 > Identical statement proved in FKS.v3, which holds a verified lean-comparator receipt (run 42580879995). Kept as a spare justification until FKS.v3's upstream imports (BKLNW.v1.table8_psi_bound_above, FKSNumerics.v1.*) are discharged, so downstream nodes do not gain new unproved assumptions.
 
+**Justification `from-fks-v4`** — bridged
+  
+  Bridged from FKS.v4.psi_bound_all_x via `IEANTN/Bridges/FKS/V4ToV1.lean`.
+
+> Alternative to from-fks-v3 without BKLNW's Table 8. Pending verification and still conditional on both FKSNumerics inputs.
+
 ### `psi_classical_bound`
 
 **The admissible classical bound above `e³⁰`**, in the form `FKS2` consumes.
@@ -114,6 +120,12 @@ def psi_classical_bound : Prop :=
   Bridged from FKS.v3.psi_classical_bound via `IEANTN/Bridges/FKS/V3ToV1.lean`.
 
 > Follows from FKS.v3.psi_classical_bound (x0 = 2) by monotonicity in the threshold since 2 <= exp 30. FKS.v3 holds a verified lean-comparator receipt (run 42580879995). Kept as a spare justification until FKS.v3's upstream imports (BKLNW.v1.table8_psi_bound_above, FKSNumerics.v1.*) are discharged, so downstream nodes (FKS.v2, FKS2.v1) do not gain new unproved assumptions.
+
+**Justification `from-fks-v4`** — bridged
+  
+  Bridged from FKS.v4.psi_classical_bound via `IEANTN/Bridges/FKS/V4ToV1.lean`.
+
+> Alternative to from-fks-v3 without BKLNW's Table 8. Pending verification and still conditional on both FKSNumerics inputs.
 
 ### `rescaled_A_exceeds_printed`
 

@@ -40,7 +40,7 @@ def zeta_half_line_bound : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | nothing yet |
+| Assumed by | [`PlattTrudgian2015.v2.lemma_small_t`](PlattTrudgian2015-v2.md#lemma_small_t) |
 
 **Justification `hpy-paper`** — **designated** — literature, Theorem 1.1
 

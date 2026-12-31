@@ -45,6 +45,12 @@ def lemma_small_t : Prop :=
 
 > Read from the arXiv:1402.3953v2 LaTeX source. Asserted on the paper's authority. On [2, 230] the authors checked the bound with their own interval-arithmetic Euler-Maclaurin summation on pieces of length 1/1024. From there to 5.867e9 it follows from their (1.2), \|zeta(1/2 + it)\| <= 4 (2 pi)^(-1/4) t^(1/4), which is Lehman's Lemma 2 for t >= 128 pi and, according to the paper, a direct computation for 0.2 <= t < 128 pi. The right side of (1.2) is below 0.732 t^(1/6) log t between t = 226.709 and t = 5.8674e9. Neither the computation nor Lehman's bound is a node.
 
+**Justification `from-v2`** — bridged
+  
+  Bridged from PlattTrudgian2015.v2.lemma_small_t via `IEANTN/Bridges/PlattTrudgian2015/V2ToV1.lean`.
+
+> An alternative using Hiary, Patel and Yang above 3. Keep the citation designated.
+
 ### `theorem_1`
 
 **Theorem 1.** `|ζ(1/2 + it)| ≤ 0.732 · t^{1/6} · log t` for every `t ≥ 2`.

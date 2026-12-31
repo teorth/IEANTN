@@ -35,7 +35,7 @@ def strong_psi : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Buthe2016Repair.v1.repaired`](Buthe2016Repair-v1.md#repaired) |
+| Assumed by | [`Buthe2016.v4.theorem_2_psi`](Buthe2016-v4.md#theorem_2_psi), [`Buthe2016.v4.theorem_2_theta`](Buthe2016-v4.md#theorem_2_theta), [`Buthe2016Repair.v1.repaired`](Buthe2016Repair-v1.md#repaired) |
 
 **Justification `section-seven`** — **designated** — literature
 

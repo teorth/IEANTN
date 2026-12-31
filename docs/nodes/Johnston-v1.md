@@ -45,6 +45,12 @@ def theorem_3_2_psi : Prop :=
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Proposition 3.1 is Buthe's Theorem 2 at T = 3e12, which gives every x <= 2.169e25 whatever T the reader has, so PlattTrudgian.v1 is an input of this conditional statement. Above that, the proof reruns Buthe's method iteratively: Buthe 2018 Proposition 2 (the explicit formula), Buthe 2016 Propositions 3, 4 and 5 and Lemma 3. None of these five is stated by a node, so none is an edge. Buthe's theorem starts strictly above 59 and is non-strict, while Johnston's Proposition 3.1 and Theorem 3.2 are strict; x = 59 is direct.
 
+**Justification `proved-v4`** — bridged
+  
+  Bridged from Johnston.v4.theorem_3_2_psi via `IEANTN/Bridges/Johnston/V4ToV1.lean`.
+
+> Same bound via Chirre and Helfgott, pending verification.
+
 ### `theorem_3_2_theta`
 
 **Theorem 3.2, the `θ` line.** If the Riemann hypothesis holds up to height `T`, then `|θ(x) −
@@ -70,6 +76,12 @@ def theorem_3_2_theta : Prop :=
 **Justification `johnston-paper`** — **designated** — literature, Theorem 3.2, the theta line
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Buthe's theta line up to 2.169e25, and above it the sharper psi estimate sqrt(x) log x (log x - C) / (8 pi) from the proof, minus psi - theta by BKLNW Corollary 5.1. That sharper estimate is internal to the proof; theorem_3_2_psi stands for it as an edge. Buthe's theta line starts strictly above 599; x = 599 is direct.
+
+**Justification `proved-v4`** — bridged
+  
+  Bridged from Johnston.v4.theorem_3_2_theta via `IEANTN/Bridges/Johnston/V4ToV1.lean`.
+
+> Same bound via Chirre and Helfgott, pending verification.
 
 ### `theorem_3_2_li_minus_riemann_pi`
 
@@ -128,6 +140,12 @@ def theorem_3_2_li_minus_pi : Prop :=
 **Justification `johnston-paper`** — **designated** — literature, Theorem 3.2, the pi line
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. Buthe's (7.2) up to 2.169e25, and above it partial summation from 5000 on the estimate sqrt(x) log x (log x - 2) / (8 pi) for theta, internal to the proof, for which theorem_3_2_theta stands as an edge. Buthe's theorem starts strictly above 2657; x = 2657 is direct. The threshold is sharp: the bound fails on (2653.55, 2657).
+
+**Justification `proved-v4`** — bridged
+  
+  Bridged from Johnston.v4.theorem_3_2_li_minus_pi via `IEANTN/Bridges/Johnston/V4ToV1.lean`.
+
+> Same bound via Chirre and Helfgott, pending verification.
 
 ### `corollary_3_3_psi`
 
@@ -259,6 +277,12 @@ def theorem_4_1_psi : Prop :=
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical.
 
+**Justification `proved-v3`** — bridged
+  
+  Bridged from Johnston.v3.theorem_4_1_psi via `IEANTN/Bridges/Johnston/V3ToV1.lean`.
+
+> Same statement via Chirre and Helfgott. Not designated while Johnston.v3 awaits verification.
+
 ### `theorem_4_1_theta`
 
 **Theorem 4.1, the `θ` line.** For each pair `(a, K)` of Table 2, if the Riemann hypothesis
@@ -286,6 +310,12 @@ def theorem_4_1_theta : Prop :=
 **Justification `johnston-paper`** — **designated** — literature, Theorem 4.1, the theta line, with Table 2
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical. theta is obtained from psi as in Theorem 3.2.
+
+**Justification `proved-v3`** — bridged
+  
+  Bridged from Johnston.v3.theorem_4_1_theta via `IEANTN/Bridges/Johnston/V3ToV1.lean`.
+
+> Same statement via Chirre and Helfgott. Not designated while Johnston.v3 awaits verification.
 
 ### `theorem_4_1_li_minus_riemann_pi`
 
@@ -315,6 +345,12 @@ def theorem_4_1_li_minus_riemann_pi : Prop :=
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical. The paper's route below 1.101e26 is the Pi line of Corollary 3.3, which is refuted. The bound here is at least 8 pi times larger and is not affected. Johnston.v2's form of that line, from 97 on, is drawn in place of the refuted one; below 97 it is a direct check.
 
+**Justification `proved-v3`** — bridged
+  
+  Bridged from Johnston.v3.theorem_4_1_li_minus_riemann_pi via `IEANTN/Bridges/Johnston/V3ToV1.lean`.
+
+> Same statement via Chirre and Helfgott. Not designated while Johnston.v3 awaits verification.
+
 ### `theorem_4_1_li_minus_pi`
 
 **Theorem 4.1, the `π` line.** For each pair `(a, K)` of Table 2, if the Riemann hypothesis
@@ -342,6 +378,12 @@ def theorem_4_1_li_minus_pi : Prop :=
 **Justification `johnston-paper`** — **designated** — literature, Theorem 4.1, the pi line, with Table 2
 
 > Read from the arXiv:2109.02249v2 LaTeX source. Asserted on the paper's authority. The paper checks the range below the thresholds of Theorem 3.2 by hand; that computation is not an edge. Above 1.101e26 it reruns the proof of Theorem 3.2 with another epsilon, so the inputs listed there (Buthe 2018 Proposition 2, Buthe 2016 Propositions 3 to 5 and Lemma 3) are used again and are not edges. It writes out a = 1 only and calls the other rows essentially identical.
+
+**Justification `proved-v3`** — bridged
+  
+  Bridged from Johnston.v3.theorem_4_1_li_minus_pi via `IEANTN/Bridges/Johnston/V3ToV1.lean`.
+
+> Same statement via Chirre and Helfgott. Not designated while Johnston.v3 awaits verification.
 
 ### `theorem_5_1`
 

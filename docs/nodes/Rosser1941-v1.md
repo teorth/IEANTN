@@ -48,7 +48,7 @@ def theorem_19 : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`Dusart2018.v1.proposition_5_4`](Dusart2018-v1.md#proposition_5_4), [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
+| Assumed by | [`Dudek2015.v1.theorem_2`](Dudek2015-v1.md#theorem_2), [`Dusart2018.v1.proposition_5_4`](Dusart2018-v1.md#proposition_5_4), [`KadiriLumley.v1.prime_in_interval_above_exp_59`](KadiriLumley-v1.md#prime_in_interval_above_exp_59), [`KadiriLumley.v1.prime_in_interval_above_exp_60`](KadiriLumley-v1.md#prime_in_interval_above_exp_60), [`KadiriLumley.v1.table_2`](KadiriLumley-v1.md#table_2), [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59), [`KadiriLumley.v3.table_2`](KadiriLumley-v3.md#table_2), [`ZeroCount.v3.rvm_error_bound`](ZeroCount-v3.md#rvm_error_bound) |
 
 **Justification `rosser-paper`** — literature, Theorem 19, page 223
 

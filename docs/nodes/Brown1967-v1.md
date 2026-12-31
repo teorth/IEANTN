@@ -49,20 +49,26 @@ def theorem_1 : Prop :=
 | Lean name | `Brown1967.v1.theorem_1` |
 | Challenge | `Brown1967.v1.challenge_theorem_1` |
 | Source | [Conclusions.lean](https://github.com/teorth/IEANTN/blob/main/IEANTN/Nodes/Brown1967/v1/Conclusions.lean#L126) |
-| Evidence | cited (`literature`) |
+| Solution | [`Solutions/Brown1967.v1`](https://github.com/teorth/IEANTN/tree/main/Solutions/Brown1967.v1) |
+| Receipt | [`Brown1967.v1.theorem_1.json`](https://github.com/teorth/IEANTN/blob/main/receipts/Brown1967.v1.theorem_1.json) |
+| Evidence | verified (`lean-comparator`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
 | Assumed by | [`Platt2016.v1.theorem_10_1`](Platt2016-v1.md#theorem_10_1) |
 
-**Justification `brown-paper`** — **designated** — literature, Theorem 1 (p. 79), with Lemma 2 (pp. 77-78) for the convergence of the series; Erratum, J. Math. Anal. Appl. 21 (1968), 699
+**Justification `brown-paper`** — literature, Theorem 1 (p. 79), with Lemma 2 (pp. 77-78) for the convergence of the series; Erratum, J. Math. Anal. Appl. 21 (1968), 699
 
 > Read at first hand from the paper (pp. 75-84) and the erratum. Theorem 1: if F is complex-valued and measurable on the line with integral of \|F\| finite, and f(t) = (1/2pi) integral of F(omega) e^{i t omega}, then \|f(t) - sum over n of f(n/2W) g(t - n/2W)\| <= (1/pi) integral over \|omega\| > 2piW of \|F(omega)\|, with g(t) = sin(2piWt)/(2piWt) (eq. (2)) and W > 0. The proof is complete in the paper: Lemma 1 is the Fourier series of the 4piW-periodic extension (e^{it omega})_p of e^{it omega} from (-2piW, 2piW]; Lemma 2 shows by dominated convergence that the symmetric partial sums of the sampling series converge, for every real t, to (1/2pi) integral of (e^{it omega})_p F(omega), the uniform bound on the partial sums of that Fourier series being left to the reader (it is the standard uniform boundedness of Fourier partial sums of a function of bounded variation); the bound then follows from \|(e^{it omega})_p\| <= 1. The conclusion states the series as that symmetric limit, asserting that it exists and obeys (10); writing a tsum over Z would assert a summability Brown does not prove and, tsum of a non-summable family being 0, would be a different claim. The erratum deletes the last sentence of p. 78 (L^1 on [-2piW, 2piW] does not imply L^2), adds square integrability on [-2piW, 2piW] to Lemma 3's hypotheses, and notes that Theorem 1's proof 'may be simplified somewhat by employing Lemma 2 directly', giving the opening display that way; the rest of the proof is unaltered. Since the corrected Lemma 3 needs an L^2 hypothesis Theorem 1 does not make, that route through Lemma 2 is the one that stands (our inference, not the erratum's words). Theorem 1's statement and single hypothesis stand as printed. Brown's Note on p. 81 shows the constant 1/pi cannot be reduced, so the statement is sharp rather than vacuous. Weiss's form (eq. (5), Platt2017's Theorem 4.4) is the case F(omega) = F*(-omega), as Brown remarks at the end of the proof. imports_status is none because the theorem has no external inputs: it is a self-contained piece of real analysis whose hypotheses a consumer supplies.
+
+**Justification `comparator`** — **designated** — lean-comparator
+
+> Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791891093
 
 ## Limitations
 
 Recorded by the node itself, not derived.
 
-- The conclusion rests on the cited paper; it is not proved in Lean here. A proof is within reach of Mathlib (Fourier series of a periodic exponential, uniform boundedness of its partial sums, dominated convergence), but none has been written.
+- The paper remains designated until the proof in Solutions/Brown1967.v1 has been verified.
 - Platt2017 does not yet import this conclusion; its Theorem 4.4 is still named in prose there. Drawing that edge needs a statement of Weiss's form, or a bridge from Theorem 1 to it, and a new Platt2017 version, and is left as follow-up.
 - Theorem 2, the bandpass form, is not stated: it needs a Hilbert transform nothing else here uses, and nothing consumes it.
 - The attributed original, Weiss's 1963 Notices abstract, is not held and contains no proof.
@@ -72,6 +78,7 @@ Recorded by the node itself, not derived.
 
 - **agent** (Claude Opus 5 (Anthropic)) — Created this node to record a load-bearing paper, and recorded how its main result relates to Platt's Theorem 4.4, under the direction of the maintainer.
 - **agent** (Claude Opus 5.5 (Anthropic)) — Transcribed Theorem 1 from the paper and its erratum, read at first hand, into Lean, and wrote the justification note, at the request of mrmario2202. No proof is claimed.
+- **agent** — Proved Theorem 1 in Lean using symmetric Fourier sums and dominated convergence.
 
 ---
 

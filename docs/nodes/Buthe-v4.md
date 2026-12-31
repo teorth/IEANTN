@@ -47,7 +47,7 @@ def theorem_2_theta : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | [`FKBJ.v1.rh_up_to`](FKBJ-v1.md#rh_up_to) |
-| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi), [`ButheTheorem2Pi.v1.theorem_2_li_minus_pi`](ButheTheorem2Pi-v1.md#theorem_2_li_minus_pi), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b) |
+| Assumed by | [`Buthe.v1.theorem_2_li_minus_pi`](Buthe-v1.md#theorem_2_li_minus_pi), [`Buthe2016.v4.theorem_2_theta`](Buthe2016-v4.md#theorem_2_theta), [`ButheTheorem2Pi.v1.theorem_2_li_minus_pi`](ButheTheorem2Pi-v1.md#theorem_2_li_minus_pi), [`Dusart2010.v2.theorem_5_2_k2_005`](Dusart2010-v2.md#theorem_5_2_k2_005), [`Johnston.v4.theorem_3_2_li_minus_pi`](Johnston-v4.md#theorem_3_2_li_minus_pi), [`Johnston.v4.theorem_3_2_theta`](Johnston-v4.md#theorem_3_2_theta), [`Schoenfeld1976.v2.psi_theta_log_5_6b`](Schoenfeld1976-v2.md#psi_theta_log_5_6b), [`Schoenfeld1976.v3.theta_log_5_6`](Schoenfeld1976-v3.md#theta_log_5_6) |
 
 **Justification `buthe-preprint-v1`** — **designated** — literature, arXiv:1511.02032v1, Theorem 2, equation (1.6)
 

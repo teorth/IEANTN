@@ -206,6 +206,12 @@ def theta_log_5_6 : Prop :=
 
 > Asserted on the authority of the paper. Schoenfeld's proof rests on Rosser-Schoenfeld (1975) (their zero-free region with R = 9.645908801 and their table of psi bounds), on the Riemann hypothesis up to the height A = 1894438.51224... of that paper (here the premise), and on his own finite computations of theta and psi. Two of these inputs are nodes: the zero-free region is RosserSchoenfeld.v1.zero_free_region, and the row b = 23 of the psi table is RosserSchoenfeld.v2.psi_error_b23. Neither is imported, deliberately: imports become hypotheses of the challenge, and the conclusion as stated does not need them (the standalone Lean proof described below assumes neither). Transcribed from the scan and rechecked on 2026-11-07. A standalone Lean 4.35 proof exists (RSBounds, Schoenfeld1976Final): it assumes only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite computations by a kernel-checked walk below 1.35e6 and by the certification \|psi(x) - x\| <= (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
 
+**Justification `bridge-from-v3`** — bridged
+  
+  Bridged from Schoenfeld1976.v3.theta_log_5_6 via `IEANTN/Bridges/Schoenfeld1976/V3ToV1.lean`.
+
+> Same bound via (5.6a*), (5.6b*), Büthe and a finite sum over certified primes. Keep the paper designated while v3 awaits verification.
+
 ### `theta_log_upper_5_6a`
 
 **Theorem 7*, (5.6a*).** `θ(x) − x < 0.0201384 x / log x` for `x > 1`.

@@ -39,11 +39,17 @@ def theorem_5_2_k2_005 : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | traced |
 | Assumes | nothing recorded |
-| Assumed by | [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59) |
+| Assumed by | [`KadiriLumley.v2.prime_in_interval_above_exp_59`](KadiriLumley-v2.md#prime_in_interval_above_exp_59), [`KadiriLumley.v3.table_2`](KadiriLumley-v3.md#table_2) |
 
 **Justification `dusart-paper`** — **designated** — literature, Theorem 5.2, page 4, the column k = 2, eta_k = 0.05, x_k = 122 568 683
 
 > Asserted on the authority of the paper, read from arXiv:1002.0442v1 for this node. The proof on page 5 combines the paper's bounds on psi(x) - x with Proposition 3.2 on psi(x) - theta(x), a numerical check giving 0.04809 for this column, and Tables 6.4 and 6.5. Those bounds rest on a verification of the Riemann hypothesis, a zero-free region and direct computation for small x; these are written down but not drawn, hence traced. The inequality is strict as printed in Theorem 5.2.
+
+**Justification `bridge-from-v2`** — bridged
+  
+  Bridged from Dusart2010.v2.theorem_5_2_k2_005 via `IEANTN/Bridges/Dusart2010/V2ToV1.lean`.
+
+> Spare identity bridge. The v2 pipeline awaits Comparator verification and assumes a numerical check. Keep the paper designated.
 
 ## Limitations
 

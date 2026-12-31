@@ -40,7 +40,7 @@ def theorem_2_psi : Prop :=
 | Evidence | verified (`lean-comparator`) |
 | Sources traced | identified |
 | Assumes | [`ButheNumerics.v1.eq_6_2`](ButheNumerics-v1.md#eq_6_2), [`Buthe.v1.table_1_interval_bounds`](Buthe-v1.md#table_1_interval_bounds) |
-| Assumed by | [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
+| Assumed by | [`Johnston.v3.theorem_4_1_li_minus_pi`](Johnston-v3.md#theorem_4_1_li_minus_pi), [`Johnston.v3.theorem_4_1_li_minus_riemann_pi`](Johnston-v3.md#theorem_4_1_li_minus_riemann_pi), [`Johnston.v3.theorem_4_1_psi`](Johnston-v3.md#theorem_4_1_psi), [`Johnston.v3.theorem_4_1_theta`](Johnston-v3.md#theorem_4_1_theta), [`Johnston.v4.theorem_3_2_li_minus_pi`](Johnston-v4.md#theorem_3_2_li_minus_pi), [`Johnston.v4.theorem_3_2_li_minus_riemann_pi`](Johnston-v4.md#theorem_3_2_li_minus_riemann_pi), [`Johnston.v4.theorem_3_2_psi`](Johnston-v4.md#theorem_3_2_psi), [`Johnston.v4.theorem_3_2_theta`](Johnston-v4.md#theorem_3_2_theta), [`Schoenfeld1976Theorem11.v1.theta_theorem_11`](Schoenfeld1976Theorem11-v1.md#theta_theorem_11) |
 
 **Justification `unjustified`** — none-yet
 

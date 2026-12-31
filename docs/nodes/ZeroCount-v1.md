@@ -43,11 +43,17 @@ def rvm_error_bound : Prop :=
 | Evidence | cited (`literature`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi), [`ZeroCountOpen.v1.hasRvMBound`](ZeroCountOpen-v1.md#hasRvMBound), [`ZeroCountOpen.v1.rvm_error_bound_open`](ZeroCountOpen-v1.md#rvm_error_bound_open) |
+| Assumed by | [`BKLNWTable8Inputs.v1.theorem_1_output`](BKLNWTable8Inputs-v1.md#theorem_1_output), [`CH2.v1.corollary_1_2_lambda_sum`](CH2-v1.md#corollary_1_2_lambda_sum), [`CH2.v1.corollary_1_2_psi`](CH2-v1.md#corollary_1_2_psi), [`ZeroCountOpen.v1.hasRvMBound`](ZeroCountOpen-v1.md#hasRvMBound), [`ZeroCountOpen.v1.rvm_error_bound_open`](ZeroCountOpen-v1.md#rvm_error_bound_open) |
 
 **Justification `ch2-b1`** — **designated** — literature, Lemma B.1, second bound
 
 > Asserted on the authority of Chirre-Helfgott's Lemma B.1, which in turn rests on Rosser 1941, Theorems 17-19. The chain is worth being explicit about, because the constants here are CH2's and not Rosser's: Rosser gives \|Q(t)\| <= 0.137 log t + 0.443 log log t + 1.588 for t >= 2, and CH2 weaken it to (1/5) log t + 2 by checking the inequality holds for t >= 5400 and computing directly below that. So this node states a WEAKER bound than the literature supports, deliberately, following CH2's stated aim of minimising dependencies. A node wanting the sharper three-term form should state it directly rather than strengthening this one. Imports `none`, and that is a real none: this is a fact about zeta with no network input.
+
+**Justification `from-v3`** — bridged
+  
+  Bridged from ZeroCount.v3.rvm_error_bound via `IEANTN/Bridges/ZeroCount/V3ToV1.lean`.
+
+> The same bound from Rosser's Theorem 19 and the first six tables of ordinates. Keep the citation designated until ZeroCount.v3 has a receipt.
 
 ### `rvm_error_small`
 

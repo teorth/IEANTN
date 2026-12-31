@@ -48,7 +48,7 @@ def table6_row2_floor : Prop :=
 | Evidence | bridged (`bridged`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
+| Assumed by | [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26), [`FKS2Cor22Mid.v1.corollary_22_mid_range`](FKS2Cor22Mid-v1.md#corollary_22_mid_range) |
 
 **Justification `fks2-computation`** — numerical, Sections 5.2-5.3, the direct check for small x behind Table 6's row 2
 
@@ -160,6 +160,12 @@ def corollary_22_mid_range : Prop :=
 
 > Corollary 22 splits at e^20000. Above it the claim is analysis -- Theorem 3 applied to Corollary 14, with the multiplier controlled by a Dawson estimate -- and that half is proved in Solutions/FKS2.v1. Below it the paper interpolates numerical results as a step function, using the subdivisions of FKS's Lemmas 5.2 and 5.3. A computation over a table, not an argument, so it is stated here. Imports none: a bounded-range numerical claim consumes nothing from the network. Worth recording that PrimeNumberTheoremAnd does not have this either. It formalizes only corollary_22_tail, from exp 20000 onward, and has no full Corollary 22. So this is the missing piece in both developments, and stating it here is what lets FKS2.v1.corollary_22 be assembled at all.
 
+**Justification `bridge-from-cor22mid`** — bridged
+  
+  Bridged from FKS2Cor22Mid.v1.corollary_22_mid_range via `IEANTN/Bridges/FKS2Numerics/Cor22MidToV1.lean`.
+
+> Spare. Partial summation from a two-range psi estimate and the row 2 inputs. The pipeline is conditional and has no Comparator receipt.
+
 ### `corollary_23_mid_range`
 
 **The mid-range behind Corollary 23**: Table 6's row 2 already holds on `[e⁶, e²⁰⁰⁰⁰]`.
@@ -187,7 +193,7 @@ def corollary_23_mid_range : Prop :=
 | Evidence | computation (`numerical`) |
 | Sources traced | none |
 | Assumes | nothing recorded |
-| Assumed by | [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26) |
+| Assumed by | [`FKS2.v1.corollary_23`](FKS2-v1.md#corollary_23), [`FKS2.v1.corollary_26`](FKS2-v1.md#corollary_26), [`FKS2Cor22Mid.v1.corollary_22_mid_range`](FKS2Cor22Mid-v1.md#corollary_22_mid_range) |
 
 **Justification `fks2-corollary-23-mid-range`** — **designated** — numerical, the numerical inputs behind Table 6's row 2, between e^6 and e^20000
 
