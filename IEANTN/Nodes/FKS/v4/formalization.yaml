@@ -1,0 +1,103 @@
+version: "v0.4"
+
+node:
+  id: FKS.v4
+  family: FKS
+  version: v4
+  kind: pipeline
+  status: active
+
+project:
+  name: "Fiori, Kadiri and Swidinsky via one row of Buthe (2016)"
+  description: >-
+    Assemble the two FKS.v3 bounds without importing BKLNW's Table 8.
+    That table imports the numerical bound of Platt and Trudgian (2021),
+    which itself has a spare bridge from FKS.v1. Instead use Mathlib to
+    log x = 75, then Buthe (2016) to 2100 and the same FKSNumerics inputs
+    as FKS.v3 from there on.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M06", "11Y35"]
+
+conclusions:
+- id: psi_bound_all_x
+  declaration: FKS.v4.psi_bound_all_x
+  challenge: FKS.v4.challenge_psi_bound_all_x
+  imports:
+  - node: Buthe2016.v1
+    conclusion: theorem_1_table2
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_mid_range
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_above_e200000
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/FKS.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792057763'
+  designated: comparator
+
+- id: psi_classical_bound
+  declaration: FKS.v4.psi_classical_bound
+  challenge: FKS.v4.challenge_psi_classical_bound
+  imports:
+  - node: Buthe2016.v1
+    conclusion: theorem_1_table2
+  - node: PlattTrudgian.v1
+    conclusion: rh_up_to
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_mid_range
+  - node: FKSNumerics.v1
+    conclusion: psi_classical_above_e200000
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The proof in Solutions/FKS.v4 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52792057763'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the Chebyshev function psi(x)"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: "paper"
+  id: "https://doi.org/10.1016/j.jmaa.2023.127426"
+  location: "J. Math. Anal. Appl. 527 (2023), Paper No. 127426, 28 pp."
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: port/adaptation
+  note: >-
+    Statements and upper ranges from FKS.v3 by Marcos Adriano and Terence Tao.
+    Uses the FKS threshold and rescaling bridges, and the finite RH height
+    restriction from IEANTN.Bridges.Platt.P2017ToP2015.
+
+automation:
+  methods:
+  - method: agent
+    role: Wrote and tested the Lean proof and metadata.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Conditional on the imported bounds, including the numerical row of
+  Buthe2016.v1 at b = 75 and the two FKSNumerics.v1 ranges at margin 0.
+  In particular this does not settle the E2 estimate discussed on
+  Buthe2016.v1 or the KLN parameter assumptions in the middle range.

@@ -77,6 +77,13 @@ conclusions:
       (run 42580879995). Kept as a spare justification until FKS.v3's upstream imports
       (BKLNW.v1.table8_psi_bound_above, FKSNumerics.v1.*) are discharged, so downstream nodes do
       not gain new unproved assumptions.
+  - id: from-fks-v4
+    kind: bridged
+    from: FKS.v4.psi_bound_all_x
+    bridge: IEANTN/Bridges/FKS/V4ToV1.lean
+    note: >-
+      Alternative to from-fks-v3 without BKLNW's Table 8. Pending
+      verification and still conditional on both FKSNumerics inputs.
   designated: fks-paper
 - id: psi_classical_bound
   declaration: FKS.v1.psi_classical_bound
@@ -137,6 +144,13 @@ conclusions:
       spare justification until FKS.v3's upstream imports (BKLNW.v1.table8_psi_bound_above,
       FKSNumerics.v1.*) are discharged, so downstream nodes (FKS.v2, FKS2.v1) do not gain new
       unproved assumptions.
+  - id: from-fks-v4
+    kind: bridged
+    from: FKS.v4.psi_classical_bound
+    bridge: IEANTN/Bridges/FKS/V4ToV1.lean
+    note: >-
+      Alternative to from-fks-v3 without BKLNW's Table 8. Pending
+      verification and still conditional on both FKSNumerics inputs.
   designated: fks-paper
 - id: rescaled_A_exceeds_printed
   declaration: FKS.v1.rescaled_A_exceeds_printed
