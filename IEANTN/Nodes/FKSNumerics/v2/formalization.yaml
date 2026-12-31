@@ -1,0 +1,73 @@
+version: "v0.4"
+
+node:
+  id: FKSNumerics.v2
+  family: FKSNumerics
+  version: v2
+  kind: computation
+  status: stub
+
+project:
+  name: "FKS cell bounds for partial summation"
+  description: >-
+    Recheck the FKSNumerics.v1 certificate on [1000, 20000] in log x, keeping
+    a separate coefficient for the cells that meet [1000, 4000].
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11Y35"]
+
+conclusions:
+- id: psi_two_ranges
+  declaration: FKSNumerics.v2.psi_two_ranges
+  challenge: FKSNumerics.v2.challenge_psi_two_ranges
+  imports: []
+  imports_status: none
+  justifications:
+  - id: two-budgets
+    kind: numerical
+    source: FKS
+    locator: IEANTN/Nodes/FKSNumerics/v2/recheck.py, using v1/certificate
+    note: >-
+      Recompute all 18221 cells meeting [1000, 20000] in Arb with python-flint 0.9.0.
+      With R = 5.5666305 and F(t) = (t/R)^(3/2) exp(-2 sqrt(t/R)), compare each
+      cell's absolute budget for the relative error to A F(t_right). F is decreasing
+      here. The peak ratio is below 121.05632 on [7880, 7880.05]. For the first 97
+      cells it is below 113.90530 on the cell straddling 4000. Check that entire cell
+      at 113.91. The argument and analytic inputs are as in the arb-cell-certificate
+      justification of FKSNumerics.v1.psi_classical_mid_range.
+  designated: two-budgets
+
+sources:
+- title: "Sharper bounds for the Chebyshev function psi(x)"
+  authors: ["Andrew Fiori", "Habiba Kadiri", "Joshua Swidinsky"]
+  type: paper
+  id: "arXiv:2204.02588"
+  location: "v3, method of Lemma 5.3"
+  relationship: adapts
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: Uses Marcos Adriano's FKSNumerics.v1 cell record and Arb checker.
+
+automation:
+  methods:
+  - method: agent
+    role: Selected and checked the two thresholds and wrote the statement and driver.
+
+review:
+  status: self-assessed
+
+limitations:
+- >-
+  Numerical evidence only. In particular this assumes the analytic inputs listed under
+  FKSNumerics.v1's Arb certificate, including the use of KLN Lemma 4.14 at H0 = 3e12
+  with positive delta below 1. It does not follow from the weaker statement in v1.
+- A margin index of 1 would exceed the available slack in the upper range.

@@ -161,6 +161,13 @@ conclusions:
       corollary_22_tail, from exp 20000 onward, and has no full Corollary 22. So this is the missing
       piece in both developments, and stating it here is what lets FKS2.v1.corollary_22 be assembled
       at all.
+  - id: bridge-from-cor22mid
+    kind: bridged
+    from: FKS2Cor22Mid.v1.corollary_22_mid_range
+    bridge: IEANTN/Bridges/FKS2Numerics/Cor22MidToV1.lean
+    note: >-
+      Spare. Partial summation from a two-range psi estimate and the row 2
+      inputs. The pipeline is conditional and has no Comparator receipt.
   designated: fks2-corollary-22-interpolation
 - id: corollary_23_mid_range
   declaration: FKS2Numerics.v1.corollary_23_mid_range
