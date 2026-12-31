@@ -217,6 +217,13 @@ conclusions:
       only RiemannHypothesisUpTo's counterpart at the same height, but replaces the paper's finite
       computations by a kernel-checked walk below 1.35e6 and by the certification |psi(x) - x| <=
       (4/5) sqrt(x) for 1500 <= x <= 1e10. It is not integrated here and has no IEANTN receipt.
+  - id: bridge-from-v3
+    kind: bridged
+    from: Schoenfeld1976.v3.theta_log_5_6
+    bridge: IEANTN/Bridges/Schoenfeld1976/V3ToV1.lean
+    note: >-
+      Same bound via (5.6a*), (5.6b*), Büthe and a finite sum over certified primes.
+      Keep the paper designated while v3 awaits verification.
   designated: schoenfeld-paper
 - id: theta_log_upper_5_6a
   declaration: Schoenfeld1976.v1.theta_log_upper_5_6a

@@ -1,0 +1,78 @@
+# Node metadata for `Schoenfeld1976.v3`.  See docs/NODES.md.
+version: "v0.4"
+
+node:
+  id: Schoenfeld1976.v3
+  family: Schoenfeld1976
+  version: v3
+  kind: pipeline
+  status: active
+
+project:
+  name: "Schoenfeld (1976), Theorem 7*, equation (5.6*)"
+  description: >-
+    Bound |theta(x) - x| by 0.0239922 x / log x starting at 758711. The upper
+    bound follows from (5.6a*). The lower bound uses a sum over certified
+    primes through 1300000, Büthe up to exp 22, and (5.6b*) thereafter.
+  authors: ["Teddy Tennant"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Teddy Tennant"]
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N05", "11M26"]
+
+conclusions:
+- id: theta_log_5_6
+  declaration: Schoenfeld1976.v3.theta_log_5_6
+  challenge: Schoenfeld1976.v3.challenge_theta_log_5_6
+  imports:
+  - node: Schoenfeld1976.v2
+    conclusion: theta_log_upper_5_6a
+  - node: Schoenfeld1976.v2
+    conclusion: psi_theta_log_5_6b
+  - node: Buthe.v4
+    conclusion: theorem_2_theta
+  imports_status: identified
+  justifications:
+  - id: pending
+    kind: none-yet
+    note: The solution in Solutions/Schoenfeld1976.v3 awaits Comparator verification.
+  - id: comparator
+    kind: lean-comparator
+    note: 'Comparator accepted the solution. Run: https://github.com/teorth/IEANTN/actions/runs/52791839141'
+  designated: comparator
+
+sources:
+- title: "Sharper bounds for the Chebyshev functions theta(x) and psi(x). II"
+  authors: ["Lowell Schoenfeld"]
+  type: "paper"
+  id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+  location: "Math. Comp. 30 (1976), no. 134, 337-360, Theorem 7*, equation (5.6*), p. 357"
+  relationship: formalizes
+
+related_formalizations:
+- id: "https://github.com/teorth/IEANTN"
+  relationship: adapts
+  note: >-
+    Statement from Schoenfeld1976.v1. The solution adapts Joshua Pinckard's
+    Pocklington primality checker, fixed-point logarithm bounds and monotonicity
+    proof in Solutions/Schoenfeld1976PsiLog.v1 to theta and a larger range.
+
+automation:
+  methods:
+  - method: agent
+    role: >-
+      Adapted the certificate checker, generated the prime certificates and
+      proved the finite and analytic estimates.
+
+review:
+  status: self-assessed
+  reviewers: ["Teddy Tennant"]
+  notes: Retains the RH premise and closed lower endpoint of Schoenfeld1976.v1.
+
+limitations:
+- Uses modern bounds rather than reproducing Schoenfeld's original computations.

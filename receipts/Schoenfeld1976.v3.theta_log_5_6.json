@@ -1,0 +1,32 @@
+{
+  "challenge": "Schoenfeld1976.v3.challenge_theta_log_5_6",
+  "conclusion": "Schoenfeld1976.v3.theta_log_5_6",
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.34.0-rc2",
+    "mathlib_rev": "71a80585ee495fc24472fd0eaffc89d94e4fd8d6"
+  },
+  "repository": {
+    "commit": "f9ae74ec4c7de30bae47d66ad04142c2f2346a6e"
+  },
+  "run": {
+    "recorded_at": "2026-12-30T18:01:28Z",
+    "workflow_run": "https://github.com/teorth/IEANTN/actions/runs/52791839141"
+  },
+  "schema": 2,
+  "solution": {
+    "dependencies": [],
+    "project": "Solutions/Schoenfeld1976.v3"
+  },
+  "statement": {
+    "Buthe.v4.theorem_2_theta": "2119fb5dc2d9d33270f96afdf76e0f2e14405d5daba8bea07e434737d095ac7c",
+    "Schoenfeld1976.v2.psi_theta_log_5_6b": "4c8e846c6d5aefeac21e57ec51231e5d611a677927868871cc54287f28fb3d09",
+    "Schoenfeld1976.v2.theta_log_upper_5_6a": "b7096dbf8bb0c310f06c7db6a19b753d612dc161343a22ba694953b1882e6268",
+    "Schoenfeld1976.v3.theta_log_5_6": "05ff9ffc81550062bbef180b39a503caf065d582a8e2791905b9cd3d34c61e0a"
+  },
+  "tools": {
+    "comparator": "10dd2b33dc43751af3257f4d684535375306f162",
+    "landrun": "811cfff51ceaf3d9843708aa6d22e9b84ccac8b4",
+    "lean4export": "cacf989bd75f608700820f6afc595f32e7a99a4d",
+    "nanoda": "68d5ca9db226849b41a6fff59d796ff19d0a8840"
+  }
+}
