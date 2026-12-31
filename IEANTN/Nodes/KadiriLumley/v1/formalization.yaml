@@ -146,6 +146,13 @@ conclusions:
       typeset Table 2. Imports traced as on prime_in_interval_above_exp_59, with the same four edges;
       the rows run at sigma_0 from 0.92 to 0.96, all from Kadiri's 2013 zero-density table, which
       is not a node.
+  - id: table-v3
+    kind: bridged
+    from: KadiriLumley.v3.table_2
+    bridge: IEANTN/Bridges/KadiriLumley/V3ToV1.lean
+    note: >-
+      Identical statement with the four imports of KadiriLumley.v2. Kept as a spare:
+      v3 uses different inputs and awaits verification.
   designated: kadiri-lumley-table-2
 
 sources:

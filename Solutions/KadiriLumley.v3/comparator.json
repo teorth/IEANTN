@@ -1,0 +1,13 @@
+{
+  "challenge_module": "IEANTN.Nodes.KadiriLumley.v3.Challenge",
+  "solution_module": "TableSolution",
+  "theorem_names": [
+    "KadiriLumley.v3.challenge_table_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
