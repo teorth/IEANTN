@@ -129,6 +129,7 @@ import IEANTN.Nodes.JohnstonYang.v1.Challenge
 import IEANTN.Nodes.JohnstonYang.v2.Challenge
 import IEANTN.Nodes.JohnstonYang.v3.Challenge
 import IEANTN.Nodes.JohnstonYangCounterexamples.v1.Challenge
+import IEANTN.Nodes.JohnstonYangNumerics.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Challenge
 import IEANTN.Nodes.KLN.v1.Examples
 import IEANTN.Nodes.Kadiri2005.v1.Challenge
