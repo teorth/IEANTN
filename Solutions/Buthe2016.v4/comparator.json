@@ -1,0 +1,14 @@
+{
+  "challenge_module": "IEANTN.Nodes.Buthe2016.v4.Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Buthe2016.v4.challenge_theorem_2_psi",
+    "Buthe2016.v4.challenge_theorem_2_theta"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

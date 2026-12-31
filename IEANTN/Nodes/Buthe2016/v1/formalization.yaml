@@ -53,6 +53,11 @@ conclusions:
       Buthe2016.v3.theorem_1 about Theorem 1's E2 term. The printed E2 is proved at all 105 of
       those points (ratio at most 0.959436, Buthe2016/v3/e2/PROOF.md). The rest of each
       application was not rechecked.
+  - id: bridge-from-v4
+    kind: bridged
+    from: Buthe2016.v4.theorem_2_psi
+    bridge: IEANTN/Bridges/Buthe2016/Schoenfeld.lean
+    note: Same statement from the intermediate psi estimate. Keep the paper designated pending verification.
   designated: buthe2016-paper
 - id: theorem_2_theta
   declaration: Buthe2016.v1.theorem_2_theta
@@ -71,6 +76,11 @@ conclusions:
       than this node importing one. The paper notes that Platt's verification (T about 3.061e10) instantiates
       it, which is Platt2015.v1 -- but that is an instantiation a consumer makes, not a dependency of
       the statement. Note the threshold is 599 here and 59 for psi.
+  - id: bridge-from-v4
+    kind: bridged
+    from: Buthe2016.v4.theorem_2_theta
+    bridge: IEANTN/Bridges/Buthe2016/Schoenfeld.lean
+    note: Same statement from the intermediate psi estimate. Keep the paper designated pending verification.
   designated: buthe2016-paper
 - id: theorem_2_li_minus_riemann_pi
   declaration: Buthe2016.v1.theorem_2_li_minus_riemann_pi
